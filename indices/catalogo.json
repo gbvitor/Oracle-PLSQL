@@ -617,10 +617,12 @@
     "Bloqueio pessimista e otimista",
     "Restrições",
     "Armadilhas",
-    "Documentação oficial"
+    "Documentação oficial",
+    "Veja também"
    ],
    "links": [
-    "09-plsql-avancado/README.md"
+    "09-plsql-avancado/README.md",
+    "18-integracoes/09-padroes-de-integracao.md"
    ],
    "sql": [
     "11-for-update.sql"
@@ -1371,9 +1373,12 @@
     "Ler JSON",
     "Gerar JSON",
     "Armadilhas",
-    "Documentação oficial"
+    "Documentação oficial",
+    "Veja também"
    ],
-   "links": [],
+   "links": [
+    "18-integracoes/06-json-e-xml-na-fronteira.md"
+   ],
    "sql": [
     "11-json.sql"
    ],
@@ -2996,12 +3001,14 @@
     "Quem fecha",
     "Restrições",
     "Alternativas para devolver linhas",
-    "Documentação oficial"
+    "Documentação oficial",
+    "Veja também"
    ],
    "links": [
     "08-plsql-fundamentos/README.md",
     "09-plsql-avancado/09-sql-dinamico.md",
-    "09-plsql-avancado/11-pipelined.md"
+    "09-plsql-avancado/11-pipelined.md",
+    "18-integracoes/01-principios.md"
    ],
    "sql": [
     "10-ref-cursor.sql"
@@ -3777,11 +3784,13 @@
     "Adaptive cursor sharing `[11g+]`",
     "Ver o valor espiado",
     "Onde o bind vem",
-    "Documentação oficial"
+    "Documentação oficial",
+    "Veja também"
    ],
    "links": [
     "09-plsql-avancado/09-sql-dinamico.md",
-    "11-performance/01-como-o-oracle-executa.md"
+    "11-performance/01-como-o-oracle-executa.md",
+    "18-integracoes/01-principios.md"
    ],
    "sql": [
     "07-bind-variables.sql"
@@ -4088,6 +4097,7 @@
     "Veja também"
    ],
    "links": [
+    "18-integracoes/05-csharp-powershell-shell.md",
     "playbooks/12-teste-producao-implantacao.md"
    ],
    "sql": [
@@ -5427,13 +5437,16 @@
    ],
    "sql": [],
    "citado_por": [
+    "09-plsql-avancado/10-ref-cursor.md",
+    "11-performance/07-bind-variables.md",
     "18-integracoes/02-python.md",
     "18-integracoes/03-java-jdbc.md",
     "18-integracoes/04-node-typescript.md",
     "18-integracoes/05-csharp-powershell-shell.md",
     "18-integracoes/08-ords.md",
     "18-integracoes/10-quando-nao-usar-plsql.md",
-    "18-integracoes/README.md"
+    "18-integracoes/README.md",
+    "referencias/05-glossario.md"
    ]
   },
   {
@@ -5541,11 +5554,13 @@
    ],
    "sql": [],
    "citado_por": [
+    "12-sqlplus-sqlcl/07-whenever-sqlerror.md",
     "18-integracoes/01-principios.md",
     "18-integracoes/README.md",
     "18-integracoes/csharp/README.md",
     "18-integracoes/powershell/README.md",
-    "18-integracoes/shell/README.md"
+    "18-integracoes/shell/README.md",
+    "referencias/05-glossario.md"
    ]
   },
   {
@@ -5572,6 +5587,7 @@
     "06-json-e-xml-na-fronteira.sql"
    ],
    "citado_por": [
+    "04-funcoes/11-json.md",
     "18-integracoes/08-ords.md",
     "18-integracoes/09-padroes-de-integracao.md",
     "18-integracoes/README.md"
@@ -5605,7 +5621,8 @@
    "citado_por": [
     "18-integracoes/09-padroes-de-integracao.md",
     "18-integracoes/10-quando-nao-usar-plsql.md",
-    "18-integracoes/README.md"
+    "18-integracoes/README.md",
+    "referencias/05-glossario.md"
    ]
   },
   {
@@ -5633,7 +5650,8 @@
     "18-integracoes/04-node-typescript.md",
     "18-integracoes/06-json-e-xml-na-fronteira.md",
     "18-integracoes/09-padroes-de-integracao.md",
-    "18-integracoes/README.md"
+    "18-integracoes/README.md",
+    "referencias/05-glossario.md"
    ]
   },
   {
@@ -5666,12 +5684,14 @@
    ],
    "sql": [],
    "citado_por": [
+    "02-clausulas/11-for-update.md",
     "18-integracoes/04-node-typescript.md",
     "18-integracoes/06-json-e-xml-na-fronteira.md",
     "18-integracoes/07-http-de-dentro-do-banco.md",
     "18-integracoes/08-ords.md",
     "18-integracoes/10-quando-nao-usar-plsql.md",
-    "18-integracoes/README.md"
+    "18-integracoes/README.md",
+    "referencias/05-glossario.md"
    ]
   },
   {
@@ -5708,7 +5728,8 @@
     "18-integracoes/02-python.md",
     "18-integracoes/03-java-jdbc.md",
     "18-integracoes/07-http-de-dentro-do-banco.md",
-    "18-integracoes/README.md"
+    "18-integracoes/README.md",
+    "referencias/05-glossario.md"
    ]
   },
   {
@@ -5739,7 +5760,8 @@
     "README.md",
     "indices/por-problema.md",
     "indices/trilhas.md",
-    "playbooks/05-operacoes-entre-empresas.md"
+    "playbooks/05-operacoes-entre-empresas.md",
+    "referencias/05-glossario.md"
    ]
   },
   {
@@ -6502,7 +6524,8 @@
     "20-engenharia-de-software/07-versionamento.md",
     "indices/por-problema.md",
     "indices/trilhas.md",
-    "kit/README.md"
+    "kit/README.md",
+    "referencias/05-glossario.md"
    ]
   },
   {
@@ -6586,7 +6609,8 @@
     "playbooks/01-estrutura-desconhecida.md",
     "playbooks/07-erro-procedure-trigger-job.md",
     "playbooks/12-teste-producao-implantacao.md",
-    "playbooks/README.md"
+    "playbooks/README.md",
+    "referencias/05-glossario.md"
    ]
   },
   {
@@ -7350,9 +7374,18 @@
     "16-mini-projetos/03-faturamento/README.md",
     "16-mini-projetos/04-log-e-auditoria/README.md",
     "16-mini-projetos/05-api-com-utplsql/README.md",
+    "18-integracoes/01-principios.md",
+    "18-integracoes/05-csharp-powershell-shell.md",
+    "18-integracoes/07-http-de-dentro-do-banco.md",
+    "18-integracoes/08-ords.md",
+    "18-integracoes/09-padroes-de-integracao.md",
+    "18-integracoes/10-quando-nao-usar-plsql.md",
+    "18-integracoes/README.md",
     "README.md",
     "kit/README.md",
+    "kit/oradiag/README.md",
     "playbooks/01-estrutura-desconhecida.md",
+    "playbooks/02-objeto-dependencias-versao.md",
     "playbooks/03-divergencia-de-dados.md",
     "playbooks/04-integridade-de-estoque.md",
     "playbooks/05-operacoes-entre-empresas.md",
@@ -7361,7 +7394,8 @@
     "playbooks/09-sessoes-e-bloqueios.md",
     "playbooks/10-usuarios-e-permissoes.md",
     "playbooks/12-teste-producao-implantacao.md",
-    "referencias/03-mascaras-de-formato.md"
+    "referencias/03-mascaras-de-formato.md",
+    "testes/README.md"
    ],
    "sql": [],
    "citado_por": [
@@ -7408,7 +7442,8 @@
     "00-ambiente/README.md",
     "AGENTS.md",
     "CONVENCOES.md",
-    "README.md"
+    "README.md",
+    "referencias/05-glossario.md"
    ]
   },
   {

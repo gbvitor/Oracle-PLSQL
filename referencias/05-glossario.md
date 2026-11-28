@@ -4,7 +4,7 @@
 
 Termos como aparecem na documentação oficial (em inglês), com a tradução usada no Brasil, o significado técnico, onde o termo aparece e o que não confundir. Quando a tradução literal atrapalha, o termo em inglês é mantido — é ele que se encontra em mensagens, ferramentas e fóruns.
 
-212 termos · [por letra](#por-letra) · [por categoria](#por-categoria) · [siglas](#siglas) · [armadilhas de tradução](#armadilhas-de-tradução)
+231 termos · [por letra](#por-letra) · [por categoria](#por-categoria) · [siglas](#siglas) · [armadilhas de tradução](#armadilhas-de-tradução)
 
 Para acrescentar ou corrigir: edite `referencias/glossario/*.toml` e rode `python3 manutencao/gerar_glossario.py`.
 
@@ -13,20 +13,21 @@ Para acrescentar ou corrigir: edite `referencias/glossario/*.toml` e rode `pytho
 - **Arquitetura:** [Background process](#background-process) · [Block](#block) · [Buffer cache](#buffer-cache) · [CDB / PDB](#cdb--pdb) · [Data dictionary](#data-dictionary) · [Database](#database) · [Datafile](#datafile) · [Dynamic performance view](#dynamic-performance-view) · [Instance](#instance) · [Library cache](#library-cache) · [PGA](#pga) · [Redo / undo](#redo--undo) · [Schema](#schema) · [Segment / extent](#segment--extent) · [SGA](#sga) · [Shared pool](#shared-pool) · [Tablespace](#tablespace)
 - **SQL:** [Analytic function](#analytic-function) · [Character set](#character-set) · [Clause](#clause) · [Constraint](#constraint) · [Correlated subquery](#correlated-subquery) · [CTE](#cte) · [DDL / DML / DCL / TCL](#ddl--dml--dcl--tcl) · [DUAL](#dual) · [Foreign key](#foreign-key) · [Format model](#format-model) · [Global temporary table](#global-temporary-table) · [Hierarchical query](#hierarchical-query) · [Identity column](#identity-column) · [Implicit conversion](#implicit-conversion) · [Inline view](#inline-view) · [Join](#join) · [Lateral / APPLY](#lateral--apply) · [MERGE](#merge) · [Natural key / surrogate key](#natural-key--surrogate-key) · [NLS](#nls) · [NULL](#null) · [Pagination](#pagination) · [Predicate](#predicate) · [Primary key](#primary-key) · [Pseudocolumn](#pseudocolumn) · [ROWID](#rowid) · [Semi-join / anti-join](#semi-join--anti-join) · [Sequence](#sequence) · [Statement](#statement) · [Subquery](#subquery) · [Synonym](#synonym) · [Three-valued logic](#three-valued-logic) · [Top-N query](#top-n-query) · [Unique key](#unique-key) · [View](#view) · [Virtual column](#virtual-column) · [Window frame](#window-frame)
 - **PL/SQL:** [Anchored declaration](#anchored-declaration) · [Anonymous block](#anonymous-block) · [Autonomous transaction](#autonomous-transaction) · [Bulk binding](#bulk-binding) · [BULK COLLECT / FORALL](#bulk-collect--forall) · [Collection](#collection) · [Compound trigger](#compound-trigger) · [Conditional compilation](#conditional-compilation) · [Cursor](#cursor) · [Dependency](#dependency) · [DETERMINISTIC](#deterministic) · [Dynamic SQL](#dynamic-sql) · [Error stack / backtrace](#error-stack--backtrace) · [Exception](#exception) · [Invalid object](#invalid-object) · [Mutating table](#mutating-table) · [Package](#package) · [Package state](#package-state) · [Pipelined function](#pipelined-function) · [PRAGMA](#pragma) · [Record](#record) · [REF CURSOR](#ref-cursor) · [Stored procedure](#stored-procedure) · [Trigger](#trigger)
-- **Transação e concorrência:** [ACID](#acid) · [Blocking session](#blocking-session) · [Deadlock](#deadlock) · [Enqueue](#enqueue) · [Fetch across commit](#fetch-across-commit) · [Implicit commit](#implicit-commit) · [Isolation level](#isolation-level) · [Lock](#lock) · [Lost update](#lost-update) · [MVCC](#mvcc) · [Pessimistic / optimistic locking](#pessimistic--optimistic-locking) · [Read consistency](#read-consistency) · [Savepoint](#savepoint) · [SCN](#scn) · [SELECT FOR UPDATE](#select-for-update) · [Snapshot too old](#snapshot-too-old) · [Statement-level rollback](#statement-level-rollback) · [Transaction](#transaction) · [Two-phase commit](#two-phase-commit)
-- **Performance:** [Access predicate / filter predicate](#access-predicate--filter-predicate) · [Adaptive cursor sharing](#adaptive-cursor-sharing) · [AWR / ASH](#awr--ash) · [Bind peeking](#bind-peeking) · [Bind variable](#bind-variable) · [Cardinality](#cardinality) · [Context switch](#context-switch) · [Cursor sharing](#cursor-sharing) · [Execution plan](#execution-plan) · [Full table scan](#full-table-scan) · [Function-based index](#function-based-index) · [Hard parse / soft parse](#hard-parse--soft-parse) · [High water mark](#high-water-mark) · [Hint](#hint) · [Histogram](#histogram) · [Index](#index) · [Join method](#join-method) · [Latch](#latch) · [Logical read](#logical-read) · [Optimizer](#optimizer) · [Parallel execution](#parallel-execution) · [Partition pruning](#partition-pruning) · [Result cache](#result-cache) · [Row source](#row-source) · [Selectivity](#selectivity) · [SQL Monitor](#sql-monitor) · [SQL plan baseline](#sql-plan-baseline) · [Statistics](#statistics) · [Wait event](#wait-event)
-- **Segurança:** [Application context](#application-context) · [Common user](#common-user) · [Fine-grained auditing](#fine-grained-auditing) · [Invoker rights / definer rights](#invoker-rights--definer-rights) · [Least privilege](#least-privilege) · [Object privilege](#object-privilege) · [Profile](#profile) · [Proxy user](#proxy-user) · [Role](#role) · [Schema-only account](#schema-only-account) · [SQL injection](#sql-injection) · [System privilege](#system-privilege) · [Transparent Data Encryption](#transparent-data-encryption) · [Unified auditing](#unified-auditing) · [User](#user) · [Virtual Private Database](#virtual-private-database)
+- **Transação e concorrência:** [ACID](#acid) · [Blocking session](#blocking-session) · [Deadlock](#deadlock) · [Enqueue](#enqueue) · [Fetch across commit](#fetch-across-commit) · [Final blocking session](#final-blocking-session) · [Implicit commit](#implicit-commit) · [Isolation level](#isolation-level) · [Lock](#lock) · [Lost update](#lost-update) · [MVCC](#mvcc) · [Pessimistic / optimistic locking](#pessimistic--optimistic-locking) · [Read consistency](#read-consistency) · [Savepoint](#savepoint) · [SCN](#scn) · [SELECT FOR UPDATE](#select-for-update) · [Snapshot too old](#snapshot-too-old) · [Statement-level rollback](#statement-level-rollback) · [Transaction](#transaction) · [Two-phase commit](#two-phase-commit)
+- **Performance:** [Access predicate / filter predicate](#access-predicate--filter-predicate) · [Adaptive cursor sharing](#adaptive-cursor-sharing) · [AWR / ASH](#awr--ash) · [Bind peeking](#bind-peeking) · [Bind variable](#bind-variable) · [Cardinality](#cardinality) · [Context switch](#context-switch) · [Cursor sharing](#cursor-sharing) · [Execution plan](#execution-plan) · [Force matching signature](#force-matching-signature) · [Full table scan](#full-table-scan) · [Function-based index](#function-based-index) · [Hard parse / soft parse](#hard-parse--soft-parse) · [High water mark](#high-water-mark) · [Hint](#hint) · [Histogram](#histogram) · [Index](#index) · [Join method](#join-method) · [Latch](#latch) · [Logical read](#logical-read) · [Optimizer](#optimizer) · [Parallel execution](#parallel-execution) · [Partition pruning](#partition-pruning) · [Result cache](#result-cache) · [Row source](#row-source) · [Selectivity](#selectivity) · [SQL Monitor](#sql-monitor) · [SQL plan baseline](#sql-plan-baseline) · [Statistics](#statistics) · [Unusable index](#unusable-index) · [Wait event](#wait-event)
+- **Segurança:** [Access Control List (network ACL)](#access-control-list-network-acl) · [Application context](#application-context) · [Common user](#common-user) · [Fine-grained auditing](#fine-grained-auditing) · [Invoker rights / definer rights](#invoker-rights--definer-rights) · [Least privilege](#least-privilege) · [Object privilege](#object-privilege) · [Profile](#profile) · [Proxy user](#proxy-user) · [Read-only diagnostic user](#read-only-diagnostic-user) · [Role](#role) · [Schema-only account](#schema-only-account) · [SQL injection](#sql-injection) · [System privilege](#system-privilege) · [Transparent Data Encryption](#transparent-data-encryption) · [Unified auditing](#unified-auditing) · [User](#user) · [Virtual Private Database](#virtual-private-database)
 - **Rede e conexão:** [Connect descriptor](#connect-descriptor) · [Connection](#connection) · [Connection pool](#connection-pool) · [Database link](#database-link) · [Dedicated server / shared server](#dedicated-server--shared-server) · [DRCP](#drcp) · [Easy Connect](#easy-connect) · [Listener](#listener) · [Net service name](#net-service-name) · [Service](#service) · [Session](#session) · [TLS / TCPS](#tls--tcps) · [Wallet](#wallet)
-- **Integração:** [Advanced Queuing](#advanced-queuing) · [Array DML](#array-dml) · [Autocommit](#autocommit) · [Change Data Capture](#change-data-capture) · [Fetch size](#fetch-size) · [Idempotency](#idempotency) · [Instant Client](#instant-client) · [JSON](#json) · [ORDS](#ords) · [Outbox pattern](#outbox-pattern) · [REST API](#rest-api) · [Round-trip](#round-trip) · [Thin / thick driver](#thin--thick-driver) · [Webhook](#webhook)
-- **Dados, ETL e analítico:** [Data warehouse](#data-warehouse) · [Direct-path insert](#direct-path-insert) · [DML error logging](#dml-error-logging) · [Duplicate](#duplicate) · [ETL / ELT](#etl--elt) · [Exchange partition](#exchange-partition) · [External table](#external-table) · [Fact / dimension](#fact--dimension) · [Grain](#grain) · [Intercompany transaction](#intercompany-transaction) · [Kardex](#kardex) · [Materialized view](#materialized-view) · [OLTP / OLAP](#oltp--olap) · [Orphan record](#orphan-record) · [Partitioning](#partitioning) · [Reconciliation](#reconciliation) · [SQL*Loader](#sqlloader) · [Staging table](#staging-table) · [Star schema](#star-schema) · [Vector search](#vector-search) · [Watermark](#watermark)
-- **Administração:** [Archivelog](#archivelog) · [Data Pump](#data-pump) · [Directory object](#directory-object) · [Flashback](#flashback) · [Job chain](#job-chain) · [Long Term Release](#long-term-release) · [Recycle bin](#recycle-bin) · [Release Update](#release-update) · [RMAN](#rman) · [Scheduler job](#scheduler-job)
-- **Ferramentas:** [Introspection](#introspection) · [MCP](#mcp) · [RAG](#rag) · [SQL*Plus / SQLcl](#sqlplus--sqlcl)
-- **Engenharia de software:** [Antipattern](#antipattern) · [Continuous integration](#continuous-integration) · [Edition-Based Redefinition](#edition-based-redefinition) · [Instrumentation](#instrumentation) · [Migration](#migration) · [Rollback script](#rollback-script) · [Row-by-row processing](#row-by-row-processing) · [utPLSQL](#utplsql)
+- **Integração:** [Advanced Queuing](#advanced-queuing) · [Array DML](#array-dml) · [At-least-once delivery](#at-least-once-delivery) · [Autocommit](#autocommit) · [AutoREST](#autorest) · [Bind by name / by position](#bind-by-name--by-position) · [Change Data Capture](#change-data-capture) · [Fetch size](#fetch-size) · [Idempotency](#idempotency) · [Inbox](#inbox) · [Instant Client](#instant-client) · [JSON](#json) · [N+1](#n1) · [ORDS](#ords) · [Outbox pattern](#outbox-pattern) · [REST API](#rest-api) · [Round-trip](#round-trip) · [Thin / thick driver](#thin--thick-driver) · [Webhook](#webhook)
+- **Dados, ETL e analítico:** [Business key](#business-key) · [Data warehouse](#data-warehouse) · [Direct-path insert](#direct-path-insert) · [DML error logging](#dml-error-logging) · [Duplicate](#duplicate) · [ETL / ELT](#etl--elt) · [Exchange partition](#exchange-partition) · [External table](#external-table) · [Fact / dimension](#fact--dimension) · [Grain](#grain) · [Intercompany transaction](#intercompany-transaction) · [Kardex](#kardex) · [Materialized view](#materialized-view) · [OLTP / OLAP](#oltp--olap) · [Orphan record](#orphan-record) · [Partitioning](#partitioning) · [Reconciliation](#reconciliation) · [Residual](#residual) · [SQL*Loader](#sqlloader) · [Staging table](#staging-table) · [Star schema](#star-schema) · [Vector search](#vector-search) · [Watermark](#watermark)
+- **Administração:** [Archivelog](#archivelog) · [Data Pump](#data-pump) · [Directory object](#directory-object) · [Flashback](#flashback) · [Flashback Version Query](#flashback-version-query) · [Job chain](#job-chain) · [Long Term Release](#long-term-release) · [Recycle bin](#recycle-bin) · [Release Update](#release-update) · [RMAN](#rman) · [Scheduler job](#scheduler-job)
+- **Ferramentas:** [Introspection](#introspection) · [MCP](#mcp) · [RAG](#rag) · [Schema diff](#schema-diff) · [Snapshot (of a schema)](#snapshot-of-a-schema) · [SQL*Plus / SQLcl](#sqlplus--sqlcl) · [System-generated name](#system-generated-name)
+- **Engenharia de software:** [Antipattern](#antipattern) · [Continuous integration](#continuous-integration) · [Edition-Based Redefinition](#edition-based-redefinition) · [Instrumentation](#instrumentation) · [Migration](#migration) · [Precondition check](#precondition-check) · [Rollback script](#rollback-script) · [Row-by-row processing](#row-by-row-processing) · [Source fingerprint](#source-fingerprint) · [Thick database / SmartDB](#thick-database--smartdb) · [utPLSQL](#utplsql)
 
 ## Siglas
 
 | Sigla | Significado | Termo |
 |---|---|---|
+| Access Control List | ACL | [Access Control List (network ACL)](#access-control-list-network-acl) |
 | ACID | Atomicity, Consistency, Isolation, Durability | [ACID](#acid) |
 | Adaptive cursor sharing | ACS | [Adaptive cursor sharing](#adaptive-cursor-sharing) |
 | Advanced Queuing | AQ / TxEventQ | [Advanced Queuing](#advanced-queuing) |
@@ -90,6 +91,17 @@ Para acrescentar ou corrigir: edite `referencias/glossario/*.toml` e rode `pytho
 [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#g) · [H](#h) · [I](#i) · [J](#j) · [K](#k) · [L](#l) · [M](#m) · [N](#n) · [O](#o) · [P](#p) · [R](#r) · [S](#s) · [T](#t) · [U](#u) · [V](#v) · [W](#w)
 
 ### A
+
+#### Access Control List (network ACL)
+
+**PT:** lista de controle de acesso de rede · **Sigla:** ACL · **Categoria:** Segurança  
+Permissão por host, porta e usuário para PL/SQL abrir conexões de rede (UTL_HTTP, UTL_TCP, UTL_SMTP).
+
+- *Onde aparece:* Sem ela: ORA-24247. Concedida com DBMS_NETWORK_ACL_ADMIN.APPEND_HOST_ACE.
+
+- *Relacionados:* [Wallet](#wallet)
+
+- *No repositório:* [18-integracoes/07-http-de-dentro-do-banco](../18-integracoes/07-http-de-dentro-do-banco.md)
 
 #### Access predicate / filter predicate
 
@@ -196,6 +208,17 @@ Enviar muitas linhas de uma vez numa só execução: executeBatch no JDBC, execu
 
 - *No repositório:* [18-integracoes](../18-integracoes/README.md)
 
+#### At-least-once delivery
+
+**PT:** entrega pelo menos uma vez · **Categoria:** Integração  
+Garantia de que a mensagem chega, possivelmente repetida; a não duplicação depende da idempotência do destino.
+
+- *Onde aparece:* O normal sem transação distribuída.
+
+- *Relacionados:* [Outbox pattern](#outbox-pattern)
+
+- *No repositório:* [18-integracoes/09-padroes-de-integracao](../18-integracoes/09-padroes-de-integracao.md)
+
 #### Autocommit
 
 **PT:** confirmação automática · **Categoria:** Integração  
@@ -219,6 +242,17 @@ Rotina com PRAGMA AUTONOMOUS_TRANSACTION roda numa transação independente; con
 - *Relacionados:* [Transaction](#transaction) · [Mutating table](#mutating-table)
 
 - *No repositório:* [09-plsql-avancado/12-transacao-autonoma](../09-plsql-avancado/12-transacao-autonoma.md) · [16-mini-projetos/04-log-e-auditoria](../16-mini-projetos/04-log-e-auditoria/README.md)
+
+#### AutoREST
+
+**PT:** AutoREST · **Categoria:** Integração  
+Recurso do ORDS que gera endpoints CRUD para uma tabela ou view habilitada.
+
+- *Onde aparece:* Bom para protótipo; acopla o contrato ao desenho físico.
+
+- *Relacionados:* [ORDS](#ords)
+
+- *No repositório:* [18-integracoes/08-ords](../18-integracoes/08-ords.md)
 
 #### AWR / ASH
 
@@ -246,6 +280,17 @@ Processos da instância que não atendem um cliente: DBWn (grava blocos), LGWR (
 - *Relacionados:* [Instance](#instance) · [Listener](#listener) · [Dedicated server / shared server](#dedicated-server--shared-server)
 
 - *No repositório:* [13-administracao/01-arquitetura](../13-administracao/01-arquitetura.md)
+
+#### Bind by name / by position
+
+**PT:** bind por nome / por posição · **Categoria:** Integração  
+Associação dos valores aos marcadores do SQL pelo nome ou pela ordem.
+
+- *Onde aparece:* ODP.NET usa posição por padrão (BindByName = false): ordem errada troca valores sem erro.
+
+- *Relacionados:* [Bind variable](#bind-variable)
+
+- *No repositório:* [18-integracoes/05-csharp-powershell-shell](../18-integracoes/05-csharp-powershell-shell.md)
 
 #### Bind peeking
 
@@ -321,6 +366,15 @@ Leitura (BULK COLLECT, com LIMIT) e escrita (FORALL) em lote entre PL/SQL e SQL,
 - *Relacionados:* [Context switch](#context-switch) · [Collection](#collection) · [Bulk binding](#bulk-binding)
 
 - *No repositório:* [09-plsql-avancado/08-bulk-collect-forall](../09-plsql-avancado/08-bulk-collect-forall.md)
+
+#### Business key
+
+**PT:** chave de negócio · **Categoria:** Dados, ETL e analítico  
+Atributo(s) que identificam o registro para o negócio (CNPJ, número + série), em oposição à chave técnica gerada por sequence.
+
+- *Onde aparece:* Detecção de duplicidade; deve ter constraint única sobre o valor normalizado.
+
+- *No repositório:* [playbooks/06-duplicidades-e-orfaos](../playbooks/06-duplicidades-e-orfaos.md)
 
 
 ### C
@@ -822,6 +876,17 @@ Quantas linhas o driver traz por round-trip (arraysize no SQL*Plus e python-orac
 
 - *No repositório:* [18-integracoes](../18-integracoes/README.md)
 
+#### Final blocking session
+
+**PT:** sessão bloqueadora final (topo da cadeia) · **Categoria:** Transação e concorrência  
+Coluna FINAL_BLOCKING_SESSION de V$SESSION: a sessão no topo de uma cadeia de espera, a que não espera ninguém e segura o recurso.
+
+- *Onde aparece:* Diagnóstico de bloqueio em cadeia; é ela que precisa de COMMIT/ROLLBACK ou ser encerrada.
+
+- *Relacionados:* [Lock](#lock) · [Blocking session](#blocking-session)
+
+- *No repositório:* [kit/sql/11-sessoes-e-bloqueios.sql](../kit/sql/11-sessoes-e-bloqueios.sql)
+
 #### Fine-grained auditing
 
 **PT:** auditoria de granularidade fina · **Sigla:** FGA · **Categoria:** Segurança  
@@ -841,6 +906,26 @@ Família de recursos que usam undo (ou logs de flashback) para ver ou restaurar 
 - *Relacionados:* [Redo / undo](#redo--undo) · [SCN](#scn) · [Recycle bin](#recycle-bin)
 
 - *No repositório:* [02-clausulas/13-sample-e-flashback-query](../02-clausulas/13-sample-e-flashback-query.md) · [13-administracao/09-flashback](../13-administracao/09-flashback.md)
+
+#### Flashback Version Query
+
+**PT:** consulta de versões (flashback) · **Categoria:** Administração  
+SELECT ... VERSIONS BETWEEN que devolve as versões de uma linha ainda presentes no undo, com operação, instante e XID.
+
+- *Onde aparece:* Descobrir o que e quando mudou sem auditoria ligada; não informa o usuário.
+
+- *No repositório:* [playbooks/10-usuarios-e-permissoes](../playbooks/10-usuarios-e-permissoes.md)
+
+#### Force matching signature
+
+**PT:** assinatura com literais normalizados · **Categoria:** Performance  
+Coluna de V$SQL/V$SQLAREA que identifica SQLs iguais a menos dos literais; muitos cursores com a mesma assinatura indicam falta de bind variable.
+
+- *Onde aparece:* Diagnóstico de excesso de hard parse.
+
+- *Relacionados:* [Bind variable](#bind-variable)
+
+- *No repositório:* [kit/sql/13-sql-mais-caros.sql](../kit/sql/13-sql-mais-caros.sql)
 
 #### Foreign key
 
@@ -1001,6 +1086,17 @@ Conversão de tipo feita pelo Oracle sem pedido, ao comparar ou atribuir tipos d
 - *Relacionados:* [Predicate](#predicate) · [Index](#index)
 
 - *No repositório:* [03-expressoes-e-condicoes/06-conversao-implicita](../03-expressoes-e-condicoes/06-conversao-implicita.md) · [11-performance/06-quando-o-indice-e-usado](../11-performance/06-quando-o-indice-e-usado.md)
+
+#### Inbox
+
+**PT:** tabela de entrada · **Categoria:** Integração  
+Tabela onde mensagens recebidas são gravadas brutas, com a chave da mensagem única, antes do processamento.
+
+- *Onde aparece:* Torna o consumidor idempotente e permite reprocessar.
+
+- *Relacionados:* [Outbox pattern](#outbox-pattern) · [Webhook](#webhook)
+
+- *No repositório:* [18-integracoes/09-padroes-de-integracao](../18-integracoes/09-padroes-de-integracao.md)
 
 #### Index
 
@@ -1307,6 +1403,17 @@ Modelo em que a leitura vê uma versão anterior consistente em vez de esperar a
 
 ### N
 
+#### N+1
+
+**PT:** problema N+1 · **Categoria:** Integração  
+Uma consulta para obter N linhas seguida de uma consulta por linha.
+
+- *Onde aparece:* Comum em ORMs e scripts de ERP disparados por item; resolve-se com join ou leitura em lote.
+
+- *Relacionados:* [Round-trip](#round-trip)
+
+- *No repositório:* [18-integracoes/01-principios](../18-integracoes/01-principios.md)
+
 #### Natural key / surrogate key
 
 **PT:** chave natural / chave substituta · **Categoria:** SQL  
@@ -1511,6 +1618,15 @@ Instrução ao compilador: AUTONOMOUS_TRANSACTION, EXCEPTION_INIT, SERIALLY_REUS
 
 - *No repositório:* [09-plsql-avancado](../09-plsql-avancado/README.md)
 
+#### Precondition check
+
+**PT:** verificação de pré-condição · **Categoria:** Engenharia de software  
+Teste no início de um script de implantação que confirma o estado esperado do ambiente e aborta antes de alterar algo.
+
+- *Onde aparece:* Implantação controlada com WHENEVER SQLERROR EXIT.
+
+- *No repositório:* [playbooks/12-teste-producao-implantacao](../playbooks/12-teste-producao-implantacao.md)
+
 #### Predicate
 
 **PT:** predicado, condição · **Categoria:** SQL  
@@ -1579,6 +1695,15 @@ Cada consulta vê os dados como estavam no início dela (nível instrução), mo
 
 - *No repositório:* [06-dml-e-transacoes/07-consistencia-de-leitura](../06-dml-e-transacoes/07-consistencia-de-leitura.md)
 
+#### Read-only diagnostic user
+
+**PT:** usuário de leitura para diagnóstico · **Categoria:** Segurança  
+Usuário sem objetos próprios, com CREATE SESSION e SELECT ANY DICTIONARY (ou SELECT_CATALOG_ROLE), usado para investigar sem risco de alterar dados.
+
+- *Onde aparece:* Diagnóstico em produção no lugar do dono da aplicação.
+
+- *No repositório:* [kit](../kit/README.md)
+
 #### Reconciliation
 
 **PT:** reconciliação (conciliação) · **Categoria:** Dados, ETL e analítico  
@@ -1642,6 +1767,17 @@ Pacote trimestral de correções de uma release (ex.: 19.24). Substituiu os PSUs
 - *Relacionados:* [Long Term Release](#long-term-release)
 
 - *No repositório:* [13-administracao/01-arquitetura](../13-administracao/01-arquitetura.md)
+
+#### Residual
+
+**PT:** resíduo · **Categoria:** Dados, ETL e analítico  
+Parte da diferença entre dois totais que nenhuma causa encontrada explica; investigação só termina com resíduo zero.
+
+- *Onde aparece:* Reconciliação de valores.
+
+- *Relacionados:* [Reconciliation](#reconciliation)
+
+- *No repositório:* [playbooks/03-divergencia-de-dados](../playbooks/03-divergencia-de-dados.md)
 
 #### REST API
 
@@ -1770,6 +1906,15 @@ Conjunto de objetos pertencentes a um usuário. No Oracle, usuário e schema tê
 
 - *No repositório:* [01-fundamentos/02-instancia-banco-schema](../01-fundamentos/02-instancia-banco-schema.md) · [14-sgbds/11-dicionario-de-dados](../14-sgbds/11-dicionario-de-dados.md)
 
+#### Schema diff
+
+**PT:** comparação de schemas · **Categoria:** Ferramentas  
+Relatório das diferenças de estrutura entre dois schemas (ou dois momentos do mesmo schema): o que só existe em um, o que existe nos dois com definição diferente.
+
+- *Onde aparece:* Antes de implantar (o que o pacote precisa levar) e depois (o que mudou de fato).
+
+- *No repositório:* [kit/oradiag](../kit/oradiag/README.md)
+
 #### Schema-only account
 
 **PT:** conta somente schema · **Categoria:** Segurança · **Versão:** 18c+  
@@ -1885,6 +2030,17 @@ Parte da SGA com o library cache (SQL e PL/SQL compilados) e o dicionário em ca
 
 - *No repositório:* [13-administracao/01-arquitetura](../13-administracao/01-arquitetura.md)
 
+#### Snapshot (of a schema)
+
+**PT:** retrato do schema · **Categoria:** Ferramentas  
+Captura em arquivo (JSON) da estrutura de um schema num momento: tabelas, colunas, constraints, índices, código, grants e status, lida do dicionário de dados.
+
+- *Onde aparece:* Comparar teste e produção, auditar implantação, versionar o schema no Git.
+
+- *Relacionados:* [Schema diff](#schema-diff)
+
+- *No repositório:* [kit/oradiag](../kit/oradiag/README.md)
+
 #### Snapshot too old
 
 **PT:** instantâneo antigo demais · **Categoria:** Transação e concorrência  
@@ -1893,6 +2049,15 @@ ORA-01555: a consulta precisou de undo já sobrescrito para montar a versão con
 - *Relacionados:* [Read consistency](#read-consistency) · [Fetch across commit](#fetch-across-commit) · [Redo / undo](#redo--undo)
 
 - *No repositório:* [06-dml-e-transacoes/07-consistencia-de-leitura](../06-dml-e-transacoes/07-consistencia-de-leitura.md) · [15-casos-de-uso/11-processamento-em-lote](../15-casos-de-uso/11-processamento-em-lote.md)
+
+#### Source fingerprint
+
+**PT:** impressão digital do fonte · **Categoria:** Engenharia de software  
+Número calculado sobre o texto do código (no repositório: soma de ORA_HASH por linha de USER_SOURCE) que identifica a versão implantada.
+
+- *Onde aparece:* Comparar código entre ambientes e com o repositório.
+
+- *No repositório:* [playbooks/02-objeto-dependencias-versao](../playbooks/02-objeto-dependencias-versao.md)
 
 #### SQL injection
 
@@ -2028,6 +2193,17 @@ Permissão para uma ação no banco ou em qualquer objeto de um tipo: CREATE TAB
 
 - *No repositório:* [13-administracao/04-privilegios-e-roles](../13-administracao/04-privilegios-e-roles.md) · [10-dicionario-de-dados/08-privilegios](../10-dicionario-de-dados/08-privilegios.md)
 
+#### System-generated name
+
+**PT:** nome gerado pelo sistema · **Categoria:** Ferramentas  
+Nome que o Oracle atribui a constraint, índice ou segmento LOB criado sem nome explícito (SYS_C0012345, SYS_LOB...). Muda de um ambiente para outro.
+
+- *Onde aparece:* Falso positivo em comparação de schemas; por isso o oradiag identifica esses objetos pela assinatura (tipo + colunas).
+
+- *Relacionados:* [Constraint](#constraint) · [Schema diff](#schema-diff)
+
+- *No repositório:* [kit/oradiag](../kit/oradiag/README.md)
+
 
 ### T
 
@@ -2041,6 +2217,17 @@ Unidade lógica de armazenamento formada por um ou mais datafiles; cada segmento
 - *Relacionados:* [Datafile](#datafile) · [Segment / extent](#segment--extent)
 
 - *No repositório:* [13-administracao/05-tablespaces-e-cotas](../13-administracao/05-tablespaces-e-cotas.md)
+
+#### Thick database / SmartDB
+
+**PT:** banco "grosso" · **Categoria:** Engenharia de software  
+Abordagem em que as regras de negócio ficam no banco, expostas por uma API em PL/SQL, e a aplicação não acessa tabelas diretamente.
+
+- *Onde aparece:* Contraposta ao banco 'fino' com lógica na aplicação.
+
+- *Relacionados:* [Package](#package)
+
+- *No repositório:* [18-integracoes/10-quando-nao-usar-plsql](../18-integracoes/10-quando-nao-usar-plsql.md)
 
 #### Thin / thick driver
 
@@ -2138,6 +2325,15 @@ Restrição que impede repetição; ao contrário da PK, aceita NULL (linhas com
 - *Relacionados:* [Primary key](#primary-key) · [Constraint](#constraint)
 
 - *No repositório:* [07-ddl-e-objetos/02-constraints](../07-ddl-e-objetos/02-constraints.md)
+
+#### Unusable index
+
+**PT:** índice inutilizável · **Categoria:** Performance  
+Índice com STATUS = UNUSABLE: o otimizador deixa de usá-lo e DML pode falhar (ORA-01502) até um REBUILD.
+
+- *Onde aparece:* Depois de ALTER TABLE ... MOVE sem UPDATE INDEXES, carga direta ou manutenção de partição.
+
+- *No repositório:* [kit/sql/02-objetos-invalidos.sql](../kit/sql/02-objetos-invalidos.sql)
 
 #### User
 
