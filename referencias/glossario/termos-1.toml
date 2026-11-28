@@ -1,0 +1,1073 @@
+# Glossário bilíngue — fonte de dados (parte 1: arquitetura, SQL, transação, PL/SQL)
+#
+# Este arquivo é a FONTE. O Markdown em referencias/05-glossario.md é GERADO por
+# manutencao/gerar_glossario.py. Edite aqui e rode o gerador.
+#
+# Campos de cada [[termo]]:
+#   en            termo original, como aparece na documentação (obrigatório)
+#   pt            tradução recomendada em português do Brasil; "" quando se usa o termo em inglês
+#   sigla         expansão da sigla, quando o termo é sigla
+#   cat           arquitetura | sql | plsql | transacao | performance | seguranca | rede |
+#                 integracao | dados | admin | ferramentas | engenharia
+#   def           definição técnica curta (obrigatório)
+#   contexto      onde o termo aparece: documentação, mensagens de erro, ferramentas, conversa
+#   nao_confundir diferença para conceitos parecidos
+#   ex            exemplo curto (código ou frase)
+#   rel           termos relacionados (pelo campo en de outro termo)
+#   onde          caminhos de arquivos do repositório que tratam o assunto
+#   versao        quando não é 19c ou quando a origem importa ("12c+", "23ai+")
+
+# ---------------------------------------------------------------- arquitetura
+
+[[termo]]
+en = "Instance"
+pt = "instância"
+cat = "arquitetura"
+def = "Conjunto de processos de fundo e memória (SGA) que dá acesso a um banco. Sobe e desce; o banco são os arquivos que ficam."
+contexto = "STARTUP/SHUTDOWN, V$INSTANCE, RAC (várias instâncias para um banco)."
+nao_confundir = "Database: os arquivos em disco. Em RAC há várias instâncias para um só banco."
+rel = ["Database", "SGA", "Background process"]
+onde = ["01-fundamentos/02-instancia-banco-schema.md", "13-administracao/01-arquitetura.md"]
+
+[[termo]]
+en = "Database"
+pt = "banco de dados"
+cat = "arquitetura"
+def = "Os arquivos físicos: datafiles, control files e online redo logs. No multitenant, a palavra também designa cada PDB."
+contexto = "V$DATABASE; 'open the database'."
+nao_confundir = "Instance (memória e processos) e schema (objetos de um usuário)."
+rel = ["Instance", "Datafile", "CDB / PDB"]
+onde = ["01-fundamentos/02-instancia-banco-schema.md"]
+
+[[termo]]
+en = "Schema"
+pt = "schema (esquema)"
+cat = "arquitetura"
+def = "Conjunto de objetos pertencentes a um usuário. No Oracle, usuário e schema têm o mesmo nome e nascem juntos."
+contexto = "ALL_OBJECTS.OWNER, 'schema object', ALTER SESSION SET CURRENT_SCHEMA."
+nao_confundir = "Em PostgreSQL e SQL Server, schema é um namespace independente do usuário. 'Schema-only account' [18c+] é usuário sem senha, só dono de objetos."
+ex = "SELECT * FROM vendas.pedidos  -- schema VENDAS, tabela PEDIDOS"
+rel = ["User", "Schema-only account", "Synonym"]
+onde = ["01-fundamentos/02-instancia-banco-schema.md", "14-sgbds/11-dicionario-de-dados.md"]
+
+[[termo]]
+en = "CDB / PDB"
+pt = "banco contêiner / banco plugável"
+sigla = "Container Database / Pluggable Database"
+cat = "arquitetura"
+def = "Arquitetura multitenant [12c+]: um CDB contém o root (CDB$ROOT), o seed (PDB$SEED) e os PDBs. A aplicação conecta no PDB pelo serviço dele."
+contexto = "No 19c, o non-CDB ainda é suportado mas descontinuado; a partir do 21c só existe CDB. Serviços FREEPDB1/XEPDB1 nos ambientes gratuitos."
+nao_confundir = "Instância (uma por CDB, não por PDB)."
+rel = ["Service", "Common user", "Instance"]
+onde = ["13-administracao/02-multitenant.md"]
+versao = "12c+"
+
+[[termo]]
+en = "SGA"
+pt = "área global do sistema"
+sigla = "System Global Area"
+cat = "arquitetura"
+def = "Memória compartilhada da instância: buffer cache, shared pool, redo log buffer, large pool e outras."
+contexto = "V$SGA, V$SGASTAT, parâmetro SGA_TARGET."
+nao_confundir = "PGA: memória privada de cada processo servidor."
+rel = ["PGA", "Buffer cache", "Shared pool"]
+onde = ["13-administracao/01-arquitetura.md"]
+
+[[termo]]
+en = "PGA"
+pt = "área global de programa"
+sigla = "Program Global Area"
+cat = "arquitetura"
+def = "Memória privada de cada processo servidor: áreas de ordenação e hash, variáveis de sessão, coleções PL/SQL."
+contexto = "PGA_AGGREGATE_TARGET, PGA_AGGREGATE_LIMIT; ORA-04036 quando o limite é excedido; coleções grandes em BULK COLLECT sem LIMIT."
+nao_confundir = "SGA (compartilhada)."
+rel = ["SGA", "BULK COLLECT / FORALL"]
+onde = ["13-administracao/01-arquitetura.md", "09-plsql-avancado/08-bulk-collect-forall.md"]
+
+[[termo]]
+en = "Buffer cache"
+pt = "cache de buffers"
+cat = "arquitetura"
+def = "Parte da SGA com cópias dos blocos de dados lidos do disco; leitura lógica (buffer get) é ler daqui."
+contexto = "'consistent gets', 'db block gets', 'physical reads' nas estatísticas de um SQL."
+rel = ["Logical read", "SGA", "Block"]
+onde = ["13-administracao/01-arquitetura.md"]
+
+[[termo]]
+en = "Shared pool"
+pt = "pool compartilhado"
+cat = "arquitetura"
+def = "Parte da SGA com o library cache (SQL e PL/SQL compilados) e o dicionário em cache."
+contexto = "ORA-04031 (falta de memória compartilhada), hard parse excessivo."
+rel = ["Library cache", "Hard parse / soft parse", "SGA"]
+onde = ["13-administracao/01-arquitetura.md"]
+
+[[termo]]
+en = "Library cache"
+pt = "cache de biblioteca"
+cat = "arquitetura"
+def = "Parte da shared pool onde ficam os cursores compartilhados (texto, plano) e as unidades PL/SQL compiladas."
+contexto = "Esperas 'library cache lock/pin' ao recompilar package em uso (ORA-04021 por timeout)."
+rel = ["Shared pool", "Cursor", "Hard parse / soft parse"]
+onde = ["13-administracao/01-arquitetura.md", "09-plsql-avancado/15-dependencias.md"]
+
+[[termo]]
+en = "Background process"
+pt = "processo de fundo"
+cat = "arquitetura"
+def = "Processos da instância que não atendem um cliente: DBWn (grava blocos), LGWR (grava redo), CKPT, SMON, PMON, LREG (registra serviços no listener), CJQ0/Jnnn (jobs)."
+contexto = "V$BGPROCESS, alert log."
+nao_confundir = "Processo servidor (server process): atende uma sessão de cliente."
+rel = ["Instance", "Listener", "Dedicated server / shared server"]
+onde = ["13-administracao/01-arquitetura.md"]
+
+[[termo]]
+en = "Redo / undo"
+pt = "redo / undo"
+cat = "arquitetura"
+def = "Redo: registro das mudanças para refazê-las numa recuperação. Undo: imagem anterior dos dados, para desfazer (ROLLBACK) e para leitura consistente."
+contexto = "Online redo log, archived log, undo tablespace, UNDO_RETENTION, ORA-01555."
+nao_confundir = "Undo não é backup: é sobrescrito; flashback depende de ele ainda existir."
+rel = ["Read consistency", "Snapshot too old", "Flashback", "Archivelog"]
+onde = ["13-administracao/01-arquitetura.md", "06-dml-e-transacoes/07-consistencia-de-leitura.md"]
+
+[[termo]]
+en = "Archivelog"
+pt = "modo de arquivamento de redo"
+cat = "admin"
+def = "Modo em que cada online redo log preenchido é copiado (arquivado) antes de ser reutilizado; requisito para backup online e recuperação até um ponto no tempo."
+contexto = "ARCHIVE LOG LIST, V$DATABASE.LOG_MODE, RMAN."
+rel = ["Redo / undo", "RMAN"]
+onde = ["13-administracao/01-arquitetura.md"]
+
+[[termo]]
+en = "Block"
+pt = "bloco"
+cat = "arquitetura"
+def = "Menor unidade de leitura e gravação do banco (tipicamente 8 KB). Extents são conjuntos de blocos; segmentos, conjuntos de extents."
+contexto = "DB_BLOCK_SIZE, 'consistent gets' contam blocos."
+rel = ["Segment / extent", "Tablespace", "Buffer cache"]
+onde = ["13-administracao/05-tablespaces-e-cotas.md"]
+
+[[termo]]
+en = "Segment / extent"
+pt = "segmento / extensão"
+cat = "arquitetura"
+def = "Segmento: o armazenamento de um objeto (tabela, índice, partição). Extent: bloco contíguo de espaço alocado ao segmento."
+contexto = "DBA_SEGMENTS, USER_SEGMENTS, USER_EXTENTS; 'deferred segment creation' (tabela vazia sem segmento)."
+rel = ["Block", "Tablespace", "High water mark"]
+onde = ["13-administracao/05-tablespaces-e-cotas.md"]
+
+[[termo]]
+en = "Tablespace"
+pt = "tablespace"
+cat = "arquitetura"
+def = "Unidade lógica de armazenamento formada por um ou mais datafiles; cada segmento pertence a uma tablespace."
+contexto = "DEFAULT TABLESPACE do usuário, QUOTA, ORA-01950 (sem cota), ORA-01653/01654 (sem espaço)."
+rel = ["Datafile", "Segment / extent", "Quota"]
+onde = ["13-administracao/05-tablespaces-e-cotas.md"]
+
+[[termo]]
+en = "Datafile"
+pt = "arquivo de dados"
+cat = "arquitetura"
+def = "Arquivo físico do sistema operacional (ou ASM) que pertence a uma tablespace."
+contexto = "DBA_DATA_FILES, AUTOEXTEND."
+rel = ["Tablespace", "Database"]
+onde = ["13-administracao/05-tablespaces-e-cotas.md"]
+
+[[termo]]
+en = "High water mark"
+pt = "marca d'água alta"
+sigla = "HWM"
+cat = "performance"
+def = "Limite até onde o segmento já teve blocos formatados. Full scan lê até ela, mesmo que as linhas tenham sido apagadas."
+contexto = "DELETE não baixa a HWM; TRUNCATE e ALTER TABLE ... SHRINK SPACE / MOVE baixam."
+rel = ["Full table scan", "Segment / extent"]
+onde = ["06-dml-e-transacoes/04-delete-truncate.md"]
+
+[[termo]]
+en = "ROWID"
+pt = "ROWID (endereço da linha)"
+cat = "sql"
+def = "Pseudocoluna com o endereço físico da linha (objeto, arquivo, bloco, posição). Acesso por ROWID é o mais rápido possível."
+contexto = "Planos: 'TABLE ACCESS BY INDEX ROWID'. Muda com MOVE, exportação/importação, partição com row movement."
+nao_confundir = "Não é chave: não guardar ROWID como referência permanente."
+rel = ["Pseudocolumn", "Index"]
+onde = ["01-fundamentos/06-pseudocolunas.md"]
+
+[[termo]]
+en = "Data dictionary"
+pt = "dicionário de dados"
+cat = "arquitetura"
+def = "Tabelas e visões do próprio banco que descrevem os objetos: USER_ (seus), ALL_ (que você acessa), DBA_ (todos), CDB_ (todos os PDBs) e as dinâmicas V$/GV$."
+contexto = "A fonte de verdade sobre o que existe no banco, inclusive em sistemas sem documentação."
+ex = "SELECT table_name FROM all_tables WHERE owner = 'VENDAS'"
+rel = ["Dynamic performance view", "Schema"]
+onde = ["10-dicionario-de-dados/README.md", "10-dicionario-de-dados/10-roteiro-de-descoberta.md", "playbooks/01-estrutura-desconhecida.md"]
+
+[[termo]]
+en = "Dynamic performance view"
+pt = "visão dinâmica de desempenho"
+cat = "arquitetura"
+def = "Visões V$ (e GV$ em RAC) que mostram o estado corrente da instância: sessões, SQL em cache, esperas, travas. Não são persistentes."
+contexto = "V$SESSION, V$SQL, V$LOCK. Exigem SELECT_CATALOG_ROLE ou SELECT ANY DICTIONARY."
+nao_confundir = "AWR guarda histórico (e exige licença do Diagnostics Pack); V$ é o agora."
+rel = ["Data dictionary", "AWR / ASH"]
+onde = ["10-dicionario-de-dados/09-visoes-v.md"]
+
+[[termo]]
+en = "Release Update"
+pt = "atualização de release"
+sigla = "RU"
+cat = "admin"
+def = "Pacote trimestral de correções de uma release (ex.: 19.24). Substituiu os PSUs. O número depois do ponto em 19.x indica o RU aplicado."
+contexto = "V$VERSION.BANNER_FULL, 'opatch lspatches'. 19c é Long Term Release."
+nao_confundir = "Release (19c, 21c, 23ai) × RU (19.24): mesma release, correções diferentes. Comportamento pode variar entre RUs."
+rel = ["Long Term Release"]
+onde = ["13-administracao/01-arquitetura.md"]
+
+[[termo]]
+en = "Long Term Release"
+pt = "release de suporte longo"
+cat = "admin"
+def = "Release com janela de suporte estendida (19c; também 23ai/26ai). 21c foi Innovation Release, com suporte curto."
+contexto = "Planejamento de versão; por isso o 19c é a referência deste repositório."
+rel = ["Release Update"]
+onde = ["README.md"]
+
+# ---------------------------------------------------------------- SQL
+
+[[termo]]
+en = "Statement"
+pt = "instrução, comando"
+cat = "sql"
+def = "Um comando SQL completo (SELECT, INSERT, CREATE...). Em PL/SQL, também cada instrução procedural."
+contexto = "'SQL statement', 'statement-level trigger', 'statement-level rollback'."
+nao_confundir = "Clause (cláusula: parte de uma instrução, como WHERE)."
+rel = ["Clause", "Statement-level rollback"]
+onde = ["01-fundamentos/10-categorias-de-comando.md"]
+
+[[termo]]
+en = "Clause"
+pt = "cláusula"
+cat = "sql"
+def = "Parte de uma instrução SQL introduzida por palavra-chave: SELECT, FROM, WHERE, GROUP BY, HAVING, ORDER BY."
+rel = ["Statement", "Predicate"]
+onde = ["02-clausulas/README.md"]
+
+[[termo]]
+en = "Predicate"
+pt = "predicado, condição"
+cat = "sql"
+def = "Expressão que resulta em verdadeiro, falso ou desconhecido, usada em WHERE, ON, HAVING e CHECK."
+contexto = "Na seção 'Predicate Information' do DBMS_XPLAN: access (usado para chegar às linhas) e filter (aplicado depois)."
+rel = ["Access predicate / filter predicate", "Three-valued logic"]
+onde = ["02-clausulas/03-where.md", "11-performance/04-lendo-um-plano.md"]
+
+[[termo]]
+en = "Three-valued logic"
+pt = "lógica de três valores"
+cat = "sql"
+def = "Em SQL, uma condição pode ser TRUE, FALSE ou UNKNOWN; comparação com NULL dá UNKNOWN, e WHERE só deixa passar TRUE."
+contexto = "Causa de NOT IN que não devolve nada quando a lista tem NULL."
+ex = "WHERE x NOT IN (1, NULL)  -- nunca é TRUE"
+rel = ["NULL", "Predicate"]
+onde = ["03-expressoes-e-condicoes/08-logica-e-null.md", "03-expressoes-e-condicoes/09-in-not-in.md"]
+
+[[termo]]
+en = "NULL"
+pt = "nulo"
+cat = "sql"
+def = "Ausência de valor. Qualquer comparação com NULL é desconhecida. No Oracle, string vazia '' é tratada como NULL."
+contexto = "IS NULL, NVL, COALESCE; ORA-01400 ao inserir NULL em coluna NOT NULL."
+nao_confundir = "Zero ou espaço. Em PostgreSQL/SQL Server, '' é diferente de NULL."
+rel = ["Three-valued logic"]
+onde = ["01-fundamentos/04-null.md", "04-funcoes/05-tratamento-de-null.md", "14-sgbds/08-dual-concatenacao-string-vazia.md"]
+
+[[termo]]
+en = "Join"
+pt = "junção"
+cat = "sql"
+def = "Combinação de linhas de duas fontes por uma condição: inner, left/right/full outer, cross, self, semi e anti."
+contexto = "'join method' no plano: NESTED LOOPS, HASH JOIN, MERGE JOIN."
+rel = ["Semi-join / anti-join", "Join method"]
+onde = ["05-consultas/01-inner-join.md", "05-consultas/02-outer-join.md"]
+
+[[termo]]
+en = "Semi-join / anti-join"
+pt = "semijunção / antijunção"
+cat = "sql"
+def = "Semi-join: devolve linhas da esquerda que TÊM correspondente (EXISTS, IN), sem multiplicar. Anti-join: as que NÃO têm (NOT EXISTS)."
+contexto = "Planos: 'HASH JOIN SEMI', 'NESTED LOOPS ANTI'."
+rel = ["Join", "Three-valued logic"]
+onde = ["03-expressoes-e-condicoes/12-exists.md", "15-casos-de-uso/05-anti-join.md"]
+
+[[termo]]
+en = "Subquery"
+pt = "subconsulta"
+cat = "sql"
+def = "Consulta dentro de outra: escalar (um valor), de linha, de tabela (inline view) ou correlacionada (referencia a de fora)."
+rel = ["Correlated subquery", "Inline view", "CTE"]
+onde = ["05-consultas/05-subqueries.md", "03-expressoes-e-condicoes/05-subquery-escalar.md"]
+
+[[termo]]
+en = "Correlated subquery"
+pt = "subconsulta correlacionada"
+cat = "sql"
+def = "Subconsulta que referencia colunas da consulta externa; conceitualmente executada por linha (o otimizador pode transformá-la em join)."
+rel = ["Subquery", "Semi-join / anti-join"]
+onde = ["05-consultas/05-subqueries.md"]
+
+[[termo]]
+en = "Inline view"
+pt = "view em linha"
+cat = "sql"
+def = "Subconsulta no FROM, tratada como tabela durante a consulta."
+rel = ["Subquery", "CTE", "Lateral / APPLY"]
+onde = ["05-consultas/05-subqueries.md"]
+
+[[termo]]
+en = "CTE"
+pt = "expressão de tabela comum"
+sigla = "Common Table Expression"
+cat = "sql"
+def = "Subconsulta nomeada na cláusula WITH; a documentação Oracle chama de 'subquery factoring'. Recursiva quando referencia a si mesma."
+ex = "WITH ativos AS (SELECT ...) SELECT ... FROM ativos"
+rel = ["Inline view", "Hierarchical query"]
+onde = ["02-clausulas/08-with.md"]
+
+[[termo]]
+en = "Hierarchical query"
+pt = "consulta hierárquica"
+cat = "sql"
+def = "Consulta que percorre relação pai-filho: CONNECT BY (sintaxe Oracle) ou WITH recursivo (padrão SQL)."
+contexto = "LEVEL, SYS_CONNECT_BY_PATH, CONNECT_BY_ISLEAF, NOCYCLE; ORA-01436 em ciclo."
+rel = ["CTE", "Pseudocolumn"]
+onde = ["02-clausulas/09-connect-by.md", "02-clausulas/08-with.md"]
+
+[[termo]]
+en = "Lateral / APPLY"
+pt = "junção lateral"
+cat = "sql"
+def = "Inline view que pode referenciar tabelas anteriores do FROM, avaliada por linha: LATERAL, CROSS APPLY, OUTER APPLY [12c+]."
+rel = ["Inline view", "Top-N query"]
+onde = ["05-consultas/10-lateral-apply.md"]
+versao = "12c+"
+
+[[termo]]
+en = "Analytic function"
+pt = "função analítica (função de janela)"
+cat = "sql"
+def = "Função calculada sobre uma janela de linhas relacionadas à linha atual sem agrupá-las: ROW_NUMBER, RANK, LAG, SUM() OVER."
+contexto = "OVER (PARTITION BY ... ORDER BY ... ROWS/RANGE ...). Outros bancos chamam de 'window function'."
+nao_confundir = "Função de agregação (reduz as linhas a uma por grupo)."
+rel = ["Window frame", "Top-N query"]
+onde = ["04-funcoes/07-analiticas-ranking.md", "04-funcoes/08-analiticas-lag-lead.md", "04-funcoes/09-analiticas-janelas.md"]
+
+[[termo]]
+en = "Window frame"
+pt = "quadro da janela"
+cat = "sql"
+def = "Subconjunto da partição usado por uma função analítica: ROWS BETWEEN ... ou RANGE BETWEEN .... Com ORDER BY e sem frame explícito, o padrão é RANGE UNBOUNDED PRECEDING até a linha atual (inclui empates)."
+contexto = "Causa de acumulados 'pulando' em empates de data."
+rel = ["Analytic function"]
+onde = ["04-funcoes/09-analiticas-janelas.md", "15-casos-de-uso/02-acumulado-mensal.md"]
+
+[[termo]]
+en = "Top-N query"
+pt = "consulta top-N"
+cat = "sql"
+def = "As N primeiras linhas por um critério, no geral (FETCH FIRST [12c+]) ou por grupo (ROW_NUMBER particionado)."
+rel = ["Analytic function", "Pagination"]
+onde = ["02-clausulas/07-fetch-offset.md", "05-consultas/07-ultimo-e-top-n-por-grupo.md"]
+
+[[termo]]
+en = "Pagination"
+pt = "paginação"
+cat = "sql"
+def = "Devolver o resultado em páginas: OFFSET ... FETCH (simples, piora nas páginas altas) ou por chave/keyset (WHERE chave > última vista)."
+rel = ["Top-N query"]
+onde = ["02-clausulas/07-fetch-offset.md", "14-sgbds/07-top-n-paginacao-autoincremento.md"]
+
+[[termo]]
+en = "Pseudocolumn"
+pt = "pseudocoluna"
+cat = "sql"
+def = "Valor que se comporta como coluna sem estar na tabela: ROWNUM, ROWID, LEVEL, ORA_ROWSCN, sequence.NEXTVAL."
+rel = ["ROWID", "Hierarchical query"]
+onde = ["01-fundamentos/06-pseudocolunas.md"]
+
+[[termo]]
+en = "DUAL"
+pt = "DUAL"
+cat = "sql"
+def = "Tabela de uma linha e uma coluna do SYS, usada para SELECT de expressão. Desde o 23ai, SELECT sem FROM é aceito."
+rel = ["Pseudocolumn"]
+onde = ["01-fundamentos/05-dual.md"]
+
+[[termo]]
+en = "Implicit conversion"
+pt = "conversão implícita"
+cat = "sql"
+def = "Conversão de tipo feita pelo Oracle sem pedido, ao comparar ou atribuir tipos diferentes. Comparar coluna texto com número converte a COLUNA, impedindo o índice e gerando ORA-01722 com dado não numérico."
+contexto = "Plano mostra 'filter(TO_NUMBER(\"DOCUMENTO\")=123)'."
+rel = ["Predicate", "Index"]
+onde = ["03-expressoes-e-condicoes/06-conversao-implicita.md", "11-performance/06-quando-o-indice-e-usado.md"]
+
+[[termo]]
+en = "Format model"
+pt = "máscara de formato"
+cat = "sql"
+def = "Texto que descreve o formato em TO_CHAR, TO_DATE e TO_NUMBER: 'DD/MM/YYYY HH24:MI', 'FM999G990D00'."
+contexto = "A documentação usa 'format model'; ferramentas falam em 'format mask'."
+rel = ["NLS", "Implicit conversion"]
+onde = ["referencias/03-mascaras-de-formato.md", "04-funcoes/04-conversao.md"]
+
+[[termo]]
+en = "NLS"
+pt = "suporte a idioma nacional"
+sigla = "National Language Support"
+cat = "sql"
+def = "Parâmetros de idioma e território da sessão: NLS_DATE_FORMAT, NLS_NUMERIC_CHARACTERS, NLS_SORT, NLS_LANGUAGE. Vêm do cliente e mudam o resultado de conversões implícitas."
+contexto = "NLS_LANG no cliente; NLS_SESSION_PARAMETERS; relatórios que mudam de formato entre ferramentas."
+rel = ["Format model", "Character set"]
+onde = ["13-administracao/11-parametros-e-nls.md"]
+
+[[termo]]
+en = "Character set"
+pt = "conjunto de caracteres"
+cat = "sql"
+def = "Codificação do banco (AL32UTF8 é o padrão moderno) e do cliente. Com semântica BYTE, um caractere acentuado ocupa 2 bytes em AL32UTF8."
+contexto = "ORA-12899 com texto acentuado; NLS_CHARACTERSET em NLS_DATABASE_PARAMETERS; VARCHAR2(n CHAR)."
+rel = ["NLS"]
+onde = ["01-fundamentos/03-tipos-de-dados.md", "00-ambiente/README.md"]
+
+[[termo]]
+en = "Constraint"
+pt = "restrição"
+cat = "sql"
+def = "Regra declarada na tabela e garantida pelo banco: NOT NULL, CHECK, UNIQUE, PRIMARY KEY, FOREIGN KEY."
+contexto = "Mensagens: 'unique constraint (X) violated' (ORA-00001), 'integrity constraint violated - parent key not found' (ORA-02291). Estados: ENABLE/DISABLE, VALIDATE/NOVALIDATE, DEFERRABLE."
+rel = ["Primary key", "Foreign key"]
+onde = ["07-ddl-e-objetos/02-constraints.md", "07-ddl-e-objetos/03-estados-de-constraint.md"]
+
+[[termo]]
+en = "Primary key"
+pt = "chave primária"
+sigla = "PK"
+cat = "sql"
+def = "Coluna(s) que identificam a linha: única e não nula. Uma por tabela; o Oracle cria (ou usa) um índice para garanti-la."
+rel = ["Constraint", "Unique key", "Natural key / surrogate key"]
+onde = ["07-ddl-e-objetos/02-constraints.md"]
+
+[[termo]]
+en = "Unique key"
+pt = "chave única"
+sigla = "UK"
+cat = "sql"
+def = "Restrição que impede repetição; ao contrário da PK, aceita NULL (linhas com todas as colunas NULL não conflitam)."
+rel = ["Primary key", "Constraint"]
+onde = ["07-ddl-e-objetos/02-constraints.md"]
+
+[[termo]]
+en = "Foreign key"
+pt = "chave estrangeira"
+sigla = "FK"
+cat = "sql"
+def = "Restrição que exige que o valor exista na chave da tabela pai. O Oracle NÃO cria índice na coluna da FK; sem ele, DML no pai trava a filha inteira e o join fica caro."
+contexto = "ORA-02291 (pai não existe), ORA-02292 (filho existe); ON DELETE CASCADE / SET NULL."
+rel = ["Constraint", "Primary key", "Orphan record"]
+onde = ["07-ddl-e-objetos/02-constraints.md", "10-dicionario-de-dados/03-constraints-e-chaves.md"]
+
+[[termo]]
+en = "Natural key / surrogate key"
+pt = "chave natural / chave substituta"
+cat = "sql"
+def = "Natural: vem do negócio (CPF, código do produto). Substituta: número sem significado gerado pelo sistema (sequence/identity)."
+nao_confundir = "Usar chave substituta não dispensa UNIQUE na chave de negócio — sem ela, aparecem duplicidades."
+rel = ["Primary key", "Sequence", "Duplicate"]
+onde = ["07-ddl-e-objetos/07-sequences-e-identity.md", "05-consultas/08-duplicidades.md"]
+
+[[termo]]
+en = "Orphan record"
+pt = "registro órfão"
+cat = "dados"
+def = "Linha filha cujo pai não existe, possível quando a FK não foi declarada, foi desabilitada ou criada NOVALIDATE."
+ex = "SELECT ... FROM itens i WHERE NOT EXISTS (SELECT 1 FROM pedidos p WHERE p.id = i.id_pedido)"
+rel = ["Foreign key", "Semi-join / anti-join", "Duplicate"]
+onde = ["playbooks/06-duplicidades-e-orfaos.md", "15-casos-de-uso/05-anti-join.md"]
+
+[[termo]]
+en = "Duplicate"
+pt = "duplicidade"
+cat = "dados"
+def = "Duas ou mais linhas representando a mesma entidade pela chave de negócio. Detecta-se com GROUP BY ... HAVING COUNT(*) > 1 ou ROW_NUMBER particionado."
+rel = ["Natural key / surrogate key", "Orphan record"]
+onde = ["05-consultas/08-duplicidades.md", "playbooks/06-duplicidades-e-orfaos.md"]
+
+[[termo]]
+en = "Index"
+pt = "índice"
+cat = "performance"
+def = "Estrutura auxiliar ordenada que localiza linhas sem ler a tabela inteira: B-tree (padrão), bitmap, baseado em função, composto, único."
+contexto = "INDEX RANGE SCAN, INDEX UNIQUE SCAN, INDEX FAST FULL SCAN no plano; USER_INDEXES, USER_IND_COLUMNS."
+nao_confundir = "Ter índice não garante usá-lo: o otimizador escolhe pelo custo."
+rel = ["Function-based index", "Full table scan", "Selectivity"]
+onde = ["07-ddl-e-objetos/04-indices.md", "11-performance/06-quando-o-indice-e-usado.md"]
+
+[[termo]]
+en = "Function-based index"
+pt = "índice baseado em função"
+cat = "performance"
+def = "Índice sobre uma expressão, usado quando o WHERE tem a mesma expressão: UPPER(nome), TRUNC(data). Também a base do 'índice único parcial' com CASE."
+rel = ["Index", "Virtual column"]
+onde = ["07-ddl-e-objetos/04-indices.md"]
+
+[[termo]]
+en = "View"
+pt = "visão (view)"
+cat = "sql"
+def = "Consulta armazenada com nome, usada como tabela. Não guarda dados (salvo a materialized view)."
+contexto = "WITH CHECK OPTION, WITH READ ONLY, view atualizável, INSTEAD OF trigger."
+rel = ["Materialized view", "Inline view"]
+onde = ["07-ddl-e-objetos/05-views.md"]
+
+[[termo]]
+en = "Materialized view"
+pt = "visão materializada"
+sigla = "MV"
+cat = "dados"
+def = "View com o resultado armazenado, atualizada sob demanda, por agendamento ou ao confirmar; refresh COMPLETE ou FAST (com materialized view log)."
+contexto = "DBMS_MVIEW.REFRESH, USER_MVIEWS; query rewrite."
+rel = ["View", "Star schema"]
+onde = ["07-ddl-e-objetos/06-materialized-views.md"]
+
+[[termo]]
+en = "Sequence"
+pt = "sequência"
+cat = "sql"
+def = "Gerador de números únicos independente de transação. Valores não usados (rollback, cache perdido no restart) viram buracos — sequence não serve para numeração sem falhas."
+contexto = "NEXTVAL, CURRVAL, CACHE/NOCACHE, ORDER (RAC)."
+rel = ["Identity column", "Natural key / surrogate key"]
+onde = ["07-ddl-e-objetos/07-sequences-e-identity.md", "16-mini-projetos/03-faturamento/README.md"]
+
+[[termo]]
+en = "Identity column"
+pt = "coluna identity"
+cat = "sql"
+def = "Coluna numerada automaticamente [12c+]: GENERATED ALWAYS | BY DEFAULT [ON NULL] AS IDENTITY. Usa uma sequence interna (ISEQ$$_...)."
+rel = ["Sequence"]
+onde = ["07-ddl-e-objetos/07-sequences-e-identity.md"]
+versao = "12c+"
+
+[[termo]]
+en = "Synonym"
+pt = "sinônimo"
+cat = "sql"
+def = "Nome alternativo para um objeto, privado (do schema) ou público. Não concede privilégio."
+contexto = "Resolução de nomes: objeto do próprio schema, sinônimo privado, sinônimo público."
+rel = ["Schema", "Object privilege"]
+onde = ["07-ddl-e-objetos/08-synonyms.md"]
+
+[[termo]]
+en = "Virtual column"
+pt = "coluna virtual"
+cat = "sql"
+def = "Coluna definida por expressão (GENERATED ALWAYS AS (...) VIRTUAL), sem armazenamento; pode ser indexada e ter estatística."
+rel = ["Function-based index"]
+onde = ["07-ddl-e-objetos/09-colunas-virtuais-e-default.md"]
+
+[[termo]]
+en = "Global temporary table"
+pt = "tabela temporária global"
+sigla = "GTT"
+cat = "sql"
+def = "Tabela de estrutura permanente com dados privados por sessão (ON COMMIT PRESERVE ROWS) ou por transação (DELETE ROWS). Private temporary table [18c+] é efêmera também na estrutura."
+rel = ["Staging table"]
+onde = ["07-ddl-e-objetos/10-tabelas-temporarias.md"]
+
+[[termo]]
+en = "Partitioning"
+pt = "particionamento"
+cat = "dados"
+def = "Divisão de uma tabela ou índice em partes por faixa, lista ou hash, transparente para a consulta; permite partition pruning e manutenção por partição. No 19c é opção paga do Enterprise Edition; não existe no Standard Edition 2. As edições gratuitas (XE, Free) incluem o recurso."
+contexto = "PARTITION BY RANGE ... INTERVAL; 'PARTITION RANGE SINGLE' no plano."
+rel = ["Partition pruning", "Exchange partition"]
+onde = ["07-ddl-e-objetos/11-particionamento.md"]
+
+[[termo]]
+en = "DDL / DML / DCL / TCL"
+pt = "linguagens de definição / manipulação / controle / transação"
+sigla = "Data Definition / Data Manipulation / Data Control / Transaction Control Language"
+cat = "sql"
+def = "Categorias de comando: DDL (CREATE, ALTER, DROP, TRUNCATE), DML (SELECT, INSERT, UPDATE, DELETE, MERGE), DCL (GRANT, REVOKE), TCL (COMMIT, ROLLBACK, SAVEPOINT)."
+contexto = "No Oracle, toda DDL faz commit implícito antes e depois."
+rel = ["Implicit commit"]
+onde = ["01-fundamentos/10-categorias-de-comando.md"]
+
+[[termo]]
+en = "MERGE"
+pt = "MERGE (upsert)"
+cat = "sql"
+def = "Insere ou atualiza (e opcionalmente apaga) conforme a linha exista na tabela de destino, numa só instrução."
+contexto = "ORA-30926 quando a origem tem chave repetida."
+rel = ["Idempotency", "Staging table"]
+onde = ["06-dml-e-transacoes/05-merge.md", "15-casos-de-uso/07-carga-incremental-merge.md"]
+
+[[termo]]
+en = "DML error logging"
+pt = "registro de erros de DML"
+cat = "dados"
+def = "Cláusula LOG ERRORS INTO tabela que desvia as linhas com erro para uma tabela (criada por DBMS_ERRLOG) em vez de falhar a instrução inteira."
+rel = ["Staging table", "Bulk binding"]
+onde = ["06-dml-e-transacoes/10-dml-error-logging.md"]
+
+[[termo]]
+en = "Flashback"
+pt = "flashback (volta no tempo)"
+cat = "admin"
+def = "Família de recursos que usam undo (ou logs de flashback) para ver ou restaurar estado anterior: AS OF TIMESTAMP/SCN, VERSIONS BETWEEN, FLASHBACK TABLE, FLASHBACK DROP (lixeira), FLASHBACK DATABASE."
+contexto = "ORA-01466 (definição da tabela mudou), ORA-08180/ORA-01555 (undo não existe mais)."
+rel = ["Redo / undo", "SCN", "Recycle bin"]
+onde = ["02-clausulas/13-sample-e-flashback-query.md", "13-administracao/09-flashback.md"]
+
+[[termo]]
+en = "SCN"
+pt = "número de mudança do sistema"
+sigla = "System Change Number"
+cat = "transacao"
+def = "Relógio lógico do banco, incrementado a cada commit; marca a versão dos dados para leitura consistente e flashback."
+contexto = "DBMS_FLASHBACK.GET_SYSTEM_CHANGE_NUMBER, V$DATABASE.CURRENT_SCN, ORA_ROWSCN."
+rel = ["Read consistency", "Flashback"]
+onde = ["02-clausulas/13-sample-e-flashback-query.md"]
+
+[[termo]]
+en = "Recycle bin"
+pt = "lixeira"
+cat = "admin"
+def = "Onde vão as tabelas removidas com DROP TABLE (sem PURGE), com nomes BIN$...; recuperáveis com FLASHBACK TABLE ... TO BEFORE DROP."
+rel = ["Flashback"]
+onde = ["13-administracao/09-flashback.md"]
+
+# ---------------------------------------------------------------- transação e concorrência
+
+[[termo]]
+en = "Transaction"
+pt = "transação"
+cat = "transacao"
+def = "Unidade de trabalho que termina inteira confirmada (COMMIT) ou desfeita (ROLLBACK). No Oracle começa implicitamente na primeira DML."
+contexto = "V$TRANSACTION; ferramentas gráficas com transação aberta esquecida segurando locks."
+rel = ["ACID", "Savepoint", "Implicit commit", "Autonomous transaction"]
+onde = ["06-dml-e-transacoes/06-transacoes.md"]
+
+[[termo]]
+en = "ACID"
+pt = "ACID"
+sigla = "Atomicity, Consistency, Isolation, Durability"
+cat = "transacao"
+def = "Garantias de uma transação: atomicidade (tudo ou nada), consistência (regras respeitadas), isolamento (transações não se atrapalham), durabilidade (confirmado não se perde)."
+rel = ["Transaction", "Isolation level"]
+onde = ["14-sgbds/02-acid-e-concorrencia.md"]
+
+[[termo]]
+en = "Savepoint"
+pt = "ponto de salvamento"
+cat = "transacao"
+def = "Marca dentro da transação; ROLLBACK TO SAVEPOINT desfaz só o que veio depois dela, sem encerrar a transação."
+rel = ["Transaction", "Statement-level rollback"]
+onde = ["06-dml-e-transacoes/06-transacoes.md"]
+
+[[termo]]
+en = "Statement-level rollback"
+pt = "rollback em nível de instrução"
+cat = "transacao"
+def = "Quando uma instrução falha, o Oracle desfaz só ela; o que a transação fez antes continua pendente. Em PL/SQL, exceção não tratada que sai para o cliente desfaz o bloco inteiro."
+nao_confundir = "Rollback da transação (desfaz tudo desde o último commit)."
+rel = ["Transaction", "Savepoint"]
+onde = ["06-dml-e-transacoes/06-transacoes.md", "08-plsql-fundamentos/11-escopo-e-propagacao.md"]
+
+[[termo]]
+en = "Implicit commit"
+pt = "commit implícito"
+cat = "transacao"
+def = "COMMIT feito pelo Oracle antes e depois de toda DDL (e de alguns comandos como GRANT). Também ao sair normalmente do SQL*Plus (EXITCOMMIT ON, o padrão)."
+rel = ["DDL / DML / DCL / TCL", "Transaction"]
+onde = ["06-dml-e-transacoes/06-transacoes.md", "14-sgbds/10-transacoes-e-ddl.md"]
+
+[[termo]]
+en = "Autocommit"
+pt = "confirmação automática"
+cat = "integracao"
+def = "Modo do cliente que confirma após cada instrução. Ligado por padrão no JDBC e em várias ferramentas gráficas; desligado no SQL*Plus e no python-oracledb."
+contexto = "Risco: operação em várias instruções confirmada pela metade."
+rel = ["Transaction"]
+onde = ["18-integracoes/README.md", "21-ferramentas/README.md"]
+
+[[termo]]
+en = "Read consistency"
+pt = "consistência de leitura"
+cat = "transacao"
+def = "Cada consulta vê os dados como estavam no início dela (nível instrução), montando versões antigas a partir do undo; leitores não bloqueiam escritores nem o contrário."
+rel = ["Redo / undo", "SCN", "MVCC", "Snapshot too old"]
+onde = ["06-dml-e-transacoes/07-consistencia-de-leitura.md"]
+
+[[termo]]
+en = "MVCC"
+pt = "controle de concorrência multiversão"
+sigla = "Multiversion Concurrency Control"
+cat = "transacao"
+def = "Modelo em que a leitura vê uma versão anterior consistente em vez de esperar a escrita. O Oracle implementa com undo."
+rel = ["Read consistency"]
+onde = ["14-sgbds/02-acid-e-concorrencia.md"]
+
+[[termo]]
+en = "Snapshot too old"
+pt = "instantâneo antigo demais"
+cat = "transacao"
+def = "ORA-01555: a consulta precisou de undo já sobrescrito para montar a versão consistente. Típico em consulta longa ou fetch across commit."
+rel = ["Read consistency", "Fetch across commit", "Redo / undo"]
+onde = ["06-dml-e-transacoes/07-consistencia-de-leitura.md", "15-casos-de-uso/11-processamento-em-lote.md"]
+
+[[termo]]
+en = "Fetch across commit"
+pt = "fetch através de commit"
+cat = "transacao"
+def = "COMMIT dentro do laço de um cursor ainda aberto; aumenta o risco de ORA-01555 e quebra a atomicidade do processo."
+rel = ["Snapshot too old", "Cursor"]
+onde = ["15-casos-de-uso/11-processamento-em-lote.md"]
+
+[[termo]]
+en = "Isolation level"
+pt = "nível de isolamento"
+cat = "transacao"
+def = "Quanto uma transação enxerga das outras. O Oracle oferece READ COMMITTED (padrão, consistência por instrução) e SERIALIZABLE (por transação; ORA-08177 em conflito)."
+nao_confundir = "Não há READ UNCOMMITTED (leitura suja) no Oracle."
+rel = ["Read consistency", "ACID"]
+onde = ["06-dml-e-transacoes/09-isolamento.md"]
+
+[[termo]]
+en = "Lock"
+pt = "trava, bloqueio"
+cat = "transacao"
+def = "Reserva de recurso até o fim da transação: TX (linha) e TM (tabela, em modos). Linhas são travadas na própria linha, sem escalonamento para tabela."
+contexto = "V$LOCK, V$SESSION.BLOCKING_SESSION; evento 'enq: TX - row lock contention'."
+rel = ["Enqueue", "Deadlock", "Blocking session"]
+onde = ["06-dml-e-transacoes/08-locks.md", "13-administracao/07-locks-e-bloqueios.md"]
+
+[[termo]]
+en = "Enqueue"
+pt = "enfileiramento (trava com fila)"
+cat = "transacao"
+def = "Mecanismo de trava com fila de espera; aparece nos eventos de espera como 'enq: TX - ...', 'enq: TM - contention'."
+nao_confundir = "Latch/mutex: travas leves de memória, sem fila, para estruturas internas."
+rel = ["Lock", "Wait event", "Latch"]
+onde = ["13-administracao/07-locks-e-bloqueios.md"]
+
+[[termo]]
+en = "Latch"
+pt = "latch (trava leve)"
+cat = "performance"
+def = "Trava interna de curtíssima duração que protege estruturas de memória (ex.: cache buffers chains). Contenção indica problema de concorrência ou de SQL."
+rel = ["Enqueue", "Wait event"]
+onde = ["11-performance/10-ferramentas.md"]
+
+[[termo]]
+en = "Blocking session"
+pt = "sessão bloqueadora"
+cat = "transacao"
+def = "Sessão que segura o lock que outra espera. Frequentemente uma transação esquecida aberta numa ferramenta."
+contexto = "V$SESSION.BLOCKING_SESSION, FINAL_BLOCKING_SESSION."
+rel = ["Lock", "Deadlock"]
+onde = ["13-administracao/07-locks-e-bloqueios.md", "playbooks/09-sessoes-travadas-e-bloqueios.md"]
+
+[[termo]]
+en = "Deadlock"
+pt = "impasse"
+cat = "transacao"
+def = "Duas sessões esperando uma pela outra. O Oracle detecta, desfaz a INSTRUÇÃO de uma (ORA-00060) e grava trace; a transação dela continua aberta."
+contexto = "Evitar travando recursos sempre na mesma ordem."
+rel = ["Lock", "Blocking session"]
+onde = ["06-dml-e-transacoes/08-locks.md", "16-mini-projetos/01-estoque/README.md"]
+
+[[termo]]
+en = "SELECT FOR UPDATE"
+pt = "SELECT com trava"
+cat = "transacao"
+def = "Trava as linhas lidas até o fim da transação; NOWAIT falha na hora (ORA-00054), WAIT n espera n segundos, SKIP LOCKED pula as travadas (fila de trabalho)."
+rel = ["Lock", "Pessimistic / optimistic locking"]
+onde = ["02-clausulas/11-for-update.md"]
+
+[[termo]]
+en = "Pessimistic / optimistic locking"
+pt = "concorrência pessimista / otimista"
+cat = "transacao"
+def = "Pessimista: travar ao ler (FOR UPDATE). Otimista: não travar e, ao gravar, conferir por versão/hash que ninguém alterou no meio."
+rel = ["SELECT FOR UPDATE", "Lost update"]
+onde = ["16-mini-projetos/05-api-com-utplsql/README.md"]
+
+[[termo]]
+en = "Lost update"
+pt = "atualização perdida"
+cat = "transacao"
+def = "Uma gravação sobrescreve outra feita entre a leitura e a escrita, sem perceber."
+rel = ["Pessimistic / optimistic locking"]
+onde = ["16-mini-projetos/05-api-com-utplsql/README.md"]
+
+# ---------------------------------------------------------------- PL/SQL
+
+[[termo]]
+en = "Anonymous block"
+pt = "bloco anônimo"
+cat = "plsql"
+def = "Trecho PL/SQL DECLARE ... BEGIN ... EXCEPTION ... END; sem nome, compilado e executado uma vez, não guardado no banco."
+rel = ["Stored procedure", "Package"]
+onde = ["08-plsql-fundamentos/01-bloco-anonimo.md"]
+
+[[termo]]
+en = "Stored procedure"
+pt = "procedimento armazenado"
+cat = "plsql"
+def = "Rotina PL/SQL com nome guardada no banco: PROCEDURE (executa ação) ou FUNCTION (devolve valor). Em produção, quase sempre dentro de package."
+rel = ["Package", "Anonymous block", "Invoker rights / definer rights"]
+onde = ["09-plsql-avancado/01-procedures.md", "09-plsql-avancado/02-functions.md"]
+
+[[termo]]
+en = "Package"
+pt = "pacote"
+cat = "plsql"
+def = "Unidade PL/SQL com especificação (interface pública) e corpo (implementação). Tem estado por sessão; mudar o corpo não invalida quem usa a especificação."
+contexto = "ORA-04068 (estado do package descartado), ORA-04061."
+rel = ["Package state", "Stored procedure", "Dependency"]
+onde = ["09-plsql-avancado/03-packages.md", "20-engenharia-de-software/README.md"]
+
+[[termo]]
+en = "Package state"
+pt = "estado do pacote"
+cat = "plsql"
+def = "Variáveis globais de package, que vivem durante a sessão. Recompilar o package descarta o estado e a próxima chamada recebe ORA-04068. PRAGMA SERIALLY_REUSABLE limita o estado à chamada."
+contexto = "Problema clássico com connection pool: estado de um usuário vazando para outro."
+rel = ["Package", "Connection pool"]
+onde = ["09-plsql-avancado/03-packages.md"]
+
+[[termo]]
+en = "Anchored declaration"
+pt = "declaração ancorada"
+cat = "plsql"
+def = "Tipo herdado de uma coluna ou variável: %TYPE (escalar), %ROWTYPE (linha). A variável acompanha a coluna se ela mudar."
+ex = "v_preco produtos.preco_unitario%TYPE;"
+rel = ["Record"]
+onde = ["08-plsql-fundamentos/02-variaveis-e-tipos.md"]
+
+[[termo]]
+en = "Record"
+pt = "registro"
+cat = "plsql"
+def = "Variável composta por campos: %ROWTYPE, de cursor ou TYPE ... IS RECORD."
+rel = ["Anchored declaration", "Collection"]
+onde = ["08-plsql-fundamentos/12-records.md"]
+
+[[termo]]
+en = "Cursor"
+pt = "cursor"
+cat = "plsql"
+def = "No servidor, a área com um SQL compilado em execução e a posição de leitura. Em PL/SQL: implícito (SELECT INTO, DML), explícito (CURSOR c IS ...) ou de laço."
+contexto = "SQL%ROWCOUNT, %FOUND, %NOTFOUND, %ISOPEN; ORA-01000 (máximo de cursores abertos excedido)."
+nao_confundir = "Cursor compartilhado (child cursor) do library cache, que guarda o plano."
+rel = ["REF CURSOR", "Library cache"]
+onde = ["08-plsql-fundamentos/06-cursores-implicitos.md", "08-plsql-fundamentos/07-cursores-explicitos.md", "08-plsql-fundamentos/08-cursor-for-loop.md"]
+
+[[termo]]
+en = "REF CURSOR"
+pt = "variável de cursor"
+cat = "plsql"
+def = "Ponteiro para um cursor aberto; permite devolver um conjunto de linhas para outra rotina ou para a aplicação (JDBC, Python, Node)."
+contexto = "SYS_REFCURSOR; 'OracleTypes.CURSOR' no JDBC."
+rel = ["Cursor", "Pipelined function"]
+onde = ["09-plsql-avancado/10-ref-cursor.md", "18-integracoes/README.md"]
+
+[[termo]]
+en = "Exception"
+pt = "exceção"
+cat = "plsql"
+def = "Erro em PL/SQL: pré-definida (NO_DATA_FOUND, TOO_MANY_ROWS, DUP_VAL_ON_INDEX), associada a um código com PRAGMA EXCEPTION_INIT, ou de aplicação via RAISE_APPLICATION_ERROR (-20000 a -20999)."
+contexto = "WHEN OTHERS sem RAISE esconde erro (aviso PLW-06009)."
+rel = ["Error stack / backtrace", "Statement-level rollback"]
+onde = ["08-plsql-fundamentos/09-excecoes.md", "08-plsql-fundamentos/10-raise-e-sqlerrm.md", "20-engenharia-de-software/README.md"]
+
+[[termo]]
+en = "Error stack / backtrace"
+pt = "pilha de erros / rastro de chamadas"
+cat = "plsql"
+def = "Stack: a lista de erros encadeados (FORMAT_ERROR_STACK). Backtrace: as linhas por onde o erro passou até ser tratado (FORMAT_ERROR_BACKTRACE). Call stack: quem chamou quem agora (FORMAT_CALL_STACK, UTL_CALL_STACK [12c+])."
+contexto = "Linhas ORA-06512: at \"DONO.OBJETO\", line N."
+rel = ["Exception"]
+onde = ["09-plsql-avancado/13-rastreamento-de-erro.md", "playbooks/07-erro-em-procedure-trigger-job.md"]
+
+[[termo]]
+en = "Trigger"
+pt = "gatilho"
+cat = "plsql"
+def = "Código executado automaticamente num evento: DML (BEFORE/AFTER, por linha ou por instrução), INSTEAD OF (views), DDL, sistema (LOGON, SERVERERROR). A mensagem em português do Oracle usa 'gatilho'."
+contexto = "ORA-04091 (tabela mutante), ORA-04088 (erro durante execução do gatilho), ORA-04098 (gatilho inválido)."
+rel = ["Mutating table", "Compound trigger", "Autonomous transaction"]
+onde = ["09-plsql-avancado/04-triggers.md", "09-plsql-avancado/06-triggers-instead-of-e-sistema.md", "10-dicionario-de-dados/07-triggers.md"]
+
+[[termo]]
+en = "Mutating table"
+pt = "tabela mutante"
+cat = "plsql"
+def = "Tabela sendo alterada pela instrução que disparou um trigger de linha; o trigger não pode consultá-la nem alterá-la (ORA-04091)."
+rel = ["Trigger", "Compound trigger"]
+onde = ["09-plsql-avancado/05-tabela-mutante.md"]
+
+[[termo]]
+en = "Compound trigger"
+pt = "gatilho composto"
+cat = "plsql"
+def = "Trigger [11g+] com seções BEFORE/AFTER STATEMENT e BEFORE/AFTER EACH ROW num só objeto, com variáveis compartilhadas durante a instrução. Solução padrão para tabela mutante."
+rel = ["Mutating table", "Trigger"]
+onde = ["09-plsql-avancado/05-tabela-mutante.md"]
+
+[[termo]]
+en = "Collection"
+pt = "coleção"
+cat = "plsql"
+def = "Variável com vários elementos: associative array (INDEX BY), nested table, varray."
+rel = ["BULK COLLECT / FORALL", "Record"]
+onde = ["09-plsql-avancado/07-colecoes.md"]
+
+[[termo]]
+en = "BULK COLLECT / FORALL"
+pt = "coleta em lote / FORALL"
+cat = "plsql"
+def = "Leitura (BULK COLLECT, com LIMIT) e escrita (FORALL) em lote entre PL/SQL e SQL, reduzindo trocas de contexto."
+contexto = "SAVE EXCEPTIONS e SQL%BULK_EXCEPTIONS; ORA-24381."
+rel = ["Context switch", "Collection", "Bulk binding"]
+onde = ["09-plsql-avancado/08-bulk-collect-forall.md"]
+
+[[termo]]
+en = "Bulk binding"
+pt = "vinculação em lote"
+cat = "plsql"
+def = "Termo da documentação para enviar ou receber coleções inteiras numa chamada SQL (FORALL e BULK COLLECT). No cliente, o equivalente é array DML/executemany."
+rel = ["BULK COLLECT / FORALL", "Array DML"]
+onde = ["09-plsql-avancado/08-bulk-collect-forall.md"]
+
+[[termo]]
+en = "Context switch"
+pt = "troca de contexto"
+cat = "performance"
+def = "Passagem de controle entre o motor PL/SQL e o motor SQL. Cada SQL dentro de laço linha a linha paga uma; lote e SQL único reduzem."
+rel = ["BULK COLLECT / FORALL", "Row-by-row processing"]
+onde = ["09-plsql-avancado/08-bulk-collect-forall.md", "11-performance/09-sql-lento-em-plsql.md"]
+
+[[termo]]
+en = "Row-by-row processing"
+pt = "processamento linha a linha"
+cat = "engenharia"
+def = "Laço que lê e grava uma linha por vez onde uma instrução SQL resolveria o conjunto. Apelidado de 'slow-by-slow'."
+rel = ["Context switch", "BULK COLLECT / FORALL"]
+onde = ["11-performance/09-sql-lento-em-plsql.md", "20-engenharia-de-software/README.md"]
+
+[[termo]]
+en = "Dynamic SQL"
+pt = "SQL dinâmico"
+cat = "plsql"
+def = "SQL montado em tempo de execução: EXECUTE IMMEDIATE, OPEN ... FOR texto, DBMS_SQL. Use bind para valores e DBMS_ASSERT para nomes."
+contexto = "Risco de injeção de SQL quando valores são concatenados."
+rel = ["SQL injection", "Bind variable"]
+onde = ["09-plsql-avancado/09-sql-dinamico.md"]
+
+[[termo]]
+en = "SQL injection"
+pt = "injeção de SQL"
+cat = "seguranca"
+def = "Texto vindo do usuário concatenado no SQL e executado como comando. Prevenção: bind variables; para identificadores, DBMS_ASSERT e lista permitida."
+rel = ["Dynamic SQL", "Bind variable"]
+onde = ["09-plsql-avancado/09-sql-dinamico.md"]
+
+[[termo]]
+en = "Pipelined function"
+pt = "função em pipeline"
+cat = "plsql"
+def = "Function de tabela que devolve linhas à medida que as produz (PIPE ROW), consumida com SELECT ... FROM TABLE(f(...))."
+rel = ["REF CURSOR", "Collection"]
+onde = ["09-plsql-avancado/11-pipelined.md"]
+
+[[termo]]
+en = "Autonomous transaction"
+pt = "transação autônoma"
+cat = "plsql"
+def = "Rotina com PRAGMA AUTONOMOUS_TRANSACTION roda numa transação independente; confirma sem confirmar a chamadora. Uso legítimo: log de erro."
+contexto = "ORA-06519 se terminar com transação pendente."
+nao_confundir = "Não serve para 'contornar' tabela mutante: lê dados confirmados, não os da transação em curso."
+rel = ["Transaction", "Mutating table"]
+onde = ["09-plsql-avancado/12-transacao-autonoma.md", "16-mini-projetos/04-log-e-auditoria/README.md"]
+
+[[termo]]
+en = "Invoker rights / definer rights"
+pt = "direitos de quem chama / direitos do dono"
+cat = "seguranca"
+def = "AUTHID DEFINER (padrão): a rotina roda com os privilégios do dono, sem roles. AUTHID CURRENT_USER: com os de quem chama, com roles ativas."
+contexto = "ORA-00942/ORA-01031 dentro de procedure que funciona como SQL avulso: privilégio veio por role."
+rel = ["Role", "Object privilege"]
+onde = ["09-plsql-avancado/14-authid.md"]
+
+[[termo]]
+en = "Dependency"
+pt = "dependência"
+cat = "plsql"
+def = "Relação entre objetos registrada em USER_DEPENDENCIES; alterar um objeto invalida os dependentes, recompilados na próxima chamada (ou por UTL_RECOMP)."
+contexto = "Status INVALID em USER_OBJECTS; ORA-04063, ORA-06508."
+rel = ["Package", "Invalid object"]
+onde = ["09-plsql-avancado/15-dependencias.md", "10-dicionario-de-dados/06-dependencias.md"]
+
+[[termo]]
+en = "Invalid object"
+pt = "objeto inválido"
+cat = "plsql"
+def = "Objeto com STATUS = 'INVALID' em ALL_OBJECTS: algo de que ele depende mudou ou a compilação falhou. Pode se recompilar sozinho no próximo uso, ou falhar com o erro de compilação."
+rel = ["Dependency"]
+onde = ["09-plsql-avancado/15-dependencias.md", "kit/README.md"]
+
+[[termo]]
+en = "PRAGMA"
+pt = "pragma (diretiva de compilação)"
+cat = "plsql"
+def = "Instrução ao compilador: AUTONOMOUS_TRANSACTION, EXCEPTION_INIT, SERIALLY_REUSABLE, UDF [12c+], DEPRECATE [12.2+], INLINE."
+rel = ["Autonomous transaction", "Exception"]
+onde = ["09-plsql-avancado/README.md"]
+
+[[termo]]
+en = "DETERMINISTIC"
+pt = "determinística"
+cat = "plsql"
+def = "Declara que a function devolve sempre o mesmo resultado para a mesma entrada; exigido para usar a function em índice baseado em função. O Oracle confia na declaração e não a verifica."
+rel = ["Function-based index", "Result cache"]
+onde = ["09-plsql-avancado/02-functions.md"]
+
+[[termo]]
+en = "Result cache"
+pt = "cache de resultado"
+cat = "performance"
+def = "Guarda o resultado de function (RESULT_CACHE) ou de consulta (/*+ RESULT_CACHE */) na SGA, invalidado quando as tabelas mudam."
+rel = ["DETERMINISTIC"]
+onde = ["09-plsql-avancado/02-functions.md"]
+
+[[termo]]
+en = "Conditional compilation"
+pt = "compilação condicional"
+cat = "plsql"
+def = "Diretivas $IF/$THEN/$END avaliadas na compilação, com flags (PLSQL_CCFLAGS) e constantes como DBMS_DB_VERSION.VERSION; permite código por versão ou instrumentação desligável."
+rel = ["PRAGMA"]
+onde = ["20-engenharia-de-software/README.md"]
+
+[[termo]]
+en = "Edition-Based Redefinition"
+pt = "redefinição baseada em edições"
+sigla = "EBR"
+cat = "engenharia"
+def = "Mecanismo [11gR2+] para ter versões de código PL/SQL e views convivendo (edições), permitindo implantar sem parar a aplicação."
+rel = ["Dependency"]
+onde = ["09-plsql-avancado/15-dependencias.md", "20-engenharia-de-software/README.md"]

@@ -1,0 +1,138 @@
+# Continuidade do trabalho de evolução do repositório
+
+Registro vivo para retomar a evolução do repositório (por pessoa ou agente de IA) sem
+repetir investigação. Atualizar a cada etapa concluída. Branch de trabalho:
+`claude/oracle-plsql-repo-architecture-gbb3yv` — **não fazer merge na `main` sem revisão humana**.
+
+Última atualização: 2026-11-28.
+
+## 1. Diagnóstico da base original (concluído — não refazer)
+
+- 16 seções numeradas (00–16) + `referencias/`, ~420 arquivos, ~95 mil palavras, ~25 mil linhas de SQL.
+- **Qualidade do texto: alta.** Voz direta, armadilhas, alternativas, marcação de versão. Decisão:
+  **preservar a estrutura 00–16** (renomear quebraria links e histórico sem ganho real).
+- Lacunas encontradas:
+  1. Cobertura concentrada em linguagem SQL/PL/SQL e administração básica. Faltavam:
+     conectividade (Oracle Net, drivers, pools), integrações com outras linguagens e APIs,
+     automação/ETL/BI, engenharia de software de banco (versionamento, CI/CD, implantação),
+     ferramentas (DataGrip etc.), IA aplicada, playbooks de investigação, kit de diagnóstico.
+  2. Referências cruzadas eram texto ("seção 09, tópico 13"), não links; 3 apontavam para
+     tópico inexistente (numeração antiga da seção 05).
+  3. Nenhuma evidência de execução dos scripts.
+  4. Glossário só em português, sem termo original, sem contexto de uso.
+
+## 2. Decisões arquiteturais
+
+| Decisão | Motivo |
+|---|---|
+| Manter 00–16; acrescentar 17–22 como novas seções numeradas | Continuidade da trilha; novas áreas seguem a mesma convenção |
+| 17 conectividade · 18 integrações · 19 automação e dados · 20 engenharia de software · 21 ferramentas · 22 IA aplicada | Áreas ausentes, cada uma ligada ao ecossistema Oracle (não enciclopédia genérica) |
+| `playbooks/` (investigação por sintoma) e `kit/` (scripts e ferramenta prontos para uso) fora da numeração | São para consulta durante o trabalho, não para estudo sequencial |
+| Validação por execução real em container (21c XE e 26ai Free) com `testes/executar_sql.py` | Não existe imagem pública de 19c; 21c é a mais próxima; 26ai revela diferenças de versão |
+| Cabeçalho dos scripts ganha `-- Teste  :` (automatico/dba/manual) e `-- Validado:` | Classificação para o executor e evidência explícita de execução |
+| Glossário com **fonte única em TOML** (`referencias/glossario/*.toml`), Markdown gerado | `tomllib` é biblioteca padrão; mesmo dado serve a leitura humana, busca e agentes |
+| Ferramentas de manutenção em `manutencao/` sem dependências externas | Rodam em qualquer máquina e em CI |
+| Níveis de evidência no texto: **Documentado**, **Testado**, **Recomendação**, **Depende do contexto** | Separar fato documentado, comportamento testado e opinião |
+| Instruções para agentes em `AGENTS.md` (CLAUDE.md só importa) | Evitar duplicar instruções por ferramenta de IA |
+
+## 3. Etapas concluídas
+
+- [x] Executor de testes `testes/executar_sql.py` (copia o repositório para o container, cria o usuário,
+      instala o schema, roda cada script, compara códigos de erro esperados × obtidos, detecta erro de
+      compilação, timeout e objetos deixados para trás; `--usuario` permite execuções paralelas).
+- [x] Primeira execução completa: **21c XE 21.3 — 184 scripts, 34 falhas** (resultado em
+      `testes/resultados/`). Parte das falhas eram limitações do executor, já corrigidas
+      (códigos `-20xxx` citados sem `ORA-`, instaladores que deixam objetos de propósito,
+      linhas de detalhe `ORA-03301`/`ORA-03302` do 23ai).
+- [x] 313 referências textuais convertidas em links; 3 referências quebradas corrigidas
+      (`manutencao/converter_referencias.py`); verificador de links e âncoras (`manutencao/verificar_links.py`): 0 quebrados.
+- [x] Glossário bilíngue: fonte TOML com ~200 termos (`referencias/glossario/termos-1.toml`, `termos-2.toml`).
+      **Falta o gerador** (ver pendências).
+
+## 4. Rascunhos parciais (escritos por fluxos paralelos interrompidos pelo limite de uso)
+
+Estado em 2026-11-28. **Não revisados** — revisar antes de considerar concluídos.
+
+| Pasta | Estado |
+|---|---|
+| `17-conectividade/` | Modelos tnsnames/sqlnet, exemplos Python/Java, 2 scripts; **faltam os tópicos .md e o README** |
+| `18-integracoes/` | Código Python, Java (Maven), Node/TypeScript, Shell e scripts SQL; **faltam os tópicos .md e o README** |
+| `19-automacao-e-dados/` | 3 scripts (scheduler); **faltam tópicos e README** |
+| `20-engenharia-de-software/` | Tópicos 01–02 (.md + .sql), script do 03; faltam 03–11 e README |
+| `21-ferramentas/`, `22-ia-aplicada/` | Não iniciados |
+| `playbooks/` | 01–03 completos, 04 só .sql; retomado em 2026-11-28 (04–12, README, modelo de registro) |
+| `kit/` | 16 scripts SQL; retomado em 2026-11-28 (README, ferramenta Python `oradiag`) |
+
+## 5. Falhas reais na base existente (a corrigir — lista do 21c)
+
+Analisar uma por uma no contexto do script (não é falha do executor):
+
+```
+02-clausulas/06-order-by.sql            ORA-12704
+02-clausulas/13-sample-e-flashback...   ORA-01466 (flashback logo após DDL)
+04-funcoes/03-data-e-hora.sql           ORA-12702
+04-funcoes/04-conversao.sql             ORA-01862
+04-funcoes/06-agregacao.sql             ORA-00937
+04-funcoes/11-json.sql                  ORA-01722
+06-dml-e-transacoes/05-merge.sql        ORA-12899
+07-ddl-e-objetos/06-materialized-views  ORA-12006
+07-ddl-e-objetos/08-synonyms.sql        ORA-01031 (no 23ai: ORA-41900)
+07-ddl-e-objetos/10-tabelas-temp...     ORA-00903
+08-plsql-fundamentos/09-excecoes.sql    ORA-01400, SP2-0804
+08-plsql-fundamentos/10-raise-e-sqlerrm ORA-00984
+09-plsql-avancado/02-functions.sql      ORA-06553
+09-plsql-avancado/08-bulk-collect...    PLS-00430
+09-plsql-avancado/14-authid.sql         precisa de DBA (classificar Teste: manual)
+09-plsql-avancado/17-utplsql.sql        utPLSQL não instalado (classificar)
+11-performance/05-estatisticas.sql      ORA-20000
+11-performance/10-ferramentas.sql       PLS-00201
+12-sqlplus-sqlcl/02-relatorio-cliente   ORA-00933 (é chamado por outro script com parâmetro: classificar)
+12-sqlplus-sqlcl/07-whenever-sqlerror   SP2-1518
+12-sqlplus-sqlcl/10-sqlcl.sql           comandos só do SQLcl (classificar ou rodar com SQLcl)
+13-administracao/01-arquitetura.sql     ORA-00060 (?)
+13-administracao/03,04,12               precisam de DBA (classificar)
+13-administracao/07-locks-e-bloqueios   ORA-01430
+13-administracao/09-flashback.sql       ORA-01466
+13-administracao/10-data-pump.sql       DIRECTORY inexistente (classificar)
+13-administracao/11-parametros-e-nls    ORA-01830
+15-casos-de-uso/06-auditoria-com-trigger ORA-04098 (trigger inválido)
+16-mini-projetos/03-faturamento         ORA-00904, PLS-00231
+16-mini-projetos/04-log-e-auditoria     ORA-04063, PLS-00204
+```
+
+Diferenças de versão observadas no 26ai (documentar no conteúdo, não são bugs):
+- O 23ai acrescenta linhas de detalhe ao erro (`ORA-03301: (detalhes do erro ORA-00001) a linha com valores ... já existe`) e um link `Ajuda: https://docs.oracle.com/error-help/db/ora-NNNNN/`.
+- `FROM tabela AS t` gera ORA-03048 no 23ai (no 21c, ORA-00933).
+- Sinônimo público/visões do SYS: ORA-41900 no 23ai onde o 21c dá ORA-01031.
+
+## 6. Próximos passos (ordem recomendada)
+
+1. Corrigir as falhas da seção 5 em lotes (por seção), reexecutando só o lote:
+   `python3 testes/executar_sql.py --container ora21 --pdb XEPDB1 --senha-sys '<senha>' --filtro 04-funcoes/`
+2. `manutencao/gerar_glossario.py`: TOML → `referencias/05-glossario.md` (índice por letra e por
+   categoria, siglas, falsos cognatos, links validados); incorporar termos dos `glossario-*.yml` dos fluxos.
+3. Terminar seções 17–20 (escrever os .md sobre o código já validado), depois 21 e 22.
+4. `indices/`: trilhas de aprendizado, índice por problema, por tecnologia/ferramenta, mapa Mermaid;
+   `manutencao/gerar_catalogo.py` → `indices/catalogo.json` (título, seção, resumo, links, para busca/IA).
+5. README principal novo (entradas por objetivo: estudar × resolver problema × consultar).
+6. `AGENTS.md` + `CLAUDE.md` (import), atualização de `CONVENCOES.md` (cabeçalho Teste/Validado, níveis de evidência, "Veja também").
+7. CI no GitHub Actions: links + referências + executor SQL em `gvenzl/oracle-xe:21-slim` (service container).
+8. `00-ambiente`: opção `docker compose` com imagem gvenzl (cria usuário e schema sozinho).
+9. Site MkDocs (opcional; o repositório deve continuar navegável no GitHub sem ele).
+10. Revisão técnica independente do conteúdo novo e relatório final de avaliação.
+
+## 7. Como reproduzir o laboratório de validação
+
+```bash
+dockerd &                      # se o daemon não estiver rodando (ambiente de nuvem)
+docker run -d --name ora21 -p 1521:1521 -e ORACLE_PASSWORD='<senha>' gvenzl/oracle-xe:21-slim
+docker run -d --name ora23 -p 1522:1521 -e ORACLE_PASSWORD='<senha>' gvenzl/oracle-free:slim
+docker logs -f ora21           # esperar DATABASE IS READY TO USE!
+python3 testes/executar_sql.py --container ora21 --pdb XEPDB1   --senha-sys '<senha>'
+python3 testes/executar_sql.py --container ora23 --pdb FREEPDB1 --senha-sys '<senha>'
+python3 manutencao/verificar_links.py
+python3 manutencao/converter_referencias.py   # 0 linhas a converter, 0 quebradas
+```
+
+SQLcl: `https://download.oracle.com/otn_software/java/sqldeveloper/sqlcl-latest.zip` (acessível no ambiente de nuvem).
+Sem acesso a docs.oracle.com e container-registry.oracle.com a partir do ambiente de nuvem usado.

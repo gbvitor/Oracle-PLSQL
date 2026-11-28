@@ -1,0 +1,824 @@
+# Glossário bilíngue — fonte de dados (parte 2: performance, segurança, rede,
+# integração, dados, administração, engenharia). Campos descritos em termos-1.toml.
+
+# ---------------------------------------------------------------- performance
+
+[[termo]]
+en = "Optimizer"
+pt = "otimizador"
+sigla = "CBO — Cost-Based Optimizer"
+cat = "performance"
+def = "Componente que escolhe o plano de execução estimando o custo das alternativas a partir das estatísticas. O RBO (por regras) não é mais suportado."
+rel = ["Execution plan", "Statistics", "Cardinality"]
+onde = ["11-performance/01-como-o-oracle-executa.md"]
+
+[[termo]]
+en = "Execution plan"
+pt = "plano de execução"
+cat = "performance"
+def = "Árvore de operações (row sources) que executa um SQL: acessos, joins, ordenações. EXPLAIN PLAN mostra o estimado; DBMS_XPLAN.DISPLAY_CURSOR, o usado."
+contexto = "Colunas E-Rows (estimadas) e A-Rows (reais) com ALLSTATS LAST."
+rel = ["Optimizer", "Row source", "Cardinality"]
+onde = ["11-performance/02-explain-plan.md", "11-performance/03-display-cursor.md", "11-performance/04-lendo-um-plano.md"]
+
+[[termo]]
+en = "Row source"
+pt = "fonte de linhas"
+cat = "performance"
+def = "Cada operação do plano, que recebe linhas dos filhos e devolve linhas ao pai."
+rel = ["Execution plan"]
+onde = ["11-performance/04-lendo-um-plano.md"]
+
+[[termo]]
+en = "Cardinality"
+pt = "cardinalidade"
+cat = "performance"
+def = "No plano: número de linhas que uma operação devolve (estimado em E-Rows, real em A-Rows). Em modelagem: quantos de um lado se relacionam com o outro (1:N)."
+contexto = "Erro de estimativa de cardinalidade é a causa mais comum de plano ruim."
+rel = ["Selectivity", "Statistics", "Execution plan"]
+onde = ["11-performance/04-lendo-um-plano.md", "11-performance/05-estatisticas.md"]
+
+[[termo]]
+en = "Selectivity"
+pt = "seletividade"
+cat = "performance"
+def = "Fração das linhas que um predicado deixa passar (0 a 1). Cardinalidade estimada = linhas da tabela × seletividade."
+rel = ["Cardinality", "Histogram"]
+onde = ["11-performance/05-estatisticas.md"]
+
+[[termo]]
+en = "Statistics"
+pt = "estatísticas"
+cat = "performance"
+def = "Medidas que o otimizador usa: linhas e blocos da tabela, valores distintos e nulos por coluna, histogramas, fator de agrupamento dos índices. Coletadas com DBMS_STATS e pelo job automático."
+contexto = "LAST_ANALYZED, STALE_STATS em USER_TAB_STATISTICS."
+rel = ["Histogram", "Optimizer"]
+onde = ["11-performance/05-estatisticas.md"]
+
+[[termo]]
+en = "Histogram"
+pt = "histograma"
+cat = "performance"
+def = "Estatística da distribuição dos valores de uma coluna, para dados desbalanceados (frequency, top-frequency, hybrid, height-balanced)."
+rel = ["Statistics", "Bind peeking"]
+onde = ["11-performance/05-estatisticas.md"]
+
+[[termo]]
+en = "Full table scan"
+pt = "varredura completa da tabela"
+cat = "performance"
+def = "Leitura de todos os blocos da tabela até a HWM, em leituras multibloco. Não é sempre ruim: para uma fração grande das linhas é mais barato que índice."
+contexto = "TABLE ACCESS FULL no plano."
+rel = ["Index", "High water mark"]
+onde = ["11-performance/06-quando-o-indice-e-usado.md"]
+
+[[termo]]
+en = "Access predicate / filter predicate"
+pt = "predicado de acesso / de filtro"
+cat = "performance"
+def = "Acesso: condição usada para chegar às linhas (ex.: limites do range scan). Filtro: condição aplicada depois de ler as linhas."
+rel = ["Predicate", "Execution plan"]
+onde = ["11-performance/04-lendo-um-plano.md"]
+
+[[termo]]
+en = "Join method"
+pt = "método de junção"
+cat = "performance"
+def = "Como o plano junta duas fontes: NESTED LOOPS (bom para poucas linhas com índice), HASH JOIN (grandes volumes por igualdade), MERGE JOIN (dados ordenados)."
+rel = ["Join", "Execution plan"]
+onde = ["11-performance/04-lendo-um-plano.md"]
+
+[[termo]]
+en = "Hard parse / soft parse"
+pt = "análise completa / reaproveitada"
+cat = "performance"
+def = "Hard parse: compilar o SQL e gerar plano do zero (caro, serializa recursos da shared pool). Soft parse: achar o cursor já compilado no library cache."
+contexto = "SQL com literais diferentes a cada execução força hard parse."
+rel = ["Bind variable", "Library cache", "Cursor sharing"]
+onde = ["11-performance/01-como-o-oracle-executa.md", "11-performance/07-bind-variables.md"]
+
+[[termo]]
+en = "Bind variable"
+pt = "variável de ligação"
+cat = "performance"
+def = "Valor passado à parte do texto do SQL (:v, ?). Permite reaproveitar o cursor e impede injeção de SQL."
+contexto = "JDBC PreparedStatement ('?'), python-oracledb (':nome'), SQL*Plus VARIABLE, $P{} no JasperReports."
+ex = "SELECT nome FROM clientes WHERE id_cliente = :id"
+rel = ["Hard parse / soft parse", "SQL injection", "Bind peeking"]
+onde = ["11-performance/07-bind-variables.md", "12-sqlplus-sqlcl/04-bind-variables.md"]
+
+[[termo]]
+en = "Bind peeking"
+pt = "espiada nos binds"
+cat = "performance"
+def = "No hard parse, o otimizador olha o valor do bind para estimar a seletividade; o plano fica para as próximas execuções. Com dados desbalanceados, o primeiro valor decide o plano de todos. Adaptive cursor sharing [11g+] mitiga."
+rel = ["Bind variable", "Histogram", "Adaptive cursor sharing"]
+onde = ["11-performance/07-bind-variables.md"]
+
+[[termo]]
+en = "Adaptive cursor sharing"
+pt = "compartilhamento adaptativo de cursor"
+sigla = "ACS"
+cat = "performance"
+def = "Recurso [11g+] que cria cursores filhos com planos diferentes quando percebe que valores de bind diferentes pedem planos diferentes (IS_BIND_SENSITIVE / IS_BIND_AWARE em V$SQL)."
+rel = ["Bind peeking", "Cursor sharing"]
+onde = ["11-performance/07-bind-variables.md"]
+
+[[termo]]
+en = "Cursor sharing"
+pt = "compartilhamento de cursor"
+cat = "performance"
+def = "Reaproveitamento de um cursor por execuções do mesmo texto. O parâmetro CURSOR_SHARING=FORCE troca literais por binds como paliativo para aplicações sem bind."
+rel = ["Hard parse / soft parse", "Bind variable"]
+onde = ["11-performance/07-bind-variables.md"]
+
+[[termo]]
+en = "Hint"
+pt = "dica (hint)"
+cat = "performance"
+def = "Comentário /*+ ... */ que orienta o otimizador (INDEX, LEADING, USE_NL, PARALLEL, GATHER_PLAN_STATISTICS). Ignorado em silêncio se a sintaxe estiver errada."
+nao_confundir = "Correção definitiva: estatística certa, índice certo ou SQL Plan Baseline costumam ser melhores que hint espalhado no código."
+rel = ["Optimizer", "SQL plan baseline"]
+onde = ["11-performance/08-hints.md"]
+
+[[termo]]
+en = "SQL plan baseline"
+pt = "linha de base de plano"
+cat = "performance"
+def = "Conjunto de planos aceitos para um SQL (SQL Plan Management); o otimizador só usa planos aceitos, evitando regressão. Disponível no EE sem pack adicional; SQL Profile exige Tuning Pack."
+rel = ["Hint", "Execution plan"]
+onde = ["11-performance/10-ferramentas.md"]
+
+[[termo]]
+en = "Logical read"
+pt = "leitura lógica"
+cat = "performance"
+def = "Leitura de bloco a partir do buffer cache ('consistent gets' + 'db block gets', ou Buffers no ALLSTATS). Medida de trabalho mais estável que o tempo."
+nao_confundir = "Physical read: o bloco precisou vir do disco."
+rel = ["Buffer cache", "Execution plan"]
+onde = ["11-performance/03-display-cursor.md"]
+
+[[termo]]
+en = "Wait event"
+pt = "evento de espera"
+cat = "performance"
+def = "O que uma sessão está esperando quando não está em CPU: I/O ('db file sequential read'), trava ('enq: TX - row lock contention'), rede ('SQL*Net message from client'), commit ('log file sync')."
+contexto = "V$SESSION.EVENT, V$SESSION_WAIT, V$SYSTEM_EVENT."
+rel = ["Enqueue", "AWR / ASH"]
+onde = ["13-administracao/06-sessoes.md", "11-performance/10-ferramentas.md"]
+
+[[termo]]
+en = "AWR / ASH"
+pt = "repositório automático de carga / histórico de sessões ativas"
+sigla = "Automatic Workload Repository / Active Session History"
+cat = "performance"
+def = "AWR: fotos periódicas das estatísticas de desempenho. ASH: amostra por segundo das sessões ativas. Ambos exigem licença do Diagnostics Pack (Enterprise Edition), mesmo consultando as visões DBA_HIST_ e V$ACTIVE_SESSION_HISTORY."
+contexto = "Alternativa sem licença: Statspack e as visões V$ básicas."
+rel = ["Wait event", "Dynamic performance view"]
+onde = ["11-performance/10-ferramentas.md"]
+
+[[termo]]
+en = "SQL Monitor"
+pt = "monitoramento de SQL em tempo real"
+cat = "performance"
+def = "Relatório de execução em andamento ou recente de SQL longo ou paralelo (DBMS_SQL_MONITOR, V$SQL_MONITOR). Exige Tuning Pack."
+rel = ["AWR / ASH", "Execution plan"]
+onde = ["11-performance/10-ferramentas.md"]
+
+[[termo]]
+en = "Partition pruning"
+pt = "poda de partições"
+cat = "performance"
+def = "O otimizador lê só as partições que o predicado pode atingir (PARTITION RANGE SINGLE/ITERATOR no plano)."
+rel = ["Partitioning"]
+onde = ["07-ddl-e-objetos/11-particionamento.md"]
+
+[[termo]]
+en = "Parallel execution"
+pt = "execução paralela"
+cat = "performance"
+def = "Divisão de um SQL entre processos escravos (PX). Parallel query e parallel DML exigem Enterprise Edition; DBMS_PARALLEL_EXECUTE divide trabalho em blocos executados por jobs."
+rel = ["Direct-path insert"]
+onde = ["19-automacao-e-dados/README.md"]
+
+[[termo]]
+en = "Direct-path insert"
+pt = "inserção em caminho direto"
+cat = "dados"
+def = "INSERT /*+ APPEND */ (ou SQL*Loader DIRECT) que grava blocos novos acima da HWM sem passar pelo buffer cache; trava a tabela até o commit e a sessão não lê a tabela antes dele (ORA-12838)."
+rel = ["High water mark", "Staging table"]
+onde = ["19-automacao-e-dados/README.md"]
+
+# ---------------------------------------------------------------- segurança e administração
+
+[[termo]]
+en = "User"
+pt = "usuário"
+cat = "seguranca"
+def = "Conta que conecta e/ou é dona de objetos (schema). Comum (C##, em todos os PDBs) ou local (em um PDB)."
+contexto = "DBA_USERS.ACCOUNT_STATUS: OPEN, LOCKED, EXPIRED, EXPIRED(GRACE)."
+rel = ["Schema", "Profile", "Common user"]
+onde = ["13-administracao/03-usuarios-e-perfis.md"]
+
+[[termo]]
+en = "Common user"
+pt = "usuário comum"
+cat = "seguranca"
+def = "Usuário criado no CDB$ROOT que existe em todos os PDBs; o nome exige prefixo C## (configurável). Usuário local existe só no seu PDB."
+rel = ["CDB / PDB", "User"]
+onde = ["13-administracao/02-multitenant.md"]
+
+[[termo]]
+en = "Schema-only account"
+pt = "conta somente schema"
+cat = "seguranca"
+def = "Usuário sem senha (NO AUTHENTICATION) [18c+]: dono dos objetos da aplicação, sem login direto; o acesso é por proxy ou por outros usuários com privilégio."
+rel = ["Schema", "Proxy user", "Least privilege"]
+onde = ["13-administracao/03-usuarios-e-perfis.md"]
+versao = "18c+"
+
+[[termo]]
+en = "Proxy user"
+pt = "usuário proxy"
+cat = "seguranca"
+def = "Conexão em que um usuário autentica e assume a identidade de outro (ALTER USER app GRANT CONNECT THROUGH pessoa), rastreável na auditoria; sintaxe de conexão pessoa[app]."
+rel = ["Schema-only account", "Unified auditing"]
+onde = ["13-administracao/03-usuarios-e-perfis.md"]
+
+[[termo]]
+en = "Profile"
+pt = "perfil"
+cat = "seguranca"
+def = "Conjunto de limites de senha (PASSWORD_LIFE_TIME, FAILED_LOGIN_ATTEMPTS) e de recurso atribuído a usuários."
+contexto = "ORA-28000 (conta bloqueada), ORA-28001 (senha expirada), ORA-28002 (vai expirar)."
+rel = ["User"]
+onde = ["13-administracao/03-usuarios-e-perfis.md"]
+
+[[termo]]
+en = "System privilege"
+pt = "privilégio de sistema"
+cat = "seguranca"
+def = "Permissão para uma ação no banco ou em qualquer objeto de um tipo: CREATE TABLE, CREATE SESSION, SELECT ANY TABLE. Os 'ANY' são poderosos e devem ser raros."
+rel = ["Object privilege", "Role", "Least privilege"]
+onde = ["13-administracao/04-privilegios-e-roles.md", "10-dicionario-de-dados/08-privilegios.md"]
+
+[[termo]]
+en = "Object privilege"
+pt = "privilégio de objeto"
+cat = "seguranca"
+def = "Permissão sobre um objeto específico: SELECT, INSERT, UPDATE, DELETE, EXECUTE, REFERENCES. Também READ [12c+], que permite consultar sem travar (sem SELECT ... FOR UPDATE)."
+rel = ["System privilege", "Role"]
+onde = ["13-administracao/04-privilegios-e-roles.md"]
+
+[[termo]]
+en = "Role"
+pt = "papel (role)"
+cat = "seguranca"
+def = "Conjunto nomeado de privilégios concedido como um só. Roles não valem dentro de PL/SQL de definer rights nem em views de outro schema."
+rel = ["System privilege", "Invoker rights / definer rights"]
+onde = ["13-administracao/04-privilegios-e-roles.md"]
+
+[[termo]]
+en = "Least privilege"
+pt = "privilégio mínimo"
+cat = "seguranca"
+def = "Princípio de dar a cada usuário só o necessário: aplicação com EXECUTE em packages, não DML direto nas tabelas; ferramentas de leitura com usuário só-leitura."
+rel = ["Object privilege", "Schema-only account"]
+onde = ["13-administracao/04-privilegios-e-roles.md", "playbooks/10-auditoria-de-usuarios-e-permissoes.md"]
+
+[[termo]]
+en = "Unified auditing"
+pt = "auditoria unificada"
+cat = "seguranca"
+def = "Auditoria por políticas (CREATE AUDIT POLICY ... ; AUDIT POLICY ...) com trilha única em UNIFIED_AUDIT_TRAIL [12c+]. Substitui a auditoria tradicional (AUDIT_TRAIL)."
+rel = ["Fine-grained auditing", "Proxy user"]
+onde = ["13-administracao/12-auditoria.md"]
+
+[[termo]]
+en = "Fine-grained auditing"
+pt = "auditoria de granularidade fina"
+sigla = "FGA"
+cat = "seguranca"
+def = "Auditoria condicionada a colunas e condições (DBMS_FGA.ADD_POLICY): registrar só quem leu o salário, por exemplo."
+rel = ["Unified auditing"]
+onde = ["13-administracao/12-auditoria.md"]
+
+[[termo]]
+en = "Virtual Private Database"
+pt = "banco de dados privado virtual"
+sigla = "VPD"
+cat = "seguranca"
+def = "Política (DBMS_RLS) que acrescenta automaticamente um predicado às consultas de uma tabela, filtrando linhas por usuário ou contexto. Enterprise Edition."
+rel = ["Application context"]
+onde = ["13-administracao/04-privilegios-e-roles.md"]
+
+[[termo]]
+en = "Application context"
+pt = "contexto de aplicação"
+cat = "seguranca"
+def = "Conjunto de atributos de sessão (CREATE CONTEXT, DBMS_SESSION.SET_CONTEXT, lidos por SYS_CONTEXT) usado em VPD, auditoria e instrumentação. USERENV é o contexto nativo."
+ex = "SYS_CONTEXT('USERENV', 'SESSION_USER')"
+rel = ["Virtual Private Database", "Session"]
+onde = ["17-conectividade/README.md"]
+
+[[termo]]
+en = "Transparent Data Encryption"
+pt = "criptografia transparente de dados"
+sigla = "TDE"
+cat = "seguranca"
+def = "Criptografia de colunas ou tablespaces em disco, transparente para a aplicação, com chaves num keystore (wallet). Parte do Advanced Security (licença)."
+rel = ["Wallet"]
+onde = ["17-conectividade/README.md"]
+
+[[termo]]
+en = "RMAN"
+pt = "gerenciador de recuperação"
+sigla = "Recovery Manager"
+cat = "admin"
+def = "Ferramenta oficial de backup e recuperação física (blocos dos datafiles, archived logs)."
+nao_confundir = "Data Pump: exportação lógica (objetos e linhas), não substitui backup físico."
+rel = ["Data Pump", "Archivelog"]
+onde = ["13-administracao/10-data-pump.md"]
+
+[[termo]]
+en = "Data Pump"
+pt = "Data Pump (exportação lógica)"
+cat = "admin"
+def = "Exportação e importação lógicas executadas no servidor (expdp/impdp, DBMS_DATAPUMP), gravando em um DIRECTORY."
+contexto = "REMAP_SCHEMA, CONTENT=METADATA_ONLY, ORA-39001/ORA-39087 por diretório inválido."
+rel = ["Directory object", "RMAN"]
+onde = ["13-administracao/10-data-pump.md"]
+
+[[termo]]
+en = "Directory object"
+pt = "objeto diretório"
+cat = "admin"
+def = "Objeto (CREATE DIRECTORY) que aponta para uma pasta do SERVIDOR do banco, com privilégios READ/WRITE; usado por UTL_FILE, external tables e Data Pump."
+nao_confundir = "Não é pasta da máquina do cliente."
+rel = ["External table", "Data Pump"]
+onde = ["15-casos-de-uso/10-exportar-csv.md", "19-automacao-e-dados/README.md"]
+
+[[termo]]
+en = "Scheduler job"
+pt = "job do agendador"
+cat = "admin"
+def = "Tarefa agendada pelo DBMS_SCHEDULER: programa (o quê), agenda (quando), job (a combinação), com histórico em USER_SCHEDULER_JOB_RUN_DETAILS. DBMS_JOB é o mecanismo legado."
+contexto = "Job falha em silêncio se ninguém olha o histórico."
+rel = ["Job chain", "Idempotency"]
+onde = ["13-administracao/08-dbms-scheduler.md", "19-automacao-e-dados/README.md"]
+
+[[termo]]
+en = "Job chain"
+pt = "cadeia de jobs"
+cat = "admin"
+def = "Conjunto de passos do DBMS_SCHEDULER com regras de dependência (passo B quando A terminar com sucesso)."
+rel = ["Scheduler job"]
+onde = ["19-automacao-e-dados/README.md"]
+
+# ---------------------------------------------------------------- rede e conexão
+
+[[termo]]
+en = "Session"
+pt = "sessão"
+cat = "rede"
+def = "Estado de um usuário conectado no banco: identidade, transação, variáveis de package, NLS. Identificada por SID e SERIAL# em V$SESSION."
+nao_confundir = "Connection (conexão): o canal físico. Uma conexão pode ter mais de uma sessão; com pool, sessões são reaproveitadas por usuários diferentes da aplicação."
+rel = ["Connection", "Connection pool", "Package state"]
+onde = ["13-administracao/06-sessoes.md", "17-conectividade/README.md"]
+
+[[termo]]
+en = "Connection"
+pt = "conexão"
+cat = "rede"
+def = "Canal de comunicação entre o cliente e o processo servidor do banco, estabelecido via listener."
+rel = ["Session", "Listener", "Connection pool"]
+onde = ["17-conectividade/README.md"]
+
+[[termo]]
+en = "Listener"
+pt = "listener (ouvinte)"
+cat = "rede"
+def = "Processo (tnslsnr) que recebe pedidos de conexão numa porta (1521 por padrão) e os entrega à instância que registrou o serviço pedido."
+contexto = "lsnrctl status/services; ORA-12541 (sem listener), ORA-12514 (listener não conhece o serviço)."
+rel = ["Service", "Connect descriptor"]
+onde = ["17-conectividade/README.md", "12-sqlplus-sqlcl/01-conexao.md"]
+
+[[termo]]
+en = "Service"
+pt = "serviço"
+cat = "rede"
+def = "Nome lógico pelo qual clientes conectam (SERVICE_NAME), registrado pela instância no listener. Cada PDB tem um serviço padrão; serviços de aplicação separam cargas."
+nao_confundir = "SID: identifica a instância, forma antiga de conexão; não enxerga PDBs."
+rel = ["Listener", "CDB / PDB"]
+onde = ["17-conectividade/README.md"]
+
+[[termo]]
+en = "Connect descriptor"
+pt = "descritor de conexão"
+cat = "rede"
+def = "Texto (DESCRIPTION=(ADDRESS=(PROTOCOL=TCP)(HOST=..)(PORT=..))(CONNECT_DATA=(SERVICE_NAME=..))) que diz onde e a que serviço conectar."
+rel = ["Net service name", "Easy Connect"]
+onde = ["17-conectividade/README.md"]
+
+[[termo]]
+en = "Net service name"
+pt = "nome de serviço de rede (alias TNS)"
+cat = "rede"
+def = "Apelido definido no tnsnames.ora (ou LDAP) que resolve para um connect descriptor. É o 'TNS' que se usa em sqlplus usuario@ALIAS."
+contexto = "ORA-12154 quando o alias não é encontrado; TNS_ADMIN aponta a pasta do tnsnames.ora."
+rel = ["Connect descriptor", "Easy Connect"]
+onde = ["17-conectividade/README.md"]
+
+[[termo]]
+en = "Easy Connect"
+pt = "Easy Connect (EZConnect)"
+cat = "rede"
+def = "Sintaxe de conexão sem tnsnames.ora: host:porta/serviço. Easy Connect Plus [19c] acrescenta protocolo, vários hosts e parâmetros (?param=valor)."
+ex = "sqlplus estudo@//localhost:1521/FREEPDB1"
+rel = ["Net service name", "Connect descriptor"]
+onde = ["17-conectividade/README.md", "12-sqlplus-sqlcl/01-conexao.md"]
+
+[[termo]]
+en = "Dedicated server / shared server"
+pt = "servidor dedicado / compartilhado"
+cat = "rede"
+def = "Dedicated: um processo servidor por sessão (o padrão). Shared server: poucos processos atendem muitas sessões via dispatchers."
+rel = ["DRCP", "Session"]
+onde = ["17-conectividade/README.md"]
+
+[[termo]]
+en = "DRCP"
+pt = "pool de conexões residente no banco"
+sigla = "Database Resident Connection Pooling"
+cat = "rede"
+def = "Pool de processos servidores mantido pelo próprio banco e compartilhado entre clientes, útil para muitas aplicações sem pool próprio (PHP, scripts)."
+rel = ["Connection pool", "Dedicated server / shared server"]
+onde = ["17-conectividade/README.md"]
+
+[[termo]]
+en = "Connection pool"
+pt = "pool de conexões"
+cat = "rede"
+def = "Conjunto de conexões abertas reaproveitadas pela aplicação, evitando o custo de conectar a cada requisição. Exemplos: UCP, HikariCP, pool do python-oracledb e do node-oracledb."
+contexto = "Risco: estado de sessão (transação aberta, NLS, variáveis de package) vazando entre usos."
+rel = ["Session", "DRCP", "Package state"]
+onde = ["17-conectividade/README.md", "18-integracoes/README.md"]
+
+[[termo]]
+en = "Wallet"
+pt = "carteira (wallet)"
+cat = "rede"
+def = "Arquivo protegido (cwallet.sso, ewallet.p12) com certificados e/ou credenciais, usado para TLS, conexão sem senha em script (Secure External Password Store) e TDE."
+contexto = "Nunca versionar no Git."
+rel = ["TLS / TCPS", "Transparent Data Encryption"]
+onde = ["17-conectividade/README.md"]
+
+[[termo]]
+en = "TLS / TCPS"
+pt = "TLS / TCP com TLS"
+cat = "rede"
+def = "Criptografia do tráfego Oracle Net com certificados (PROTOCOL=TCPS, porta típica 2484), configurada no sqlnet.ora/listener.ora e em wallets."
+nao_confundir = "Native network encryption (SQLNET.ENCRYPTION_SERVER): criptografia nativa do Oracle Net, sem certificados."
+rel = ["Wallet", "Listener"]
+onde = ["17-conectividade/README.md"]
+
+[[termo]]
+en = "Database link"
+pt = "link de banco de dados"
+cat = "rede"
+def = "Objeto que permite a um banco consultar ou alterar outro (tabela@link). Pode ter usuário fixo, ser de usuário conectado ou público; transações em vários bancos usam two-phase commit."
+contexto = "ORA-02019 (link não encontrado), ORA-02063 (erro vindo do remoto)."
+rel = ["Two-phase commit"]
+onde = ["17-conectividade/README.md"]
+
+[[termo]]
+en = "Two-phase commit"
+pt = "confirmação em duas fases"
+sigla = "2PC"
+cat = "transacao"
+def = "Protocolo que garante que uma transação distribuída confirme em todos os bancos ou em nenhum. Falha no meio deixa transação 'in-doubt' (DBA_2PC_PENDING)."
+rel = ["Database link", "Transaction"]
+onde = ["17-conectividade/README.md"]
+
+[[termo]]
+en = "Round-trip"
+pt = "ida e volta (round-trip)"
+cat = "integracao"
+def = "Uma troca de mensagens entre cliente e servidor. Em integração, número de round-trips costuma pesar mais que o custo do SQL; reduz-se com array fetch, array DML e chamadas em lote."
+rel = ["Array DML", "Fetch size"]
+onde = ["18-integracoes/README.md"]
+
+[[termo]]
+en = "Fetch size"
+pt = "tamanho do lote de leitura"
+cat = "integracao"
+def = "Quantas linhas o driver traz por round-trip (arraysize no SQL*Plus e python-oracledb, setFetchSize no JDBC — padrão 10 no JDBC Oracle)."
+rel = ["Round-trip"]
+onde = ["18-integracoes/README.md"]
+
+[[termo]]
+en = "Array DML"
+pt = "DML em lote (por array)"
+cat = "integracao"
+def = "Enviar muitas linhas de uma vez numa só execução: executeBatch no JDBC, executemany no python-oracledb, FORALL em PL/SQL."
+rel = ["Round-trip", "Bulk binding"]
+onde = ["18-integracoes/README.md"]
+
+[[termo]]
+en = "Thin / thick driver"
+pt = "driver fino / espesso"
+cat = "integracao"
+def = "Thin: implementado na própria linguagem, sem Oracle Client (JDBC thin, python-oracledb e node-oracledb no modo padrão). Thick: usa as bibliotecas do Oracle Client/Instant Client e habilita recursos extras."
+rel = ["Instant Client"]
+onde = ["17-conectividade/README.md", "18-integracoes/README.md"]
+
+[[termo]]
+en = "Instant Client"
+pt = "Instant Client"
+cat = "integracao"
+def = "Distribuição leve e gratuita das bibliotecas cliente Oracle (OCI) e ferramentas (sqlplus, sqlldr, expdp), sem instalação completa."
+rel = ["Thin / thick driver"]
+onde = ["17-conectividade/README.md"]
+
+[[termo]]
+en = "ORDS"
+pt = "Oracle REST Data Services"
+sigla = "Oracle REST Data Services"
+cat = "integracao"
+def = "Servidor (Java) que publica tabelas, consultas e PL/SQL como APIs REST/JSON, com OAuth2; também hospeda o APEX e o Database Actions."
+rel = ["REST API"]
+onde = ["18-integracoes/README.md"]
+
+[[termo]]
+en = "REST API"
+pt = "API REST"
+cat = "integracao"
+def = "Interface HTTP orientada a recursos (GET, POST, PUT, DELETE) que troca normalmente JSON."
+rel = ["ORDS", "Webhook", "Idempotency"]
+onde = ["18-integracoes/README.md"]
+
+[[termo]]
+en = "Webhook"
+pt = "webhook"
+cat = "integracao"
+def = "Chamada HTTP que um sistema faz para outro quando um evento acontece (o inverso de consultar periodicamente)."
+rel = ["REST API", "Outbox pattern", "Idempotency"]
+onde = ["18-integracoes/README.md"]
+
+[[termo]]
+en = "Outbox pattern"
+pt = "padrão de tabela de saída (outbox)"
+cat = "integracao"
+def = "Gravar o evento a enviar numa tabela, na MESMA transação da mudança de negócio; um processo separado lê e envia. Evita enviar algo que depois sofre rollback, e vice-versa."
+rel = ["Idempotency", "Webhook", "Advanced Queuing"]
+onde = ["18-integracoes/README.md"]
+
+[[termo]]
+en = "Advanced Queuing"
+pt = "filas avançadas"
+sigla = "AQ / TxEventQ"
+cat = "integracao"
+def = "Filas de mensagens transacionais dentro do banco (DBMS_AQ, DBMS_AQADM). Transactional Event Queues (TxEventQ) é a evolução de alto desempenho."
+rel = ["Outbox pattern"]
+onde = ["18-integracoes/README.md"]
+
+[[termo]]
+en = "Idempotency"
+pt = "idempotência"
+cat = "integracao"
+def = "Propriedade de uma operação que pode ser repetida sem efeito adicional. Essencial em carga reprocessável, retentativa de integração e implantação."
+ex = "MERGE em vez de INSERT; chave de deduplicação na mensagem recebida."
+rel = ["MERGE", "Outbox pattern", "Watermark"]
+onde = ["15-casos-de-uso/07-carga-incremental-merge.md", "18-integracoes/README.md"]
+
+[[termo]]
+en = "Change Data Capture"
+pt = "captura de dados alterados"
+sigla = "CDC"
+cat = "integracao"
+def = "Detectar e propagar as mudanças de uma base: por coluna de data/versão, por trigger, por log (LogMiner, GoldenGate — este com licença própria)."
+rel = ["Watermark", "Outbox pattern"]
+onde = ["18-integracoes/README.md"]
+
+[[termo]]
+en = "JSON"
+pt = "JSON"
+sigla = "JavaScript Object Notation"
+cat = "integracao"
+def = "Formato de dados textual. No Oracle: IS JSON, JSON_VALUE, JSON_QUERY, JSON_TABLE, JSON_OBJECT, JSON_ARRAYAGG; tipo JSON nativo [21c+]."
+rel = ["REST API"]
+onde = ["04-funcoes/11-json.md", "18-integracoes/README.md"]
+
+# ---------------------------------------------------------------- dados e analítico
+
+[[termo]]
+en = "OLTP / OLAP"
+pt = "processamento transacional / analítico"
+sigla = "Online Transaction Processing / Online Analytical Processing"
+cat = "dados"
+def = "OLTP: muitas operações pequenas e concorrentes (o ERP). OLAP: consultas grandes sobre histórico (o BI)."
+rel = ["Star schema", "Data warehouse"]
+onde = ["14-sgbds/04-oltp-olap-e-data-warehouse.md"]
+
+[[termo]]
+en = "Data warehouse"
+pt = "armazém de dados"
+sigla = "DW"
+cat = "dados"
+def = "Base analítica integrada, histórica e orientada a assunto, alimentada por cargas a partir dos sistemas transacionais."
+rel = ["OLTP / OLAP", "Star schema", "ETL / ELT"]
+onde = ["14-sgbds/04-oltp-olap-e-data-warehouse.md"]
+
+[[termo]]
+en = "Star schema"
+pt = "modelo estrela"
+cat = "dados"
+def = "Modelo analítico com uma tabela fato (medidas, no grão definido) ligada a tabelas dimensão (tempo, produto, cliente)."
+rel = ["Fact / dimension", "Grain"]
+onde = ["14-sgbds/04-oltp-olap-e-data-warehouse.md", "19-automacao-e-dados/README.md"]
+
+[[termo]]
+en = "Fact / dimension"
+pt = "fato / dimensão"
+cat = "dados"
+def = "Fato: tabela de medidas de eventos (vendas, movimentos). Dimensão: tabela de contexto para filtrar e agrupar."
+rel = ["Star schema", "Grain"]
+onde = ["14-sgbds/04-oltp-olap-e-data-warehouse.md"]
+
+[[termo]]
+en = "Grain"
+pt = "grão"
+cat = "dados"
+def = "O que uma linha da tabela fato representa (um item de pedido, um pedido, um dia por produto). Misturar grãos gera totais duplicados."
+rel = ["Fact / dimension"]
+onde = ["19-automacao-e-dados/README.md"]
+
+[[termo]]
+en = "ETL / ELT"
+pt = "extrair, transformar, carregar / extrair, carregar, transformar"
+sigla = "Extract, Transform, Load"
+cat = "dados"
+def = "ETL: transformar fora do banco de destino e carregar pronto. ELT: carregar bruto (staging) e transformar com SQL dentro do banco."
+rel = ["Staging table", "Watermark", "Idempotency"]
+onde = ["19-automacao-e-dados/README.md", "15-casos-de-uso/07-carga-incremental-merge.md"]
+
+[[termo]]
+en = "Staging table"
+pt = "tabela de preparação (staging)"
+cat = "dados"
+def = "Tabela intermediária que recebe a carga bruta antes de validar e aplicar no destino."
+rel = ["ETL / ELT", "DML error logging"]
+onde = ["15-casos-de-uso/07-carga-incremental-merge.md", "19-automacao-e-dados/README.md"]
+
+[[termo]]
+en = "Watermark"
+pt = "marca de corte (watermark)"
+cat = "dados"
+def = "Valor (data, id, SCN) até onde a última carga incremental foi; a próxima lê só o que veio depois."
+nao_confundir = "High water mark (espaço do segmento)."
+rel = ["ETL / ELT", "Change Data Capture"]
+onde = ["19-automacao-e-dados/README.md"]
+
+[[termo]]
+en = "External table"
+pt = "tabela externa"
+cat = "dados"
+def = "Tabela somente leitura cujos dados estão num arquivo do servidor (ORGANIZATION EXTERNAL, driver ORACLE_LOADER ou ORACLE_DATAPUMP), consultável com SQL."
+rel = ["Directory object", "SQL*Loader"]
+onde = ["19-automacao-e-dados/README.md"]
+
+[[termo]]
+en = "SQL*Loader"
+pt = "SQL*Loader"
+cat = "dados"
+def = "Utilitário cliente (sqlldr) que carrega arquivos texto em tabelas a partir de um control file, com arquivos bad (rejeitados) e discard (descartados)."
+rel = ["External table", "Direct-path insert"]
+onde = ["19-automacao-e-dados/README.md"]
+
+[[termo]]
+en = "Exchange partition"
+pt = "troca de partição"
+cat = "dados"
+def = "ALTER TABLE ... EXCHANGE PARTITION troca, só no dicionário, o segmento de uma partição pelo de uma tabela comum: carga de um período inteiro quase instantânea."
+rel = ["Partitioning", "Staging table"]
+onde = ["19-automacao-e-dados/README.md"]
+
+[[termo]]
+en = "Reconciliation"
+pt = "reconciliação (conciliação)"
+cat = "dados"
+def = "Comparar a mesma medida por dois caminhos (origem × destino, tela × relatório, saldo × soma dos movimentos) e decompor a diferença até isolar as linhas."
+rel = ["Duplicate", "Orphan record"]
+onde = ["playbooks/03-divergencia-de-dados.md", "15-casos-de-uso/12-comparar-tabelas.md"]
+
+[[termo]]
+en = "Kardex"
+pt = "kardex (ficha de estoque)"
+cat = "dados"
+def = "Histórico de movimentos de estoque de um item com o saldo depois de cada um; na prática, SUM(quantidade) OVER (ORDER BY data, id)."
+rel = ["Analytic function", "Reconciliation"]
+onde = ["16-mini-projetos/01-estoque/README.md", "playbooks/04-integridade-de-estoque.md"]
+
+[[termo]]
+en = "Intercompany transaction"
+pt = "operação entre empresas"
+cat = "dados"
+def = "Operação entre empresas ou filiais do mesmo grupo: a saída de uma deve ter a entrada correspondente na outra, com mesmo valor e quantidade."
+rel = ["Reconciliation"]
+onde = ["playbooks/05-operacoes-entre-empresas.md"]
+
+# ---------------------------------------------------------------- engenharia e ferramentas
+
+[[termo]]
+en = "Migration"
+pt = "migração (de schema)"
+cat = "engenharia"
+def = "Script versionado que leva o banco de uma versão do schema à seguinte, aplicado em ordem e registrado (Flyway, Liquibase, SQLcl Projects)."
+nao_confundir = "Migração de plataforma/versão do banco (upgrade)."
+rel = ["Idempotency", "Rollback script"]
+onde = ["20-engenharia-de-software/README.md"]
+
+[[termo]]
+en = "Rollback script"
+pt = "script de retorno"
+cat = "engenharia"
+def = "Procedimento preparado ANTES da implantação para voltar ao estado anterior: fonte anterior dos objetos, backup das linhas afetadas, ordem de execução."
+nao_confundir = "ROLLBACK (comando de transação) não desfaz DDL nem o que já foi confirmado."
+rel = ["Migration", "Flashback"]
+onde = ["20-engenharia-de-software/README.md", "playbooks/12-teste-producao-e-implantacao.md"]
+
+[[termo]]
+en = "Continuous integration"
+pt = "integração contínua"
+sigla = "CI / CI/CD"
+cat = "engenharia"
+def = "Validar automaticamente cada alteração (compilar, testar, checar) num ambiente limpo; CD estende até a entrega/implantação."
+rel = ["Migration", "utPLSQL"]
+onde = ["20-engenharia-de-software/README.md", "testes/README.md"]
+
+[[termo]]
+en = "utPLSQL"
+pt = "utPLSQL"
+cat = "engenharia"
+def = "Framework livre de testes unitários para PL/SQL, com anotações (--%suite, --%test), expectativas (ut.expect) e relatórios para CI."
+rel = ["Continuous integration"]
+onde = ["09-plsql-avancado/17-utplsql.md", "16-mini-projetos/05-api-com-utplsql/README.md"]
+
+[[termo]]
+en = "Instrumentation"
+pt = "instrumentação"
+cat = "engenharia"
+def = "Código que registra o que o programa está fazendo (módulo e ação da sessão, log com nível, tempos), para diagnosticar sem depurar."
+rel = ["Session", "Error stack / backtrace"]
+onde = ["20-engenharia-de-software/README.md", "16-mini-projetos/04-log-e-auditoria/README.md"]
+
+[[termo]]
+en = "Antipattern"
+pt = "antipadrão"
+cat = "engenharia"
+def = "Solução recorrente que parece boa e causa problema: WHEN OTHERS THEN NULL, COMMIT em loop, SQL concatenado, linha a linha onde caberia um SQL."
+rel = ["Row-by-row processing", "SQL injection"]
+onde = ["20-engenharia-de-software/README.md"]
+
+[[termo]]
+en = "SQL*Plus / SQLcl"
+pt = "SQL*Plus / SQLcl"
+cat = "ferramentas"
+def = "Clientes de linha de comando da Oracle: SQL*Plus (clássico, vem com o banco e o Instant Client) e SQLcl (Java, compatível com os comandos do SQL*Plus e com muitos extras)."
+rel = ["Instant Client"]
+onde = ["12-sqlplus-sqlcl/README.md", "21-ferramentas/README.md"]
+
+[[termo]]
+en = "Introspection"
+pt = "introspecção"
+cat = "ferramentas"
+def = "Leitura do dicionário de dados que IDEs como DataGrip fazem para conhecer objetos e oferecer autocompletar; em bancos grandes, o nível de introspecção afeta tempo e carga."
+rel = ["Data dictionary"]
+onde = ["21-ferramentas/README.md"]
+
+[[termo]]
+en = "MCP"
+pt = "protocolo de contexto de modelo"
+sigla = "Model Context Protocol"
+cat = "ferramentas"
+def = "Protocolo aberto que conecta assistentes de IA a ferramentas e fontes de dados. O SQLcl oferece um servidor MCP para que um assistente execute SQL num banco."
+rel = ["SQL*Plus / SQLcl"]
+onde = ["22-ia-aplicada/README.md"]
+
+[[termo]]
+en = "Vector search"
+pt = "busca vetorial"
+cat = "dados"
+def = "Busca por similaridade entre vetores numéricos (embeddings). No Oracle [23ai+]: tipo VECTOR, função VECTOR_DISTANCE e índices vetoriais (AI Vector Search)."
+rel = ["MCP"]
+onde = ["22-ia-aplicada/README.md"]
+versao = "23ai+"
+
+[[termo]]
+en = "RAG"
+pt = "geração aumentada por recuperação"
+sigla = "Retrieval-Augmented Generation"
+cat = "ferramentas"
+def = "Técnica em que o assistente de IA primeiro recupera trechos relevantes de uma base (como este repositório) e responde com base neles."
+rel = ["Vector search"]
+onde = ["22-ia-aplicada/README.md"]

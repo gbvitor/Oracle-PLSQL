@@ -140,6 +140,10 @@ def avaliar(res: Resultado, texto_script: str, saida: str, rc: int) -> None:
     res.erros_obtidos = obtidos
     detalhes = set(RE_DETALHE.findall(saida))
     citados = set(RE_ERRO.findall(texto_script)) | detalhes
+    # Códigos de aplicação e exceções nomeadas citados sem o prefixo ORA-.
+    for m in re.finditer(r"(?:RAISE_APPLICATION_ERROR\s*\(\s*|EXCEPTION_INIT\s*\(\s*\w+\s*,\s*)-(\d{4,5})",
+                         texto_script, re.I):
+        citados.add(f"ORA-{int(m.group(1)):05d}")
     inesperados = [e for e in obtidos if e not in citados and e not in MOLDURA]
     res.erros_inesperados = inesperados
     if rc == -999:
@@ -181,7 +185,9 @@ def executar_script(db: Banco, rel: str, modo: str, cwd: str, timeout: int,
         rc, saida = db.como_estudo(roteiro, cwd=cwd, timeout=timeout)
     res.segundos = round(time.time() - t0, 1)
     depois = db.objetos()
-    res.objetos_restantes = sorted(depois - antes)
+    # Instaladores e preparações deixam objetos de propósito; o par 99-* remove.
+    if not (Path(rel).name == "instalar.sql" or Path(rel).name.startswith("00-")):
+        res.objetos_restantes = sorted(depois - antes)
     avaliar(res, texto, saida, rc)
     return res
 
