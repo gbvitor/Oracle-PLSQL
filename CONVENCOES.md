@@ -36,16 +36,42 @@ Nem todo tópico precisa de todas as partes; seções vazias são omitidas.
 - Palavras-chave em maiúsculas, nomes de objetos em minúsculas.
 - Comentário antes de cada consulta dizendo o que ela demonstra e, quando útil, o resultado esperado (`-- Esperado: ...`). Nunca comentário depois do `;` na mesma linha, nem `&` dentro de comentário (ver `01-fundamentos/08-comentarios.md`).
 
+- **`ROLLBACK` antes de qualquer DDL que venha depois de DML.** DDL faz commit implícito: se um `UPDATE` que "deveria falhar" passar, o `DROP` seguinte o confirma e contamina o schema de exemplo. O executor de testes detecta isso (impressão digital dos dados antes e depois).
+- Erro intencional sempre com o código citado antes do comando (`-- Esperado: ORA-01403`). Quando versões diferem, cite as duas (`ORA-00933; no 23ai, ORA-03048`).
+
 Cabeçalho padrão:
 
 ```sql
 -- =============================================================================
 -- Tópico : WHERE — filtros básicos
 -- Seção  : 02-clausulas
+-- Teste  : automatico
 -- Versão : 19c
 -- Requer : schema de exemplo (00-ambiente)
+-- Validado: 21c XE 21.3 e 26ai Free 23.26.4 (2026-11-28)
 -- =============================================================================
 ```
+
+`Teste` diz ao [executor](testes/README.md) como rodar o script: `automatico` (padrão; sozinho, como o usuário de estudo), `dba — motivo` (como SYSTEM) ou `manual — motivo` (várias sessões, partes como DBA, SQLcl, arquivo no servidor). `Validado` registra onde o script foi executado, ou `não executado — motivo`.
+
+## Evidência
+
+Quando uma afirmação não é trivial, o texto diz de onde ela vem:
+
+| Rótulo | Significa |
+|---|---|
+| **Documentado** | Está na documentação oficial (com link) |
+| **Testado** | Foi executado e observado, com versão e data |
+| **Recomendação** | Opinião técnica, com o motivo |
+| **Depende do contexto** | A resposta muda conforme algo que o texto nomeia |
+
+Nada de função, parâmetro, view ou resultado inventado: o que não foi confirmado é omitido ou dito como não verificado.
+
+## Ligações entre tópicos
+
+- Links internos sempre relativos e em Markdown; nunca "seção 09, tópico 13" em texto puro (`manutencao/converter_referencias.py` converte e acusa).
+- Todo tópico novo termina com `## Veja também`, com 3 a 8 links para tópicos, playbooks, kit ou referências relacionados.
+- Ao criar um tópico, inclua-o no README da seção e, se couber, em [indices/trilhas.md](indices/trilhas.md) e [indices/por-problema.md](indices/por-problema.md); termo novo vai em `referencias/glossario/*.toml`.
 
 ## Marcação de versão
 

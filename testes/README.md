@@ -1,0 +1,36 @@
+# Testes: execução real dos scripts
+
+`executar_sql.py` roda cada `.sql` do repositório num Oracle de verdade, em container, e confere:
+
+| Verificação | Como |
+|---|---|
+| Erro inesperado | Códigos `ORA-`/`PLS-`/`SP2-` da saída que o script **não cita** (em `-- Esperado:`, `RAISE_APPLICATION_ERROR(-20xxx` ou `EXCEPTION_INIT`). Linhas de detalhe do 23ai (`ORA-03301: (detalhes do erro ...)`) e avisos de compilação não contam |
+| Compilação com erro | "criado com erros de compilação" sem o script tratar disso |
+| Travamento | Timeout (padrão 180 s): espera por trava ou por entrada |
+| Objetos deixados para trás | Diferença em `USER_OBJECTS` antes/depois (exceto `instalar.sql` e `00-*`, que criam de propósito) |
+| Dados de exemplo alterados | Impressão digital por tabela (`COUNT` + soma de `ORA_HASH(JSON_OBJECT(*))`) antes/depois |
+| Testes de aceite | Linha com `FALHOU` na saída |
+
+O cabeçalho `-- Teste  :` classifica o script: `automatico` (padrão), `dba` (roda como SYSTEM) ou
+`manual — motivo` (não roda: várias sessões, partes como DBA, SQLcl, arquivo no servidor).
+
+## Como rodar
+
+```bash
+docker run -d --name ora21 -p 1521:1521 -e ORACLE_PASSWORD='<senha>' gvenzl/oracle-xe:21-slim
+docker logs -f ora21      # até "DATABASE IS READY TO USE!"
+python3 testes/executar_sql.py --container ora21 --pdb XEPDB1 --senha-sys '<senha>'
+```
+
+- `--filtro 09-plsql` roda só os caminhos que contêm o texto; `--sem-preparo` não recria o usuário.
+- `--usuario outro` usa outro usuário de estudo (execuções em paralelo no mesmo banco).
+- Oracle 26ai Free: `gvenzl/oracle-free:slim`, `--pdb FREEPDB1`.
+- Relatório em Markdown e JSON na pasta `--saida` (padrão `testes/resultados/`).
+
+Não existe imagem pública de 19c. O 21c XE é a versão disponível mais próxima; o 26ai mostra o que
+muda nas versões novas. Diferenças relevantes encontradas estão documentadas nos tópicos com o
+rótulo **Testado**.
+
+## Resultados registrados
+
+[resultados/](resultados/) guarda os relatórios das execuções completas.

@@ -24,7 +24,7 @@ SELECT c.nome, p.id_pedido
   JOIN pedidos  p ON p.id_cliente = c.id_cliente;
 ```
 
-**No Oracle, alias de tabela não aceita `AS`.** `FROM clientes AS c` dá ORA-00933. `AS` só vale para alias de coluna. É uma das diferenças mais comuns ao trazer SQL de PostgreSQL, SQL Server ou MySQL.
+**No Oracle, alias de tabela não aceita `AS`.** `FROM clientes AS c` dá ORA-00933 (no 23ai, ORA-03048 — mensagem nova e mais explícita; **testado** no 26ai Free). `AS` só vale para alias de coluna. É uma das diferenças mais comuns ao trazer SQL de PostgreSQL, SQL Server ou MySQL.
 
 Depois de definido o alias, a tabela só pode ser referida por ele: `clientes.nome` deixa de funcionar na mesma consulta.
 

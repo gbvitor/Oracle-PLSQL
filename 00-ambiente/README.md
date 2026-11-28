@@ -70,6 +70,18 @@ docker exec -it oracle-free sqlplus estudo/'Estudo#2026'@FREEPDB1 @/tmp/00-ambie
 
 O resultado final deve ser a tabela de conferência com todas as linhas em `OK`. Cada comando deixa o SQL*Plus aberto no prompt; digite `EXIT` para sair.
 
+## Opção 2b — Um comando com `docker compose`
+
+A pasta [compose/](compose/compose.yaml) sobe o Oracle Free (imagem comunitária `gvenzl/oracle-free`, menor e de inicialização mais rápida) e, na primeira inicialização, cria o usuário `estudo` e carrega o schema de exemplo sozinha:
+
+```bash
+cd 00-ambiente/compose
+docker compose up -d
+docker compose logs -f oracle     # esperar DATABASE IS READY TO USE!
+```
+
+Conexão: `estudo/Estudo#2026@localhost:1521/FREEPDB1`. A senha de SYSTEM vem da variável `ORACLE_PASSWORD` (há um padrão de laboratório no arquivo). Para o 21c XE, o mais próximo do 19c, troque a imagem por `gvenzl/oracle-xe:21-slim` e `PDB` por `XEPDB1`. É a mesma imagem que o [executor de testes](../testes/README.md) e o CI usam.
+
 ## Opção 3 — Instalação local
 
 A Oracle distribui o Free também como instalador para Windows, RPM para Oracle Linux e VM para VirtualBox, na [página de download](https://www.oracle.com/database/free/get-started/). O usuário e o schema são carregados do mesmo jeito da opção 2, com o SQL*Plus ou SQLcl da máquina.

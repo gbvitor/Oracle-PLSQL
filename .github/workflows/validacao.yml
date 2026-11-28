@@ -1,0 +1,63 @@
+# Validação contínua do repositório.
+#  - documentos: links internos, referências textuais, glossário gerado, testes do oradiag;
+#  - sql: executa todos os scripts num Oracle 21c XE efêmero (o mais próximo do 19c com
+#    imagem pública) e falha se algum script tiver erro inesperado.
+# A senha abaixo é de um container descartável, criado e destruído em cada execução.
+name: Validação
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  documentos:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Links internos e âncoras
+        run: python3 manutencao/verificar_links.py
+      - name: Referências textuais sem link
+        run: python3 manutencao/converter_referencias.py
+      - name: Glossário gerado está atualizado
+        run: python3 manutencao/gerar_glossario.py --verificar
+      - name: Testes unitários do oradiag
+        run: |
+          pip install -r kit/oradiag/requirements-dev.txt
+          cd kit/oradiag && python -m pytest -q
+
+  sql:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    services:
+      oracle:
+        image: gvenzl/oracle-xe:21-slim
+        env:
+          ORACLE_PASSWORD: CiLab#2026
+        ports:
+          - 1521:1521
+        options: >-
+          --health-cmd healthcheck.sh
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Executar todos os scripts no Oracle 21c XE
+        run: |
+          python3 testes/executar_sql.py \
+            --container "${{ job.services.oracle.id }}" \
+            --pdb XEPDB1 --senha-sys 'CiLab#2026' \
+            --saida resultados-ci
+      - name: Publicar relatório
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: resultado-sql-21c
+          path: resultados-ci/

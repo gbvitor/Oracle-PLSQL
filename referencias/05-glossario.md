@@ -125,6 +125,8 @@ Filas de mensagens transacionais dentro do banco (DBMS_AQ, DBMS_AQADM). Transact
 
 - *Relacionados:* [Outbox pattern](#outbox-pattern)
 
+- *No repositório:* [18-integracoes](../18-integracoes/README.md)
+
 #### Analytic function
 
 **PT:** função analítica (função de janela) · **Categoria:** SQL  
@@ -192,6 +194,8 @@ Enviar muitas linhas de uma vez numa só execução: executeBatch no JDBC, execu
 
 - *Relacionados:* [Round-trip](#round-trip) · [Bulk binding](#bulk-binding)
 
+- *No repositório:* [18-integracoes](../18-integracoes/README.md)
+
 #### Autocommit
 
 **PT:** confirmação automática · **Categoria:** Integração  
@@ -200,6 +204,8 @@ Modo do cliente que confirma após cada instrução. Ligado por padrão no JDBC 
 - *Onde aparece:* Risco: operação em várias instruções confirmada pela metade.
 
 - *Relacionados:* [Transaction](#transaction)
+
+- *No repositório:* [18-integracoes](../18-integracoes/README.md)
 
 #### Autonomous transaction
 
@@ -350,6 +356,8 @@ Detectar e propagar as mudanças de uma base: por coluna de data/versão, por tr
 
 - *Relacionados:* [Watermark](#watermark) · [Outbox pattern](#outbox-pattern)
 
+- *No repositório:* [18-integracoes](../18-integracoes/README.md)
+
 #### Character set
 
 **PT:** conjunto de caracteres · **Categoria:** SQL  
@@ -427,6 +435,8 @@ Conjunto de conexões abertas reaproveitadas pela aplicação, evitando o custo 
 
 - *Relacionados:* [Session](#session) · [DRCP](#drcp) · [Package state](#package-state)
 
+- *No repositório:* [18-integracoes](../18-integracoes/README.md)
+
 #### Constraint
 
 **PT:** restrição · **Categoria:** SQL  
@@ -453,6 +463,8 @@ Passagem de controle entre o motor PL/SQL e o motor SQL. Cada SQL dentro de laç
 Validar automaticamente cada alteração (compilar, testar, checar) num ambiente limpo; CD estende até a entrega/implantação.
 
 - *Relacionados:* [Migration](#migration) · [utPLSQL](#utplsql)
+
+- *No repositório:* [testes](../testes/README.md)
 
 #### Correlated subquery
 
@@ -808,6 +820,8 @@ Quantas linhas o driver traz por round-trip (arraysize no SQL*Plus e python-orac
 
 - *Relacionados:* [Round-trip](#round-trip)
 
+- *No repositório:* [18-integracoes](../18-integracoes/README.md)
+
 #### Fine-grained auditing
 
 **PT:** auditoria de granularidade fina · **Sigla:** FGA · **Categoria:** Segurança  
@@ -957,7 +971,7 @@ Propriedade de uma operação que pode ser repetida sem efeito adicional. Essenc
 
 - *Relacionados:* [MERGE](#merge) · [Outbox pattern](#outbox-pattern) · [Watermark](#watermark)
 
-- *No repositório:* [15-casos-de-uso/07-carga-incremental-merge](../15-casos-de-uso/07-carga-incremental-merge.md)
+- *No repositório:* [15-casos-de-uso/07-carga-incremental-merge](../15-casos-de-uso/07-carga-incremental-merge.md) · [18-integracoes](../18-integracoes/README.md)
 
 #### Identity column
 
@@ -1123,7 +1137,7 @@ Formato de dados textual. No Oracle: IS JSON, JSON_VALUE, JSON_QUERY, JSON_TABLE
 
 - *Relacionados:* [REST API](#rest-api)
 
-- *No repositório:* [04-funcoes/11-json](../04-funcoes/11-json.md)
+- *No repositório:* [04-funcoes/11-json](../04-funcoes/11-json.md) · [18-integracoes](../18-integracoes/README.md)
 
 
 ### K
@@ -1374,6 +1388,8 @@ Servidor (Java) que publica tabelas, consultas e PL/SQL como APIs REST/JSON, com
 
 - *Relacionados:* [REST API](#rest-api)
 
+- *No repositório:* [18-integracoes](../18-integracoes/README.md)
+
 #### Orphan record
 
 **PT:** registro órfão · **Categoria:** Dados, ETL e analítico  
@@ -1391,6 +1407,8 @@ Linha filha cujo pai não existe, possível quando a FK não foi declarada, foi 
 Gravar o evento a enviar numa tabela, na MESMA transação da mudança de negócio; um processo separado lê e envia. Evita enviar algo que depois sofre rollback, e vice-versa.
 
 - *Relacionados:* [Idempotency](#idempotency) · [Webhook](#webhook) · [Advanced Queuing](#advanced-queuing)
+
+- *No repositório:* [18-integracoes](../18-integracoes/README.md)
 
 
 ### P
@@ -1610,7 +1628,7 @@ Ponteiro para um cursor aberto; permite devolver um conjunto de linhas para outr
 
 - *Relacionados:* [Cursor](#cursor) · [Pipelined function](#pipelined-function)
 
-- *No repositório:* [09-plsql-avancado/10-ref-cursor](../09-plsql-avancado/10-ref-cursor.md)
+- *No repositório:* [09-plsql-avancado/10-ref-cursor](../09-plsql-avancado/10-ref-cursor.md) · [18-integracoes](../18-integracoes/README.md)
 
 #### Release Update
 
@@ -1631,6 +1649,8 @@ Pacote trimestral de correções de uma release (ex.: 19.24). Substituiu os PSUs
 Interface HTTP orientada a recursos (GET, POST, PUT, DELETE) que troca normalmente JSON.
 
 - *Relacionados:* [ORDS](#ords) · [Webhook](#webhook) · [Idempotency](#idempotency)
+
+- *No repositório:* [18-integracoes](../18-integracoes/README.md)
 
 #### Result cache
 
@@ -1678,6 +1698,8 @@ Procedimento preparado ANTES da implantação para voltar ao estado anterior: fo
 Uma troca de mensagens entre cliente e servidor. Em integração, número de round-trips costuma pesar mais que o custo do SQL; reduz-se com array fetch, array DML e chamadas em lote.
 
 - *Relacionados:* [Array DML](#array-dml) · [Fetch size](#fetch-size)
+
+- *No repositório:* [18-integracoes](../18-integracoes/README.md)
 
 #### Row source
 
@@ -2027,6 +2049,8 @@ Thin: implementado na própria linguagem, sem Oracle Client (JDBC thin, python-o
 
 - *Relacionados:* [Instant Client](#instant-client)
 
+- *No repositório:* [18-integracoes](../18-integracoes/README.md)
+
 #### Three-valued logic
 
 **PT:** lógica de três valores · **Categoria:** SQL  
@@ -2212,6 +2236,8 @@ Valor (data, id, SCN) até onde a última carga incremental foi; a próxima lê 
 Chamada HTTP que um sistema faz para outro quando um evento acontece (o inverso de consultar periodicamente).
 
 - *Relacionados:* [REST API](#rest-api) · [Outbox pattern](#outbox-pattern) · [Idempotency](#idempotency)
+
+- *No repositório:* [18-integracoes](../18-integracoes/README.md)
 
 #### Window frame
 

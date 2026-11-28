@@ -1,0 +1,27 @@
+# Laboratório em um comando: Oracle Free (26ai) com o usuário de estudo e o schema
+# de exemplo carregados na primeira inicialização.
+#   docker compose up -d          (na pasta 00-ambiente/compose)
+#   docker compose logs -f oracle (esperar "DATABASE IS READY TO USE!")
+# Conexão: estudo/Estudo#2026@localhost:1521/FREEPDB1
+# Para o 21c XE (mais próximo do 19c): troque a imagem por gvenzl/oracle-xe:21-slim
+# e PDB por XEPDB1.
+services:
+  oracle:
+    image: gvenzl/oracle-free:slim
+    container_name: oracle-lab
+    ports:
+      - "1521:1521"
+    environment:
+      ORACLE_PASSWORD: ${ORACLE_PASSWORD:-Lab#Sys2026}
+      PDB: FREEPDB1
+    volumes:
+      - oracle-lab-dados:/opt/oracle/oradata
+      - ..:/lab/00-ambiente:ro
+      - ./inicializar.sh:/container-entrypoint-initdb.d/inicializar.sh:ro
+    healthcheck:
+      test: ["CMD", "healthcheck.sh"]
+      interval: 10s
+      timeout: 5s
+      retries: 60
+volumes:
+  oracle-lab-dados:
