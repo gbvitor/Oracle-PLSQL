@@ -21,7 +21,7 @@ Regra prática:
 
 ## Visões dinâmicas (V$)
 
-Além das visões estáticas acima, há as visões de desempenho dinâmico (`V$SESSION`, `V$SQL`, `V$LOCK`), que mostram o estado da **instância em memória**: sessões conectadas, SQL em cache, travas. O tópico 09 trata delas. Em RAC, `GV$` traz o mesmo de todas as instâncias.
+Além das visões estáticas acima, há as visões de desempenho dinâmico (`V$SESSION`, `V$SQL`, `V$LOCK`), que mostram o estado da **instância em memória**: sessões conectadas, SQL em cache, travas. O [tópico 09](09-visoes-v.md) trata delas. Em RAC, `GV$` traz o mesmo de todas as instâncias.
 
 ## DICTIONARY: o índice do dicionário
 
@@ -37,7 +37,7 @@ SELECT column_name, comments FROM dict_columns WHERE table_name = 'USER_TAB_COLU
 - **Nomes em maiúsculas.** O dicionário guarda identificadores sem aspas em maiúsculas: `WHERE table_name = 'CLIENTES'`, não `'clientes'`. Objeto criado com aspas e minúsculas (`"Clientes"`) fica gravado exatamente assim.
 - **Colunas LONG.** Algumas colunas antigas são do tipo `LONG` (`USER_TAB_COLUMNS.DATA_DEFAULT`, `USER_CONSTRAINTS.SEARCH_CONDITION`, `USER_VIEWS.TEXT`, `USER_TRIGGERS.TRIGGER_BODY`). LONG não aceita `LIKE`, `SUBSTR` nem `UPPER`. Para filtrar pelo conteúdo, use as colunas `..._VC` quando a versão tiver, um bloco PL/SQL (onde LONG vira `VARCHAR2` de até 32760 bytes) ou `DBMS_METADATA.GET_DDL`.
 - **Estatísticas não são contagem.** `USER_TABLES.NUM_ROWS` é o número de linhas **da última coleta de estatísticas**, não o atual. Pode estar NULL (nunca coletado) ou desatualizado.
-- **Dicionário dentro de PL/SQL.** Numa procedure armazenada (`AUTHID DEFINER`), roles não valem (seção 09, tópico 14). `USER_` e `ALL_` funcionam sempre; `DBA_` e `V$` exigem privilégio concedido diretamente ao dono.
+- **Dicionário dentro de PL/SQL.** Numa procedure armazenada (`AUTHID DEFINER`), roles não valem ([seção 09, tópico 14](../09-plsql-avancado/14-authid.md)). `USER_` e `ALL_` funcionam sempre; `DBA_` e `V$` exigem privilégio concedido diretamente ao dono.
 
 ## Documentação oficial
 

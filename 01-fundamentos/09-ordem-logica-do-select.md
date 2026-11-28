@@ -17,7 +17,7 @@ Um `SELECT` é escrito numa ordem e avaliado em outra. A ordem lógica, que defi
 
 `UNION`, `INTERSECT` e `MINUS` combinam os resultados de cada `SELECT` depois do passo 6; o `ORDER BY` final vale para o resultado combinado.
 
-Em consulta hierárquica (`START WITH` / `CONNECT BY`), o Oracle avalia primeiro os joins, depois monta a árvore e só então aplica as demais condições do `WHERE`. Consequência: o `WHERE` tira linhas do resultado, mas não poda a árvore; um funcionário filtrado no `WHERE` some da listagem, e os subordinados dele continuam aparecendo. Para podar um ramo, a condição vai no `CONNECT BY`. Detalhes na seção 02.
+Em consulta hierárquica (`START WITH` / `CONNECT BY`), o Oracle avalia primeiro os joins, depois monta a árvore e só então aplica as demais condições do `WHERE`. Consequência: o `WHERE` tira linhas do resultado, mas não poda a árvore; um funcionário filtrado no `WHERE` some da listagem, e os subordinados dele continuam aparecendo. Para podar um ramo, a condição vai no `CONNECT BY`. Detalhes na [seção 02](../02-clausulas/README.md).
 
 O otimizador pode executar fisicamente em outra ordem (aplicar um filtro antes de um join, por exemplo), mas o **resultado** sempre é o que a ordem lógica determina.
 
@@ -49,7 +49,7 @@ SELECT *
 
 **Função analítica enxerga o resultado depois do WHERE e do GROUP BY.** `COUNT(*) OVER ()` conta as linhas que sobraram, não as da tabela.
 
-**ROWNUM é atribuído no WHERE**, antes do `ORDER BY` (tópico 06).
+**ROWNUM é atribuído no WHERE**, antes do `ORDER BY` ([tópico 06](06-pseudocolunas.md)).
 
 **Alias no GROUP BY** não é aceito no 19c, porque o `GROUP BY` roda antes do `SELECT`: repita a expressão. `[23ai+]` O 23ai passou a aceitar alias de coluna no `GROUP BY` e no `HAVING`, e posição da coluna no `GROUP BY` quando o parâmetro `group_by_position_enabled` está ligado.
 

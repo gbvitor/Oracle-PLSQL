@@ -2,7 +2,7 @@
 
 ## O problema
 
-Um `INSERT ... SELECT` de 100 mil linhas que encontra uma linha inválida na posição 99.999 falha **inteiro**: o comando é desfeito e nenhuma linha entra (tópico 06). A alternativa clássica, um laço linha a linha com tratamento de exceção, é muito mais lenta.
+Um `INSERT ... SELECT` de 100 mil linhas que encontra uma linha inválida na posição 99.999 falha **inteiro**: o comando é desfeito e nenhuma linha entra ([tópico 06](06-transacoes.md)). A alternativa clássica, um laço linha a linha com tratamento de exceção, é muito mais lenta.
 
 Com `LOG ERRORS`, o comando continua: as linhas válidas são gravadas, e as inválidas vão para uma **tabela de erros**, com o código e a mensagem de cada uma.
 

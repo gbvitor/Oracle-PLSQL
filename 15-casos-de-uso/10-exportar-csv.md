@@ -8,8 +8,8 @@ Uma consulta precisa virar arquivo CSV: para abrir no Excel, para outro sistema 
 
 | Forma | Arquivo fica em | Precisa de | Quando usar |
 |---|---|---|---|
-| SQL*Plus `SET MARKUP CSV ON` `[12.2+]` (seção 12, tópico 06) | Máquina do cliente | Nada além do SQL*Plus | Extração manual ou script agendado na máquina que tem o cliente |
-| SQLcl `SET SQLFORMAT CSV` (seção 12, tópico 10) | Máquina do cliente | SQLcl | Idem, com mais formatos (JSON, INSERT, XML) |
+| SQL*Plus `SET MARKUP CSV ON` `[12.2+]` ([seção 12, tópico 06](../12-sqlplus-sqlcl/06-spool.md)) | Máquina do cliente | Nada além do SQL*Plus | Extração manual ou script agendado na máquina que tem o cliente |
+| SQLcl `SET SQLFORMAT CSV` ([seção 12, tópico 10](../12-sqlplus-sqlcl/10-sqlcl.md)) | Máquina do cliente | SQLcl | Idem, com mais formatos (JSON, INSERT, XML) |
 | Function PL/SQL que devolve CLOB | Onde o CLOB for parar | `CREATE PROCEDURE` | Mesmo layout por qualquer caminho: SPOOL, aplicação, e-mail, UTL_FILE |
 | `UTL_FILE` | **Servidor do banco**, num `DIRECTORY` | `CREATE DIRECTORY` (DBA) e `READ, WRITE` no diretório | Job agendado dentro do banco (DBMS_SCHEDULER) que deixa o arquivo para outro processo buscar |
 
@@ -33,12 +33,12 @@ O erro mais comum com `UTL_FILE` é esperar o arquivo na própria máquina: ele 
 
 ## A function genérica
 
-`tmp_fn_csv` recebe o texto de uma consulta e devolve o CSV. Usa `DBMS_SQL` porque o número e os nomes das colunas só são conhecidos em execução (seção 09, tópico 09): `DESCRIBE_COLUMNS2` dá os nomes para o cabeçalho, e cada coluna é definida como `VARCHAR2`, o que converte número e data pelas regras NLS da sessão.
+`tmp_fn_csv` recebe o texto de uma consulta e devolve o CSV. Usa `DBMS_SQL` porque o número e os nomes das colunas só são conhecidos em execução ([seção 09, tópico 09](../09-plsql-avancado/09-sql-dinamico.md)): `DESCRIBE_COLUMNS2` dá os nomes para o cabeçalho, e cada coluna é definida como `VARCHAR2`, o que converte número e data pelas regras NLS da sessão.
 
 Dois cuidados que a function trata:
 
 - **`DBMS_SQL.PARSE` executa DDL na hora**: passar `DROP TABLE x` executaria o `DROP`. A function só aceita texto que começa com `SELECT` ou `WITH`. Isso reduz o risco, não elimina; o texto da consulta não deve vir de entrada livre de usuário.
-- **`AUTHID CURRENT_USER`**: a consulta roda com os privilégios de quem chama, não do dono da function (seção 09, tópico 14).
+- **`AUTHID CURRENT_USER`**: a consulta roda com os privilégios de quem chama, não do dono da function ([seção 09, tópico 14](../09-plsql-avancado/14-authid.md)).
 
 Limitações: colunas LOB, LONG e RAW não são tratadas (converta na consulta); cada valor até 4000 bytes.
 

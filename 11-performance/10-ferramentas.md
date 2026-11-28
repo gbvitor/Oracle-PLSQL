@@ -4,10 +4,10 @@
 
 | Ferramenta | Responde | Licença |
 |---|---|---|
-| `DBMS_XPLAN.DISPLAY` / `DISPLAY_CURSOR` (tópicos 02 e 03) | Plano previsto e plano real com linhas por etapa | Incluída |
+| `DBMS_XPLAN.DISPLAY` / `DISPLAY_CURSOR` ([tópicos 02 e 03](02-explain-plan.md)) | Plano previsto e plano real com linhas por etapa | Incluída |
 | **AUTOTRACE** do SQL*Plus / SQLcl | Plano e estatísticas de execução (leituras lógicas, físicas, redo, ordenações) de cada instrução que você roda | Incluída |
 | **SQL trace** (`DBMS_MONITOR`, evento 10046) + **TKPROF** | Tudo o que uma sessão fez: cada SQL, execuções, fetches, tempos e **esperas** | Incluída. Exige acesso aos arquivos de trace no servidor |
-| `V$SESSION`, `V$SQL`, `V$SESSION_WAIT` (seção 10, tópico 09) | O que está acontecendo agora | Incluídas |
+| `V$SESSION`, `V$SQL`, `V$SESSION_WAIT` ([seção 10, tópico 09](../10-dicionario-de-dados/09-visoes-v.md)) | O que está acontecendo agora | Incluídas |
 | **Statspack** | Fotos periódicas das estatísticas da instância e relatório entre duas fotos | Incluída; instalada pelo DBA |
 | **AWR** e **ADDM** | O mesmo que o Statspack, automático, com histórico e diagnóstico | **Diagnostics Pack** |
 | **ASH** (`V$ACTIVE_SESSION_HISTORY`, `DBA_HIST_ACTIVE_SESS_HISTORY`) | Amostra por segundo de cada sessão ativa: "o que estava rodando às 10h15?" | **Diagnostics Pack** |
@@ -38,7 +38,7 @@ Na prática:
 | `SET AUTOTRACE TRACEONLY STATISTICS` | Só as estatísticas |
 | `SET AUTOTRACE OFF` | Desliga |
 
-As estatísticas mais úteis: `consistent gets` (leituras lógicas: a medida de trabalho), `physical reads`, `sorts (disk)` (ordenação que não coube em memória), `rows processed`. Executa a instrução de verdade, inclusive DML. O plano mostrado é o do `EXPLAIN PLAN` (com as mesmas limitações do tópico 02) em versões antigas do SQL*Plus; nas recentes, é o do cursor executado.
+As estatísticas mais úteis: `consistent gets` (leituras lógicas: a medida de trabalho), `physical reads`, `sorts (disk)` (ordenação que não coube em memória), `rows processed`. Executa a instrução de verdade, inclusive DML. O plano mostrado é o do `EXPLAIN PLAN` (com as mesmas limitações do [tópico 02](02-explain-plan.md)) em versões antigas do SQL*Plus; nas recentes, é o do cursor executado.
 
 ## SQL trace e TKPROF
 

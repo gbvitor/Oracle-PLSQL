@@ -39,5 +39,5 @@ Criação e manutenção de objetos do banco e como extrair a definição de um 
 ## Observações
 
 - Todo DDL faz commit implícito ([seção 01, tópico 10](../01-fundamentos/10-categorias-de-comando.md)). Os scripts criam objetos com prefixo `tmp_` e os removem no fim.
-- O tópico 04 cria uma tabela de 100 mil linhas para que o otimizador tenha motivo para usar índices; o schema de exemplo é pequeno demais para isso.
-- O tópico 11 depende da opção Partitioning; o script confere antes.
+- O [tópico 04](04-indices.md) cria uma tabela de 100 mil linhas para que o otimizador tenha motivo para usar índices; o schema de exemplo é pequeno demais para isso.
+- O [tópico 11](11-particionamento.md) depende da opção Partitioning; o script confere antes.

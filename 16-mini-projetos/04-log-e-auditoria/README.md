@@ -22,9 +22,9 @@ Duas peças reutilizáveis por qualquer sistema do schema:
 |---|---|
 | Log em **transação autônoma**; auditoria **na mesma transação** | São perguntas diferentes. O log responde "o que o processo tentou e onde falhou", e o registro do erro é justamente o que não pode sumir no ROLLBACK. A auditoria responde "o que mudou nos dados", e uma alteração desfeita não mudou nada (testes T05 e T17) |
 | Falha ao gravar o log **não derruba** o processo | O log é acessório: um tablespace cheio no log não deve parar o faturamento. O preço é que a falha só aparece no `DBMS_OUTPUT`. A decisão contrária (propagar) é defensável quando o log é exigência legal |
-| `erro` lê `FORMAT_ERROR_STACK` e `FORMAT_ERROR_BACKTRACE` **antes** de qualquer outra chamada | O backtrace aponta a linha onde o erro nasceu, que é o que se quer depois (seção 09, tópico 13). Ler depois de outra operação que trate um erro trocaria a informação |
+| `erro` lê `FORMAT_ERROR_STACK` e `FORMAT_ERROR_BACKTRACE` **antes** de qualquer outra chamada | O backtrace aponta a linha onde o erro nasceu, que é o que se quer depois ([seção 09, tópico 13](../../09-plsql-avancado/13-rastreamento-de-erro.md)). Ler depois de outra operação que trate um erro trocaria a informação |
 | Nível mínimo em **variável de package** | Cada sessão tem a sua cópia: dá para ligar DEBUG numa sessão de diagnóstico sem afetar as outras |
-| **`DBMS_APPLICATION_INFO.SET_MODULE`** na abertura da execução | O DBA vê em `V$SESSION` (e nos relatórios de desempenho) qual processo está rodando em cada sessão (seção 13, tópico 06) |
+| **`DBMS_APPLICATION_INFO.SET_MODULE`** na abertura da execução | O DBA vê em `V$SESSION` (e nos relatórios de desempenho) qual processo está rodando em cada sessão ([seção 13, tópico 06](../../13-administracao/06-sessoes.md)) |
 | Trigger **gerado** do dicionário, não escrito à mão | Uma regra só para todas as tabelas; coluna nova na tabela entra gerando de novo. O texto pode ser revisado antes com `texto_trigger` |
 | Valores gravados como texto **independente da sessão** | Número com `TO_CHAR(x, 'TM9', 'NLS_NUMERIC_CHARACTERS=''.,''')` e data em ISO: a auditoria lida em outra sessão, com outro NLS, mostra o mesmo valor |
 | Só grava coluna que **mudou**, com `DECODE` | `UPDATE ... SET saldo = saldo` não gera ruído; troca de valor por NULL é detectada (testes T14 e T15) |
@@ -93,5 +93,5 @@ A saída termina com `18 de 18 testes passaram`.
 
 - Contexto em chave e valor por evento (id do pedido, arquivo carregado), numa tabela filha ou em JSON.
 - Gravar o log também em `DBMS_OUTPUT` quando o nível for DEBUG, para quem roda no SQL*Plus.
-- Alternativas nativas: Unified Auditing (seção 13, tópico 12) para auditoria de quem acessou; Flashback Data Archive para histórico completo de linhas sem trigger. O trigger continua útil quando se quer coluna a coluna, com o id da execução.
+- Alternativas nativas: Unified Auditing ([seção 13, tópico 12](../../13-administracao/12-auditoria.md)) para auditoria de quem acessou; Flashback Data Archive para histórico completo de linhas sem trigger. O trigger continua útil quando se quer coluna a coluna, com o id da execução.
 - O projeto de código aberto OraOpenSource Logger, mais completo, segue as mesmas ideias.

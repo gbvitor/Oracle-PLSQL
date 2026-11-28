@@ -45,7 +45,7 @@ Como `NUMBER(p, s)` se comporta:
 
 Aritmética: `DATE - DATE` retorna **número de dias** (com fração para as horas). `TIMESTAMP - TIMESTAMP` retorna um **INTERVAL DAY TO SECOND**. `DATE + 1` soma um dia; `DATE + 1/24` soma uma hora.
 
-Literais que não dependem da configuração da sessão: `DATE '2026-11-25'`, `TIMESTAMP '2026-11-25 14:30:00'`, `INTERVAL '3' DAY`. Para data com hora em `DATE`, use `TO_DATE('2026-11-25 14:30', 'YYYY-MM-DD HH24:MI')`. Detalhes de conversão na seção 04.
+Literais que não dependem da configuração da sessão: `DATE '2026-11-25'`, `TIMESTAMP '2026-11-25 14:30:00'`, `INTERVAL '3' DAY`. Para data com hora em `DATE`, use `TO_DATE('2026-11-25 14:30', 'YYYY-MM-DD HH24:MI')`. Detalhes de conversão na [seção 04](../04-funcoes/README.md).
 
 ## Binários e outros
 
@@ -54,7 +54,7 @@ Literais que não dependem da configuração da sessão: `DATE '2026-11-25'`, `T
 | `RAW(n)` | Binário curto (hash, GUID); até 2000 bytes |
 | `BLOB` | Binário grande: PDF, imagem |
 | `BFILE` | Ponteiro para arquivo no servidor, fora do banco |
-| `ROWID` / `UROWID` | Endereço físico de uma linha (seção 01, tópico 06) |
+| `ROWID` / `UROWID` | Endereço físico de uma linha ([seção 01, tópico 06](06-pseudocolunas.md)) |
 | `XMLTYPE` | XML com validação e consulta |
 | `JSON` `[21c+]` | JSON em formato binário nativo; no 19c, JSON é guardado em `VARCHAR2`/`CLOB`/`BLOB` com `CHECK (coluna IS JSON)` |
 | `BOOLEAN` `[23ai+]` | Verdadeiro/falso em coluna de tabela; no 19c, usar `CHAR(1)` com `CHECK` ou `NUMBER(1)` |
@@ -62,7 +62,7 @@ Literais que não dependem da configuração da sessão: `DATE '2026-11-25'`, `T
 
 ## Tipos só de PL/SQL
 
-`BOOLEAN` (antes do 23ai, existia só em PL/SQL), `PLS_INTEGER`/`BINARY_INTEGER` (inteiro de 32 bits, mais rápido que `NUMBER` em laços) e tipos de coleção e registro. Vistos nas seções 08 e 09.
+`BOOLEAN` (antes do 23ai, existia só em PL/SQL), `PLS_INTEGER`/`BINARY_INTEGER` (inteiro de 32 bits, mais rápido que `NUMBER` em laços) e tipos de coleção e registro. Vistos nas [seções 08](../08-plsql-fundamentos/README.md) e [09](../09-plsql-avancado/README.md).
 
 ## Armadilhas
 

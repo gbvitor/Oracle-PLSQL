@@ -14,8 +14,8 @@ END;
 ```
 
 - Só `BEGIN ... END;` é obrigatório. Sem nada para fazer, o corpo precisa ao menos de `NULL;`.
-- **Bloco anônimo** não tem nome e não fica guardado no banco: é enviado, executado e descartado. Procedures, functions, packages e triggers são blocos com nome, guardados e compilados (seção 09).
-- Blocos podem ser **aninhados**: um `BEGIN ... END;` dentro de outro, com suas próprias declarações e tratamento de erro (tópico 11).
+- **Bloco anônimo** não tem nome e não fica guardado no banco: é enviado, executado e descartado. Procedures, functions, packages e triggers são blocos com nome, guardados e compilados ([seção 09](../09-plsql-avancado/README.md)).
+- Blocos podem ser **aninhados**: um `BEGIN ... END;` dentro de outro, com suas próprias declarações e tratamento de erro ([tópico 11](11-escopo-e-propagacao.md)).
 
 ## A barra no SQL*Plus e no SQLcl
 

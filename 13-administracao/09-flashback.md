@@ -1,6 +1,6 @@
 # Flashback: versões, tabela, DROP e banco
 
-A consulta de dados no passado (`AS OF TIMESTAMP` / `AS OF SCN`) está na seção 02 (tópico 13). Este tópico trata do resto da família flashback: ver o histórico de uma linha, voltar uma tabela inteira, recuperar uma tabela excluída e, no nível do DBA, voltar o banco.
+A consulta de dados no passado (`AS OF TIMESTAMP` / `AS OF SCN`) está na [seção 02, tópico 13](../02-clausulas/13-sample-e-flashback-query.md). Este tópico trata do resto da família flashback: ver o histórico de uma linha, voltar uma tabela inteira, recuperar uma tabela excluída e, no nível do DBA, voltar o banco.
 
 ## Quadro geral
 
@@ -44,7 +44,7 @@ FLASHBACK TABLE clientes TO TIMESTAMP SYSTIMESTAMP - INTERVAL '15' MINUTE;
 - Não atravessa DDL que mudou a estrutura da tabela (ORA-01466: a definição da tabela mudou).
 - Várias tabelas ligadas por FK: `FLASHBACK TABLE pedidos, itens_pedido TO ...` numa instrução só.
 
-Quando só algumas linhas estão erradas, a cirurgia é melhor que o flashback da tabela: `UPDATE ... SET col = (SELECT col FROM t AS OF ... WHERE ...)` ou `INSERT INTO t SELECT * FROM t AS OF ... WHERE ... ` (seção 02, tópico 13).
+Quando só algumas linhas estão erradas, a cirurgia é melhor que o flashback da tabela: `UPDATE ... SET col = (SELECT col FROM t AS OF ... WHERE ...)` ou `INSERT INTO t SELECT * FROM t AS OF ... WHERE ... ` ([seção 02, tópico 13](../02-clausulas/13-sample-e-flashback-query.md)).
 
 ## A lixeira
 

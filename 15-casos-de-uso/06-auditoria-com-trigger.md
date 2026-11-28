@@ -21,7 +21,7 @@ O formato coluna a coluna serve qualquer tabela com a mesma estrutura de histór
 
 - **Comparação que trata NULL**: `:OLD.email <> :NEW.email` é desconhecida quando um dos lados é NULL, e a mudança de NULL para um valor não seria registrada. Use `DECODE(:OLD.email, :NEW.email, 0, 1) = 1` (o `DECODE` trata NULL = NULL) ou compare com `NVL` dos dois lados.
 - **Registrar só o que mudou**: `UPDATE clientes SET limite_credito = limite_credito` não deve gerar histórico.
-- **Quem**: `USER` é o usuário do banco; com pool de conexões é sempre o mesmo. O usuário real da aplicação vem de `SYS_CONTEXT('USERENV', 'CLIENT_IDENTIFIER')`, se a aplicação o preencher (seção 13, tópico 06).
+- **Quem**: `USER` é o usuário do banco; com pool de conexões é sempre o mesmo. O usuário real da aplicação vem de `SYS_CONTEXT('USERENV', 'CLIENT_IDENTIFIER')`, se a aplicação o preencher ([seção 13, tópico 06](../13-administracao/06-sessoes.md)).
 - **Mesma transação**: o histórico é gravado na transação do DML. Se o DML for desfeito, o histórico também; é o comportamento certo para histórico de dados. (Para registrar *tentativas*, inclusive as desfeitas, seria transação autônoma.)
 - **Volume**: carga em massa na tabela auditada gera o mesmo volume no histórico. Desligar o trigger na carga é decisão a registrar, não atalho.
 
@@ -29,8 +29,8 @@ O formato coluna a coluna serve qualquer tabela com a mesma estrutura de histór
 
 | Necessidade | Ferramenta |
 |---|---|
-| Histórico recente, sem código | Flashback Version Query (seção 13, tópico 09), dentro do alcance do undo |
-| Prova para auditoria de segurança, protegida do próprio DBA da aplicação | Unified Auditing (seção 13, tópico 12) |
+| Histórico recente, sem código | Flashback Version Query ([seção 13, tópico 09](../13-administracao/09-flashback.md)), dentro do alcance do undo |
+| Prova para auditoria de segurança, protegida do próprio DBA da aplicação | Unified Auditing ([seção 13, tópico 12](../13-administracao/12-auditoria.md)) |
 | Histórico completo de longo prazo, sem trigger | Flashback Data Archive |
 | Histórico de negócio consultado pela aplicação | **Este caso** |
 

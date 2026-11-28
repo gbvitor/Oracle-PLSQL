@@ -22,7 +22,7 @@ No 19c, há três formas. Todas fazem a mesma coisa quando a origem tem **no má
 | Forma | Observação |
 |---|---|
 | `SET col = (subquery correlacionada) WHERE EXISTS (...)` | Funciona sempre; a subquery se repete |
-| `MERGE ... WHEN MATCHED THEN UPDATE` | Lê a origem uma vez; a forma preferida para atualização em volume (tópico 05) |
+| `MERGE ... WHEN MATCHED THEN UPDATE` | Lê a origem uma vez; a forma preferida para atualização em volume ([tópico 05](05-merge.md)) |
 | `UPDATE (SELECT ... FROM destino JOIN origem ...) SET ...` | Inline view atualizável; exige que o destino seja *key-preserved* |
 
 **Key-preserved** significa que cada linha do destino aparece **no máximo uma vez** no resultado do join, o que o Oracle só aceita se a coluna de junção da origem tiver constraint `PRIMARY KEY` ou `UNIQUE`. Sem ela, mesmo que os dados sejam únicos, dá **ORA-01779**.
@@ -36,7 +36,7 @@ No 19c, há três formas. Todas fazem a mesma coisa quando a origem tem **no má
 ## Armadilhas
 
 - **UPDATE sem WHERE.** Atualiza a tabela inteira. Antes de rodar, troque `UPDATE tabela SET ...` por `SELECT COUNT(*) FROM tabela WHERE ...` e confira a quantidade.
-- **Subquery sem `WHERE EXISTS`**: linhas sem correspondência recebem NULL (seção 03, tópico 05).
+- **Subquery sem `WHERE EXISTS`**: linhas sem correspondência recebem NULL ([seção 03, tópico 05](../03-expressoes-e-condicoes/05-subquery-escalar.md)).
 - **Subquery que devolve várias linhas** para a mesma linha de destino: ORA-01427.
 - **Atualizar coluna de chave primária** referenciada por FK: falha (ORA-02292) se houver filhos. Chave primária não deve mudar.
 

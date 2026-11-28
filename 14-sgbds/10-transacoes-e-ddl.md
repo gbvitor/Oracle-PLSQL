@@ -19,7 +19,7 @@ Quem vem de Oracle para outro banco estranha que um `UPDATE` sem `WHERE` digitad
 | `CREATE TABLE` pode ser desfeito com ROLLBACK? | Não | **Sim** | **Sim** | Não |
 | Exceções | — | `CREATE DATABASE`, `CREATE INDEX CONCURRENTLY`, `VACUUM` não rodam em transação | Algumas operações de banco e de arquivo | Desde o 8.0, cada DDL é atômico (não fica pela metade), mas ainda confirma a transação |
 
-No PostgreSQL e no SQL Server, um script de migração inteiro pode rodar dentro de uma transação: se o décimo comando falhar, os nove anteriores, inclusive `CREATE TABLE` e `ALTER TABLE`, são desfeitos. No Oracle e no MySQL, não: o script precisa ser pensado para ser reexecutável (`CREATE ... IF NOT EXISTS` `[23ai+]` no Oracle) ou ter um script de volta. No Oracle, Flashback Database e restore points garantidos (seção 13, tópico 09) são a rede de segurança para deploy grande.
+No PostgreSQL e no SQL Server, um script de migração inteiro pode rodar dentro de uma transação: se o décimo comando falhar, os nove anteriores, inclusive `CREATE TABLE` e `ALTER TABLE`, são desfeitos. No Oracle e no MySQL, não: o script precisa ser pensado para ser reexecutável (`CREATE ... IF NOT EXISTS` `[23ai+]` no Oracle) ou ter um script de volta. No Oracle, Flashback Database e restore points garantidos ([seção 13, tópico 09](../13-administracao/09-flashback.md)) são a rede de segurança para deploy grande.
 
 ## Erro no meio da transação
 
@@ -27,7 +27,7 @@ No PostgreSQL e no SQL Server, um script de migração inteiro pode rodar dentro
 |---|---|---|---|---|
 | Uma instrução falha | Só **ela** é desfeita; a transação continua | A transação inteira fica **abortada**: todo comando seguinte dá erro até o ROLLBACK | Depende: em geral só a instrução; com `SET XACT_ABORT ON`, a transação inteira | Só a instrução (na maioria dos erros) |
 
-No PostgreSQL, depois de um erro dentro de `BEGIN ... COMMIT`, a mensagem `current transaction is aborted, commands ignored until end of transaction block` aparece para tudo. Para tratar o erro e seguir, é preciso `SAVEPOINT` antes do comando arriscado e `ROLLBACK TO SAVEPOINT` (os drivers fazem isso com opções como *autosave*). No Oracle, esse savepoint implícito por instrução já existe (seção 06, tópico 06).
+No PostgreSQL, depois de um erro dentro de `BEGIN ... COMMIT`, a mensagem `current transaction is aborted, commands ignored until end of transaction block` aparece para tudo. Para tratar o erro e seguir, é preciso `SAVEPOINT` antes do comando arriscado e `ROLLBACK TO SAVEPOINT` (os drivers fazem isso com opções como *autosave*). No Oracle, esse savepoint implícito por instrução já existe ([seção 06, tópico 06](../06-dml-e-transacoes/06-transacoes.md)).
 
 No SQL Server, sem `XACT_ABORT ON`, certos erros desfazem só a instrução e deixam a transação aberta e "meio feita". A recomendação usual é `SET XACT_ABORT ON` no início de procedures que usam transação, junto com `TRY...CATCH`.
 

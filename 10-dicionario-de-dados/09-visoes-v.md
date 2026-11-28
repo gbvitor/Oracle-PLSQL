@@ -24,14 +24,14 @@ Acesso: `SELECT_CATALOG_ROLE` ou `SELECT ANY DICTIONARY`. O nome público `V$SES
 - `EVENT` e `WAIT_CLASS`: o que a sessão está esperando. `WAIT_CLASS = 'Idle'` é espera normal (cliente não mandou nada); `enq: TX - row lock contention` é espera por linha travada por outra sessão.
 - `BLOCKING_SESSION`: o `SID` de quem está travando esta sessão. É o atalho para "quem está me bloqueando?" sem montar o JOIN em `V$LOCK`.
 - `LAST_CALL_ET`: segundos desde a última mudança de estado. Em sessão ACTIVE, há quanto tempo a chamada atual está rodando.
-- `SID` + `SERIAL#` identificam a sessão para `ALTER SYSTEM KILL SESSION` (seção 13, tópico 06).
+- `SID` + `SERIAL#` identificam a sessão para `ALTER SYSTEM KILL SESSION` ([seção 13, tópico 06](../13-administracao/06-sessoes.md)).
 
 ## Ler V$SQL
 
 - Tempos em **microssegundos**, acumulados desde que o cursor entrou em memória. Divida por `EXECUTIONS` para ter a média por execução.
 - `BUFFER_GETS` (leituras lógicas) é a melhor medida de "trabalho" de uma consulta: não depende do cache estar quente.
 - `SQL_TEXT` corta em 1000 caracteres; `SQL_FULLTEXT` (CLOB) tem o texto inteiro.
-- O plano do cursor: `DBMS_XPLAN.DISPLAY_CURSOR(sql_id, child_number)` (seção 11, tópico 03).
+- O plano do cursor: `DBMS_XPLAN.DISPLAY_CURSOR(sql_id, child_number)` ([seção 11, tópico 03](../11-performance/03-display-cursor.md)).
 
 ## Licenciamento
 

@@ -9,7 +9,7 @@ Expor o cadastro de clientes como uma **API em PL/SQL**: a aplicação (tela, se
 - impede que duas telas abertas sobre o mesmo cliente sobrescrevam uma a alteração da outra (**concorrência otimista** por versão);
 - oferece consulta paginada com filtros e o cliente em JSON.
 
-E testar tudo com **utPLSQL**, o framework de testes unitários de PL/SQL (seção 09, tópico 17), e também com um bloco sem framework, para quem não pode instalar nada.
+E testar tudo com **utPLSQL**, o framework de testes unitários de PL/SQL ([seção 09, tópico 17](../../09-plsql-avancado/17-utplsql.md)), e também com um bloco sem framework, para quem não pode instalar nada.
 
 ## Modelo
 
@@ -47,7 +47,7 @@ E testar tudo com **utPLSQL**, o framework de testes unitários de PL/SQL (seç�
 | `UNIQUE` no documento e tradução de `DUP_VAL_ON_INDEX` | Conferir com `SELECT` antes do `INSERT` deixa uma janela em que duas sessões passam. A constraint garante; a package só dá a mensagem e o código |
 | Normalizar **antes** de comparar e gravar | `529.982.247-25` e `529 982 247 25` são o mesmo CPF (teste T13). E-mail em minúsculas evita duplicidade por caixa |
 | Filtro de nome **literal** (escapando `\`, `%`, `_`) | O usuário que digita `%` procura o caractere, não "qualquer coisa" (teste T05). Sem o escape, o filtro vira curinga |
-| SQL **estático** com filtros opcionais (`:p IS NULL OR coluna = :p`) | Uma consulta só, com binds, sem concatenação (seção 09, tópico 09). Para tabelas grandes com muitos filtros, SQL dinâmico com binds pode dar planos melhores; aqui não compensa |
+| SQL **estático** com filtros opcionais (`:p IS NULL OR coluna = :p`) | Uma consulta só, com binds, sem concatenação ([seção 09, tópico 09](../../09-plsql-avancado/09-sql-dinamico.md)). Para tabelas grandes com muitos filtros, SQL dinâmico com binds pode dar planos melhores; aqui não compensa |
 | Exceções nomeadas na especificação | `WHEN api_pkg_clientes.e_cliente_inexistente` lê melhor que comparar `SQLCODE` (teste T09) |
 | `documento_valido` devolve `BOOLEAN` | Uso em PL/SQL. Em SQL do 19c, `BOOLEAN` não existe (existe no 23ai); para SQL, um wrapper que devolva `'S'`/`'N'` |
 

@@ -29,7 +29,7 @@ est_depositos (1) ──< est_saldos >── (1) est_produtos
 | Decisão | Alternativa descartada | Por quê |
 |---|---|---|
 | **Saldo materializado** em `est_saldos`, atualizado junto com o movimento | Calcular `SUM` dos movimentos a cada consulta | Consulta de saldo é muito mais frequente que movimento, e a soma cresce com o histórico. O custo é manter as duas coisas iguais; o teste T18 confere |
-| Toda gravação pela **package**; sem trigger | Trigger em `est_movimentos` atualizando o saldo | Regra explícita num lugar só, sem efeito escondido e sem tabela mutante (seção 09, tópico 05). Em produção, o usuário da aplicação recebe só `EXECUTE` na package, não `INSERT` nas tabelas |
+| Toda gravação pela **package**; sem trigger | Trigger em `est_movimentos` atualizando o saldo | Regra explícita num lugar só, sem efeito escondido e sem tabela mutante ([seção 09, tópico 05](../../09-plsql-avancado/05-tabela-mutante.md)). Em produção, o usuário da aplicação recebe só `EXECUTE` na package, não `INSERT` nas tabelas |
 | **`SELECT ... FOR UPDATE`** na linha de saldo antes de conferir | Conferir o saldo e depois gravar, sem travar | Sem a trava, duas saídas simultâneas leem o mesmo saldo, as duas passam e o resultado fica negativo (ou o CHECK derruba uma delas com erro genérico). Com a trava, a segunda espera a primeira terminar e confere o saldo já atualizado |
 | Linha de saldo criada com `INSERT` + `DUP_VAL_ON_INDEX` | `SELECT` para saber se existe e depois `INSERT` | Entre o `SELECT` e o `INSERT` outra sessão pode criar a linha. O `INSERT` direto deixa a chave primária resolver |
 | Transferência trava os dois saldos **sempre na mesma ordem** | Travar origem e depois destino | Duas transferências cruzadas (1→2 e 2→1) travariam uma a origem da outra: deadlock (ORA-00060) |
@@ -96,4 +96,4 @@ Sem o `FOR UPDATE`, B leria o saldo 45 antes do commit de A, passaria na confer�
 - Custo médio ponderado: guardar o valor unitário na entrada e recalcular o custo do saldo.
 - Lote e validade: a chave do saldo passa a ser produto, depósito e lote; saída escolhe o lote que vence primeiro.
 - Reserva: uma coluna de quantidade reservada, com o disponível = saldo − reservado.
-- Testes com utPLSQL (seção 09, tópico 17) no lugar do bloco de testes.
+- Testes com utPLSQL ([seção 09, tópico 17](../../09-plsql-avancado/17-utplsql.md)) no lugar do bloco de testes.

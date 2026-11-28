@@ -16,7 +16,7 @@
 | `LISTAGG(expr, sep) WITHIN GROUP (ORDER BY ...)` | Valores concatenados num texto | Sim |
 | `APPROX_COUNT_DISTINCT(x)` `[12c+]` | Contagem distinta aproximada, muito mais rápida em volume grande | Sim |
 
-Todas aceitam `DISTINCT` (exceto `COUNT(*)`), e todas podem ser usadas como **analíticas** com `OVER (...)` (tópicos 07 a 09).
+Todas aceitam `DISTINCT` (exceto `COUNT(*)`), e todas podem ser usadas como **analíticas** com `OVER (...)` ([tópicos 07 a 09](07-analiticas-ranking.md)).
 
 ## Sem linhas
 
@@ -42,11 +42,11 @@ LISTAGG([DISTINCT] expr, ', ' [ON OVERFLOW TRUNCATE '...' WITH COUNT])
 MAX(id_vendedor) KEEP (DENSE_RANK LAST ORDER BY data_pedido)
 ```
 
-Lê-se: entre as linhas com a última `data_pedido` do grupo, o maior `id_vendedor`. A agregação de fora (`MAX`) desempata quando várias linhas têm a mesma data. Detalhado no tópico 08.
+Lê-se: entre as linhas com a última `data_pedido` do grupo, o maior `id_vendedor`. A agregação de fora (`MAX`) desempata quando várias linhas têm a mesma data. Detalhado no [tópico 08](08-analiticas-lag-lead.md).
 
 ## Armadilhas
 
-- **`AVG` ignora NULL** (tópico 05).
+- **`AVG` ignora NULL** ([tópico 05](05-tratamento-de-null.md)).
 - **`SUM` de vazio é NULL**, não zero. Em relatório: `NVL(SUM(...), 0)`.
 - **`COUNT(coluna)` em vez de `COUNT(*)`** conta só os não nulos, às vezes sem querer.
 - **`MIN`/`MAX` em texto** seguem a ordem binária (`'Z' < 'a'`).

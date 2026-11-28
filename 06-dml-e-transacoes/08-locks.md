@@ -10,13 +10,13 @@
 
 Pontos importantes:
 
-- **Leitura não bloqueia e não é bloqueada** (tópico 07).
+- **Leitura não bloqueia e não é bloqueada** ([tópico 07](07-consistencia-de-leitura.md)).
 - O Oracle **não escala** locks: bloquear um milhão de linhas não vira um lock da tabela inteira. O lock de linha fica no próprio bloco de dados, sem custo de memória por linha.
 - Locks são liberados só no `COMMIT` ou `ROLLBACK`. `ROLLBACK TO SAVEPOINT` libera os locks adquiridos depois do savepoint.
 
 ## Esperas e deadlock
 
-Uma sessão que tenta alterar uma linha bloqueada **espera** indefinidamente (ou falha na hora, se usou `FOR UPDATE NOWAIT`, seção 02, tópico 11).
+Uma sessão que tenta alterar uma linha bloqueada **espera** indefinidamente (ou falha na hora, se usou `FOR UPDATE NOWAIT`, [seção 02, tópico 11](../02-clausulas/11-for-update.md)).
 
 **Deadlock**: a sessão A bloqueia a linha 1 e espera a 2; a sessão B bloqueia a 2 e espera a 1. O Oracle detecta em poucos segundos e desfaz **o comando** (não a transação) de uma delas, com **ORA-00060**. A outra continua esperando até a primeira fazer commit ou rollback. Prevenção: alterar as linhas **sempre na mesma ordem** (por exemplo, por chave crescente).
 
@@ -40,7 +40,7 @@ SELECT o.owner, o.object_name, l.session_id, l.locked_mode
   JOIN dba_objects     o ON o.object_id = l.object_id;
 ```
 
-Exigem acesso às visões `V$` (`SELECT_CATALOG_ROLE`). Encerrar a sessão bloqueadora (`ALTER SYSTEM KILL SESSION`) é tarefa de DBA e desfaz tudo o que ela tinha pendente (seção 13).
+Exigem acesso às visões `V$` (`SELECT_CATALOG_ROLE`). Encerrar a sessão bloqueadora (`ALTER SYSTEM KILL SESSION`) é tarefa de DBA e desfaz tudo o que ela tinha pendente ([seção 13](../13-administracao/README.md)).
 
 ## Documentação oficial
 

@@ -38,7 +38,7 @@ Regra: compare sempre com o tipo da coluna, e faça toda conversão de forma **e
 
 ## Ver a conversão no plano
 
-O plano de execução mostra a conversão no predicado (`filter(TO_NUMBER("DOCUMENTO")=10000000000101)`). Use `DBMS_XPLAN.DISPLAY` com `+PREDICATE` para conferir (seção 02, tópico 03).
+O plano de execução mostra a conversão no predicado (`filter(TO_NUMBER("DOCUMENTO")=10000000000101)`). Use `DBMS_XPLAN.DISPLAY` com `+PREDICATE` para conferir ([seção 02, tópico 03](../02-clausulas/03-where.md)).
 
 ## Documentação oficial
 

@@ -1,6 +1,6 @@
 # Triggers no dicionário: USER_TRIGGERS e o corpo do trigger
 
-Trigger é lógica escondida: quem lê um `INSERT` não vê o que dispara junto. Antes de mexer numa tabela de um sistema que você não conhece, liste os triggers dela. Como os triggers funcionam está na seção 09 (tópicos 04 a 06).
+Trigger é lógica escondida: quem lê um `INSERT` não vê o que dispara junto. Antes de mexer numa tabela de um sistema que você não conhece, liste os triggers dela. Como os triggers funcionam está na [seção 09](../09-plsql-avancado/README.md) ([tópicos 04 a 06](04-indices.md)).
 
 ## As visões
 

@@ -48,7 +48,7 @@ Toda a cadeia a partir do lado opcional precisa ser `LEFT JOIN`.
 
 ## FULL OUTER JOIN
 
-Útil para **comparar** dois conjuntos: o que está só em A, só em B e nos dois. Exemplo: departamentos sem funcionário e funcionários sem departamento numa consulta só, ou conciliação entre duas tabelas (seção 15).
+Útil para **comparar** dois conjuntos: o que está só em A, só em B e nos dois. Exemplo: departamentos sem funcionário e funcionários sem departamento numa consulta só, ou conciliação entre duas tabelas ([seção 15](../15-casos-de-uso/README.md)).
 
 ## Documentação oficial
 

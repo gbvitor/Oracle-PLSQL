@@ -33,7 +33,7 @@ Nas funções de chamadas e de erros, o índice 1 é o mais recente (a rotina at
 - Data e hora, usuário, sessão (`SYS_CONTEXT('USERENV', 'SID')`), módulo.
 - Rotina (`$$PLSQL_UNIT` ou `UTL_CALL_STACK`) e parâmetros relevantes.
 - `SQLCODE`, `FORMAT_ERROR_STACK` e `FORMAT_ERROR_BACKTRACE`.
-- Gravado com transação autônoma (tópico 12).
+- Gravado com transação autônoma ([tópico 12](12-transacao-autonoma.md)).
 
 Projetos prontos com essa estrutura: o **Logger** (OraOpenSource) é o mais usado.
 

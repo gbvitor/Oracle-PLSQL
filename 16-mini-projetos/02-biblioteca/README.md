@@ -36,7 +36,7 @@ bib_categorias_leitor ──< bib_leitores ──< bib_emprestimos >── bib_e
 | Fila lida com cursor `FOR UPDATE` e atualizada com `WHERE CURRENT OF` | O primeiro da fila fica travado até a transação terminar; cancelamento simultâneo da mesma reserva espera |
 | Ordem fixa das regras no empréstimo: leitor, multa, atraso, limite, exemplar | O leitor recebe sempre o mesmo motivo para a mesma situação, e os testes conseguem esperar um código só |
 | Datas como **parâmetro** com padrão `TRUNC(SYSDATE)` | Os testes rodam com datas fixas, em qualquer dia. Só a view de atrasos usa a data do servidor |
-| Expiração como **função separada** | É um processo de lote, não reação a um evento: em produção, um job diário (`DBMS_SCHEDULER`, seção 13, tópico 08) chama `expirar_reservas` |
+| Expiração como **função separada** | É um processo de lote, não reação a um evento: em produção, um job diário (`DBMS_SCHEDULER`, [seção 13, tópico 08](../../13-administracao/08-dbms-scheduler.md)) chama `expirar_reservas` |
 
 ## Erros da package
 
@@ -96,7 +96,7 @@ A saída termina com `23 de 23 testes passaram`; um teste que falha mostra o err
 
 ## Para ir além
 
-- Dias úteis no prazo e na multa, com a tabela de feriados do caso 08 da seção 15.
+- Dias úteis no prazo e na multa, com a tabela de feriados do caso 08 da [seção 15](../../15-casos-de-uso/README.md).
 - Suspensão em vez de multa: `bloqueado_ate` no leitor, calculado na devolução.
 - Avisar o leitor quando a reserva fica disponível: gravar numa fila de notificações que outro processo envia.
 - Histórico de situação do exemplar com o pacote de auditoria do mini-projeto 04.

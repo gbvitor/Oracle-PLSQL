@@ -30,7 +30,7 @@ A subquery quase sempre é **correlacionada** (usa coluna da consulta de fora). 
 | Pergunta | Forma recomendada | Por quê |
 |---|---|---|
 | "Tem pelo menos um" | `EXISTS` ou `IN (subquery)` | Equivalentes; escolha pela leitura |
-| "Não tem nenhum" | `NOT EXISTS` | `NOT IN` falha com NULL (tópico 09) |
+| "Não tem nenhum" | `NOT EXISTS` | `NOT IN` falha com NULL ([tópico 09](09-in-not-in.md)) |
 | "Tem, e quero dados do outro lado" | `JOIN` | `EXISTS` só filtra; não traz colunas da subquery |
 | "Não tem", com outer join | `LEFT JOIN ... WHERE b.chave IS NULL` | Equivalente ao `NOT EXISTS`; menos explícito |
 

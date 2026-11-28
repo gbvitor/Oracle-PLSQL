@@ -13,7 +13,7 @@ INSERT INTO tabela (col1, col2) SELECT a, b FROM outra WHERE ...;
 INSERT INTO tabela (col1, col2) VALUES (1, 'a'), (2, 'b'), (3, 'c');
 ```
 
-No 19c, várias linhas literais entram com `INSERT ... SELECT ... FROM dual UNION ALL ...` ou com `INSERT ALL` (tópico 02).
+No 19c, várias linhas literais entram com `INSERT ... SELECT ... FROM dual UNION ALL ...` ou com `INSERT ALL` ([tópico 02](02-insert-all-first.md)).
 
 ## Sempre com lista de colunas
 
@@ -30,7 +30,7 @@ No 19c, várias linhas literais entram com `INSERT ... SELECT ... FROM dual UNIO
 | `DEFAULT ON NULL` `[12c+]` | Usa o padrão até quando o valor informado é NULL |
 | Coluna virtual | Não pode receber valor |
 
-Para recuperar a chave gerada, `RETURNING ... INTO` (seção 02, tópico 12).
+Para recuperar a chave gerada, `RETURNING ... INTO` ([seção 02, tópico 12](../02-clausulas/12-returning-into.md)).
 
 ## Carga em volume
 
@@ -40,7 +40,7 @@ Para recuperar a chave gerada, `RETURNING ... INTO` (seção 02, tópico 12).
 ## Armadilhas
 
 - **Sem lista de colunas** (acima).
-- **Conversão implícita** de texto para data ou número no `VALUES` depende do NLS da sessão (seção 03, tópico 06).
+- **Conversão implícita** de texto para data ou número no `VALUES` depende do NLS da sessão ([seção 03, tópico 06](../03-expressoes-e-condicoes/06-conversao-implicita.md)).
 - **`INSERT ... SELECT` com `ORDER BY`** não garante nada sobre a ordem física das linhas; a ordem só existe numa consulta com `ORDER BY`.
 
 ## Documentação oficial

@@ -1,11 +1,11 @@
 # Privilégios: o que eu posso fazer, e por quê
 
-Dois tipos de privilégio (detalhes e comandos `GRANT`/`REVOKE` na seção 13, tópico 04):
+Dois tipos de privilégio (detalhes e comandos `GRANT`/`REVOKE` na [seção 13, tópico 04](../13-administracao/04-privilegios-e-roles.md)):
 
 - **De sistema**: permite uma ação em geral (`CREATE TABLE`, `CREATE SESSION`, `SELECT ANY TABLE`).
 - **De objeto**: permite uma ação num objeto específico (`SELECT ON vendas.pedidos`, `EXECUTE ON pkg_api`).
 
-Os dois podem ser recebidos **diretamente** ou **por meio de uma role**. A diferença importa: privilégio via role não vale dentro de procedure `AUTHID DEFINER` (seção 09, tópico 14).
+Os dois podem ser recebidos **diretamente** ou **por meio de uma role**. A diferença importa: privilégio via role não vale dentro de procedure `AUTHID DEFINER` ([seção 09, tópico 14](../09-plsql-avancado/14-authid.md)).
 
 ## As visões
 

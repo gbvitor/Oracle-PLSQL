@@ -244,9 +244,9 @@ SELECT * FROM TABLE(f(...));
 | `DBMS_ASSERT` | Validar nomes antes de concatenar |
 | `DBMS_RANDOM` | `VALUE`, `STRING` |
 | `DBMS_UTILITY` | `FORMAT_ERROR_BACKTRACE`, `GET_TIME`, `COMMA_TO_TABLE` |
-| `DBMS_SCHEDULER` | Jobs (seção 13, tópico 08) |
+| `DBMS_SCHEDULER` | Jobs ([seção 13, tópico 08](../13-administracao/08-dbms-scheduler.md)) |
 | `DBMS_METADATA` | `GET_DDL` |
-| `DBMS_STATS` | Estatísticas (seção 11, tópico 05) |
+| `DBMS_STATS` | Estatísticas ([seção 11, tópico 05](../11-performance/05-estatisticas.md)) |
 | `UTL_FILE` | Arquivo no servidor (`DIRECTORY`) |
 | `UTL_CALL_STACK` | Pilha de chamadas estruturada `[12c+]` |
 

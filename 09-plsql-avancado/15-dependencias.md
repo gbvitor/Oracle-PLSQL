@@ -11,7 +11,7 @@ Uma view que lê uma tabela, uma procedure que usa a view, uma package que chama
 | `USER_ERRORS` | Erros da última compilação |
 | `DBA_DEPENDENCIES`, `ALL_DEPENDENCIES` | O mesmo entre schemas |
 
-SQL **dinâmico** não gera dependência: o Oracle não sabe que `EXECUTE IMMEDIATE 'SELECT ... FROM clientes'` usa `clientes`. É mais um motivo para preferir SQL estático (tópico 09), e um ponto cego em análise de impacto.
+SQL **dinâmico** não gera dependência: o Oracle não sabe que `EXECUTE IMMEDIATE 'SELECT ... FROM clientes'` usa `clientes`. É mais um motivo para preferir SQL estático ([tópico 09](09-sql-dinamico.md)), e um ponto cego em análise de impacto.
 
 ## O que invalida
 
@@ -43,7 +43,7 @@ SELECT object_type, object_name FROM user_objects WHERE status = 'INVALID' ORDER
 
 ## Por que isso importa em produção
 
-- Recompilar uma package em uso causa ORA-04068 nas sessões que tinham estado dela (tópico 03) e pode esperar por lock de biblioteca (library cache pin) enquanto alguém a executa.
+- Recompilar uma package em uso causa ORA-04068 nas sessões que tinham estado dela ([tópico 03](03-packages.md)) e pode esperar por lock de biblioteca (library cache pin) enquanto alguém a executa.
 - Alterar uma tabela muito referenciada pode invalidar centenas de objetos; a primeira chamada de cada um paga a recompilação.
 - **Edition-Based Redefinition** `[11gR2+]` permite instalar a versão nova do código ao lado da antiga e trocar sem parar a aplicação. Exige preparação do schema (editions, editioning views).
 

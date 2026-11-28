@@ -83,7 +83,7 @@ SET PAGESIZE 0
 SET LINESIZE 32767
 ```
 
-No SQLcl, o comando `DDL nome_objeto` faz o mesmo de forma direta (seção 12).
+No SQLcl, o comando `DDL nome_objeto` faz o mesmo de forma direta ([seção 12](../12-sqlplus-sqlcl/README.md)).
 
 ## Documentação oficial
 

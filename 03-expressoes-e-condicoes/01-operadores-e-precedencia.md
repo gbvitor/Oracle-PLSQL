@@ -51,7 +51,7 @@ Na concatenação, o número é convertido com o formato padrão, que **não** c
 | `'Valor: ' \|\| 10.50` | `Valor: 10.5` | `Valor: 10,5` |
 | `'Valor: ' \|\| TO_CHAR(10.5, 'FM999G990D00')` | `Valor: 10.50` | `Valor: 10,50` |
 
-Para texto que alguém vai ler, formate com `TO_CHAR` (seção 04).
+Para texto que alguém vai ler, formate com `TO_CHAR` ([seção 04](../04-funcoes/README.md)).
 
 ## Documentação oficial
 

@@ -4,9 +4,9 @@
 
 | Propriedade | Garante | Como o Oracle implementa |
 |---|---|---|
-| **Atomicidade** | A transação acontece por inteiro ou nada acontece | Undo: o ROLLBACK desfaz; falha no meio desfaz a instrução (seção 06, tópico 06) |
+| **Atomicidade** | A transação acontece por inteiro ou nada acontece | Undo: o ROLLBACK desfaz; falha no meio desfaz a instrução ([seção 06, tópico 06](../06-dml-e-transacoes/06-transacoes.md)) |
 | **Consistência** | A transação leva o banco de um estado válido a outro | Constraints, tipos, triggers |
-| **Isolamento** | Transações simultâneas não enxergam o trabalho pela metade umas das outras | Consistência de leitura com undo (seção 06, tópico 07) e locks de linha |
+| **Isolamento** | Transações simultâneas não enxergam o trabalho pela metade umas das outras | Consistência de leitura com undo ([seção 06, tópico 07](../06-dml-e-transacoes/07-consistencia-de-leitura.md)) e locks de linha |
 | **Durabilidade** | O que recebeu COMMIT sobrevive a uma queda | Redo log gravado em disco no COMMIT |
 
 ## Fenômenos que o isolamento evita

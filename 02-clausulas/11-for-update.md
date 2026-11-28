@@ -49,7 +49,7 @@ UPDATE pedidos
 
 ## Armadilhas
 
-- **SKIP LOCKED com ROWNUM.** `WHERE ROWNUM <= 5 ... FOR UPDATE SKIP LOCKED` pode devolver menos de 5 linhas: o `ROWNUM` é aplicado antes de descobrir quais estão bloqueadas. Em fila, o padrão é abrir um cursor com `SKIP LOCKED` e buscar as primeiras linhas com `FETCH ... LIMIT` em PL/SQL (seção 09).
+- **SKIP LOCKED com ROWNUM.** `WHERE ROWNUM <= 5 ... FOR UPDATE SKIP LOCKED` pode devolver menos de 5 linhas: o `ROWNUM` é aplicado antes de descobrir quais estão bloqueadas. Em fila, o padrão é abrir um cursor com `SKIP LOCKED` e buscar as primeiras linhas com `FETCH ... LIMIT` em PL/SQL ([seção 09](../09-plsql-avancado/README.md)).
 - **Esquecer o COMMIT.** O bloqueio fica até o fim da sessão, e quem precisar das linhas fica esperando. Ferramentas gráficas com auto-commit desligado são a causa mais comum.
 - **Deadlock.** Duas sessões bloqueando as mesmas linhas em ordem inversa. O Oracle detecta e desfaz o comando de uma delas com ORA-00060. Bloqueie sempre na mesma ordem (por exemplo, por chave).
 

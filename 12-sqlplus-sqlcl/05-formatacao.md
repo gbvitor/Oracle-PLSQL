@@ -7,7 +7,7 @@ O SQL*Plus formata a saída como relatório de texto. Os comandos valem para a s
 | SET | Efeito | Valor útil |
 |---|---|---|
 | `LINESIZE n` | Largura da linha | 200 a 32767 para consulta larga |
-| `PAGESIZE n` | Linhas por página; o cabeçalho se repete a cada página | 50000 para não repetir; 0 para nenhum cabeçalho (tópico 06) |
+| `PAGESIZE n` | Linhas por página; o cabeçalho se repete a cada página | 50000 para não repetir; 0 para nenhum cabeçalho ([tópico 06](06-spool.md)) |
 | `FEEDBACK ON/OFF/n` | Mensagem "n linhas selecionadas" | OFF em relatório |
 | `HEADING ON/OFF` | Linha com os nomes das colunas | |
 | `NULL texto` | Como exibir NULL | `SET NULL '(nulo)'` deixa visível o que é NULL e o que é texto vazio |
@@ -35,7 +35,7 @@ CLEAR COLUMNS
 | `FORMAT 999,990.00` | Separadores fixos, independentes do NLS |
 | `HEADING 'a\|b'` | Título, com `\|` quebrando em duas linhas |
 | `JUSTIFY LEFT/CENTER/RIGHT` | Alinhamento do título |
-| `NOPRINT` | Não exibe (útil com `NEW_VALUE`, tópico 03) |
+| `NOPRINT` | Não exibe (útil com `NEW_VALUE`, [tópico 03](03-variaveis-de-substituicao.md)) |
 | `NEW_VALUE var` | Guarda o valor numa variável de substituição |
 
 Número maior que o formato aparece como `####`. O formato de coluna afeta só a exibição; para o arquivo de saída ter o mesmo formato num CSV, formate no SQL (`TO_CHAR`).
@@ -53,7 +53,7 @@ COMPUTE SUM LABEL 'Total'    OF valor ON REPORT
 - `COMPUTE SUM|AVG|COUNT|MIN|MAX OF coluna ON quebra` calcula na quebra; `ON REPORT` no fim.
 - `CLEAR BREAKS` e `CLEAR COMPUTES` desfazem.
 
-Para subtotais que precisam ir para um sistema ou arquivo, `GROUP BY ROLLUP` (seção 02) é o equivalente em SQL; BREAK e COMPUTE servem para relatório de tela ou texto.
+Para subtotais que precisam ir para um sistema ou arquivo, `GROUP BY ROLLUP` ([seção 02](../02-clausulas/README.md)) é o equivalente em SQL; BREAK e COMPUTE servem para relatório de tela ou texto.
 
 ## Título de página
 
@@ -63,9 +63,9 @@ Para subtotais que precisam ir para um sistema ou arquivo, `GROUP BY ROLLUP` (se
 
 | SET | Saída |
 |---|---|
-| `SET MARKUP CSV ON [DELIMITER ;] [QUOTE ON]` `[12.2+]` | CSV (tópico 06) |
+| `SET MARKUP CSV ON [DELIMITER ;] [QUOTE ON]` `[12.2+]` | CSV ([tópico 06](06-spool.md)) |
 | `SET MARKUP HTML ON` | Tabela HTML |
-| SQLcl: `SET SQLFORMAT ansiconsole` | Colunas ajustadas sozinhas à largura dos dados (tópico 10) |
+| SQLcl: `SET SQLFORMAT ansiconsole` | Colunas ajustadas sozinhas à largura dos dados ([tópico 10](10-sqlcl.md)) |
 
 ## Documentação oficial
 

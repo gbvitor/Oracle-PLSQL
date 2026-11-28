@@ -52,7 +52,7 @@ Se a consulta busca só parte das linhas (`FETCH FIRST 5 ROWS ONLY`, `ROWNUM`), 
 
 ## Cuidados
 
-- Function pipelined não pode fazer DML quando chamada por `SELECT`, a menos que use transação autônoma (tópico 12).
+- Function pipelined não pode fazer DML quando chamada por `SELECT`, a menos que use transação autônoma ([tópico 12](12-transacao-autonoma.md)).
 - O otimizador não sabe quantas linhas virão: estima um número fixo (costuma ser 8168 em bloco de 8 KB). Se o plano ficar ruim, informe com o hint `CARDINALITY` ou com a interface de extensão de estatísticas.
 - `PARALLEL_ENABLE` com `PARTITION ... BY` permite execução paralela da function sobre o cursor de entrada.
 - `[18c+]` **Polymorphic table functions** (PTF) generalizam a ideia: a estrutura das colunas devolvidas é definida na hora, a partir da tabela de entrada.

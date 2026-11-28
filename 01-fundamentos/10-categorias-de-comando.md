@@ -33,11 +33,11 @@ Consequências:
 
 - Fazer um `UPDATE`, depois um `CREATE TABLE` e depois `ROLLBACK`: o `UPDATE` já foi confirmado pelo `CREATE`.
 - O commit anterior acontece **antes** de o DDL ser executado, então em geral vale mesmo quando o DDL falha (tabela inexistente num `DROP`, nome já usado num `CREATE`). Erro de sintaxe é detectado antes e não chega a disparar o commit. Não dependa de nenhum dos dois casos: confirme ou desfaça o DML antes de qualquer DDL.
-- `TRUNCATE` é DDL: apaga todas as linhas sem gerar undo por linha, é muito mais rápido que `DELETE` e não tem volta com `ROLLBACK` (seção 06).
+- `TRUNCATE` é DDL: apaga todas as linhas sem gerar undo por linha, é muito mais rápido que `DELETE` e não tem volta com `ROLLBACK` ([seção 06](../06-dml-e-transacoes/README.md)).
 - `GRANT` no meio de uma carga confirma a carga.
 - Dentro de PL/SQL, DDL só roda via SQL dinâmico (`EXECUTE IMMEDIATE`) e também confirma a transação da sessão.
 
-Outros bancos se comportam diferente: PostgreSQL e SQL Server permitem DDL dentro de transação, com rollback (seção 14).
+Outros bancos se comportam diferente: PostgreSQL e SQL Server permitem DDL dentro de transação, com rollback ([seção 14](../14-sgbds/README.md)).
 
 ## Documentação oficial
 

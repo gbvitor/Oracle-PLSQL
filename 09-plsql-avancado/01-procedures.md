@@ -1,6 +1,6 @@
 # Procedures: parâmetros, modos, valores padrão e notação
 
-Procedure é um bloco PL/SQL com nome, compilado e guardado no banco. Executa uma ação; não devolve valor (para isso, function, tópico 02), mas pode devolver resultados por parâmetros `OUT`.
+Procedure é um bloco PL/SQL com nome, compilado e guardado no banco. Executa uma ação; não devolve valor (para isso, function, [tópico 02](02-functions.md)), mas pode devolver resultados por parâmetros `OUT`.
 
 ```sql
 CREATE OR REPLACE PROCEDURE reajustar_categoria (
@@ -71,7 +71,7 @@ PRINT qtd
 
 ## Procedure local
 
-Procedure declarada dentro de outro bloco (como nos scripts da seção 08) existe só ali. Bom para organizar um bloco anônimo ou o corpo de uma package sem publicar a rotina.
+Procedure declarada dentro de outro bloco (como nos scripts da [seção 08](../08-plsql-fundamentos/README.md)) existe só ali. Bom para organizar um bloco anônimo ou o corpo de uma package sem publicar a rotina.
 
 ## Transação
 

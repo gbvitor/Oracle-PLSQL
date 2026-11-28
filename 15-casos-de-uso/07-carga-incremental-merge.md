@@ -10,7 +10,7 @@ Todo dia chega a lista de produtos do sistema de origem (uma tabela de staging c
 4. registrar quantos foram inseridos, alterados e inativados;
 5. poder rodar de novo sem efeito (idempotente).
 
-A sintaxe do `MERGE` está na seção 06 (tópico 05). Aqui, o processo inteiro.
+A sintaxe do `MERGE` está na [seção 06 (tópico 05)](../06-dml-e-transacoes/05-merge.md). Aqui, o processo inteiro.
 
 ## Os passos
 

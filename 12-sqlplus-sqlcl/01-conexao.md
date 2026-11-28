@@ -17,7 +17,7 @@ sqlplus / as sysdba                                autenticação do sistema ope
 | **Alias TNS** | Arquivo `tnsnames.ora` na pasta indicada por `TNS_ADMIN` (ou `$ORACLE_HOME/network/admin`) | Ambientes de empresa com vários bancos, failover, RAC |
 | **Wallet** | Carteira com as credenciais (`mkstore`, ou a baixada do Autonomous Database) | Conectar sem senha no script; obrigatório no Autonomous |
 
-No container do Oracle Free usado na seção 00:
+No container do Oracle Free usado na [seção 00](../00-ambiente/README.md):
 
 ```text
 sqlplus estudo@//localhost:1521/FREEPDB1

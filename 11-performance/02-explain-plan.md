@@ -11,7 +11,7 @@ SELECT * FROM TABLE(DBMS_XPLAN.DISPLAY);
 
 - `SET STATEMENT_ID = 'x'` identifica o plano quando vários são gravados: `DBMS_XPLAN.DISPLAY(statement_id => 'x')`.
 - `PLAN_TABLE` já existe como tabela temporária global pública (sinônimo para `SYS.PLAN_TABLE$`) desde o 10g; não precisa criar.
-- No SQL Developer, F10 faz o mesmo; no SQL*Plus, `SET AUTOTRACE TRACEONLY EXPLAIN` (tópico 10).
+- No SQL Developer, F10 faz o mesmo; no SQL*Plus, `SET AUTOTRACE TRACEONLY EXPLAIN` ([tópico 10](10-ferramentas.md)).
 
 ## Formatos
 
@@ -19,7 +19,7 @@ SELECT * FROM TABLE(DBMS_XPLAN.DISPLAY);
 |---|---|
 | `BASIC` | Só as operações e os objetos |
 | `TYPICAL` (padrão) | + linhas estimadas (`Rows`), bytes, custo, tempo estimado e predicados |
-| `ALL` | + projeção de colunas e aliases das tabelas (útil para hints, tópico 08) |
+| `ALL` | + projeção de colunas e aliases das tabelas (útil para hints, [tópico 08](08-hints.md)) |
 | Modificadores | `+PREDICATE`, `-COST`, `+ALIAS`, `+OUTLINE` (o conjunto de hints que reproduz o plano), `+NOTE` |
 
 Exemplo: `DBMS_XPLAN.DISPLAY(format => 'TYPICAL +ALIAS -BYTES')`.
@@ -43,7 +43,7 @@ A seção `Note` avisa coisas importantes: `dynamic statistics used` (tabela sem
 - Planos adaptativos `[12c+]` decidem o método de junção durante a execução.
 - O ambiente da sessão (parâmetros, estatísticas novas) pode ser outro na hora em que a aplicação executa.
 
-Para o plano que **de fato** rodou, com as linhas reais de cada etapa: `DBMS_XPLAN.DISPLAY_CURSOR` (tópico 03).
+Para o plano que **de fato** rodou, com as linhas reais de cada etapa: `DBMS_XPLAN.DISPLAY_CURSOR` ([tópico 03](03-display-cursor.md)).
 
 ## Documentação oficial
 

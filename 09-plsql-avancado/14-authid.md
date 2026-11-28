@@ -26,7 +26,7 @@ END;
 
 ## A armadilha das roles
 
-Numa rotina DEFINER, as roles do dono não valem. Uma consulta que funciona no SQL Developer (onde as roles estão ativas) falha ao ser compilada dentro da procedure, com ORA-00942 ou PLS-00201. A solução é o DBA conceder o privilégio **diretamente** ao dono (`GRANT SELECT ON ... TO dono`), não via role. É o motivo de o usuário de estudo receber `SELECT ANY DICTIONARY` diretamente, além da role (seção 00).
+Numa rotina DEFINER, as roles do dono não valem. Uma consulta que funciona no SQL Developer (onde as roles estão ativas) falha ao ser compilada dentro da procedure, com ORA-00942 ou PLS-00201. A solução é o DBA conceder o privilégio **diretamente** ao dono (`GRANT SELECT ON ... TO dono`), não via role. É o motivo de o usuário de estudo receber `SELECT ANY DICTIONARY` diretamente, além da role ([seção 00](../00-ambiente/README.md)).
 
 Em rotina CURRENT_USER, as roles de quem chama valem em tempo de execução, mas o SQL **estático** ainda é verificado na compilação com os privilégios do dono. Para depender só de quem chama, o SQL precisa ser dinâmico.
 

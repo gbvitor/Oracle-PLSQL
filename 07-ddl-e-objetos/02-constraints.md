@@ -40,7 +40,7 @@ Não existe `ON UPDATE CASCADE` no Oracle: chave primária não deve mudar.
 
 `ON DELETE CASCADE` é adequado para dependência de composição (itens de um pedido); é perigoso entre entidades independentes (pedidos de um cliente), onde um `DELETE` errado apaga histórico em cascata.
 
-**Crie um índice na coluna da FK** (seção 06, tópico 08).
+**Crie um índice na coluna da FK** ([seção 06, tópico 08](../06-dml-e-transacoes/08-locks.md)).
 
 ## CHECK
 

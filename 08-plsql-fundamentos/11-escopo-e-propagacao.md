@@ -58,7 +58,7 @@ END LOOP;
 | Exceção que chega ao cliente sem tratamento | O Oracle desfaz o que **aquela chamada** fez (volta a um savepoint implícito no início da chamada). O que a sessão fez antes dela, na mesma transação, continua pendente. |
 | Subprograma que falha e o chamador trata | O que o subprograma alterou antes de falhar **não é desfeito**. O chamador decide (ROLLBACK TO SAVEPOINT, por exemplo). |
 
-É a mesma atomicidade por comando da seção 06 (tópico 06), aplicada a uma chamada PL/SQL inteira: um bloco anônimo executado do SQL*Plus é uma chamada.
+É a mesma atomicidade por comando da [seção 06 (tópico 06)](../06-dml-e-transacoes/06-transacoes.md), aplicada a uma chamada PL/SQL inteira: um bloco anônimo executado do SQL*Plus é uma chamada.
 
 ## Documentação oficial
 

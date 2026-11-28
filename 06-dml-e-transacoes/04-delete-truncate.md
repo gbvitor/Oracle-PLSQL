@@ -50,7 +50,7 @@ TRUNCATE TABLE tmp_carga;
 
 - **`DELETE` sem `WHERE`.** Confira com `SELECT COUNT(*)` usando o mesmo `WHERE` antes.
 - **`TRUNCATE` no ambiente errado.** Sem rollback, a única volta é backup ou flashback de banco. Confira a conexão antes.
-- **`DELETE` em tabela pai com FK sem índice na filha**: bloqueia a tabela filha inteira durante a operação (tópico 08).
+- **`DELETE` em tabela pai com FK sem índice na filha**: bloqueia a tabela filha inteira durante a operação ([tópico 08](08-locks.md)).
 
 ## Documentação oficial
 

@@ -1,6 +1,6 @@
 # Locks e bloqueios: diagnóstico
 
-Como os locks funcionam (linha, tabela, deadlock, FK sem índice) está na seção 06 (tópico 08); as visões, na seção 10 (tópico 09). Aqui, o roteiro de diagnóstico quando alguém liga dizendo "a tela travou".
+Como os locks funcionam (linha, tabela, deadlock, FK sem índice) está na [seção 06 (tópico 08)](../06-dml-e-transacoes/08-locks.md); as visões, na [seção 10 (tópico 09)](../10-dicionario-de-dados/09-visoes-v.md). Aqui, o roteiro de diagnóstico quando alguém liga dizendo "a tela travou".
 
 ## O roteiro
 
@@ -16,7 +16,7 @@ Como os locks funcionam (linha, tabela, deadlock, FK sem índice) está na seç�
 2. **Quem está no topo da cadeia?** A sessão A bloqueia B, que bloqueia C. `FINAL_BLOCKING_SESSION` `[11gR2+]` aponta direto para A; uma consulta hierárquica mostra a árvore inteira.
 3. **O que a bloqueadora está fazendo?** Na maioria dos casos: **nada**. `STATUS = 'INACTIVE'` com `LAST_CALL_ET` alto: uma transação aberta e esquecida (alguém que fez UPDATE no SQL Developer e foi almoçar, ou uma aplicação que não faz COMMIT num caminho de erro). O SQL que causou o lock **já terminou** e não aparece em `SQL_ID`; `PREV_SQL_ID` às vezes ajuda.
 4. **Que objeto e que linha?** `V$LOCKED_OBJECT` dá o objeto; `ROW_WAIT_OBJ#`, `ROW_WAIT_FILE#`, `ROW_WAIT_BLOCK#` e `ROW_WAIT_ROW#` da sessão que espera dão o **ROWID** exato (`DBMS_ROWID.ROWID_CREATE`).
-5. **Resolver**: falar com o dono da sessão (COMMIT ou ROLLBACK) é sempre melhor; encerrar a sessão (tópico 06) desfaz a transação dela.
+5. **Resolver**: falar com o dono da sessão (COMMIT ou ROLLBACK) é sempre melhor; encerrar a sessão ([tópico 06](06-sessoes.md)) desfaz a transação dela.
 
 ## DDL e locks
 
@@ -29,8 +29,8 @@ O Oracle detecta e resolve sozinho em poucos segundos: uma das instruções rece
 ## Prevenção
 
 - Transações curtas; COMMIT logo depois do trabalho, nunca esperando o usuário.
-- Índice em toda FK cuja tabela pai sofre DELETE ou UPDATE de chave (seção 10, tópico 03).
-- `SELECT ... FOR UPDATE NOWAIT` ou `WAIT n` em telas de edição, para avisar o usuário em vez de travar (seção 02, tópico 11).
+- Índice em toda FK cuja tabela pai sofre DELETE ou UPDATE de chave ([seção 10, tópico 03](../10-dicionario-de-dados/03-constraints-e-chaves.md)).
+- `SELECT ... FOR UPDATE NOWAIT` ou `WAIT n` em telas de edição, para avisar o usuário em vez de travar ([seção 02, tópico 11](../02-clausulas/11-for-update.md)).
 - `SKIP LOCKED` em filas de processamento.
 - Mesma ordem de atualização das tabelas em todas as rotinas.
 

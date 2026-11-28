@@ -1,6 +1,6 @@
 # Sessões: identificar, monitorar e encerrar
 
-As colunas de `V$SESSION` estão descritas na seção 10 (tópico 09). Aqui, o roteiro de quem precisa responder "quem está no banco, o que está fazendo e como paro isso".
+As colunas de `V$SESSION` estão descritas na [seção 10 (tópico 09)](../10-dicionario-de-dados/09-visoes-v.md). Aqui, o roteiro de quem precisa responder "quem está no banco, o que está fazendo e como paro isso".
 
 ## Identificar
 
@@ -11,13 +11,13 @@ As colunas de `V$SESSION` estão descritas na seção 10 (tópico 09). Aqui, o r
 | O que está fazendo | `STATUS`, `SQL_ID`, `EVENT`, `WAIT_CLASS`, `LAST_CALL_ET`, `ACTION` |
 | Qual é o processo | `SID` + `SERIAL#` (a sessão), `V$PROCESS.SPID` (o processo do sistema operacional, ligado por `PADDR = ADDR`) |
 
-Aplicações que usam pool de conexões aparecem todas com o mesmo usuário e a mesma máquina (o servidor de aplicação). Para saber **qual usuário da aplicação** está por trás de cada sessão, a aplicação precisa preencher `CLIENT_IDENTIFIER` (`DBMS_SESSION.SET_IDENTIFIER`) e `MODULE`/`ACTION` (`DBMS_APPLICATION_INFO`, seção 09, tópico 16). Vale exigir isso de quem desenvolve.
+Aplicações que usam pool de conexões aparecem todas com o mesmo usuário e a mesma máquina (o servidor de aplicação). Para saber **qual usuário da aplicação** está por trás de cada sessão, a aplicação precisa preencher `CLIENT_IDENTIFIER` (`DBMS_SESSION.SET_IDENTIFIER`) e `MODULE`/`ACTION` (`DBMS_APPLICATION_INFO`, [seção 09, tópico 16](../09-plsql-avancado/16-pacotes-nativos.md)). Vale exigir isso de quem desenvolve.
 
 ## Monitorar
 
 - Sessões ativas, ordenadas por `LAST_CALL_ET`: o que está rodando há mais tempo.
 - `V$SESSION_LONGOPS`: operações longas (leitura completa de tabela grande, ordenação, backup) com `SOFAR`, `TOTALWORK` e `TIME_REMAINING`.
-- `V$SQL` pelo `SQL_ID` da sessão: o texto e o plano (`DBMS_XPLAN.DISPLAY_CURSOR`, seção 11, tópico 03).
+- `V$SQL` pelo `SQL_ID` da sessão: o texto e o plano (`DBMS_XPLAN.DISPLAY_CURSOR`, [seção 11, tópico 03](../11-performance/03-display-cursor.md)).
 - `V$SESS_IO` e `V$SESSTAT`: leituras e outras estatísticas por sessão.
 
 ## Encerrar

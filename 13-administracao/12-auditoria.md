@@ -1,6 +1,6 @@
 # Auditoria: visão geral
 
-Auditoria registra **quem fez o quê, quando e de onde** no banco, de um jeito que o próprio usuário auditado não consegue apagar. É diferente do log de aplicação e dos triggers de histórico (seção 09, tópicos 04 e 06): é configurada pelo responsável pela segurança, vale para qualquer caminho de acesso (aplicação, SQL Developer, script) e fica protegida.
+Auditoria registra **quem fez o quê, quando e de onde** no banco, de um jeito que o próprio usuário auditado não consegue apagar. É diferente do log de aplicação e dos triggers de histórico ([seção 09, tópicos 04 e 06](../09-plsql-avancado/04-triggers.md)): é configurada pelo responsável pela segurança, vale para qualquer caminho de acesso (aplicação, SQL Developer, script) e fica protegida.
 
 ## Unified Auditing `[12c+]`
 

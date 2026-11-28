@@ -1,6 +1,6 @@
 # Exceções: predefinidas, do usuário e PRAGMA EXCEPTION_INIT
 
-Quando um erro acontece no corpo do bloco, a execução para na instrução que falhou e salta para a seção `EXCEPTION`. Se algum `WHEN` corresponder ao erro, o tratador roda e o bloco termina normalmente; se nenhum corresponder, o erro sobe para o bloco de fora (tópico 11).
+Quando um erro acontece no corpo do bloco, a execução para na instrução que falhou e salta para a seção `EXCEPTION`. Se algum `WHEN` corresponder ao erro, o tratador roda e o bloco termina normalmente; se nenhum corresponder, o erro sobe para o bloco de fora ([tópico 11](11-escopo-e-propagacao.md)).
 
 ```sql
 BEGIN
@@ -18,7 +18,7 @@ END;
 
 - Cada exceção pode aparecer em um só `WHEN` do mesmo bloco; `OR` junta várias num tratador.
 - `WHEN OTHERS` pega tudo o que não foi tratado antes e precisa ser o último.
-- Depois que o tratador roda, **não há volta** para a instrução seguinte à que falhou. Para continuar um laço depois de um erro, coloque um bloco aninhado dentro do laço (tópico 11).
+- Depois que o tratador roda, **não há volta** para a instrução seguinte à que falhou. Para continuar um laço depois de um erro, coloque um bloco aninhado dentro do laço ([tópico 11](11-escopo-e-propagacao.md)).
 
 ## Três tipos de exceção
 
@@ -61,7 +61,7 @@ EXCEPTION
 END;
 ```
 
-Serve para regra de negócio que só faz sentido dentro do próprio código. Se o erro precisa chegar ao chamador com mensagem e código próprios (uma aplicação, outro sistema), use `RAISE_APPLICATION_ERROR` (tópico 10).
+Serve para regra de negócio que só faz sentido dentro do próprio código. Se o erro precisa chegar ao chamador com mensagem e código próprios (uma aplicação, outro sistema), use `RAISE_APPLICATION_ERROR` ([tópico 10](10-raise-e-sqlerrm.md)).
 
 ## PRAGMA EXCEPTION_INIT
 
@@ -88,9 +88,9 @@ O código vai **negativo** (exceto 100, que é o NO_DATA_FOUND). Erros que costu
 | -2291 | Chave pai não encontrada (FK) |
 | -2292 | Registro filho encontrado (FK) |
 | -54 | Recurso ocupado com NOWAIT |
-| -20001 a -20999 | Erros da própria aplicação (tópico 10) |
+| -20001 a -20999 | Erros da própria aplicação ([tópico 10](10-raise-e-sqlerrm.md)) |
 
-Em código grande, declare essas exceções uma vez numa package de exceções e reutilize (seção 09, tópico 03).
+Em código grande, declare essas exceções uma vez numa package de exceções e reutilize ([seção 09, tópico 03](../09-plsql-avancado/03-packages.md)).
 
 ## WHEN OTHERS THEN NULL
 

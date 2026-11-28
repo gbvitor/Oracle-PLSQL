@@ -2,7 +2,7 @@
 
 ## Por que bind
 
-Com bind, a mesma instrução é reaproveitada para qualquer valor: um hard parse, milhares de execuções (tópico 01). Sem bind, cada valor é um texto novo. Num sistema com muitas execuções curtas (OLTP), a falta de bind satura o shared pool e a CPU de parse; é o problema de escalabilidade mais comum em aplicações Oracle. Além disso, bind evita SQL injection (seção 09, tópico 09).
+Com bind, a mesma instrução é reaproveitada para qualquer valor: um hard parse, milhares de execuções ([tópico 01](01-como-o-oracle-executa.md)). Sem bind, cada valor é um texto novo. Num sistema com muitas execuções curtas (OLTP), a falta de bind satura o shared pool e a CPU de parse; é o problema de escalabilidade mais comum em aplicações Oracle. Além disso, bind evita SQL injection ([seção 09, tópico 09](../09-plsql-avancado/09-sql-dinamico.md)).
 
 ## O problema do plano único
 

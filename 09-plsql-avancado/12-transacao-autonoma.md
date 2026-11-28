@@ -32,7 +32,7 @@ END;
 
 ## Usos legítimos
 
-- **Log de erro e de execução**: o registro precisa sobreviver ao ROLLBACK de quem falhou. É o caso que a seção 08 (tópico 10) deixou em aberto.
+- **Log de erro e de execução**: o registro precisa sobreviver ao ROLLBACK de quem falhou. É o caso que a [seção 08 (tópico 10)](../08-plsql-fundamentos/10-raise-e-sqlerrm.md) deixou em aberto.
 - **Auditoria** gravada por trigger, que precisa ficar mesmo se a operação auditada for desfeita.
 - **Contador ou numerador próprio** que não pode voltar atrás (quando sequence não serve).
 
@@ -43,7 +43,7 @@ Transação autônoma também "resolve" ORA-14551 (DML em function chamada por S
 - No trigger de tabela mutante, a rotina autônoma não enxerga as linhas que a instrução está alterando: calcula sobre dados velhos.
 - Se a instrução principal falhar e for desfeita, o que a rotina autônoma gravou continua lá: dado inconsistente.
 
-Use compound trigger (tópico 05) ou repense a regra.
+Use compound trigger ([tópico 05](05-tabela-mutante.md)) ou repense a regra.
 
 ## Documentação oficial
 

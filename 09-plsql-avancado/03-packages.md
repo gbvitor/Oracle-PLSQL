@@ -31,9 +31,9 @@ Chamada: `pkg_vendas.valor_pedido(1001)`.
 ## Por que usar
 
 - **Encapsulamento**: o que está só no corpo não pode ser chamado de fora (PLS-00302). A especificação é o contrato; o corpo pode mudar à vontade.
-- **Menos invalidação em cascata**: recompilar só o corpo não invalida quem depende da package, desde que a especificação não mude (tópico 15).
+- **Menos invalidação em cascata**: recompilar só o corpo não invalida quem depende da package, desde que a especificação não mude ([tópico 15](15-dependencias.md)).
 - **Estado de sessão**: variáveis declaradas fora das rotinas (na especificação ou no corpo) mantêm o valor entre chamadas, durante toda a sessão.
-- **Organização**: exceções, constantes e tipos comuns num lugar só (a "package de exceções" citada na seção 08).
+- **Organização**: exceções, constantes e tipos comuns num lugar só (a "package de exceções" citada na [seção 08](../08-plsql-fundamentos/README.md)).
 - **Carga**: a package inteira é carregada na memória na primeira chamada.
 
 ## Estado de package

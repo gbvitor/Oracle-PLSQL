@@ -67,7 +67,7 @@ No 19c, scripts que precisam rodar mais de uma vez tratam o erro em PL/SQL: `ORA
 
 - **CTAS achando que copiou a tabela inteira**: a cópia não tem PK, índices nem FKs.
 - **`DROP` sem `PURGE` em tabela grande**: o espaço continua ocupado na lixeira até ser reclamado.
-- **Todo DDL faz commit** (seção 01, tópico 10).
+- **Todo DDL faz commit** ([seção 01, tópico 10](../01-fundamentos/10-categorias-de-comando.md)).
 - **DDL em tabela com transação aberta de outra sessão**: espera ou falha com ORA-00054.
 
 ## Documentação oficial

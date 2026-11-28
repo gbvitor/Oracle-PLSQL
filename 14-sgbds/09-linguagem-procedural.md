@@ -128,7 +128,7 @@ SELECT @n;
 | Mensagem do erro | `SQLERRM`, `SQLCODE` | `SQLERRM`, `SQLSTATE` | `ERROR_MESSAGE()`, `ERROR_NUMBER()` | `GET DIAGNOSTICS CONDITION 1` |
 | Saída de depuração | `DBMS_OUTPUT.PUT_LINE` | `RAISE NOTICE` | `PRINT` | `SELECT` |
 | Package | Sim | Não (schemas e extensões organizam) | Não | Não |
-| Function que devolve tabela | Pipelined (seção 09, tópico 11) | `RETURNS TABLE (...)` / `SETOF` | Table-valued function (inline ou multi-statement) | Não |
+| Function que devolve tabela | Pipelined ([seção 09, tópico 11](../09-plsql-avancado/11-pipelined.md)) | `RETURNS TABLE (...)` / `SETOF` | Table-valued function (inline ou multi-statement) | Não |
 | COMMIT dentro da rotina | Procedure e function | Só em **procedure** (11+); function não | Sim | Sim |
 | Transação autônoma | `PRAGMA AUTONOMOUS_TRANSACTION` | Não nativo (extensões ou dblink) | Não nativo | Não |
 | SQL dinâmico | `EXECUTE IMMEDIATE ... USING` | `EXECUTE format(...) USING` | `sp_executesql` com parâmetros | `PREPARE` / `EXECUTE ... USING` |

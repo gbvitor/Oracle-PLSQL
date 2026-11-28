@@ -19,8 +19,8 @@ Uso: `:nome` em SQL e em blocos PL/SQL anônimos.
 
 - **Não existe `DATE`**: declare `VARCHAR2` e converta (`TO_DATE(:data, 'YYYY-MM-DD')`), como a maioria das aplicações faria com uma data vinda de tela.
 - Não troca nomes de objeto ou partes do comando; só valores.
-- O tipo importa: bind `NUMBER` comparado a coluna `VARCHAR2` causa conversão da coluna e ignora o índice (seção 11, tópicos 03 e 06). Declare o bind com o tipo da coluna.
-- `REFCURSOR` recebe o resultado de uma procedure ou function que devolve cursor (seção 09, tópico 10) e `PRINT` lê e fecha.
+- O tipo importa: bind `NUMBER` comparado a coluna `VARCHAR2` causa conversão da coluna e ignora o índice ([seção 11, tópicos 03 e 06](../11-performance/03-display-cursor.md)). Declare o bind com o tipo da coluna.
+- `REFCURSOR` recebe o resultado de uma procedure ou function que devolve cursor ([seção 09, tópico 10](../09-plsql-avancado/10-ref-cursor.md)) e `PRINT` lê e fecha.
 
 ## Bind dentro de PL/SQL anônimo
 

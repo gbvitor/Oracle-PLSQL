@@ -25,5 +25,5 @@ Cada cláusula do SELECT e dos comandos de manipulação, isolada: para que serv
 ## Observações
 
 - Valores monetários usam o valor líquido do item: `quantidade * preco_unitario * (1 - pct_desconto / 100)`, arredondado a 2 casas, sem pedidos cancelados.
-- O tópico 11 precisa de duas sessões abertas ao mesmo tempo.
-- Os tópicos 12 e 13 usam comandos do SQL*Plus/SQLcl (`VARIABLE`, `PRINT`, `COLUMN ... NEW_VALUE`); no FreeSQL, esses trechos não funcionam.
+- O [tópico 11](11-for-update.md) precisa de duas sessões abertas ao mesmo tempo.
+- Os [tópicos 12 e 13](12-returning-into.md) usam comandos do SQL*Plus/SQLcl (`VARIABLE`, `PRINT`, `COLUMN ... NEW_VALUE`); no FreeSQL, esses trechos não funcionam.

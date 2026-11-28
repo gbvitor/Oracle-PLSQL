@@ -48,9 +48,9 @@ Se uma **function** PL/SQL levanta `NO_DATA_FOUND` e não trata, e ela foi chama
 
 ## Alternativas
 
-- `RETURNING ... INTO` para ler o resultado de um DML (seção 02, tópico 12).
-- Cursor explícito com um `FETCH` para "a primeira, se houver" sem exceção (tópico 07).
-- `BULK COLLECT INTO` para várias linhas (seção 09).
+- `RETURNING ... INTO` para ler o resultado de um DML ([seção 02, tópico 12](../02-clausulas/12-returning-into.md)).
+- Cursor explícito com um `FETCH` para "a primeira, se houver" sem exceção ([tópico 07](07-cursores-explicitos.md)).
+- `BULK COLLECT INTO` para várias linhas ([seção 09](../09-plsql-avancado/README.md)).
 
 ## Documentação oficial
 

@@ -32,11 +32,11 @@ Regra prática: primeiro as colunas comparadas por **igualdade**, depois a de **
 
 | Situação | Motivo |
 |---|---|
-| Função ou conversão na coluna (`TRUNC(data)`, `documento = 123`) | O índice guarda a coluna, não a expressão (seção 03, tópico 06) |
+| Função ou conversão na coluna (`TRUNC(data)`, `documento = 123`) | O índice guarda a coluna, não a expressão ([seção 03, tópico 06](../03-expressoes-e-condicoes/06-conversao-implicita.md)) |
 | `LIKE '%texto'` | Sem prefixo fixo não há faixa para percorrer |
 | `IS NULL` em índice de uma coluna | B-tree não guarda linhas com todas as colunas indexadas nulas |
 | Filtro pouco seletivo | Ler metade da tabela pelo índice é mais caro que ler a tabela toda |
-| Estatísticas desatualizadas | O otimizador estima errado (seção 11) |
+| Estatísticas desatualizadas | O otimizador estima errado ([seção 11](../11-performance/README.md)) |
 | Tabela pequena | Leitura completa é barata |
 
 ## Bitmap em sistema transacional

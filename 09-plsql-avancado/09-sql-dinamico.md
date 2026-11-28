@@ -7,7 +7,7 @@ SQL estático (o escrito direto no código PL/SQL) é verificado na compilação
 - filtros opcionais escolhidos pelo usuário;
 - colunas que variam (PIVOT com valores descobertos na hora).
 
-Fora desses casos, prefira SQL estático: erro aparece na compilação, dependências ficam registradas (tópico 15) e não há risco de injeção.
+Fora desses casos, prefira SQL estático: erro aparece na compilação, dependências ficam registradas ([tópico 15](15-dependencias.md)) e não há risco de injeção.
 
 ## EXECUTE IMMEDIATE
 

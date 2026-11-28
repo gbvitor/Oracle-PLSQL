@@ -22,7 +22,7 @@ END;
 
 | Etapa | O que acontece |
 |---|---|
-| `OPEN` | Executa a consulta e fixa o resultado no ponto de leitura daquele instante (consistência de leitura, seção 06 tópico 07). Mudanças feitas depois, mesmo pela própria sessão, não aparecem nas linhas buscadas. |
+| `OPEN` | Executa a consulta e fixa o resultado no ponto de leitura daquele instante (consistência de leitura, [seção 06](../06-dml-e-transacoes/README.md) tópico 07). Mudanças feitas depois, mesmo pela própria sessão, não aparecem nas linhas buscadas. |
 | `FETCH` | Traz a próxima linha para as variáveis ou o record. Quando acabam as linhas, as variáveis **mantêm o último valor** e `%NOTFOUND` vira `TRUE`. |
 | `CLOSE` | Libera o cursor. Buscar depois disso dá `INVALID_CURSOR` (ORA-01001). |
 
@@ -43,11 +43,11 @@ Pelo mesmo motivo, `WHILE c%FOUND LOOP` exige um FETCH antes do laço e outro no
 
 ## Cursor explícito ou cursor FOR loop?
 
-Na maior parte do código, o **cursor FOR loop** (tópico 08) é melhor: abre, busca e fecha sozinho, inclusive se der exceção, e busca de 100 em 100 por baixo. O ciclo manual se justifica quando:
+Na maior parte do código, o **cursor FOR loop** ([tópico 08](08-cursor-for-loop.md)) é melhor: abre, busca e fecha sozinho, inclusive se der exceção, e busca de 100 em 100 por baixo. O ciclo manual se justifica quando:
 
 - é preciso controlar quando buscar (ler uma linha, decidir, talvez parar no meio);
-- o processamento é em lote com `FETCH ... BULK COLLECT INTO ... LIMIT n` (seção 09, tópico 08);
-- o cursor vai ser passado adiante como `REF CURSOR` (seção 09, tópico 10).
+- o processamento é em lote com `FETCH ... BULK COLLECT INTO ... LIMIT n` ([seção 09, tópico 08](../09-plsql-avancado/08-bulk-collect-forall.md));
+- o cursor vai ser passado adiante como `REF CURSOR` ([seção 09, tópico 10](../09-plsql-avancado/10-ref-cursor.md)).
 
 ## Fechar sempre, inclusive no erro
 

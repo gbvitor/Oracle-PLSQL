@@ -17,7 +17,7 @@ Como tem exatamente uma linha, a expressão é avaliada uma vez e volta um resul
 - Testar uma função ou expressão antes de colocá-la numa consulta.
 - Ler o valor de uma sequence: `SELECT minha_seq.NEXTVAL FROM dual`.
 - Ler contexto da sessão: `SELECT USER, SYS_CONTEXT('USERENV', 'CON_NAME') FROM dual`.
-- Gerar linhas com `CONNECT BY LEVEL` (tópico 06).
+- Gerar linhas com `CONNECT BY LEVEL` ([tópico 06](06-pseudocolunas.md)).
 - Montar uma lista de valores fixos com `UNION ALL`, para usar como tabela dentro de outra consulta.
 
 ## Sem FROM `[23ai+]`

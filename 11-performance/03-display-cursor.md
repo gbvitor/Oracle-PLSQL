@@ -36,12 +36,12 @@ SELECT * FROM TABLE(DBMS_XPLAN.DISPLAY_CURSOR(format => 'ALLSTATS LAST'));
 
 Compare **`E-Rows × Starts`** com **`A-Rows`**, de baixo para cima. A primeira operação em que a diferença é grande (10 vezes ou mais) é onde o otimizador errou a cardinalidade, e tudo acima dela foi decidido com base nesse erro. A causa costuma ser:
 
-- estatística ausente ou desatualizada (tópico 05);
-- distribuição torta sem histograma (tópico 05);
+- estatística ausente ou desatualizada ([tópico 05](05-estatisticas.md));
+- distribuição torta sem histograma ([tópico 05](05-estatisticas.md));
 - colunas correlacionadas (`uf = 'TO' AND cidade = 'Palmas'`: o otimizador multiplica as seletividades como se fossem independentes); corrige-se com estatísticas estendidas (column groups);
-- função ou conversão sobre a coluna (tópico 06).
+- função ou conversão sobre a coluna ([tópico 06](06-quando-o-indice-e-usado.md)).
 
-Outros formatos úteis: `'ALLSTATS LAST +PEEKED_BINDS'` (valores de bind usados no parse, tópico 07), `'TYPICAL +OUTLINE'`, `'ADAPTIVE'` (partes de plano adaptativo), `'+HINT_REPORT'` `[19c+]` (tópico 08).
+Outros formatos úteis: `'ALLSTATS LAST +PEEKED_BINDS'` (valores de bind usados no parse, [tópico 07](07-bind-variables.md)), `'TYPICAL +OUTLINE'`, `'ADAPTIVE'` (partes de plano adaptativo), `'+HINT_REPORT'` `[19c+]` ([tópico 08](08-hints.md)).
 
 ## Documentação oficial
 

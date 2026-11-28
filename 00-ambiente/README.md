@@ -78,10 +78,10 @@ A Oracle distribui o Free também como instalador para Windows, RPM para Oracle 
 
 | Cliente | Tipo | Observação |
 |---|---|---|
-| SQL*Plus | Linha de comando | Vem com o banco e com o Instant Client; referência para os scripts da seção 12 |
-| SQLcl | Linha de comando | Gratuito, só precisa de Java; aceita os comandos do SQL*Plus e acrescenta vários (seção 12) |
+| SQL*Plus | Linha de comando | Vem com o banco e com o Instant Client; referência para os scripts da [seção 12](../12-sqlplus-sqlcl/README.md) |
+| SQLcl | Linha de comando | Gratuito, só precisa de Java; aceita os comandos do SQL*Plus e acrescenta vários ([seção 12](../12-sqlplus-sqlcl/README.md)) |
 | SQL Developer | Gráfico | Gratuito; também existe como extensão do VS Code |
-| DataGrip / DBeaver | Gráfico | Multibanco; úteis para a seção 14 |
+| DataGrip / DBeaver | Gráfico | Multibanco; úteis para a [seção 14](../14-sgbds/README.md) |
 
 Conexão no formato EZCONNECT, válida para todos: `estudo/Estudo#2026@localhost:1521/FREEPDB1`.
 

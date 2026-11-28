@@ -4,7 +4,7 @@ Ler o que o otimizador decidiu e entender por que uma consulta está lenta antes
 
 ## Preparação
 
-O schema de exemplo é pequeno demais para o otimizador variar de plano. Rode [00-preparar.sql](00-preparar.sql) uma vez: ele cria `TMP_PERF_CLIENTES` (2 mil linhas) e `TMP_PERF_PEDIDOS` (200 mil linhas), com distribuição conhecida e um status de propósito desbalanceado (98,9% `ENTREGUE`). [99-limpar.sql](99-limpar.sql) remove as duas. Os tópicos 05 e 07 alteram as estatísticas e as devolvem ao estado inicial no fim.
+O schema de exemplo é pequeno demais para o otimizador variar de plano. Rode [00-preparar.sql](00-preparar.sql) uma vez: ele cria `TMP_PERF_CLIENTES` (2 mil linhas) e `TMP_PERF_PEDIDOS` (200 mil linhas), com distribuição conhecida e um status de propósito desbalanceado (98,9% `ENTREGUE`). [99-limpar.sql](99-limpar.sql) remove as duas. Os [tópicos 05 e 07](05-estatisticas.md) alteram as estatísticas e as devolvem ao estado inicial no fim.
 
 Planos esperados descrevem a forma (operações, predicados, ordem de grandeza das linhas). Custo, bytes e tempo variam com a versão e a máquina; quando o plano sair diferente, compare as estimativas de linhas para entender o motivo.
 

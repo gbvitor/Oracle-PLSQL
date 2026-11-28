@@ -8,11 +8,11 @@ Um conjunto de alterações que o banco trata como **uma unidade**: ou todas sã
 |---|---|
 | `COMMIT` | Confirma tudo; as alterações ficam permanentes e visíveis para as outras sessões |
 | `ROLLBACK` | Desfaz tudo desde o início da transação |
-| Qualquer DDL (`CREATE`, `ALTER`, `DROP`, `TRUNCATE`, `GRANT`...) | Commit implícito antes e depois (seção 01, tópico 10) |
+| Qualquer DDL (`CREATE`, `ALTER`, `DROP`, `TRUNCATE`, `GRANT`...) | Commit implícito antes e depois ([seção 01, tópico 10](../01-fundamentos/10-categorias-de-comando.md)) |
 | Fim normal da sessão | Depende da ferramenta (abaixo) |
 | Queda da sessão ou do servidor | Rollback |
 
-Não existe `BEGIN TRANSACTION` no Oracle. `SET TRANSACTION` existe, mas serve para definir características da transação (tópico 09), não para iniciá-la.
+Não existe `BEGIN TRANSACTION` no Oracle. `SET TRANSACTION` existe, mas serve para definir características da transação ([tópico 09](09-isolamento.md)), não para iniciá-la.
 
 ## SAVEPOINT
 
@@ -54,7 +54,7 @@ Ferramenta com auto-commit ligado faz cada `UPDATE` ser confirmado na hora. Ferr
 ## Quando confirmar
 
 - **Ao fim de uma unidade de negócio** (o pedido com todos os itens), não a cada linha.
-- **Não fazer commit dentro de laço linha a linha** "para não estourar o undo": aumenta o tempo total, pode causar ORA-01555 em consultas longas e deixa o processo pela metade se falhar no meio. Para volumes grandes, prefira um comando único ou lotes grandes com controle de reinício (seção 15).
+- **Não fazer commit dentro de laço linha a linha** "para não estourar o undo": aumenta o tempo total, pode causar ORA-01555 em consultas longas e deixa o processo pela metade se falhar no meio. Para volumes grandes, prefira um comando único ou lotes grandes com controle de reinício ([seção 15](../15-casos-de-uso/README.md)).
 
 ## Documentação oficial
 

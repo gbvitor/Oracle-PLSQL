@@ -9,7 +9,7 @@
 | `COALESCE(a, b, c, ...)` | O primeiro valor não nulo da lista | `COALESCE(email, telefone, 'sem contato')` | |
 | `NULLIF(a, b)` | NULL se `a = b`; senão `a` | `NULLIF(divisor, 0)` | Evita divisão por zero |
 | `LNNVL(condição)` | TRUE se a condição for FALSE ou UNKNOWN | `LNNVL(pct_comissao > 3)` | Inclui os nulos |
-| `DECODE(a, NULL, x, y)` | Compara com NULL como se fosse valor | | Seção 03, tópico 03 |
+| `DECODE(a, NULL, x, y)` | Compara com NULL como se fosse valor | | [Seção 03, tópico 03](../03-expressoes-e-condicoes/03-decode.md) |
 
 ## NVL ou COALESCE
 

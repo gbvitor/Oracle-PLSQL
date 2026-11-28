@@ -20,13 +20,13 @@
 | **Soft parse** | Texto já está no shared pool | Baixo: só confere permissões e localiza o cursor |
 | **Sem parse** | O cursor já está aberto na sessão (PL/SQL mantém cursores em cache; `SESSION_CACHED_CURSORS`) | Mínimo |
 
-O que decide se o texto "já foi visto" é o **texto exato**: espaços, maiúsculas e comentários contam. `WHERE id = 1` e `WHERE id = 2` são duas instruções diferentes; `WHERE id = :id` é uma só, executada com valores diferentes. Por isso bind variable (tópico 07) é a principal regra de desempenho para sistemas com muitas execuções curtas.
+O que decide se o texto "já foi visto" é o **texto exato**: espaços, maiúsculas e comentários contam. `WHERE id = 1` e `WHERE id = 2` são duas instruções diferentes; `WHERE id = :id` é uma só, executada com valores diferentes. Por isso bind variable ([tópico 07](07-bind-variables.md)) é a principal regra de desempenho para sistemas com muitas execuções curtas.
 
-SQL estático em PL/SQL já usa bind automaticamente: as variáveis PL/SQL viram binds. O problema aparece em SQL dinâmico montado por concatenação (seção 09, tópico 09) e em aplicações que montam o texto com os valores.
+SQL estático em PL/SQL já usa bind automaticamente: as variáveis PL/SQL viram binds. O problema aparece em SQL dinâmico montado por concatenação ([seção 09, tópico 09](../09-plsql-avancado/09-sql-dinamico.md)) e em aplicações que montam o texto com os valores.
 
 ## O otimizador
 
-O otimizador baseado em custo (CBO) não "conhece" os dados: conhece as **estatísticas** (número de linhas, valores distintos, histogramas, tamanho dos índices; tópico 05). Com elas, estima quantas linhas cada etapa vai produzir (**cardinalidade**) e quanto custa cada caminho. Quase todo plano ruim é uma estimativa de cardinalidade errada: o otimizador escolheu bem para o número que imaginou, e o número real era outro. O tópico 03 mostra como comparar o estimado com o real.
+O otimizador baseado em custo (CBO) não "conhece" os dados: conhece as **estatísticas** (número de linhas, valores distintos, histogramas, tamanho dos índices; [tópico 05](05-estatisticas.md)). Com elas, estima quantas linhas cada etapa vai produzir (**cardinalidade**) e quanto custa cada caminho. Quase todo plano ruim é uma estimativa de cardinalidade errada: o otimizador escolheu bem para o número que imaginou, e o número real era outro. O [tópico 03](03-display-cursor.md) mostra como comparar o estimado com o real.
 
 ## Documentação oficial
 

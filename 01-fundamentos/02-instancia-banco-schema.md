@@ -48,7 +48,7 @@ SELECT SYS_CONTEXT('USERENV', 'CON_NAME')       AS container,
 
 - **ORA-00942 (tabela ou view não existe)** nem sempre significa que a tabela não existe. Também aparece quando ela está em outro schema sem o prefixo, ou quando falta o grant.
 - **Conexão no CDB raiz por engano.** Tudo parece funcionar até a primeira criação de usuário ou tabela.
-- **Privilégio via role dentro de PL/SQL.** Grants recebidos por role não valem dentro de procedure armazenada com `AUTHID DEFINER` (o padrão). A consulta funciona no editor e falha dentro da procedure. Detalhes na seção 09.
+- **Privilégio via role dentro de PL/SQL.** Grants recebidos por role não valem dentro de procedure armazenada com `AUTHID DEFINER` (o padrão). A consulta funciona no editor e falha dentro da procedure. Detalhes na [seção 09](../09-plsql-avancado/README.md).
 
 ## Documentação oficial
 

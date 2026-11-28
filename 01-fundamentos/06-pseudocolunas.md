@@ -19,7 +19,7 @@ SELECT nome, salario FROM funcionarios WHERE ROWNUM <= 3 ORDER BY salario DESC;
 SELECT nome FROM funcionarios WHERE ROWNUM = 2;
 ```
 
-Para "os 3 maiores salários", a ordenação precisa acontecer antes, numa subquery, ou com `FETCH FIRST` (seção 02):
+Para "os 3 maiores salários", a ordenação precisa acontecer antes, numa subquery, ou com `FETCH FIRST` ([seção 02](../02-clausulas/README.md)):
 
 ```sql
 SELECT nome, salario
@@ -35,12 +35,12 @@ Em código novo, prefira `FETCH FIRST` ou `ROW_NUMBER()`. `ROWNUM` continua comu
 
 Endereço físico da linha: objeto, arquivo, bloco e posição dentro do bloco. É o caminho mais rápido para chegar a uma linha, e é o que os índices guardam.
 
-- Serve para localizar uma linha dentro da mesma transação, por exemplo, para apagar duplicidades (seção 05).
+- Serve para localizar uma linha dentro da mesma transação, por exemplo, para apagar duplicidades ([seção 05](../05-consultas/README.md)).
 - **Não é identificador permanente.** Muda quando a tabela é movida, reorganizada, exportada e importada, ou quando a linha muda de partição. Nunca grave ROWID como chave.
 
 ## LEVEL
 
-Profundidade da linha numa consulta hierárquica com `CONNECT BY`: 1 para a raiz, 2 para os filhos, e assim por diante. Detalhado na seção 02. Uso frequente fora de hierarquias, para gerar uma sequência de números:
+Profundidade da linha numa consulta hierárquica com `CONNECT BY`: 1 para a raiz, 2 para os filhos, e assim por diante. Detalhado na [seção 02](../02-clausulas/README.md). Uso frequente fora de hierarquias, para gerar uma sequência de números:
 
 ```sql
 -- 1 a 12
@@ -51,7 +51,7 @@ Outras pseudocolunas hierárquicas: `CONNECT_BY_ISLEAF`, `CONNECT_BY_ISCYCLE`.
 
 ## Sequences: NEXTVAL e CURRVAL
 
-`minha_seq.NEXTVAL` gera o próximo valor; `minha_seq.CURRVAL` devolve o último valor gerado **na sessão atual** (dá erro se a sessão ainda não chamou `NEXTVAL`). Seção 07.
+`minha_seq.NEXTVAL` gera o próximo valor; `minha_seq.CURRVAL` devolve o último valor gerado **na sessão atual** (dá erro se a sessão ainda não chamou `NEXTVAL`). [Seção 07](../07-ddl-e-objetos/README.md).
 
 ## Outras
 
@@ -60,7 +60,7 @@ Outras pseudocolunas hierárquicas: `CONNECT_BY_ISLEAF`, `CONNECT_BY_ISCYCLE`.
 | `ORA_ROWSCN` | Número de mudança do sistema (SCN) da última alteração confirmada do bloco (ou da linha, se a tabela tiver `ROWDEPENDENCIES`) |
 | `COLUMN_VALUE` | Valor de cada elemento quando se consulta uma coleção com `TABLE()` |
 | `OBJECT_VALUE` / `OBJECT_ID` | Usadas em tabelas de objetos e XMLType |
-| `VERSIONS_*` | Usadas em Flashback Version Query (seção 13) |
+| `VERSIONS_*` | Usadas em Flashback Version Query ([seção 13](../13-administracao/README.md)) |
 
 ## Funções que parecem pseudocolunas
 

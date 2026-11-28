@@ -35,7 +35,7 @@ O caso "nenhuma linha vira NULL" é útil (cliente sem pedido aparece com data n
 
 - Um ou dois valores de apoio por linha, com leitura clara.
 - Quando o outer join mudaria a granularidade do resultado.
-- Em `UPDATE ... SET coluna = (SELECT ...)`, que é a forma padrão de atualizar a partir de outra tabela (seção 06).
+- Em `UPDATE ... SET coluna = (SELECT ...)`, que é a forma padrão de atualizar a partir de outra tabela ([seção 06](../06-dml-e-transacoes/README.md)).
 
 ## Armadilhas
 

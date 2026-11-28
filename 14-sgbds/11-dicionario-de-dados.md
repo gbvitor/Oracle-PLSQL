@@ -1,6 +1,6 @@
 # Dicionário de dados: o equivalente ao ALL_TAB_COLUMNS em cada SGBD
 
-O padrão SQL define o `INFORMATION_SCHEMA`, um conjunto de visões com a mesma estrutura em todos os bancos que o implementam. PostgreSQL, SQL Server e MySQL implementam; **o Oracle não**: usa as próprias visões `USER_`/`ALL_`/`DBA_` (seção 10). Cada banco também tem um catálogo próprio, mais completo que o `INFORMATION_SCHEMA`.
+O padrão SQL define o `INFORMATION_SCHEMA`, um conjunto de visões com a mesma estrutura em todos os bancos que o implementam. PostgreSQL, SQL Server e MySQL implementam; **o Oracle não**: usa as próprias visões `USER_`/`ALL_`/`DBA_` ([seção 10](../10-dicionario-de-dados/README.md)). Cada banco também tem um catálogo próprio, mais completo que o `INFORMATION_SCHEMA`.
 
 ## Colunas de uma tabela
 
@@ -46,7 +46,7 @@ Nomes: no Oracle, em maiúsculas (`'PEDIDOS'`); no PostgreSQL, em minúsculas (`
 | Encerrar sessão | `ALTER SYSTEM KILL SESSION` | `pg_terminate_backend(pid)`; `pg_cancel_backend` cancela só o comando | `KILL spid` | `KILL id`; `KILL QUERY id` |
 | Plano de execução | `DBMS_XPLAN` | `EXPLAIN (ANALYZE, BUFFERS)` | Plano gráfico, `SET STATISTICS XML ON`, Query Store | `EXPLAIN ANALYZE` (8.0.18+) |
 
-O roteiro de descoberta de um schema da seção 10 (tópico 10) funciona em qualquer um dos quatro com as visões acima: tabelas e volume, chaves, mapa de FKs, índices, código e comentários.
+O roteiro de descoberta de um schema da [seção 10 (tópico 10)](../10-dicionario-de-dados/10-roteiro-de-descoberta.md) funciona em qualquer um dos quatro com as visões acima: tabelas e volume, chaves, mapa de FKs, índices, código e comentários.
 
 ## Documentação
 

@@ -6,7 +6,7 @@
 REGEXP_LIKE(texto, padrao [, parametros])
 ```
 
-Verdadeiro se o texto contém uma ocorrência da expressão regular. É uma **condição** (vai no `WHERE`, `CASE`, `CHECK`), não uma função que devolve valor. As funções `REGEXP_SUBSTR`, `REGEXP_INSTR`, `REGEXP_REPLACE` e `REGEXP_COUNT` estão na seção 04.
+Verdadeiro se o texto contém uma ocorrência da expressão regular. É uma **condição** (vai no `WHERE`, `CASE`, `CHECK`), não uma função que devolve valor. As funções `REGEXP_SUBSTR`, `REGEXP_INSTR`, `REGEXP_REPLACE` e `REGEXP_COUNT` estão na [seção 04](../04-funcoes/README.md).
 
 ## Parâmetros de busca
 

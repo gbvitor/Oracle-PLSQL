@@ -66,7 +66,7 @@ WHERE data_pedido >= ADD_MONTHS(TRUNC(SYSDATE, 'MM'), -1)
 - **Somar 30 para "um mês".** Erra em 5 dos 12 meses.
 - **`INTERVAL '1' MONTH` em fim de mês** (ORA-01839).
 - **`TRUNC(data, 'W')`** trunca para o dia da semana do dia 1º do mês, não para domingo nem segunda. Para semana, use `'IW'` (ISO, segunda) ou `'D'` (depende de `NLS_TERRITORY`).
-- **Comparar `DATE` com `TIMESTAMP`** converte a `DATE` para `TIMESTAMP` (seguro), mas comparar com texto converte pelo `NLS_DATE_FORMAT` (tópico 06).
+- **Comparar `DATE` com `TIMESTAMP`** converte a `DATE` para `TIMESTAMP` (seguro), mas comparar com texto converte pelo `NLS_DATE_FORMAT` ([tópico 06](06-conversao-implicita.md)).
 
 ## Documentação oficial
 

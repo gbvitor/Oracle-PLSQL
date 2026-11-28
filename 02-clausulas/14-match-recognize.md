@@ -9,7 +9,7 @@ Procura **padrões em sequências de linhas**, como uma expressão regular aplic
 - sessões de navegação: cliques com menos de 30 minutos entre si;
 - sequências de status fora da ordem esperada (FATURADO antes de ABERTO).
 
-Sem `MATCH_RECOGNIZE`, essas perguntas exigem várias camadas de `LAG`/`LEAD` e agrupamento por "ilhas" (seção 05, tópico 13).
+Sem `MATCH_RECOGNIZE`, essas perguntas exigem várias camadas de `LAG`/`LEAD` e agrupamento por "ilhas" ([seção 05, tópico 09](../05-consultas/09-gaps-and-islands.md)).
 
 ## Estrutura
 

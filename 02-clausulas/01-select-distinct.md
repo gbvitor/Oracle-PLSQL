@@ -29,7 +29,7 @@ SELECT salario * 12 AS salario_anual,    -- com AS
 ```
 
 - Sem aspas, o alias aparece em maiúsculas no resultado (`SALARIO_ANUAL`).
-- O alias pode ser usado no `ORDER BY`, mas não no `WHERE`, `GROUP BY` (até o 19c) ou `HAVING` (tópico 09 da seção 01).
+- O alias pode ser usado no `ORDER BY`, mas não no `WHERE`, `GROUP BY` (até o 19c) ou `HAVING` ([tópico 09 da seção 01](../01-fundamentos/09-ordem-logica-do-select.md)).
 - Quando a consulta vira inline view, toda expressão precisa de alias para ser referenciada de fora.
 
 ## DISTINCT

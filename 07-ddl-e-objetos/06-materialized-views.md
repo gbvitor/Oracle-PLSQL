@@ -30,7 +30,7 @@ SELECT ...;
 |---|---|
 | `ON DEMAND` (padrão) | Quando alguém chamar `DBMS_MVIEW.REFRESH('mv', 'C')` (`'F'` rápido, `'?'` force) |
 | `ON COMMIT` | Automaticamente a cada commit nas tabelas de origem (exige `FAST`); torna os commits mais lentos |
-| Agendado | `START WITH ... NEXT ...` na própria MV, ou um job do `DBMS_SCHEDULER` chamando o refresh (seção 13) |
+| Agendado | `START WITH ... NEXT ...` na própria MV, ou um job do `DBMS_SCHEDULER` chamando o refresh ([seção 13](../13-administracao/README.md)) |
 
 ## MV log
 

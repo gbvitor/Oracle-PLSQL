@@ -1,6 +1,6 @@
 # AND, OR, NOT, IS NULL e parênteses
 
-Este tópico reúne as condições lógicas. O comportamento do NULL em detalhe está na seção 01, tópico 04; aqui o foco é montar condições compostas corretas.
+Este tópico reúne as condições lógicas. O comportamento do NULL em detalhe está na [seção 01, tópico 04](../01-fundamentos/04-null.md); aqui o foco é montar condições compostas corretas.
 
 ## Tabelas-verdade com NULL
 

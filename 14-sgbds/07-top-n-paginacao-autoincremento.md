@@ -30,7 +30,7 @@ SELECT * FROM (SELECT id_pedido, valor FROM pedidos ORDER BY valor DESC) WHERE R
 | Porcentagem | `FETCH FIRST 10 PERCENT ROWS ONLY` | Não | `TOP 10 PERCENT` | Não |
 | `ORDER BY` obrigatório | Não, mas sem ele o resultado é arbitrário | Idem | Obrigatório para `OFFSET` | Idem |
 
-Top-N **por grupo** (o maior pedido de cada cliente) é igual nos quatro: `ROW_NUMBER() OVER (PARTITION BY ... ORDER BY ...)` numa subconsulta (seção 05, tópico 07). MySQL só a partir do 8.0.
+Top-N **por grupo** (o maior pedido de cada cliente) é igual nos quatro: `ROW_NUMBER() OVER (PARTITION BY ... ORDER BY ...)` numa subconsulta ([seção 05, tópico 07](../05-consultas/07-ultimo-e-top-n-por-grupo.md)). MySQL só a partir do 8.0.
 
 ### OFFSET em páginas distantes
 

@@ -43,7 +43,7 @@ SELECT COUNT(CASE WHEN status = 'ABERTO'   THEN 1 END) AS abertos,
 
 `COUNT` ignora NULL, e o `CASE` sem `ELSE` devolve NULL para as outras linhas.
 
-**Ordem de negócio** no `ORDER BY` (seção 02, tópico 06).
+**Ordem de negócio** no `ORDER BY` ([seção 02, tópico 06](../02-clausulas/06-order-by.md)).
 
 **Proteção contra erro**: como o `CASE` avalia em ordem e para no primeiro verdadeiro, ele garante que uma conversão só aconteça quando for segura, coisa que o `AND` do `WHERE` não garante.
 

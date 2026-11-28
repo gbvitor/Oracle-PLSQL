@@ -1,6 +1,6 @@
 # Funções de data e hora
 
-A aritmética com datas e intervalos está na seção 03, tópico 04; a conversão entre data e texto, no tópico 04 desta seção. Aqui estão as funções.
+A aritmética com datas e intervalos está na [seção 03, tópico 04](../03-expressoes-e-condicoes/04-datas-e-intervalos.md); a conversão entre data e texto, no [tópico 04](04-conversao.md) desta seção. Aqui estão as funções.
 
 ## Data e hora atuais
 
@@ -20,7 +20,7 @@ Todas devolvem o mesmo valor em todas as linhas de um mesmo comando.
 |---|---|---|
 | `EXTRACT(YEAR FROM d)` (também `MONTH`, `DAY`) | `EXTRACT(MONTH FROM DATE '2026-11-25')` | `11` |
 | `EXTRACT(HOUR FROM ts)` (também `MINUTE`, `SECOND`, `TIMEZONE_HOUR`) | Só para `TIMESTAMP` | |
-| `TO_CHAR(d, 'formato')` | `TO_CHAR(d, 'HH24')` | Qualquer parte, como texto (tópico 04) |
+| `TO_CHAR(d, 'formato')` | `TO_CHAR(d, 'HH24')` | Qualquer parte, como texto ([tópico 04](04-conversao.md)) |
 
 `EXTRACT(HOUR FROM coluna_date)` dá **ORA-30076**: para `DATE`, o `EXTRACT` só aceita ano, mês e dia. Use `TO_CHAR(d, 'HH24')` ou `EXTRACT(HOUR FROM CAST(d AS TIMESTAMP))`.
 
