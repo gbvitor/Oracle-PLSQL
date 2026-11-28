@@ -72,13 +72,16 @@ CREATE OR REPLACE PACKAGE BODY tmp_instr IS
     -- Grava a métrica mesmo que o processo faça ROLLBACK depois.
     PROCEDURE gravar (p_linhas IN NUMBER) IS
         PRAGMA AUTONOMOUS_TRANSACTION;
+        -- Function privada (só no body) não pode ser chamada DENTRO de um SQL:
+        -- PLS-00231. Calcula antes, em PL/SQL, e passa como variável.
+        v_leituras NUMBER := leituras_da_sessao - g_leituras;
     BEGIN
         INSERT INTO tmp_exec_metricas (id_execucao, processo, etapa, inicio, segundos, linhas, leituras_logicas)
         VALUES (g_id_execucao, g_processo, g_etapa, g_inicio,
                 EXTRACT(SECOND FROM (SYSTIMESTAMP - g_inicio))
                   + 60 * EXTRACT(MINUTE FROM (SYSTIMESTAMP - g_inicio))
                   + 3600 * EXTRACT(HOUR FROM (SYSTIMESTAMP - g_inicio)),
-                p_linhas, leituras_da_sessao - g_leituras);
+                p_linhas, v_leituras);
         COMMIT;
     END gravar;
 
@@ -169,11 +172,16 @@ SELECT module, action, client_info
   FROM v$session
  WHERE sid = SYS_CONTEXT('USERENV', 'SID');
 
+-- Comportamento observado: no 26ai a mesma linha é atualizada a cada chamada (como
+-- documentado); no 21c XE 21.3 cada chamada criou uma linha nova. Ler a de maior SOFAR
+-- funciona nos dois.
 -- Esperado: TMP_CARGA_DEMO | ler_pedidos | SOFAR 24 de TOTALWORK 24 pedidos
 SELECT opname, target_desc AS target, context, sofar, totalwork, units
   FROM v$session_longops
  WHERE sid = SYS_CONTEXT('USERENV', 'SID')
-   AND opname = 'TMP_CARGA_DEMO';
+   AND opname = 'TMP_CARGA_DEMO'
+ ORDER BY sofar DESC
+ FETCH FIRST 1 ROW ONLY;
 
 -- O SQL executado com o módulo ligado fica marcado com ele em V$SQL (o módulo
 -- registrado é o do momento do primeiro parse do cursor).

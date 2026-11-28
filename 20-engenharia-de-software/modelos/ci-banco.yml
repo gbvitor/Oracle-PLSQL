@@ -1,0 +1,113 @@
+# =============================================================================
+# MODELO de pipeline de CI para um projeto de banco Oracle (GitHub Actions).
+# Copie para .github/workflows/ do SEU projeto e ajuste os caminhos.
+#
+# O que faz, a cada push e pull request:
+#   1. sobe um Oracle 21c XE efêmero (container gvenzl/oracle-xe) como serviço;
+#   2. cria o usuário da aplicação e instala o código do repositório;
+#   3. roda o portão de qualidade (objetos inválidos, WHEN OTHERS sem RAISE);
+#   4. roda os testes (sem framework e, opcionalmente, utPLSQL);
+#   5. publica as saídas como artefato.
+#
+# Estrutura suposta (ver 07-versionamento.md): db/install.sql chama os scripts de
+# db/src e db/migrations na ordem; db/tests/run.sql roda os testes e imprime FALHOU
+# quando algum falha.
+#
+# Situação: os passos 1–3 seguem o mesmo esquema do workflow que valida ESTE
+# repositório (.github/workflows/validacao.yml) e o portão foi testado localmente
+# (08-portao-de-qualidade.sql). O passo utPLSQL é ilustrativo e não foi executado.
+# =============================================================================
+name: CI do banco
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  banco:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    services:
+      oracle:
+        # 21c XE: o mais próximo do 19c com imagem pública. Para validar também
+        # recursos novos, rode uma segunda vez com gvenzl/oracle-free:slim (FREEPDB1).
+        image: gvenzl/oracle-xe:21-slim
+        env:
+          # Senha de um container descartável, criado e destruído a cada execução.
+          ORACLE_PASSWORD: CiLab#2026
+          # A imagem cria este usuário no PDB XEPDB1 na primeira inicialização.
+          APP_USER: app
+          APP_USER_PASSWORD: App#2026ci
+        ports:
+          - 1521:1521
+        options: >-
+          --health-cmd healthcheck.sh
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 60
+
+    defaults:
+      run:
+        # "shell: bash" explícito faz o Actions usar -eo pipefail: sem isso, o
+        # "| tee" abaixo esconderia o código de saída do SQL*Plus e o passo passaria.
+        shell: bash
+
+    env:
+      CONEXAO: app/App#2026ci@XEPDB1
+      # O contexto "job" (id do container do serviço) só existe dentro dos steps,
+      # por isso cada step define ORA no próprio env.
+
+    steps:
+      - uses: actions/checkout@v4
+
+      # O runner não tem SQL*Plus; o container do serviço tem. Copia o código para lá.
+      - name: Copiar o código para o container do banco
+        env:
+          ORA: ${{ job.services.oracle.id }}
+        run: |
+          docker cp db "$ORA:/tmp/db"
+          docker exec -u 0 "$ORA" chmod -R a+rwX /tmp/db
+
+      # WHENEVER SQLERROR EXIT FAILURE no install.sql: qualquer erro interrompe e reprova.
+      - name: Instalar
+        env:
+          ORA: ${{ job.services.oracle.id }}
+        run: |
+          docker exec -w /tmp/db "$ORA" bash -c \
+            "sqlplus -s -L '$CONEXAO' @install.sql < /dev/null" | tee instalar.log
+
+      - name: Portão de qualidade (inválidos, PLS-06009)
+        env:
+          ORA: ${{ job.services.oracle.id }}
+        run: |
+          # portao.sql = cópia de 08-portao-de-qualidade.sql guardada em db/ do seu projeto
+          docker cp db/portao.sql "$ORA:/tmp/db/portao.sql"
+          docker exec -w /tmp/db "$ORA" bash -c \
+            "sqlplus -s -L '$CONEXAO' @portao.sql < /dev/null" | tee portao.log
+
+      - name: Testes
+        env:
+          ORA: ${{ job.services.oracle.id }}
+        run: |
+          docker exec -w /tmp/db/tests "$ORA" bash -c \
+            "sqlplus -s -L '$CONEXAO' @run.sql < /dev/null" | tee testes.log
+          # Reprova se algum teste imprimiu FALHOU (padrão dos testes sem framework).
+          ! grep -q "FALHOU" testes.log
+
+      # Opcional, não executado neste repositório: utPLSQL instalado no banco efêmero
+      # e relatório JUnit para a aba de testes. Consulte a documentação do utPLSQL e do
+      # utPLSQL-cli para a versão atual dos comandos.
+      # - name: utPLSQL
+      #   run: |
+      #     ... instalar utPLSQL (install_headless.sql) como SYS ...
+      #     ... utplsql run "$CONEXAO_JDBC" -f=ut_junit_reporter -o=junit.xml ...
+
+      - name: Publicar saídas
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: saidas-banco
+          path: "*.log"
