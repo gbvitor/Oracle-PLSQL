@@ -80,7 +80,7 @@ docker compose up -d
 docker compose logs -f oracle     # esperar DATABASE IS READY TO USE!
 ```
 
-Conexão: `estudo/Estudo#2026@localhost:1521/FREEPDB1`. A senha de SYSTEM vem da variável `ORACLE_PASSWORD` (há um padrão de laboratório no arquivo). Para o 21c XE, o mais próximo do 19c, troque a imagem por `gvenzl/oracle-xe:21-slim` e `PDB` por `XEPDB1`. É a mesma imagem que o [executor de testes](../testes/README.md) e o CI usam.
+Conexão: `estudo/Estudo#2026@localhost:1521/FREEPDB1` (outra porta: `ORACLE_PORTA=1530 docker compose up -d`). **Testado** em 2026-11-28 com o 26ai Free: a conferência da carga sai toda `OK`. A senha de SYSTEM vem da variável `ORACLE_PASSWORD` (há um padrão de laboratório no arquivo). Para o 21c XE, o mais próximo do 19c, troque a imagem por `gvenzl/oracle-xe:21-slim` e `PDB` por `XEPDB1`. É a mesma imagem que o [executor de testes](../testes/README.md) e o CI usam.
 
 ## Opção 3 — Instalação local
 

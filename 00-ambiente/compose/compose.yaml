@@ -2,7 +2,7 @@
 # de exemplo carregados na primeira inicialização.
 #   docker compose up -d          (na pasta 00-ambiente/compose)
 #   docker compose logs -f oracle (esperar "DATABASE IS READY TO USE!")
-# Conexão: estudo/Estudo#2026@localhost:1521/FREEPDB1
+# Conexão: estudo/Estudo#2026@localhost:1521/FREEPDB1 (porta: variável ORACLE_PORTA)
 # Para o 21c XE (mais próximo do 19c): troque a imagem por gvenzl/oracle-xe:21-slim
 # e PDB por XEPDB1.
 services:
@@ -10,7 +10,7 @@ services:
     image: gvenzl/oracle-free:slim
     container_name: oracle-lab
     ports:
-      - "1521:1521"
+      - "${ORACLE_PORTA:-1521}:1521"
     environment:
       ORACLE_PASSWORD: ${ORACLE_PASSWORD:-Lab#Sys2026}
       PDB: FREEPDB1
