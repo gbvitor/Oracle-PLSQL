@@ -41,6 +41,7 @@ O primeiro resultado é número, então `'outro'` precisa virar número: ORA-017
 ## Quando usar
 
 - Ler código existente: `DECODE` é muito comum em sistemas Oracle antigos.
+- **`DECODE` só existe dentro de SQL.** Numa expressão PL/SQL (`IF DECODE(...) = 1`, `v := DECODE(...)`) dá PLS-00204. Em PL/SQL, use `CASE` ou a comparação explícita que trata NULL: `a <> b OR (a IS NULL AND b IS NOT NULL) OR (a IS NOT NULL AND b IS NULL)`. **Testado**: o erro quebrava um trigger e um package deste repositório até a validação de 2026-11-28.
 - Comparação com tratamento de NULL, de forma curta.
 - Em código novo, prefira `CASE`: é padrão, mais legível e funciona em PL/SQL.
 

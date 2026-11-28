@@ -19,7 +19,7 @@ O formato coluna a coluna serve qualquer tabela com a mesma estrutura de histór
 
 ## Cuidados no trigger
 
-- **Comparação que trata NULL**: `:OLD.email <> :NEW.email` é desconhecida quando um dos lados é NULL, e a mudança de NULL para um valor não seria registrada. Use `DECODE(:OLD.email, :NEW.email, 0, 1) = 1` (o `DECODE` trata NULL = NULL) ou compare com `NVL` dos dois lados.
+- **Comparação que trata NULL**: `:OLD.email <> :NEW.email` é desconhecida quando um dos lados é NULL, e a mudança de NULL para um valor não seria registrada. Em SQL, `DECODE(a, b, 0, 1) = 1` resolve (o `DECODE` trata NULL = NULL); mas o trigger é PL/SQL, onde `DECODE` não existe (PLS-00204). Lá, use a comparação explícita: `a <> b OR (a IS NULL AND b IS NOT NULL) OR (a IS NOT NULL AND b IS NULL)`. Comparar `NVL` dos dois lados funciona se houver um valor-sentinela que nunca aparece no dado.
 - **Registrar só o que mudou**: `UPDATE clientes SET limite_credito = limite_credito` não deve gerar histórico.
 - **Quem**: `USER` é o usuário do banco; com pool de conexões é sempre o mesmo. O usuário real da aplicação vem de `SYS_CONTEXT('USERENV', 'CLIENT_IDENTIFIER')`, se a aplicação o preencher ([seção 13, tópico 06](../13-administracao/06-sessoes.md)).
 - **Mesma transação**: o histórico é gravado na transação do DML. Se o DML for desfeito, o histórico também; é o comportamento certo para histórico de dados. (Para registrar *tentativas*, inclusive as desfeitas, seria transação autônoma.)

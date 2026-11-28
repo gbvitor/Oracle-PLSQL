@@ -2,6 +2,7 @@
 -- Tópico : Data Pump — exportar o próprio schema por PL/SQL (DBMS_DATAPUMP),
 --          acompanhar o job, linhas de comando de expdp e impdp
 -- Seção  : 13-administracao
+-- Teste  : manual — exige DIRECTORY criado pelo DBA e expdp no servidor
 -- Versão : 19c
 -- Requer : Parte 1 [DBA]: um DIRECTORY com acesso para o usuário de estudo.
 --          Parte 2 como o usuário de estudo. Não funciona no FreeSQL.

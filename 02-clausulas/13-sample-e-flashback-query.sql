@@ -64,5 +64,7 @@ COMMIT;
 
 -- 8. AS OF TIMESTAMP: a mesma ideia com horário em vez de SCN.
 --    Resolução de alguns segundos: para mudanças muito recentes, prefira SCN.
+--    Se o schema de exemplo foi instalado há menos de 5 minutos, a tabela ainda
+--    não existia no instante pedido. Esperado nesse caso: ORA-01466.
 SELECT COUNT(*) AS pedidos_ha_5_minutos
   FROM pedidos AS OF TIMESTAMP (SYSTIMESTAMP - INTERVAL '5' MINUTE);

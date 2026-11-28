@@ -1,6 +1,7 @@
 -- =============================================================================
 -- Tópico : Usuários, perfis e senhas
 -- Seção  : 13-administracao
+-- Teste  : manual — parte 2 como DBA
 -- Versão : 19c (NO AUTHENTICATION exige 18c+)
 -- Requer : Parte 1 como o usuário de estudo; Parte 2 [DBA] no PDB
 --          (sqlplus system@//localhost:1521/FREEPDB1)

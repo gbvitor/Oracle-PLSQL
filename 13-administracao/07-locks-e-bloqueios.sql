@@ -2,6 +2,7 @@
 -- Tópico : Diagnóstico de bloqueio — cadeia de espera, bloqueadora inativa,
 --          linha exata, ORA-00054 e DDL_LOCK_TIMEOUT
 -- Seção  : 13-administracao
+-- Teste  : manual — quatro sessões simultâneas
 -- Versão : 19c
 -- Requer : SELECT_CATALOG_ROLE (00-ambiente). Quatro sessões como o usuário de
 --          estudo: A, B e C criam a cadeia; D (esta) diagnostica.

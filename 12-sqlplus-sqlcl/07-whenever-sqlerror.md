@@ -49,7 +49,7 @@ Erro de compilação de PL/SQL (`CREATE PROCEDURE` com erro) **não é** erro pa
 SET ERRORLOGGING ON
 ```
 
-Grava cada erro do script numa tabela (`SPERRORLOG` no schema atual, criada na primeira vez), com o comando que falhou, a mensagem, o script e a linha. Útil para scripts que devem continuar apesar de erros e precisam de um relatório no fim. `SET ERRORLOGGING ON IDENTIFIER 'deploy-v2'` marca as linhas de uma execução.
+Grava cada erro do script numa tabela (`SPERRORLOG` no schema atual, criada na primeira vez — **testado** no SQL*Plus 21.0: só pelo `SET ERRORLOGGING ON` simples; a forma `ON IDENTIFIER '...'` com a tabela ainda inexistente dá SP2-1518), com o comando que falhou, a mensagem, o script e a linha. Útil para scripts que devem continuar apesar de erros e precisam de um relatório no fim. `SET ERRORLOGGING ON IDENTIFIER 'deploy-v2'` marca as linhas de uma execução.
 
 ## Documentação oficial
 

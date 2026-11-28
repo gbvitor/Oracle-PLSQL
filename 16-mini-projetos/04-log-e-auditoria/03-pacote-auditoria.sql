@@ -51,7 +51,10 @@ CREATE OR REPLACE PACKAGE BODY log_pkg_auditoria AS
     BEGIN
         -- Sem PRAGMA AUTONOMOUS_TRANSACTION, de propósito: auditoria de alteração
         -- desfeita não deve existir.
-        IF DECODE(p_antigo, p_novo, 0, 1) = 1 THEN
+        -- Diferente, tratando NULL = NULL. (DECODE só existe em SQL: PLS-00204.)
+        IF p_antigo <> p_novo
+           OR (p_antigo IS NULL AND p_novo IS NOT NULL)
+           OR (p_antigo IS NOT NULL AND p_novo IS NULL) THEN
             INSERT INTO log_aud_alteracoes (id_execucao, tabela, chave, operacao, coluna, valor_antigo, valor_novo)
             VALUES (log_pkg.execucao_atual, p_tabela, SUBSTR(p_chave, 1, 400), p_operacao, p_coluna,
                     p_antigo, p_novo);

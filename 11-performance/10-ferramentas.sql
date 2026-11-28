@@ -60,7 +60,9 @@ SET AUTOTRACE OFF
 COLUMN value FORMAT A100
 SELECT value FROM v$diag_info WHERE name = 'Default Trace File';
 
--- Identificar o arquivo e ligar o trace com esperas.
+-- Identificar o arquivo e ligar o trace com esperas. DBMS_MONITOR exige EXECUTE
+-- concedido pelo DBA (GRANT EXECUTE ON dbms_monitor TO estudo); sem ele, esperado
+-- PLS-00201. Alternativa sem o grant: ALTER SESSION SET sql_trace = TRUE.
 ALTER SESSION SET tracefile_identifier = 'tmp_estudo';
 EXEC DBMS_MONITOR.SESSION_TRACE_ENABLE(waits => TRUE, binds => FALSE)
 

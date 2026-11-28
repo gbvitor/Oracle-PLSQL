@@ -2,6 +2,7 @@
 -- Tópico : Auditoria unificada — modo, políticas prontas, política com condição,
 --          consulta da trilha, FGA, limpeza
 -- Seção  : 13-administracao
+-- Teste  : manual — políticas de auditoria criadas como DBA
 -- Versão : 19c
 -- Requer : Partes 1 e 3 com AUDIT_ADMIN (ou como DBA) no PDB; Parte 2 como o
 --          usuário de estudo. Não funciona no FreeSQL.

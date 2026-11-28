@@ -27,7 +27,7 @@ Duas peças reutilizáveis por qualquer sistema do schema:
 | **`DBMS_APPLICATION_INFO.SET_MODULE`** na abertura da execução | O DBA vê em `V$SESSION` (e nos relatórios de desempenho) qual processo está rodando em cada sessão ([seção 13, tópico 06](../../13-administracao/06-sessoes.md)) |
 | Trigger **gerado** do dicionário, não escrito à mão | Uma regra só para todas as tabelas; coluna nova na tabela entra gerando de novo. O texto pode ser revisado antes com `texto_trigger` |
 | Valores gravados como texto **independente da sessão** | Número com `TO_CHAR(x, 'TM9', 'NLS_NUMERIC_CHARACTERS=''.,''')` e data em ISO: a auditoria lida em outra sessão, com outro NLS, mostra o mesmo valor |
-| Só grava coluna que **mudou**, com `DECODE` | `UPDATE ... SET saldo = saldo` não gera ruído; troca de valor por NULL é detectada (testes T14 e T15) |
+| Só grava coluna que **mudou**, com comparação que trata NULL (`DECODE` não serve: só existe em SQL) | `UPDATE ... SET saldo = saldo` não gera ruído; troca de valor por NULL é detectada (testes T14 e T15) |
 | Nome da tabela validado com **`DBMS_ASSERT`** e contra `USER_TABLES` | O nome vai concatenado num DDL dinâmico: sem validação, é injeção de SQL (teste T10) |
 | `gerar_trigger` em **transação autônoma** | DDL faz `COMMIT` implícito. Dentro da transação de quem chamou, confirmaria sem aviso o trabalho pendente dele. Na autônoma, o `COMMIT` é só da DDL (teste T18) |
 

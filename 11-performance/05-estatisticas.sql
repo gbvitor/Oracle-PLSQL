@@ -67,8 +67,9 @@ SELECT id_pedido + 200000, id_cliente, data_pedido + 731, 'ABERTO', valor, obser
  WHERE id_pedido <= 100000;
 COMMIT;
 
--- Gravar as contagens de DML no dicionário (pode exigir privilégio; se der erro,
--- o Oracle grava sozinho em alguns minutos).
+-- Gravar as contagens de DML no dicionário. Exige ANALYZE ANY (o usuário de estudo
+-- não tem): esperado ORA-20000 (Insufficient privileges). O Oracle grava sozinho
+-- periodicamente e antes de coletar estatísticas.
 EXEC DBMS_STATS.FLUSH_DATABASE_MONITORING_INFO
 
 -- Esperado: num_rows 200000 (o dicionário ainda não sabe) | inserts 100000 | stale_stats YES

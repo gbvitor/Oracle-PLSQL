@@ -1,6 +1,7 @@
 -- =============================================================================
 -- Tópico : SQLcl — SQLFORMAT, DDL, INFO, HISTORY, ALIAS, UNLOAD, LOAD, CTAS
 -- Seção  : 12-sqlplus-sqlcl
+-- Teste  : manual — comandos do SQLcl; rodar com sql, não com sqlplus
 -- Versão : SQLcl (não roda no SQL*Plus: os comandos próprios dão SP2-0734)
 -- Requer : schema de exemplo (00-ambiente)
 --

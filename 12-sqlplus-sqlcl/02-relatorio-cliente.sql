@@ -1,6 +1,7 @@
 -- =============================================================================
 -- Tópico : Script com parâmetro posicional (chamado por 02-executar-scripts.sql)
 -- Seção  : 12-sqlplus-sqlcl
+-- Teste  : manual — chamado por 02-executar-scripts.sql com parâmetro
 -- Versão : 19c (SQL*Plus ou SQLcl)
 -- Requer : schema de exemplo (00-ambiente)
 --
