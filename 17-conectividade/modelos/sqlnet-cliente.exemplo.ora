@@ -1,0 +1,30 @@
+# =============================================================================
+# Modelo de sqlnet.ora do CLIENTE — valores ilustrativos
+# Local: mesma pasta do tnsnames.ora (TNS_ADMIN)
+# Explicação: ../04-sqlnet-e-seguranca-de-rede.md
+# =============================================================================
+
+# Ordem dos métodos de nomeação: alias do tnsnames primeiro, depois Easy Connect.
+NAMES.DIRECTORY_PATH = (TNSNAMES, EZCONNECT)
+
+# Tempo máximo para estabelecer a conexão (segundos).
+SQLNET.OUTBOUND_CONNECT_TIMEOUT = 10
+
+# Tempo máximo esperando resposta do servidor numa chamada (segundos).
+# Cuidado: uma consulta legítima que demora mais que isso é abortada.
+# SQLNET.RECV_TIMEOUT = 600
+
+# Criptografia nativa de rede (NNE), lado cliente: pedir, sem exigir.
+# Valores: REJECTED | ACCEPTED (padrão) | REQUESTED | REQUIRED
+SQLNET.ENCRYPTION_CLIENT = REQUESTED
+SQLNET.ENCRYPTION_TYPES_CLIENT = (AES256)
+SQLNET.CRYPTO_CHECKSUM_CLIENT = REQUESTED
+SQLNET.CRYPTO_CHECKSUM_TYPES_CLIENT = (SHA256)
+
+# Windows: autenticação do sistema operacional. Em máquina fora do domínio,
+# NTS pode atrasar ou falhar a conexão (ORA-12638); NONE desliga.
+# SQLNET.AUTHENTICATION_SERVICES = (NONE)
+
+# Wallet com credenciais (conexão sem senha no script: /@ALIAS).
+# WALLET_LOCATION = (SOURCE = (METHOD = FILE)(METHOD_DATA = (DIRECTORY = /caminho/para/wallet)))
+# SQLNET.WALLET_OVERRIDE = TRUE

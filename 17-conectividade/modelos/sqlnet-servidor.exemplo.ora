@@ -1,0 +1,33 @@
+# =============================================================================
+# Modelo de sqlnet.ora do SERVIDOR — valores ilustrativos
+# Local: $ORACLE_HOME/network/admin (ou TNS_ADMIN do banco)
+# Explicação: ../04-sqlnet-e-seguranca-de-rede.md
+# Vale para conexões NOVAS (o processo servidor lê o arquivo ao nascer);
+# não exige reiniciar o banco. Teste fora de produção antes.
+# =============================================================================
+
+# Detecção de conexão morta e "keepalive" contra firewall que derruba
+# conexão ociosa (minutos).
+SQLNET.EXPIRE_TIME = 10
+
+# Tempo para o cliente concluir a autenticação (segundos). Protege contra
+# conexões penduradas; o listener tem o seu (INBOUND_CONNECT_TIMEOUT_<nome>).
+SQLNET.INBOUND_CONNECT_TIMEOUT = 60
+
+# Criptografia nativa de rede, lado servidor.
+# REQUIRED recusa clientes sem criptografia — inclusive drivers "thin" que não
+# implementam NNE (python-oracledb thin: DPY-3001, testado). Prefira REQUESTED
+# durante a transição e meça quem negocia (V$SESSION_CONNECT_INFO).
+SQLNET.ENCRYPTION_SERVER = REQUESTED
+SQLNET.ENCRYPTION_TYPES_SERVER = (AES256)
+SQLNET.CRYPTO_CHECKSUM_SERVER = REQUESTED
+SQLNET.CRYPTO_CHECKSUM_TYPES_SERVER = (SHA256)
+
+# Versão mínima do protocolo de senha aceito. Clientes muito antigos falham
+# com ORA-28040; não baixe este valor sem plano de atualização dos clientes.
+# SQLNET.ALLOWED_LOGON_VERSION_SERVER = 12
+
+# Lista de máquinas autorizadas (as demais são recusadas pelo listener).
+# Exige reiniciar o listener.
+# TCP.VALIDNODE_CHECKING = YES
+# TCP.INVITED_NODES = (app01.example.com, app02.example.com, 10.0.0.0/24)

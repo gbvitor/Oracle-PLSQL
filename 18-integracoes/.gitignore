@@ -1,0 +1,7 @@
+target/
+node_modules/
+__pycache__/
+.pytest_cache/
+bin/
+obj/
+.venv/

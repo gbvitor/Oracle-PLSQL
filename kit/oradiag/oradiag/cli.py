@@ -1,0 +1,101 @@
+"""Linha de comando do oradiag.
+
+    python -m oradiag snapshot --schema VENDAS -o vendas-prod.json [--com-fonte]
+    python -m oradiag diff vendas-hml.json vendas-prod.json -o diferencas.md [--falhar-se-diferente]
+    python -m oradiag doc vendas-prod.json -o docs/vendas
+
+Conexão (só o snapshot conecta): ORA_USER, ORA_PASSWORD, ORA_DSN, ou --usuario/--dsn.
+Sem ORA_PASSWORD, a senha é pedida no terminal. Nunca grave a senha em arquivo.
+"""
+from __future__ import annotations
+
+import argparse
+import getpass
+import json
+import os
+import sys
+from pathlib import Path
+
+from . import __version__
+
+
+def _conectar(args):
+    import oracledb  # importado só aqui: diff e doc funcionam sem o driver
+
+    usuario = args.usuario or os.environ.get("ORA_USER")
+    dsn = args.dsn or os.environ.get("ORA_DSN")
+    if not usuario or not dsn:
+        sys.exit("informe usuário e DSN (ORA_USER/ORA_DSN ou --usuario/--dsn)")
+    senha = os.environ.get("ORA_PASSWORD") or getpass.getpass(f"Senha de {usuario}: ")
+    return oracledb.connect(user=usuario, password=senha, dsn=dsn)
+
+
+def _salvar(texto: str, destino: str | None) -> None:
+    if destino:
+        Path(destino).write_text(texto, encoding="utf-8")
+        print(f"gravado: {destino}", file=sys.stderr)
+    else:
+        sys.stdout.write(texto)
+
+
+def cmd_snapshot(args) -> int:
+    from .snapshot import capturar
+
+    with _conectar(args) as con:
+        schema = args.schema or con.username
+        snap = capturar(con, schema, com_fonte=args.com_fonte)
+    _salvar(json.dumps(snap, ensure_ascii=False, indent=1, sort_keys=True) + "\n", args.saida)
+    for aviso in snap["meta"]["avisos"]:
+        print(f"aviso: {aviso}", file=sys.stderr)
+    return 0
+
+
+def _ler(caminho: str) -> dict:
+    return json.loads(Path(caminho).read_text(encoding="utf-8"))
+
+
+def cmd_diff(args) -> int:
+    from .diff import comparar, ha_diferenca, relatorio
+
+    a, b = _ler(args.a), _ler(args.b)
+    res = comparar(a, b)
+    _salvar(relatorio(a, b, res), args.saida)
+    return 1 if args.falhar_se_diferente and ha_diferenca(res) else 0
+
+
+def cmd_doc(args) -> int:
+    from .doc import gerar
+
+    escritos = gerar(_ler(args.snapshot), Path(args.saida))
+    print(f"{len(escritos)} arquivos em {args.saida}", file=sys.stderr)
+    return 0
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(prog="oradiag", description=__doc__,
+                                 formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--version", action="version", version=f"oradiag {__version__}")
+    sub = ap.add_subparsers(dest="comando", required=True)
+
+    s = sub.add_parser("snapshot", help="lê o dicionário e grava JSON")
+    s.add_argument("--schema", help="schema a capturar (padrão: o usuário conectado)")
+    s.add_argument("--usuario")
+    s.add_argument("--dsn", help="ex.: localhost:1521/XEPDB1")
+    s.add_argument("--com-fonte", action="store_true", help="inclui o fonte PL/SQL (para diff linha a linha)")
+    s.add_argument("-o", "--saida", help="arquivo JSON (padrão: saída padrão)")
+    s.set_defaults(func=cmd_snapshot)
+
+    d = sub.add_parser("diff", help="compara dois snapshots e gera Markdown")
+    d.add_argument("a")
+    d.add_argument("b")
+    d.add_argument("-o", "--saida")
+    d.add_argument("--falhar-se-diferente", action="store_true", help="código de saída 1 se houver diferença")
+    d.set_defaults(func=cmd_diff)
+
+    g = sub.add_parser("doc", help="gera documentação Markdown a partir de um snapshot")
+    g.add_argument("snapshot")
+    g.add_argument("-o", "--saida", required=True, help="pasta de destino")
+    g.set_defaults(func=cmd_doc)
+
+    args = ap.parse_args(argv)
+    return args.func(args)
