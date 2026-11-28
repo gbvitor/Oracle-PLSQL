@@ -65,12 +65,12 @@ Em produção, peça um **usuário de leitura** com `SELECT ANY DICTIONARY` para
 
 ## Validação
 
-Todos os scripts foram executados em 2026-11-28 pelo [executor de testes](../testes/executar_sql.py) no Oracle 21c XE (21.3) e no Oracle AI Database 26ai Free (23.26.4), como usuário com `SELECT_CATALOG_ROLE` e `SELECT ANY DICTIONARY` sobre o schema de exemplo, sem erro e sem deixar objetos. Os resultados foram conferidos contra o schema de exemplo (por exemplo, `15` encontra `CLIENTES.DOCUMENTO`; `05` e `06` voltam vazios porque o schema de exemplo indexa as FKs e tem PK em todas as tabelas). As situações de bloqueio, job com falha e objeto inválido **não** foram provocadas nessa bateria: as consultas correspondentes rodaram, mas devolveram vazio. **19c não testado** diretamente; todos os recursos usados existem desde o 12.2.
+Todos os scripts foram executados em 2026-11-28 pelo [executor de testes](../testes/executar_sql.py) no Oracle 21c XE (21.3) e no Oracle AI Database 26ai Free (23.26.4), como usuário com `SELECT_CATALOG_ROLE` e `SELECT ANY DICTIONARY` sobre o schema de exemplo, sem erro e sem deixar objetos. Os resultados foram conferidos contra o schema de exemplo (por exemplo, `15` encontra `CLIENTES.DOCUMENTO`; `05` e `06` voltam vazios porque o schema de exemplo indexa as FKs e tem PK em todas as tabelas). À parte, no 21c, foram provocados e conferidos: procedure inválida (aparece no `02` com as linhas de erro), job do scheduler com falha (o `10` mostra `FAILED`, `ERROR# = 20042` e a mensagem), job legado criado por `DBMS_JOB` (aparece como `DBMS_JOB$_1`), medição de colunas no `09` e a comparação de `CHAR(10)` com bind `VARCHAR2` descrita no `15`. Bloqueio entre sessões **não** foi provocado: as consultas do `11` rodaram, mas devolveram vazio. **19c não testado** diretamente; todos os recursos usados existem desde o 12.2.
 
 Dois erros encontrados na validação e corrigidos, que valem como lição:
 
 - `V$SQLSTATS` não tem `PARSING_SCHEMA_NAME` (ORA-00904); o `13` usa `V$SQLAREA`.
-- Variável `BOOLEAN` de PL/SQL dentro de um comando SQL é rejeitada até o 21c (ORA-00920 / PLS-00382) e aceita no 23ai — exatamente o tipo de diferença que passa despercebida quando se testa só na versão nova. O `15` usa flags `VARCHAR2`.
+- Variável `BOOLEAN` de PL/SQL dentro de um comando SQL é rejeitada no 21c (ORA-06550 com ORA-00920; vale também para o 19c) e aceita no 23ai — exatamente o tipo de diferença que passa despercebida quando se testa só na versão nova. O `15` usa flags `VARCHAR2`.
 
 ## Veja também
 

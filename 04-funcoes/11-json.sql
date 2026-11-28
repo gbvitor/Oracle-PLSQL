@@ -90,7 +90,9 @@ SELECT id,
        JSON_VALUE(doc, '$.cliente.nome')                             AS cliente,
        JSON_VALUE(doc, '$.cliente.uf')                               AS uf,
        JSON_QUERY(doc, '$.itens')                                    AS itens,
-       JSON_VALUE(doc, '$.desconto' RETURNING NUMBER DEFAULT 0 ON EMPTY) AS desconto,
+       -- NVL em vez de DEFAULT 0 ON EMPTY: no 21c XE 21.3, DEFAULT ... ON EMPTY junto
+       -- com outro JSON_VALUE da mesma coluna deu ORA-01722 (no 26ai funciona).
+       NVL(JSON_VALUE(doc, '$.desconto' RETURNING NUMBER), 0)        AS desconto,
        CASE WHEN JSON_EXISTS(doc, '$.desconto') THEN 'sim' ELSE 'nao' END AS tem_desconto
   FROM tmp_pedidos_json
  ORDER BY id;

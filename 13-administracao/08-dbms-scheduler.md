@@ -73,3 +73,7 @@ A API antiga (`DBMS_JOB.SUBMIT`, intervalo como expressão de data: `'SYSDATE + 
 
 - [Database Administrator's Guide — Scheduling Jobs with Oracle Scheduler](https://docs.oracle.com/en/database/oracle/oracle-database/19/admin/scheduling-jobs-with-oracle-scheduler.html)
 - [PL/SQL Packages and Types Reference — DBMS_SCHEDULER](https://docs.oracle.com/en/database/oracle/oracle-database/19/arpls/DBMS_SCHEDULER.html)
+
+## Veja também
+
+- Script pronto para achar jobs com falha: [kit/sql/10-jobs-e-falhas.sql](../kit/sql/10-jobs-e-falhas.sql). **Testado** (21c XE): o histórico em `*_SCHEDULER_JOB_RUN_DETAILS` sobrevive ao `DROP USER` do dono do job.

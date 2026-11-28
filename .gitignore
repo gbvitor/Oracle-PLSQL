@@ -22,3 +22,15 @@ login.sql
 *.swp
 .DS_Store
 Thumbs.db
+
+# Python, Node, Java
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+node_modules/
+target/
+
+# Site gerado
+site/

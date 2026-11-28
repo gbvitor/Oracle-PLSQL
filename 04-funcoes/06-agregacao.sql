@@ -31,11 +31,13 @@ SELECT pr.id_categoria,
 
 -- 2. MIN e MAX em data e texto.
 -- Esperado: 2025-01-08 09:15 | 2026-10-30 20:30 | Clinica Bem Estar Ltda | Thiago Nunes
-SELECT TO_CHAR(MIN(p.data_pedido), 'YYYY-MM-DD HH24:MI') AS primeiro_pedido,
-       TO_CHAR(MAX(p.data_pedido), 'YYYY-MM-DD HH24:MI') AS ultimo_pedido,
-       (SELECT MIN(nome) FROM clientes)                   AS primeiro_nome,
-       (SELECT MAX(nome) FROM clientes)                   AS ultimo_nome
-  FROM pedidos p;
+--    Subconsulta escalar ao lado de agregação, sem GROUP BY, dá ORA-00937:
+--    cada agregação vai numa fonte própria, juntadas por CROSS JOIN.
+SELECT p.primeiro_pedido, p.ultimo_pedido, c.primeiro_nome, c.ultimo_nome
+  FROM (SELECT TO_CHAR(MIN(data_pedido), 'YYYY-MM-DD HH24:MI') AS primeiro_pedido,
+               TO_CHAR(MAX(data_pedido), 'YYYY-MM-DD HH24:MI') AS ultimo_pedido
+          FROM pedidos) p
+ CROSS JOIN (SELECT MIN(nome) AS primeiro_nome, MAX(nome) AS ultimo_nome FROM clientes) c;
 
 -- 3. Estatística: média, mediana, desvio padrão, percentis.
 -- Esperado: média 7928.57 | mediana 5300 | desvio 6257.6 | p25 4350 | p75 10950 | p75 discreto 12000

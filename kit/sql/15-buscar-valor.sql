@@ -39,7 +39,7 @@ DECLARE
     v_valor    VARCHAR2(4000) := :valor;
     v_dono     VARCHAR2(128)  := NVL(UPPER(:dono), USER);
     -- Flags em VARCHAR2, não BOOLEAN: até o 21c, variável BOOLEAN não pode ser
-    -- usada dentro de SQL (PLS-00382 / ORA-00920); o 23ai passou a aceitar.
+    -- usada dentro de SQL (no 21c: ORA-06550 com ORA-00920); o 23ai passou a aceitar.
     v_contem   VARCHAR2(1)    := CASE WHEN NVL(UPPER(:modo), 'IGUAL') = 'CONTEM' THEN 'S' ELSE 'N' END;
     v_max      NUMBER         := NVL(:max_linhas, 1000000);
     v_numerico VARCHAR2(1);

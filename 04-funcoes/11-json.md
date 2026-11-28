@@ -22,6 +22,8 @@ Caminhos: `$` é a raiz, `.campo` entra num objeto, `[0]` pega um elemento do ar
 
 `JSON_VALUE` aceita `RETURNING NUMBER`, `RETURNING DATE` etc., e cláusulas para caminho inexistente ou erro: `DEFAULT 0 ON EMPTY`, `NULL ON ERROR` (padrão), `ERROR ON ERROR`.
 
+> **Testado** (21c XE 21.3 e 26ai Free 23.26.4, 2026-11-28): no 21c, `DEFAULT 0 ON EMPTY` funcionou sozinho, mas deu `ORA-01722` quando a mesma consulta tinha outro `JSON_VALUE` sobre a mesma coluna; no 26ai, funcionou nos dois casos. Não verificado no 19c. Alternativa que funciona em todas: `NVL(JSON_VALUE(doc, '$.campo' RETURNING NUMBER), 0)` — ou `JSON_TABLE`, que é a forma indicada para extrair vários campos do mesmo documento.
+
 ## Gerar JSON
 
 | Função | Gera |

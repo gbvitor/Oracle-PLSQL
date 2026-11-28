@@ -29,3 +29,7 @@ Tratar o resultado do roteiro como **hipótese** sobre o sistema, a confirmar co
 
 - [Database Reference — Static Data Dictionary Views](https://docs.oracle.com/en/database/oracle/oracle-database/19/refrn/about-static-data-dictionary-views.html)
 - [SQL Language Reference — Recursive Subquery Factoring](https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/SELECT.html)
+
+## Veja também
+
+- Versão pronta para o trabalho: [kit de diagnóstico](../kit/README.md) e a documentação gerada pelo [oradiag](../kit/oradiag/README.md) (`oradiag doc`).

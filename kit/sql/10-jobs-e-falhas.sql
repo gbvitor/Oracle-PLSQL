@@ -13,6 +13,9 @@
 --   :dias  janela do histórico de execuções (padrão: 7)
 -- O histórico depende do LOGGING_LEVEL da classe do job e é expurgado pelo
 -- próprio scheduler (LOG_HISTORY, 30 dias por padrão): falha antiga pode não estar mais lá.
+-- O contrário também acontece: o histórico NÃO é apagado com DROP USER (testado no
+-- 21c); um usuário recriado com o mesmo nome herda as execuções antigas. Para limpar:
+-- DBMS_SCHEDULER.PURGE_LOG (exige MANAGE SCHEDULER).
 -- =============================================================================
 
 SET LINESIZE 230

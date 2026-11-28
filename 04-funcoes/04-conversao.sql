@@ -84,7 +84,7 @@ SELECT TO_CHAR(TO_DATE('01/01/50', 'DD/MM/YY'), 'YYYY') AS yy_50,
 -- Esperado: aceita '5/3/2026' sem FX
 SELECT TO_DATE('5/3/2026', 'DD/MM/YYYY') AS tolerante FROM dual;
 
--- Esperado: erro com FX (o dia precisa ter dois dígitos)
+-- Esperado: ORA-01862 com FX (o dia precisa ter dois dígitos)
 SELECT TO_DATE('5/3/2026', 'FXDD/MM/YYYY') AS exato FROM dual;
 
 -- 8. HH vai de 1 a 12.

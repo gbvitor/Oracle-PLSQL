@@ -164,7 +164,7 @@ pt = "tablespace"
 cat = "arquitetura"
 def = "Unidade lógica de armazenamento formada por um ou mais datafiles; cada segmento pertence a uma tablespace."
 contexto = "DEFAULT TABLESPACE do usuário, QUOTA, ORA-01950 (sem cota), ORA-01653/01654 (sem espaço)."
-rel = ["Datafile", "Segment / extent", "Quota"]
+rel = ["Datafile", "Segment / extent"]
 onde = ["13-administracao/05-tablespaces-e-cotas.md"]
 
 [[termo]]

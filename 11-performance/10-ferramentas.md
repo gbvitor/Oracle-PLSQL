@@ -58,3 +58,7 @@ O arquivo vai para o diretório de trace do servidor (`V$DIAG_INFO`, linha `Defa
 - [SQL*Plus User's Guide — Tuning SQL*Plus: AUTOTRACE](https://docs.oracle.com/en/database/oracle/oracle-database/19/sqpug/tuning-SQL-Plus.html)
 - [SQL Tuning Guide — Performing Application Tracing](https://docs.oracle.com/en/database/oracle/oracle-database/19/tgsql/performing-application-tracing.html)
 - [SQL Tuning Guide — Monitoring Database Operations](https://docs.oracle.com/en/database/oracle/oracle-database/19/tgsql/monitoring-database-operations.html)
+
+## Veja também
+
+- Top SQL por tempo e leituras, sem AWR: [kit/sql/13-sql-mais-caros.sql](../kit/sql/13-sql-mais-caros.sql).

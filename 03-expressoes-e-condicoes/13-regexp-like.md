@@ -55,6 +55,23 @@ ALTER TABLE clientes ADD CONSTRAINT ck_clientes_documento_formato
 - **Ponto sem escape.** Em `'^.+@.+.com$'`, o último `.` casa com qualquer caractere.
 - **Expressão regular de e-mail "completa".** Validação de e-mail por regex é sempre aproximada; use um padrão simples para pegar erros grosseiros, não para garantir que o endereço existe.
 
+### Faixa `[A-Z]` depende do idioma da sessão
+
+**Testado** (21c XE 21.3 e 26ai Free 23.26.4, 2026-11-28): com `NLS_SORT` linguístico — `WEST_EUROPEAN` é o padrão quando o cliente usa `NLS_LANG=BRAZILIAN PORTUGUESE_...` —, a faixa `[A-Z]` aceita `'sp'` e `'SÃ'`, **mesmo com o parâmetro `'c'`**. Com `NLS_SORT=BINARY`, recusa.
+
+| Padrão | `BINARY` | `WEST_EUROPEAN` |
+|---|---|---|
+| `'^[A-Z]{2}$'` com `'sp'` | recusa | **aceita** |
+| `'^[[:upper:]]{2}$'` com `'sp'` | recusa | recusa |
+| `'^[[:upper:]]{2}$'` com `'SÃ'` | aceita | aceita |
+| `'^[ABCDEFGHIJKLMNOPQRSTUVWXYZ]{2}$'` com `'sp'` ou `'SÃ'` | recusa | recusa |
+
+A consequência mais grave é numa `CHECK`: a mesma regra recusa o dado numa sessão e aceita na outra, conforme o idioma do cliente que grava. O problema aparece justamente nas ferramentas configuradas em português.
+
+- Para domínio fechado (UF, status), prefira `IN (...)` ou FK para uma tabela de domínio.
+- Para classe de caracteres, use a lista explícita (`[ABCDEFGHIJKLMNOPQRSTUVWXYZ]`, `[0123456789]`) ou classes POSIX conscientes do acento (`[[:upper:]]` aceita `Ã`).
+- Script de exemplo: passo 8 de [13-regexp-like.sql](13-regexp-like.sql).
+
 ## Documentação oficial
 
 - [SQL Language Reference — REGEXP_LIKE Condition](https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/Pattern-matching-Conditions.html)

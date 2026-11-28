@@ -62,6 +62,16 @@ SELECT object_type || ' ' || object_name FROM user_objects
  WHERE object_name NOT LIKE 'BIN$%' AND object_name NOT LIKE 'SYS_%'
    AND object_name NOT LIKE 'ISEQ$$%'
  ORDER BY 1;
+-- Impressão digital dos dados do schema de exemplo: detecta script que confirma
+-- alteração sem desfazer (contaminando os scripts seguintes).
+SELECT 'DADOS ' || t || ' ' || v FROM (
+  SELECT 'departamentos' t, COUNT(*) || ':' || SUM(ORA_HASH(JSON_OBJECT(*))) v FROM departamentos UNION ALL
+  SELECT 'funcionarios',    COUNT(*) || ':' || SUM(ORA_HASH(JSON_OBJECT(*)))   FROM funcionarios  UNION ALL
+  SELECT 'clientes',        COUNT(*) || ':' || SUM(ORA_HASH(JSON_OBJECT(*)))   FROM clientes      UNION ALL
+  SELECT 'categorias',      COUNT(*) || ':' || SUM(ORA_HASH(JSON_OBJECT(*)))   FROM categorias    UNION ALL
+  SELECT 'produtos',        COUNT(*) || ':' || SUM(ORA_HASH(JSON_OBJECT(*)))   FROM produtos      UNION ALL
+  SELECT 'pedidos',         COUNT(*) || ':' || SUM(ORA_HASH(JSON_OBJECT(*)))   FROM pedidos       UNION ALL
+  SELECT 'itens_pedido',    COUNT(*) || ':' || SUM(ORA_HASH(JSON_OBJECT(*)))   FROM itens_pedido);
 EXIT
 """
 
@@ -156,7 +166,7 @@ def avaliar(res: Resultado, texto_script: str, saida: str, rc: int) -> None:
         "objeto criado com erro de compilação" in res.observacoes
     if falhou:
         res.situacao = "falha"
-    elif res.objetos_restantes:
+    elif res.objetos_restantes or any(o.startswith("dados de exemplo") for o in res.observacoes):
         res.situacao = "aviso"
     else:
         res.situacao = "ok"
@@ -185,6 +195,12 @@ def executar_script(db: Banco, rel: str, modo: str, cwd: str, timeout: int,
         rc, saida = db.como_estudo(roteiro, cwd=cwd, timeout=timeout)
     res.segundos = round(time.time() - t0, 1)
     depois = db.objetos()
+    dados_antes = {x for x in antes if x.startswith("DADOS ")}
+    dados_depois = {x for x in depois if x.startswith("DADOS ")}
+    alteradas = sorted({x.split()[1] for x in dados_depois - dados_antes})
+    if alteradas:
+        res.observacoes.append("dados de exemplo alterados: " + ", ".join(alteradas))
+    antes, depois = antes - dados_antes, depois - dados_depois
     # Instaladores e preparações deixam objetos de propósito; o par 99-* remove.
     if not (Path(rel).name == "instalar.sql" or Path(rel).name.startswith("00-")):
         res.objetos_restantes = sorted(depois - antes)

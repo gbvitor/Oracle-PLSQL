@@ -38,3 +38,7 @@ O Oracle detecta e resolve sozinho em poucos segundos: uma das instruções rece
 
 - [Database Concepts — Data Concurrency and Consistency: Locks](https://docs.oracle.com/en/database/oracle/oracle-database/19/cncpt/data-concurrency-and-consistency.html)
 - [Database Reference — V$SESSION (BLOCKING_SESSION, FINAL_BLOCKING_SESSION)](https://docs.oracle.com/en/database/oracle/oracle-database/19/refrn/V-SESSION.html)
+
+## Veja também
+
+- Script pronto: [kit/sql/11-sessoes-e-bloqueios.sql](../kit/sql/11-sessoes-e-bloqueios.sql).
