@@ -60,3 +60,4 @@ Grava cada erro do script numa tabela (`SPERRORLOG` no schema atual, criada na p
 ## Veja também
 
 - Script de implantação com parada no primeiro erro, foto antes e verificação depois: [playbook 12](../playbooks/12-teste-producao-implantacao.md).
+- `WHENEVER SQLERROR EXIT SQL.SQLCODE` no Unix: o código de saída é truncado em 8 bits (**testado**: ORA-01017 sai como 249, ORA-00942 como 174) — ver [Shell](../18-integracoes/05-csharp-powershell-shell.md).

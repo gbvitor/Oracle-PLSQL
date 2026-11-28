@@ -57,3 +57,7 @@ UPDATE pedidos
 
 - [SQL Language Reference — SELECT (for_update_clause)](https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/SELECT.html)
 - [Database Concepts — Data Concurrency and Consistency](https://docs.oracle.com/en/database/oracle/oracle-database/19/cncpt/data-concurrency-and-consistency.html)
+
+## Veja também
+
+- Fila de trabalho completa com `SKIP LOCKED`, retentativa e idempotência: [padrões de integração](../18-integracoes/09-padroes-de-integracao.md).

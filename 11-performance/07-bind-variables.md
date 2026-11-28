@@ -43,3 +43,7 @@ A correção não é imediata: a execução "ruim" que dispara a mudança já ac
 
 - [SQL Tuning Guide — Adaptive Cursor Sharing](https://docs.oracle.com/en/database/oracle/oracle-database/19/tgsql/improving-rwp-cursor-sharing.html)
 - [Database Reference — V$SQL (IS_BIND_SENSITIVE, IS_BIND_AWARE)](https://docs.oracle.com/en/database/oracle/oracle-database/19/refrn/V-SQL.html)
+
+## Veja também
+
+- Do lado da aplicação (JDBC, Python, Node.js), binds, lote e fetch size medidos em round-trips: [princípios de integração](../18-integracoes/01-principios.md).

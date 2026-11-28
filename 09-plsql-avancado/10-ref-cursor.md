@@ -65,3 +65,7 @@ Quem **consome** o cursor fecha. A procedure que abre e devolve não fecha (o cl
 
 - [PL/SQL Language Reference — Cursor Variables](https://docs.oracle.com/en/database/oracle/oracle-database/19/lnpls/static-sql.html)
 - [PL/SQL Language Reference — OPEN FOR Statement](https://docs.oracle.com/en/database/oracle/oracle-database/19/lnpls/OPEN-FOR-statement.html)
+
+## Veja também
+
+- REF CURSOR consumido por Java, Python e Node.js: [princípios de integração](../18-integracoes/01-principios.md).

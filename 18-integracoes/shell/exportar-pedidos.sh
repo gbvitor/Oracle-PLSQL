@@ -11,7 +11,8 @@
 #   - -S (silencioso) e -L (uma tentativa de login só; sem -L, senha errada fica
 #     pedindo usuário de novo e o script trava esperando o teclado)
 #   - WHENEVER SQLERROR EXIT: erro de SQL vira código de saída diferente de zero
-#   - SET MARKUP CSV ON [12.2+ no SQL*Plus; também no SQLcl]
+#   - CSV: SET MARKUP CSV ON [12.2+] no SQL*Plus; SET SQLFORMAT CSV no SQLcl
+#     (testado: o SQLcl 26.3 ignorou SET MARKUP CSV e manteve o formato de coluna)
 #   - parâmetro passado como variável de substituição e usado como bind
 # =============================================================================
 set -euo pipefail
@@ -26,6 +27,11 @@ if [[ ! "$STATUS" =~ ^[A-Z]{1,12}$ ]]; then
     exit 2
 fi
 
+case "$(basename "$SQLCLI")" in
+    sql|sql.exe) FORMATO_CSV="SET SQLFORMAT CSV" ;;
+    *)           FORMATO_CSV="SET MARKUP CSV ON QUOTE ON" ;;
+esac
+
 set +e
 "$SQLCLI" -S -L /nolog <<EOF
 WHENEVER OSERROR  EXIT 9
@@ -34,7 +40,7 @@ CONNECT ${ORA_USER}/"${ORA_PASSWORD}"@${ORA_DSN}
 SET FEEDBACK OFF
 SET HEADING ON
 SET PAGESIZE 0
-SET MARKUP CSV ON QUOTE ON
+${FORMATO_CSV}
 -- A variável de substituição vira bind: o texto do SQL não muda com o valor.
 VARIABLE status VARCHAR2(12)
 EXEC :status := '${STATUS}'

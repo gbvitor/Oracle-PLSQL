@@ -51,3 +51,7 @@ Detalhes que mudam o resultado:
 ## Documentação oficial
 
 - [JSON Developer's Guide 19c](https://docs.oracle.com/en/database/oracle/oracle-database/19/adjsn/index.html)
+
+## Veja também
+
+- JSON e XML como formato de troca entre sistemas: [JSON e XML na fronteira](../18-integracoes/06-json-e-xml-na-fronteira.md).
