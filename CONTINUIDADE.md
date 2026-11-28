@@ -56,7 +56,7 @@ Estado em 2026-11-28. **Não revisados** — revisar antes de considerar conclu�
 | Pasta | Estado |
 |---|---|
 | `17-conectividade/` | Modelos tnsnames/sqlnet, exemplos Python/Java, 2 scripts; **faltam os tópicos .md e o README** |
-| `18-integracoes/` | Código Python, Java (Maven), Node/TypeScript, Shell e scripts SQL; **faltam os tópicos .md e o README** |
+| `18-integracoes/` | **Concluído**: 10 tópicos + README; Python, Java, Node/TS, Shell validados nos dois bancos; C#/PowerShell/ORDS/AQ não executados (marcados) |
 | `19-automacao-e-dados/` | 3 scripts (scheduler); **faltam tópicos e README** |
 | `20-engenharia-de-software/` | Tópicos 01–02 (.md + .sql), script do 03; faltam 03–11 e README |
 | `21-ferramentas/`, `22-ia-aplicada/` | Não iniciados |
@@ -72,7 +72,9 @@ key-preservation aceito no 21c/26ai (ORA-01779 só no 19c); MV com SUM sem COUNT
 DIRLOAD_LIMITEDDML; CTAS não copia DEFAULT; DEFAULT ON EMPTY + outro JSON_VALUE = ORA-01722 no 21c.
 Executor agora detecta script que altera os dados de exemplo (impressão digital por tabela).
 
-**Pendentes:** seções 11, 12, 13, 15, 16 da lista abaixo, e `02-clausulas/13` (ORA-01466).
+**Também corrigidas (11–16):** DECODE em PL/SQL (PLS-00204) no caso 15/06 e no mini-projeto 04; funções locais em SQL (PLS-00231) no mini-projeto 03; SET ERRORLOGGING ON IDENTIFIER não cria SPERRORLOG (SP2-1518). Scripts que exigem DBA/várias sessões/SQLcl classificados como manuais.
+
+**Estado:** toda a base 00–16 passa no 21c XE (execução completa sem falhas); no 26ai, só diferenças de versão já citadas nos scripts. A lista abaixo é histórica.
 
 Analisar uma por uma no contexto do script (não é falha do executor):
 
@@ -113,6 +115,18 @@ Diferenças de versão observadas no 26ai (documentar no conteúdo, não são bu
 - O 23ai acrescenta linhas de detalhe ao erro (`ORA-03301: (detalhes do erro ORA-00001) a linha com valores ... já existe`) e um link `Ajuda: https://docs.oracle.com/error-help/db/ora-NNNNN/`.
 - `FROM tabela AS t` gera ORA-03048 no 23ai (no 21c, ORA-00933).
 - Sinônimo público/visões do SYS: ORA-41900 no 23ai onde o 21c dá ORA-01031.
+
+## 5b. Concluído na sessão de 2026-11-28 (continuação)
+
+- Navegação: README por modo de uso; `indices/` (trilhas, por problema, catálogo A–Z + `catalogo.json` gerado).
+- `AGENTS.md` (+ `CLAUDE.md` que só importa), `CONVENCOES.md` atualizado, `testes/README.md`.
+- CI `.github/workflows/validacao.yml` (documentos + todos os scripts em 21c XE). **O job de documentos fica
+  vermelho até existirem os READMEs das seções 17, 19, 20, 21 e 22** (links já apontam para eles).
+- `00-ambiente/compose/`: laboratório em um comando, testado (conferência toda OK no 26ai).
+- Glossário: 231 termos + 16 armadilhas de tradução, gerado de `referencias/glossario/*.toml`.
+- **MkDocs: adiado por decisão.** O GitHub já navega o Markdown; o catálogo cobre a busca rápida. Se quiser
+  site com busca: Zensical (sucessor do MkDocs Material, que está em manutenção) lendo um `mkdocs.yml`
+  com `docs_dir` numa cópia gerada do repositório.
 
 ## 6. Próximos passos (ordem recomendada)
 
