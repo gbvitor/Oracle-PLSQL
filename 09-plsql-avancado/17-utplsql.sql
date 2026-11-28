@@ -1,6 +1,7 @@
 -- =============================================================================
 -- Tópico : Testes unitários com utPLSQL
 -- Seção  : 09-plsql-avancado
+-- Teste  : manual — exige o utPLSQL instalado no banco
 -- Versão : 19c, utPLSQL 3.x
 -- Requer : schema de exemplo (00-ambiente); utPLSQL instalado no banco pelo DBA
 --          (instruções em 17-utplsql.md). Não funciona no FreeSQL.

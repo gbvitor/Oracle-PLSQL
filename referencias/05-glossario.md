@@ -283,7 +283,7 @@ Sessão que segura o lock que outra espera. Frequentemente uma transação esque
 
 - *Relacionados:* [Lock](#lock) · [Deadlock](#deadlock)
 
-- *No repositório:* [13-administracao/07-locks-e-bloqueios](../13-administracao/07-locks-e-bloqueios.md)
+- *No repositório:* [13-administracao/07-locks-e-bloqueios](../13-administracao/07-locks-e-bloqueios.md) · [playbooks/09-sessoes-e-bloqueios](../playbooks/09-sessoes-e-bloqueios.md)
 
 #### Buffer cache
 
@@ -733,7 +733,7 @@ Stack: a lista de erros encadeados (FORMAT_ERROR_STACK). Backtrace: as linhas po
 
 - *Relacionados:* [Exception](#exception)
 
-- *No repositório:* [09-plsql-avancado/13-rastreamento-de-erro](../09-plsql-avancado/13-rastreamento-de-erro.md)
+- *No repositório:* [09-plsql-avancado/13-rastreamento-de-erro](../09-plsql-avancado/13-rastreamento-de-erro.md) · [playbooks/07-erro-procedure-trigger-job](../playbooks/07-erro-procedure-trigger-job.md)
 
 #### ETL / ELT
 
@@ -1165,7 +1165,7 @@ Princípio de dar a cada usuário só o necessário: aplicação com EXECUTE em 
 
 - *Relacionados:* [Object privilege](#object-privilege) · [Schema-only account](#schema-only-account)
 
-- *No repositório:* [13-administracao/04-privilegios-e-roles](../13-administracao/04-privilegios-e-roles.md)
+- *No repositório:* [13-administracao/04-privilegios-e-roles](../13-administracao/04-privilegios-e-roles.md) · [playbooks/10-usuarios-e-permissoes](../playbooks/10-usuarios-e-permissoes.md)
 
 #### Library cache
 
@@ -1669,6 +1669,8 @@ Procedimento preparado ANTES da implantação para voltar ao estado anterior: fo
 - *Não confundir:* ROLLBACK (comando de transação) não desfaz DDL nem o que já foi confirmado.
 
 - *Relacionados:* [Migration](#migration) · [Flashback](#flashback)
+
+- *No repositório:* [playbooks/12-teste-producao-implantacao](../playbooks/12-teste-producao-implantacao.md)
 
 #### Round-trip
 

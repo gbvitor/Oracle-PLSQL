@@ -42,3 +42,4 @@ O Oracle detecta e resolve sozinho em poucos segundos: uma das instruções rece
 ## Veja também
 
 - Script pronto: [kit/sql/11-sessoes-e-bloqueios.sql](../kit/sql/11-sessoes-e-bloqueios.sql).
+- Investigação passo a passo, com a cadeia de bloqueio montada por jobs e a diferença ORA-30006 × ORA-00054/ORA-40097 entre versões: [playbook 09](../playbooks/09-sessoes-e-bloqueios.md).

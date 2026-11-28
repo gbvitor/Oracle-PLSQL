@@ -85,7 +85,7 @@ ROLLBACK;
 SELECT * FROM ora$ptt_resumo;
 
 -- 6. Nome fora do prefixo: recusado.
--- Esperado: erro de nome inválido (o nome precisa começar com o prefixo ORA$PTT_)
+-- Esperado: ORA-00903 (nome inválido: precisa começar com o prefixo ORA$PTT_)
 CREATE PRIVATE TEMPORARY TABLE tmp_sem_prefixo (x NUMBER);
 
 -- Prefixo configurado no banco.

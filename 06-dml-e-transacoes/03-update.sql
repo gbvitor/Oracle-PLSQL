@@ -65,11 +65,16 @@ ROLLBACK;
 -- 5. Sem a constraint, o mesmo UPDATE é recusado, ainda que os dados sejam únicos.
 ALTER TABLE tmp_novos_enderecos DROP CONSTRAINT pk_tmp_novos_enderecos;
 
--- Esperado: ORA-01779 (não é possível modificar uma coluna que mapeie uma tabela não preservada por chave)
+-- Esperado no 19c: ORA-01779 (não é possível modificar uma coluna que mapeie uma
+-- tabela não preservada por chave). Testado no 21c XE e no 26ai: o UPDATE é
+-- ACEITO (2 linhas atualizadas) — ver o texto do tópico.
 UPDATE (SELECT c.cidade AS cidade_atual, n.cidade AS cidade_nova
           FROM clientes            c
           JOIN tmp_novos_enderecos n ON n.id_cliente = c.id_cliente)
    SET cidade_atual = cidade_nova;
+
+-- ROLLBACK antes da DDL: o DROP abaixo faria commit implícito do UPDATE acima.
+ROLLBACK;
 
 -- [23ai+] Join direto no UPDATE. No 19c, erro de sintaxe.
 -- UPDATE clientes c

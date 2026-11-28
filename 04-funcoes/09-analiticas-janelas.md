@@ -62,3 +62,7 @@ Com `RANGE` numérico sobre `DATE`, a unidade é dia (`90 PRECEDING` = 90 dias).
 ## Documentação oficial
 
 - [SQL Language Reference — Analytic Functions (windowing_clause)](https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/Analytic-Functions.html)
+
+## Veja também
+
+- `RANGE` padrão × `ROWS` num acumulado com empate, numa investigação real: [playbook 11](../playbooks/11-calculo-divergente.md).

@@ -40,7 +40,7 @@ Script: [02-objeto-dependencias-versao.sql](02-objeto-dependencias-versao.sql).
 
 ### 2. Quem depende do objeto
 
-A árvore a partir de `USER_DEPENDENCIES` mostra o que pode quebrar. No script, o trigger com `FOLLOWS` aparece duas vezes: debaixo da tabela e debaixo do trigger que ele segue. **Testado** (21c e 26ai): `FOLLOWS` cria dependência entre triggers; recriar o primeiro invalida o segundo.
+A árvore a partir de `USER_DEPENDENCIES` mostra o que pode quebrar. No script, o trigger com `FOLLOWS` aparece duas vezes: debaixo da tabela e debaixo do trigger que ele segue. **Testado** (21c e 26ai): `FOLLOWS` cria dependência entre triggers (aparece em `USER_DEPENDENCIES`), então mexer no primeiro afeta o segundo.
 
 Para dependências entre schemas, use `ALL_DEPENDENCIES` (ou `DBA_DEPENDENCIES`) filtrando `REFERENCED_OWNER`. SQL dinâmico não gera dependência: o que monta o nome da tabela em tempo de execução é invisível aqui ([playbook 01](01-estrutura-desconhecida.md), parte 3).
 

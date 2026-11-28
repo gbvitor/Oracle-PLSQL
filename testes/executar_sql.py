@@ -154,7 +154,9 @@ def avaliar(res: Resultado, texto_script: str, saida: str, rc: int) -> None:
     for m in re.finditer(r"(?:RAISE_APPLICATION_ERROR\s*\(\s*|EXCEPTION_INIT\s*\(\s*\w+\s*,\s*)-(\d{4,5})",
                          texto_script, re.I):
         citados.add(f"ORA-{int(m.group(1)):05d}")
-    inesperados = [e for e in obtidos if e not in citados and e not in MOLDURA]
+    # "Criado com advertências de compilação" (SP2-0804 etc.) é aviso, não erro.
+    avisos = set(re.findall(r"^(SP2-\d{4}): .*(?:advert[eê]ncia|warning)", saida, re.M | re.I))
+    inesperados = [e for e in obtidos if e not in citados and e not in MOLDURA and e not in avisos]
     res.erros_inesperados = inesperados
     if rc == -999:
         res.observacoes.append("timeout (provável espera por trava ou entrada)")

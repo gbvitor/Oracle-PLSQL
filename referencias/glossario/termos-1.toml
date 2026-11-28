@@ -779,7 +779,7 @@ cat = "transacao"
 def = "Sessão que segura o lock que outra espera. Frequentemente uma transação esquecida aberta numa ferramenta."
 contexto = "V$SESSION.BLOCKING_SESSION, FINAL_BLOCKING_SESSION."
 rel = ["Lock", "Deadlock"]
-onde = ["13-administracao/07-locks-e-bloqueios.md", "playbooks/09-sessoes-travadas-e-bloqueios.md"]
+onde = ["13-administracao/07-locks-e-bloqueios.md", "playbooks/09-sessoes-e-bloqueios.md"]
 
 [[termo]]
 en = "Deadlock"
@@ -902,7 +902,7 @@ cat = "plsql"
 def = "Stack: a lista de erros encadeados (FORMAT_ERROR_STACK). Backtrace: as linhas por onde o erro passou até ser tratado (FORMAT_ERROR_BACKTRACE). Call stack: quem chamou quem agora (FORMAT_CALL_STACK, UTL_CALL_STACK [12c+])."
 contexto = "Linhas ORA-06512: at \"DONO.OBJETO\", line N."
 rel = ["Exception"]
-onde = ["09-plsql-avancado/13-rastreamento-de-erro.md", "playbooks/07-erro-em-procedure-trigger-job.md"]
+onde = ["09-plsql-avancado/13-rastreamento-de-erro.md", "playbooks/07-erro-procedure-trigger-job.md"]
 
 [[termo]]
 en = "Trigger"

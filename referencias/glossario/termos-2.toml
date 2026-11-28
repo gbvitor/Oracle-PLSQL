@@ -284,7 +284,7 @@ pt = "privilégio mínimo"
 cat = "seguranca"
 def = "Princípio de dar a cada usuário só o necessário: aplicação com EXECUTE em packages, não DML direto nas tabelas; ferramentas de leitura com usuário só-leitura."
 rel = ["Object privilege", "Schema-only account"]
-onde = ["13-administracao/04-privilegios-e-roles.md", "playbooks/10-auditoria-de-usuarios-e-permissoes.md"]
+onde = ["13-administracao/04-privilegios-e-roles.md", "playbooks/10-usuarios-e-permissoes.md"]
 
 [[termo]]
 en = "Unified auditing"
@@ -745,7 +745,7 @@ cat = "engenharia"
 def = "Procedimento preparado ANTES da implantação para voltar ao estado anterior: fonte anterior dos objetos, backup das linhas afetadas, ordem de execução."
 nao_confundir = "ROLLBACK (comando de transação) não desfaz DDL nem o que já foi confirmado."
 rel = ["Migration", "Flashback"]
-onde = ["20-engenharia-de-software/README.md", "playbooks/12-teste-producao-e-implantacao.md"]
+onde = ["20-engenharia-de-software/README.md", "playbooks/12-teste-producao-implantacao.md"]
 
 [[termo]]
 en = "Continuous integration"

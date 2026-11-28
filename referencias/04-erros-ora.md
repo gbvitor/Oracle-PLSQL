@@ -73,7 +73,7 @@ A mensagem exata varia com o idioma da sessão (`NLS_LANGUAGE`); o número não.
 
 | Erro | Mensagem | Causa típica | Correção |
 |---|---|---|---|
-| ORA-00054 | resource busy and acquire with NOWAIT specified or timeout expired | `FOR UPDATE NOWAIT`, ou DDL em tabela com transação aberta de outra sessão (ou da própria, numa transação autônoma) | Esperar o `COMMIT`; `DDL_LOCK_TIMEOUT`; achar quem trava ([seção 13, tópico 07](../13-administracao/07-locks-e-bloqueios.md)) |
+| ORA-00054 | resource busy and acquire with NOWAIT specified or timeout expired | `FOR UPDATE NOWAIT`, ou DDL em tabela com transação aberta de outra sessão (ou da própria, numa transação autônoma) | Esperar o `COMMIT`; `DDL_LOCK_TIMEOUT`; achar quem trava ([seção 13, tópico 07](../13-administracao/07-locks-e-bloqueios.md)) Expirado o `FOR UPDATE WAIT n`: **testado** ORA-30006 no 21c; no 26ai, ORA-00054 seguido de ORA-40097 ([playbook 09](../playbooks/09-sessoes-e-bloqueios.md)) |
 | ORA-00060 | deadlock detected while waiting for resource | Duas sessões travando as mesmas linhas em ordem inversa | Travar sempre na mesma ordem (seção 16, projeto 01). O Oracle desfaz só a instrução de uma das sessões, que deve fazer `ROLLBACK` |
 | ORA-01555 | snapshot too old | Consulta longa que precisa de undo já sobrescrito; *fetch across commit* | Consulta mais rápida; não fazer `COMMIT` dentro do laço do cursor que se lê (seção 15, caso 11); `UNDO_RETENTION` (DBA) |
 | ORA-08177 | can't serialize access for this transaction | Isolamento `SERIALIZABLE` e linha alterada por outra transação depois do início | Repetir a transação |

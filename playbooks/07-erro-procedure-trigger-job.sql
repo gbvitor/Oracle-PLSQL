@@ -74,7 +74,7 @@ EXEC tmp_pb07_calculo.todos
 -- -----------------------------------------------------------------------------
 -- 2. A pilha diz ONDE, não COM QUAL DADO. Rodar com tratamento que registra o
 --    parâmetro e o backtrace (o que um log de produção deveria guardar).
--- Esperado: FALHOU pedido 1013 com ORA-01476 e o backtrace
+-- Esperado: ERRO no pedido 1013 com ORA-01476 e o backtrace
 -- -----------------------------------------------------------------------------
 BEGIN
     FOR p IN (SELECT DISTINCT id_pedido FROM tmp_pb07_itens ORDER BY id_pedido) LOOP
@@ -82,7 +82,7 @@ BEGIN
             tmp_pb07_calculo.preco_medio_pedido(p.id_pedido);
         EXCEPTION
             WHEN OTHERS THEN
-                DBMS_OUTPUT.PUT_LINE('FALHOU pedido ' || p.id_pedido || ': ' || SQLERRM);
+                DBMS_OUTPUT.PUT_LINE('ERRO no pedido ' || p.id_pedido || ': ' || SQLERRM);
                 DBMS_OUTPUT.PUT_LINE(DBMS_UTILITY.FORMAT_ERROR_BACKTRACE);
         END;
     END LOOP;
@@ -106,6 +106,11 @@ ROLLBACK TO antes_da_reproducao;
 -- 5. O mesmo erro dentro de um job: ninguém vê a tela. A evidência fica no
 --    histórico do scheduler.
 -- -----------------------------------------------------------------------------
+-- O histórico guarda execuções anteriores do mesmo nome de job (retenção de
+-- dias): filtrar pelo instante de início desta investigação.
+VARIABLE t_inicio VARCHAR2(40)
+EXEC :t_inicio := TO_CHAR(SYSTIMESTAMP, 'YYYY-MM-DD HH24:MI:SS.FF TZH:TZM')
+
 BEGIN
     DBMS_SCHEDULER.CREATE_JOB(
         job_name   => 'TMP_PB07_JOB',
@@ -121,7 +126,8 @@ DECLARE
     v_n PLS_INTEGER := 0;
 BEGIN
     FOR i IN 1 .. 60 LOOP
-        SELECT COUNT(*) INTO v_n FROM user_scheduler_job_run_details WHERE job_name = 'TMP_PB07_JOB';
+        SELECT COUNT(*) INTO v_n FROM user_scheduler_job_run_details
+         WHERE job_name = 'TMP_PB07_JOB' AND log_date >= TO_TIMESTAMP_TZ(:t_inicio, 'YYYY-MM-DD HH24:MI:SS.FF TZH:TZM');
         EXIT WHEN v_n > 0;
         DBMS_SESSION.SLEEP(1);
     END LOOP;
@@ -131,7 +137,7 @@ END;
 -- Esperado: TMP_PB07_JOB FAILED, error# 1476, ERRORS com a pilha completa
 SELECT job_name, status, error#, errors
   FROM user_scheduler_job_run_details
- WHERE job_name = 'TMP_PB07_JOB';
+ WHERE job_name = 'TMP_PB07_JOB' AND log_date >= TO_TIMESTAMP_TZ(:t_inicio, 'YYYY-MM-DD HH24:MI:SS.FF TZH:TZM');
 
 -- Visão de saúde dos jobs: falhas consecutivas e próxima execução.
 -- Esperado: TMP_PB07_JOB com failure_count 1

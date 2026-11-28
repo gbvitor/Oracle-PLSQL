@@ -25,7 +25,9 @@ No 19c, há três formas. Todas fazem a mesma coisa quando a origem tem **no má
 | `MERGE ... WHEN MATCHED THEN UPDATE` | Lê a origem uma vez; a forma preferida para atualização em volume ([tópico 05](05-merge.md)) |
 | `UPDATE (SELECT ... FROM destino JOIN origem ...) SET ...` | Inline view atualizável; exige que o destino seja *key-preserved* |
 
-**Key-preserved** significa que cada linha do destino aparece **no máximo uma vez** no resultado do join, o que o Oracle só aceita se a coluna de junção da origem tiver constraint `PRIMARY KEY` ou `UNIQUE`. Sem ela, mesmo que os dados sejam únicos, dá **ORA-01779**.
+**Key-preserved** significa que cada linha do destino aparece **no máximo uma vez** no resultado do join, o que o Oracle só aceita se a coluna de junção da origem tiver constraint `PRIMARY KEY` ou `UNIQUE`. Sem ela, mesmo que os dados sejam únicos, dá **ORA-01779** — esse é o comportamento documentado e o que se encontra no 19c.
+
+> **Testado** (21c XE 21.3 e 26ai Free 23.26.4, 2026-11-28): o mesmo `UPDATE` foi **aceito** sem a constraint. Com a origem duplicada, a linha de destino foi atualizada duas vezes ("2 linhas atualizadas") e o valor final dependeu da ordem de leitura, sem erro nenhum. Não confie no erro para pegar duplicidade: garanta a unicidade da origem com constraint, ou use `MERGE`, que falha com ORA-30926 quando a origem repete a chave ([tópico 05](05-merge.md)). Comportamento no 19c não verificado neste laboratório.
 
 `[23ai+]` `UPDATE destino d SET ... FROM origem o WHERE d.id = o.id` permite o join direto, como em PostgreSQL e SQL Server.
 

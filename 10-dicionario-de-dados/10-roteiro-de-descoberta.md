@@ -33,3 +33,4 @@ Tratar o resultado do roteiro como **hipótese** sobre o sistema, a confirmar co
 ## Veja também
 
 - Versão pronta para o trabalho: [kit de diagnóstico](../kit/README.md) e a documentação gerada pelo [oradiag](../kit/oradiag/README.md) (`oradiag doc`).
+- Achar a tabela por um valor visto na tela, as colunas por nome ou comentário e o código que grava: [playbook 01](../playbooks/01-estrutura-desconhecida.md).

@@ -163,13 +163,19 @@ CREATE TABLE tmp_log_erro (
 );
 
 DECLARE
-    v_zero PLS_INTEGER := 0;
-    v_num  NUMBER;
+    v_zero   PLS_INTEGER := 0;
+    v_num    NUMBER;
+    v_codigo NUMBER;
+    v_msg    VARCHAR2(4000);
 BEGIN
     v_num := 1 / v_zero;
 EXCEPTION
     WHEN OTHERS THEN
-        INSERT INTO tmp_log_erro (codigo, mensagem) VALUES (SQLCODE, SQLERRM);
+        -- SQLCODE e SQLERRM são funções PL/SQL: não podem aparecer dentro de um
+        -- comando SQL (PL/SQL: ORA-00984). Copie para variáveis antes.
+        v_codigo := SQLCODE;
+        v_msg    := SQLERRM;
+        INSERT INTO tmp_log_erro (codigo, mensagem) VALUES (v_codigo, v_msg);
 END;
 /
 -- Esperado: erro de compilação; SQLCODE e SQLERRM não existem no SQL

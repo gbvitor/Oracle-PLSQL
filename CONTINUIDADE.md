@@ -60,10 +60,19 @@ Estado em 2026-11-28. **Não revisados** — revisar antes de considerar conclu�
 | `19-automacao-e-dados/` | 3 scripts (scheduler); **faltam tópicos e README** |
 | `20-engenharia-de-software/` | Tópicos 01–02 (.md + .sql), script do 03; faltam 03–11 e README |
 | `21-ferramentas/`, `22-ia-aplicada/` | Não iniciados |
-| `playbooks/` | 01–03 completos, 04 só .sql; retomado em 2026-11-28 (04–12, README, modelo de registro) |
-| `kit/` | 16 scripts SQL; retomado em 2026-11-28 (README, ferramenta Python `oradiag`) |
+| `playbooks/` | **Concluído**: README (método, índice por sintoma), modelo de registro, 12 playbooks; 12/12 scripts ok no 21c e no 26ai |
+| `kit/` | **Concluído**: 16 scripts (16/16 ok nos dois bancos), `oradiag` snapshot/diff/doc com pytest (subcomando `checar` não feito) |
 
-## 5. Falhas reais na base existente (a corrigir — lista do 21c)
+## 5. Falhas reais na base existente (lista do 21c)
+
+**Corrigidas e revalidadas no 21c (seções 02, 03, 04, 06, 07, 08, 09):** ver commits
+"Correções validadas em Oracle real..." e "Seções 06–09". Achados documentados no texto:
+`[A-Z]` em REGEXP depende do NLS_SORT (CHECK aceitava minúscula); UPDATE em join sem
+key-preservation aceito no 21c/26ai (ORA-01779 só no 19c); MV com SUM sem COUNT fica
+DIRLOAD_LIMITEDDML; CTAS não copia DEFAULT; DEFAULT ON EMPTY + outro JSON_VALUE = ORA-01722 no 21c.
+Executor agora detecta script que altera os dados de exemplo (impressão digital por tabela).
+
+**Pendentes:** seções 11, 12, 13, 15, 16 da lista abaixo, e `02-clausulas/13` (ORA-01466).
 
 Analisar uma por uma no contexto do script (não é falha do executor):
 

@@ -77,3 +77,4 @@ A API antiga (`DBMS_JOB.SUBMIT`, intervalo como expressão de data: `'SYSDATE + 
 ## Veja também
 
 - Script pronto para achar jobs com falha: [kit/sql/10-jobs-e-falhas.sql](../kit/sql/10-jobs-e-falhas.sql). **Testado** (21c XE): o histórico em `*_SCHEDULER_JOB_RUN_DETAILS` sobrevive ao `DROP USER` do dono do job.
+- Job com erro: [playbook 07](../playbooks/07-erro-procedure-trigger-job.md).

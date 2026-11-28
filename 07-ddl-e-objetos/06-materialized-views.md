@@ -42,7 +42,7 @@ CREATE MATERIALIZED VIEW LOG ON itens_pedido
 
 Tabela auxiliar que registra cada alteração na tabela de origem para o refresh rápido. Toda DML na tabela passa a gravar também no log: tem custo.
 
-Para MV com agregação ser atualizável por `FAST`, a consulta precisa ter `COUNT(*)` e, para cada `SUM(x)`, também `COUNT(x)`. `DBMS_MVIEW.EXPLAIN_MVIEW` diz o que falta para uma MV aceitar refresh rápido.
+Para MV com agregação ser atualizável por `FAST` em qualquer DML, a consulta precisa ter `COUNT(*)` e, para cada `SUM(x)`, também `COUNT(x)`. **Testado** (21c XE e 26ai Free): sem esses `COUNT`, a criação com `REFRESH FAST ON COMMIT` é aceita, mas `USER_MVIEWS.FAST_REFRESHABLE` fica `DIRLOAD_LIMITEDDML` — refresh rápido só depois de carga direta e de DML limitada (inserções); `DELETE` e `UPDATE` na origem não são cobertos. Confira sempre essa coluna, não só o sucesso do `CREATE`. `DBMS_MVIEW.EXPLAIN_MVIEW` diz o que falta para uma MV aceitar refresh rápido.
 
 ## Situação no dicionário
 

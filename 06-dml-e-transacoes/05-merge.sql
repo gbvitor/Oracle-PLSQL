@@ -16,7 +16,7 @@ CREATE TABLE tmp_precos_fornecedor (
     id_produto  NUMBER,
     nome        VARCHAR2(100),
     preco       NUMBER(10,2),
-    situacao    VARCHAR2(12)
+    situacao    VARCHAR2(15)
 );
 INSERT INTO tmp_precos_fornecedor VALUES ( 1, 'Mouse optico USB',     42.90,  'ATIVO');
 INSERT INTO tmp_precos_fornecedor VALUES ( 2, 'Teclado ABNT2',        94.90,  'ATIVO');

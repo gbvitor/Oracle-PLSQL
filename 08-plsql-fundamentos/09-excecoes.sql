@@ -57,12 +57,14 @@ END;
 --   NDF ou TMR       -1422
 
 -- 2. DUP_VAL_ON_INDEX.
+--    CREATE TABLE AS SELECT copia os NOT NULL, mas não os DEFAULT: as colunas
+--    data_cadastro e ativo precisam ir no INSERT (sem elas, ORA-01400).
 CREATE TABLE tmp_clientes AS SELECT * FROM clientes;
 ALTER TABLE tmp_clientes ADD CONSTRAINT pk_tmp_clientes PRIMARY KEY (id_cliente);
 
 BEGIN
-    INSERT INTO tmp_clientes (id_cliente, nome, tipo_pessoa, documento, cidade, uf)
-    VALUES (1, 'Duplicado', 'F', '99999999999', 'Palmas', 'TO');
+    INSERT INTO tmp_clientes (id_cliente, nome, tipo_pessoa, documento, cidade, uf, data_cadastro, ativo)
+    VALUES (1, 'Duplicado', 'F', '99999999999', 'Palmas', 'TO', SYSDATE, 'S');
 EXCEPTION
     WHEN DUP_VAL_ON_INDEX THEN
         DBMS_OUTPUT.PUT_LINE('Cliente 1 já existe: ' || SQLERRM);

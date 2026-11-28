@@ -39,3 +39,7 @@ Funciona em `INSERT`, `UPDATE`, `DELETE` e `MERGE`.
 
 - [SQL Language Reference — INSERT (error_logging_clause)](https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/INSERT.html)
 - [PL/SQL Packages and Types Reference — DBMS_ERRLOG](https://docs.oracle.com/en/database/oracle/oracle-database/19/arpls/DBMS_ERRLOG.html)
+
+## Veja também
+
+- Achar a linha que derruba um processo: [playbook 07](../playbooks/07-erro-procedure-trigger-job.md).

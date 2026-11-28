@@ -56,3 +56,7 @@ Grava cada erro do script numa tabela (`SPERRORLOG` no schema atual, criada na p
 - [SQL*Plus User's Guide — WHENEVER SQLERROR](https://docs.oracle.com/en/database/oracle/oracle-database/19/sqpug/WHENEVER-SQLERROR.html)
 - [SQL*Plus User's Guide — WHENEVER OSERROR](https://docs.oracle.com/en/database/oracle/oracle-database/19/sqpug/WHENEVER-OSERROR.html)
 - [SQL*Plus User's Guide — SET ERRORLOGGING](https://docs.oracle.com/en/database/oracle/oracle-database/19/sqpug/SET-system-variable-summary.html)
+
+## Veja também
+
+- Script de implantação com parada no primeiro erro, foto antes e verificação depois: [playbook 12](../playbooks/12-teste-producao-implantacao.md).

@@ -1,0 +1,169 @@
+-- =============================================================================
+-- Playbook: 09 — Sessões travadas e bloqueios: quem bloqueia quem, o que está
+--           esperando, qual objeto e qual linha
+-- Seção   : playbooks
+-- Versão  : 19c (DBMS_SESSION.SLEEP exige 18c+)
+-- Requer  : usuário de estudo com SELECT ANY DICTIONARY (00-ambiente); CREATE JOB
+-- Teste   : automatico
+-- Validado: 21c XE 21.3 e 26ai Free 23.26.4 (2026-11-28)
+--
+-- Para rodar sozinho, sem abrir outras sessões, a cadeia de bloqueio é montada
+-- por dois jobs do scheduler:
+--   TMP_PB09_SEGURA : atualiza o cliente 1, NÃO faz commit e dorme 30 s
+--                     (a "transação esquecida aberta numa ferramenta gráfica");
+--   TMP_PB09_ESPERA : tenta atualizar o mesmo cliente e fica esperando.
+-- Esta sessão diagnostica. A parte 4 provoca ORA-30006 (21c) ou ORA-00054 +
+-- ORA-40097 (26ai): espera com WAIT expirou.
+-- O passo a passo com sessões manuais está em 13-administracao/07-locks-e-bloqueios.sql.
+-- =============================================================================
+
+SET LINESIZE 220
+COLUMN arvore        FORMAT A34
+COLUMN event         FORMAT A30 TRUNCATED
+COLUMN module        FORMAT A14 TRUNCATED
+COLUMN action        FORMAT A16 TRUNCATED
+COLUMN object_name   FORMAT A18
+COLUMN job_name      FORMAT A16
+COLUMN nome          FORMAT A24
+COLUMN locked_mode   FORMAT A14
+COLUMN status        FORMAT A10
+
+CREATE TABLE tmp_pb09_clientes AS SELECT id_cliente, nome, limite_credito FROM clientes;
+ALTER TABLE tmp_pb09_clientes ADD CONSTRAINT pk_tmp_pb09_clientes PRIMARY KEY (id_cliente);
+
+VARIABLE t_inicio VARCHAR2(40)
+EXEC :t_inicio := TO_CHAR(SYSTIMESTAMP, 'YYYY-MM-DD HH24:MI:SS.FF TZH:TZM')
+
+BEGIN
+    DBMS_SCHEDULER.CREATE_JOB(
+        job_name   => 'TMP_PB09_SEGURA',
+        job_type   => 'PLSQL_BLOCK',
+        job_action => q'[BEGIN
+                            DBMS_APPLICATION_INFO.SET_MODULE('FERRAMENTA_GUI', 'edicao manual');
+                            UPDATE tmp_pb09_clientes SET limite_credito = limite_credito + 1
+                             WHERE id_cliente = 1;
+                            DBMS_SESSION.SLEEP(30);
+                            ROLLBACK;
+                         END;]',
+        enabled    => TRUE);
+END;
+/
+
+-- Dá tempo de o primeiro job pegar a trava antes do segundo começar.
+EXEC DBMS_SESSION.SLEEP(4)
+
+BEGIN
+    DBMS_SCHEDULER.CREATE_JOB(
+        job_name   => 'TMP_PB09_ESPERA',
+        job_type   => 'PLSQL_BLOCK',
+        job_action => q'[BEGIN
+                            DBMS_APPLICATION_INFO.SET_MODULE('FATURAMENTO', 'atualiza limite');
+                            UPDATE tmp_pb09_clientes SET limite_credito = limite_credito + 2
+                             WHERE id_cliente = 1;
+                            ROLLBACK;
+                         END;]',
+        enabled    => TRUE);
+END;
+/
+
+-- Espera até o segundo job estar de fato bloqueado (início de job pode levar
+-- alguns segundos, conforme a carga e a versão), no máximo 20 s.
+DECLARE
+    v_n PLS_INTEGER := 0;
+BEGIN
+    FOR i IN 1 .. 20 LOOP
+        SELECT COUNT(*) INTO v_n FROM v$session
+         WHERE module = 'FATURAMENTO' AND blocking_session IS NOT NULL;
+        EXIT WHEN v_n > 0;
+        DBMS_SESSION.SLEEP(1);
+    END LOOP;
+END;
+/
+
+-- -----------------------------------------------------------------------------
+-- 1. Quem está esperando e por quem.
+-- Esperado: a sessão do FATURAMENTO, evento enq: TX - row lock contention,
+--           blocking_session = SID da FERRAMENTA_GUI
+-- -----------------------------------------------------------------------------
+SELECT s.sid, s.module, s.action, s.event, s.blocking_session, s.seconds_in_wait
+  FROM v$session s
+ WHERE s.blocking_session IS NOT NULL
+   AND s.username = USER;
+
+-- -----------------------------------------------------------------------------
+-- 2. A árvore de bloqueio, a partir de quem não espera ninguém.
+--    O topo costuma estar INACTIVE: transação aberta, nenhum SQL rodando.
+--    (Aqui o topo dorme dentro de um job; numa ferramenta gráfica seria
+--    INACTIVE com SQL_ID nulo e last_call_et crescendo.)
+-- Esperado:
+--   FERRAMENTA_GUI  (topo)
+--     FATURAMENTO   enq: TX - row lock contention
+-- -----------------------------------------------------------------------------
+WITH s AS (SELECT sid, serial#, status, module, event, blocking_session, last_call_et
+             FROM v$session WHERE username = USER)
+SELECT LPAD(' ', 2 * (LEVEL - 1)) || module AS arvore, sid, status, event, last_call_et
+  FROM s
+ START WITH blocking_session IS NULL
+        AND sid IN (SELECT blocking_session FROM s WHERE blocking_session IS NOT NULL)
+CONNECT BY PRIOR sid = blocking_session;
+
+-- -----------------------------------------------------------------------------
+-- 3. Qual objeto está travado e por quem; e a linha exata que o waiter quer.
+-- Esperado: TMP_PB09_CLIENTES travada (modo 3, row-X) pelas duas sessões;
+--           ROW_WAIT_OBJ# do waiter aponta a tabela e o ROWID dá o cliente 1
+-- -----------------------------------------------------------------------------
+SELECT lo.session_id AS sid, s.module, o.object_name,
+       DECODE(lo.locked_mode, 2, 'row-S (SS)', 3, 'row-X (SX)', 4, 'share', 5, 'S/Row-X', 6, 'exclusive',
+              TO_CHAR(lo.locked_mode)) AS locked_mode
+  FROM v$locked_object lo
+  JOIN user_objects o ON o.object_id = lo.object_id
+  JOIN v$session s ON s.sid = lo.session_id
+ ORDER BY lo.session_id;
+
+SELECT s.module, o.object_name, c.id_cliente, c.nome
+  FROM v$session s
+  JOIN user_objects o ON o.object_id = s.row_wait_obj#
+  JOIN tmp_pb09_clientes c
+    ON c.rowid = DBMS_ROWID.ROWID_CREATE(1, o.data_object_id, s.row_wait_file#,
+                                         s.row_wait_block#, s.row_wait_row#)
+ WHERE s.blocking_session IS NOT NULL
+   AND s.username = USER;
+
+-- -----------------------------------------------------------------------------
+-- 4. Esta sessão tentando a mesma linha sem ficar presa: FOR UPDATE WAIT n.
+--    Em rotina que não pode travar, NOWAIT (ORA-00054) ou WAIT n (ORA-30006).
+-- Esperado: depois de 2 segundos, ORA-30006 no 21c; no 26ai, ORA-00054 com
+--           ORA-40097 e o id da transação que segura a linha (Testado: a
+--           mensagem mudou entre versões; trate os dois códigos no código)
+-- -----------------------------------------------------------------------------
+SELECT id_cliente FROM tmp_pb09_clientes WHERE id_cliente = 1 FOR UPDATE WAIT 2;
+
+-- -----------------------------------------------------------------------------
+-- 5. Espera os jobs terminarem (o primeiro faz ROLLBACK aos 30 s e libera o
+--    segundo). Num caso real, este é o momento da decisão: esperar, pedir ao
+--    dono da sessão para concluir, ou encerrar a sessão (ALTER SYSTEM KILL
+--    SESSION, exige privilégio de DBA e desfaz a transação inteira dela).
+-- -----------------------------------------------------------------------------
+DECLARE
+    v_n PLS_INTEGER;
+BEGIN
+    FOR i IN 1 .. 60 LOOP
+        SELECT COUNT(*) INTO v_n FROM user_scheduler_running_jobs WHERE job_name LIKE 'TMP_PB09%';
+        EXIT WHEN v_n = 0;
+        DBMS_SESSION.SLEEP(1);
+    END LOOP;
+END;
+/
+
+-- Esperado: TMP_PB09_SEGURA e TMP_PB09_ESPERA SUCCEEDED; limite do cliente 1 inalterado
+SELECT job_name, status FROM user_scheduler_job_run_details
+ WHERE job_name LIKE 'TMP_PB09%' AND log_date >= TO_TIMESTAMP_TZ(:t_inicio, 'YYYY-MM-DD HH24:MI:SS.FF TZH:TZM')
+ ORDER BY job_name;
+SELECT c.limite_credito - o.limite_credito AS diferenca
+  FROM tmp_pb09_clientes c JOIN clientes o ON o.id_cliente = c.id_cliente
+ WHERE c.id_cliente = 1;
+
+-- -----------------------------------------------------------------------------
+-- Limpeza (os jobs têm auto_drop: somem sozinhos ao terminar)
+-- -----------------------------------------------------------------------------
+DROP TABLE tmp_pb09_clientes PURGE;

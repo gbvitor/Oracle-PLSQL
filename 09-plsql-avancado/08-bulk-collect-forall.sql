@@ -124,13 +124,16 @@ ROLLBACK;
 DECLARE
     TYPE t_num IS TABLE OF NUMBER INDEX BY PLS_INTEGER;
     v_novo_preco t_num;
+    v_id         t_num;
 BEGIN
-    v_novo_preco(1)  := 40;
-    v_novo_preco(9)  := 46;
-    v_novo_preco(13) := 799;
+    v_novo_preco(1)  := 40;   v_id(1)  := 1;
+    v_novo_preco(9)  := 46;   v_id(9)  := 9;
+    v_novo_preco(13) := 799;  v_id(13) := 13;
 
+    -- O índice do FORALL só pode aparecer como subscrito de coleção:
+    -- "WHERE id_produto = i" dá PLS-00430. Daí a coleção paralela v_id.
     FORALL i IN INDICES OF v_novo_preco
-        UPDATE tmp_produtos SET preco_unitario = v_novo_preco(i) WHERE id_produto = i;
+        UPDATE tmp_produtos SET preco_unitario = v_novo_preco(i) WHERE id_produto = v_id(i);
 
     DBMS_OUTPUT.PUT_LINE('Atualizados: ' || SQL%ROWCOUNT);
 END;
