@@ -18,7 +18,7 @@ CATEGORIAS = ("tabelas", "views", "codigo", "triggers", "dependencias", "sequenc
 
 def sem_acesso(exc):
     """Somente ausência de objeto/privilégio autoriza fallback de descoberta."""
-    return getattr(exc.args[0], "code", None) in (942, 1031) if exc.args else False
+    return getattr(exc.args[0], "code", None) in (942, 1031, 41900) if exc.args else False
 
 
 def escolher(cur, pedido):

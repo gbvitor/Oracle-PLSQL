@@ -28,8 +28,9 @@ def test_auto_dba():
     assert len(c.consultas) == len(VISOES_DBA)
 
 
-def test_auto_nao_mistura_visoes():
-    assert escolher(Cursor(["DBA_SOURCE"]), "auto") == ("ALL", ["DBA_SOURCE"])
+@pytest.mark.parametrize("codigo", [942, 1031, 41900])
+def test_auto_nao_mistura_visoes(codigo):
+    assert escolher(Cursor(["DBA_SOURCE"], codigo), "auto") == ("ALL", ["DBA_SOURCE"])
 
 
 def test_dba_exige_acesso():

@@ -26,6 +26,8 @@ def test_snapshot_do_schema_de_exemplo_e_deterministico():
     assert not any(k.startswith("(gerado) C") and "IS NOT NULL" in k
                    for k in a["tabelas"]["CLIENTES"]["constraints"])
     assert not ha_diferenca(comparar(a, b))
+    from oradiag.checar import checar
+    assert checar(a)["resumo"]["erro"] == 0
 
 
 

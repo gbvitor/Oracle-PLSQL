@@ -1,6 +1,6 @@
 # oradiag — snapshot, comparação e documentação de schemas
 
-Ferramenta de linha de comando em Python que lê o **dicionário de dados** de um schema Oracle e responde três perguntas do dia a dia:
+Ferramenta de linha de comando em Python que lê o **dicionário de dados** de um schema Oracle e responde perguntas do dia a dia:
 
 | Subcomando | Pergunta | Conecta no banco? |
 |---|---|---|
@@ -8,6 +8,7 @@ Ferramenta de linha de comando em Python que lê o **dicionário de dados** de u
 | `diff` | O que é diferente entre dois snapshots? (teste × produção, antes × depois da implantação) | Não |
 | `doc` | Como documentar este schema para quem chega? (Markdown por tabela + diagrama Mermaid) | Não |
 | `ddl` | Qual DDL o Oracle retorna para um objeto específico? | Sim, só leitura |
+| `checar` | Quais estados de atenção constam no snapshot? | Não |
 
 Os comandos snapshot e ddl consultam o banco, sem executar DDL. Depois dele, `diff` e `doc` trabalham sobre arquivos, o que permite capturar em produção (com um usuário de leitura) e analisar em outro lugar, versionar os snapshots no Git e comparar capturas de meses diferentes.
 
@@ -50,6 +51,17 @@ python -m oradiag doc vendas-prod.json -o docs/vendas
 - Em DBA, verifica a existência do schema; em ALL, uma ausência pode significar falta de visibilidade, e não inexistência. O JSON registra a cobertura e se os grants recebidos foram coletados. A Oracle distingue a abrangência de ALL_ e DBA_ ([referência 19c](https://docs.oracle.com/en/database/oracle/oracle-database/19/refrn/about-static-data-dictionary-views.html)). Não conceda privilégios amplos só para obter um relatório verde.
 - `--com-fonte` inclui o fonte PL/SQL no JSON. Sem ele, o código entra só como hash SHA-256 e número de linhas: o `diff` aponta **que** mudou, mas não **o quê**. Views sempre vão com o texto.
 - `--falhar-se-diferente` (no `diff`): código 0 para igualdade dos metadados coletados com cobertura DBA comprovada, 1 para diferenças, 2 para cobertura insuficiente, formato incompatível ou legado. Não certifica igualdade integral do schema.
+
+## Checagem local (0.7.0)
+
+```bash
+python -m oradiag checar estudo.json -o checagem.md
+python -m oradiag checar estudo.json --json --falhar-se-erros
+```
+
+Regras iniciais: OBJ-001 (objeto INVALID) e IDX-001 (índice UNUSABLE) são erros; CON-001/002 (constraint desabilitada/não validada) e TRG-001 (trigger desabilitado) são avisos, pois podem ser intencionais; TAB-001 (PK não encontrada na captura) é informativo. N/A de índice particionado não é tratado como UNUSABLE; partições não são auditadas por esta regra. Não são inferidos problemas por nome de objeto ou ausência de dados coletados.
+
+Sem flag, o comando gera relatório e retorna 0 mesmo quando encontra problemas (2 para entrada inválida). Com `--falhar-se-erros`, retorna 2 para evidência insuficiente, 1 para erros constatados com cobertura suficiente e 0 caso contrário. Avisos e informações não bloqueiam por padrão. A ferramenta usa o JSON local, não conecta ao banco, não executa SQL e não corrige nada. O formato permanece 4, com a cobertura da versão 0.6.0 necessária ao gate. Isso não é uma certificação de saúde do banco; não examina dados, performance, partições ou licenças. Testes da versão 0.7.0 aguardam CI.
 
 ## Formato do snapshot e normalização
 

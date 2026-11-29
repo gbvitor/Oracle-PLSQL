@@ -156,9 +156,11 @@ independente feita (14 arquivos, nenhum erro grave, 13 ajustes aplicados).
 
 **Estabilização, etapa 10 (AUD-010/011):** CI #27 (255bef8) aprovado, incluindo o teste de privilégios dos perfis opcionais no 21c XE. Revisão documental direcionada identificou IF EXISTS/IF NOT EXISTS na RU 19.28; corrigidos rótulos de versão e afirmação de inexistência de imagem 19c (Oracle distribui Enterprise Edition, sujeita aos termos). Criada matriz documental de compatibilidade/RU e CI com 21.3.0 XE e 23.26.4 Free, tags explícitas, relatórios independentes. Não há certificação 19c; execução da nova matriz, revisão exaustiva dos exemplos e classificação explícita das guardas permanecem pendentes. Licenciamento de código e documentação não foi alterado.
 
+**Estabilização, etapa 11 (AUD-009/011/013):** CI #28: docs, 21 testes do executor, 48 unitários aprovados; ambos os bancos com 245 unidades SQL e zero falhas. 21c: 6 integrações aprovadas; 26ai: 5 aprovadas, teste de segurança falhou por ORA-41900 (SELECT FOR UPDATE negado, código de privilégio novo). Ajuste restrito a códigos de falta de privilégio documentados, sem alterar grants. Novo oradiag 0.7.0 inclui checar offline com regras OBJ/IDX/CON/TRG/TAB, severidades e gate opcional; novos testes e reexecução da matriz pendentes. A análise não certifica saúde integral nem substitui homologação em 19c.
+
 **Pendências de código e conteúdo** (ver também a seção 6):
 - `kit/` ainda lê visões `ALL_` em vários scripts; o `oradiag` agora seleciona DBA/ALL, aguardando validação integrada. Ampliar a fidelidade dos metadados e testar outro schema com usuário de diagnóstico.
-- `oradiag checar` (regras de qualidade para CI) não foi feito.
+- `oradiag checar` primeira versão implementada; validar matriz, revisar cobertura e ampliar regras apenas com evidência.
 - Não executados por falta de infraestrutura: 19c, C#/PowerShell, ORDS, AQ, TLS, LDAP, RAC, JasperReports,
   e-mail, DataGrip/SQL Developer (descritos e marcados no texto).
 - CI #20 (commit e8bffe9): documentos aprovados, 20 testes unitários do executor aprovados, oradiag 13 aprovados e 1 ignorado. SQL: duas falhas (playbook 02, compilação intencional sem declaração reconhecida; playbook 10, timeout). Playbook 02 agora declara a advertência esperada e verifica a validade anterior e o ORA-00904 em USER_ERRORS; as novas asserções ainda não foram executadas. Nova execução integrada pendente.

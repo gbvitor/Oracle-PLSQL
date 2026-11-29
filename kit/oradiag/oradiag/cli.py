@@ -95,6 +95,18 @@ def cmd_ddl(args) -> int:
     return 0
 
 
+def cmd_checar(args) -> int:
+    from .checar import checar, codigo_saida, relatorio
+    try:
+        res = checar(_ler(args.snapshot))
+    except (ValueError, OSError) as exc:
+        print(f"erro: {exc}", file=sys.stderr)
+        return 2
+    texto = json.dumps(res, ensure_ascii=False, indent=2) + "\n" if args.json else relatorio(res)
+    _salvar(texto, args.saida)
+    return codigo_saida(res, args.falhar_se_erros)
+
+
 def cmd_doc(args) -> int:
     from .doc import gerar
 
@@ -130,6 +142,14 @@ def main(argv: list[str] | None = None) -> int:
     g.add_argument("snapshot")
     g.add_argument("-o", "--saida", required=True, help="pasta de destino")
     g.set_defaults(func=cmd_doc)
+
+    c = sub.add_parser("checar", help="avalia regras objetivas em snapshot local")
+    c.add_argument("snapshot")
+    c.add_argument("--json", action="store_true", help="relatório JSON")
+    c.add_argument("-o", "--saida", help="arquivo de relatório (padrão: stdout)")
+    c.add_argument("--falhar-se-erros", action="store_true",
+                   help="1 para erros, 2 para cobertura insuficiente; avisos não bloqueiam")
+    c.set_defaults(func=cmd_checar)
 
     from .ddl import TIPOS
     ddl = sub.add_parser("ddl", help="extrai o DDL real de um objeto (somente leitura)")

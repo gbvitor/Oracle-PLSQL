@@ -55,4 +55,4 @@ Antes de remover papéis ou contas, confira grants e dependências; retire somen
 - [SELECT — Oracle 19c](https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/SELECT.html)
 - [DBMS_METADATA — Oracle 19c](https://docs.oracle.com/en/database/oracle/oracle-database/19/arpls/DBMS_METADATA.html)
 
-A validação automatizada dos novos papéis está pendente no CI; homologação Oracle 19c ainda não realizada. Veja também [segurança de agentes](../22-ia-aplicada/04-agentes-e-mcp.md) e [oradiag](../kit/oradiag/README.md).
+CI #27 e #28: perfis aprovados no 21c XE. No 26ai Free, CI #28 observou ORA-41900 no SELECT FOR UPDATE, recusa por falta de privilégio de objeto ([Oracle ORA-41900](https://docs.oracle.com/en/error-help/db/ora-41900/)); o teste esperava ORA-01031/00942 e parou antes das demais negativas. O teste atualizado admite o código documentado em operações sobre objetos e acrescenta LOCK TABLE; reexecução pendente. Nenhum grant foi ampliado. Homologação Oracle 19c ainda não realizada. Veja também [segurança de agentes](../22-ia-aplicada/04-agentes-e-mcp.md) e [oradiag](../kit/oradiag/README.md).

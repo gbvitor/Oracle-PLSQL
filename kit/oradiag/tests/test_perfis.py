@@ -56,7 +56,9 @@ def test_perfis_separados():
                     cur.execute(f"GRANT LAB_OPL_{tipo} TO {nome}")
                     contas[tipo] = dict(user=nome, password=senha, dsn=dsn)
 
-                def negado(c, comando, codigos=(1031, 942)):
+                # 26ai usa ORA-41900 para falta de privilégio de objeto.
+                # Não aceitar qualquer erro, nem usar 41900 para falha de CREATE TABLE.
+                def negado(c, comando, codigos=(1031, 942, 41900)):
                     with pytest.raises(oracledb.DatabaseError) as exc:
                         c.execute(comando)
                     assert exc.value.args[0].code in codigos
@@ -66,10 +68,11 @@ def test_perfis_separados():
                         c.execute("SELECT COUNT(*) FROM estudo.produtos")
                         assert c.fetchone()[0] > 0
                         negado(c, "SELECT * FROM estudo.produtos WHERE 1=0 FOR UPDATE")
+                        negado(c, "LOCK TABLE estudo.produtos IN EXCLUSIVE MODE NOWAIT")
                         negado(c, "UPDATE estudo.produtos SET nome=nome WHERE 1=0")
                         negado(c, "SELECT COUNT(*) FROM estudo.clientes")
                         negado(c, "SELECT COUNT(*) FROM sys.dba_objects")
-                        negado(c, "CREATE TABLE tmp_nao_autorizada (id NUMBER)")
+                        negado(c, "CREATE TABLE tmp_nao_autorizada (id NUMBER)", (1031,))
                         c.execute("SELECT privilege FROM session_privs")
                         assert set(r[0] for r in c) == {"CREATE SESSION"}
 
@@ -79,7 +82,7 @@ def test_perfis_separados():
                     assert not motivos_gate(snap)
                     with con.cursor() as c:
                         negado(c, "SELECT COUNT(*) FROM estudo.clientes")
-                        negado(c, "CREATE TABLE tmp_nao_autorizada (id NUMBER)")
+                        negado(c, "CREATE TABLE tmp_nao_autorizada (id NUMBER)", (1031,))
 
                 with oracledb.connect(**contas["DEV"]) as con:
                     with con.cursor() as c:
