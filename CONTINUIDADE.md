@@ -8,7 +8,7 @@ Branch de estabilização vigente: `review/oracle-plsql-stabilization` — **nã
 
 ## Estado vigente — leia primeiro
 
-A expansão 00–22, o glossário, os índices, os playbooks e o kit estão implementados. Último CI integral aprovado: [#32](https://github.com/gbvitor/Oracle-PLSQL/actions/runs/46287985728), commit `c532242`: Oracle 21c XE e 26ai Free, 245 unidades por banco (230 executadas e 15 manuais), zero falhas, 30 testes do executor, 58 unitários do oradiag e 16 integrações por banco. Oradiag 0.7.0, snapshot formato 4. O CI não certifica integridade total nem compatibilidade em 19c. Os registros antigos abaixo são histórico, não tarefas atuais. A release ainda não foi publicada; consulte [changelog](CHANGELOG.md).
+A expansão 00–22, o glossário, os índices, os playbooks e o kit estão implementados. Referência funcional e de segurança aprovada: [validação #40](https://github.com/gbvitor/Oracle-PLSQL/actions/runs/46308644693) e [segurança #5](https://github.com/gbvitor/Oracle-PLSQL/actions/runs/46308644670), commit `6946123`: Oracle 21c XE e 26ai Free, 245 unidades por banco (229 automáticas e 16 manuais), zero falhas, 30 testes do executor, 58 unitários do oradiag e 17 integrações por banco. Oradiag 0.7.0, snapshot formato 4. O CI não certifica integridade total nem compatibilidade em 19c. Os registros antigos abaixo são histórico, não tarefas atuais. A release ainda não foi publicada; consulte [changelog](CHANGELOG.md).
 
 ## 1. Diagnóstico da base original (concluído — não refazer)
 
@@ -184,12 +184,14 @@ independente feita (14 arquivos, nenhum erro grave, 13 ajustes aplicados).
 
 **Estabilização, etapa 22 (decisões aprovadas em 29/11/2026):** auditoria #4 confirmou zero achados na árvore atual e um no histórico. Mantenedor aprovou exceção histórica individual Gitleaks, distribuição somente de fontes próprias e manifestos sem binários Oracle, e 19c como alvo documental até homologação. Fingerprint reconstruído a partir dos metadados verificados e do código oficial v8.30.1, correspondência ainda depende do CI. Gate de licenças com exceções exclusivamente para os três pacotes Oracle nas versões identificadas, sem ignorar vulnerabilidades; inventário sem exceções mantido, controle por extensão de binários/compactados versionados. Não há aprovação jurídica de redistribuição de drivers. Merge, tag e publicação continuam não autorizados. Validação funcional #39 ainda em execução na consulta; novo CI pendente.
 
+**Estabilização, etapa 23:** CI funcional #40 e segurança #5 aprovados no commit 6946123. Gitleaks: zero achados não excetuados no histórico, zero na árvore atual; OSV: zero vulnerabilidades reportadas e três licenças Oracle com exceções específicas no gate; zero caminhos de binários/pacotes pelo filtro de extensão. Parecer de candidata à release registrado em `.github/PARECER_RELEASE.md`; comparação de árvores medida, versão proposta (não criada), backlog residual e condições de aprovação. Nenhum merge, tag ou release autorizado. A consulta de tags/releases pelo conector foi recusada; conferir a disponibilidade da versão proposta antes de publicar.
+
 ## 6. Próximos passos vigentes
 
-1. Confirmar CI do catálogo e documentação consolidada; corrigir divergências sem ignorar verificações.
-2. Revisar a candidata à release: confidencialidade, dependências, licenças, alterações em relação à main e limitações do executor. O README declara MIT para código e CC BY 4.0 para textos; não alterar escopo de licença sem decisão do mantenedor.
-3. Homologação 19c (AUD-012) depende de instância descartável autorizada. Não utilizar TESTE/PRODUÇÃO empresariais. Não promover compatibilidade documental a teste real. Classificação das guardas de versão, cenários de isolamento específicos, inicialização integral do Compose e auditoria de cobertura além das categorias implementadas permanecem pendentes.
-4. Submeter candidata e backlog residual à revisão humana. Somente após autorização do mantenedor: abrir/integrar PR conforme decisão, criar tag e publicar release com evidências e limitações.
+1. Confirmar as workflows do commit documental de parecer; a referência validada anterior é 6946123.
+2. Revisar o parecer em `.github/PARECER_RELEASE.md` e decidir se autoriza a abertura de PR para a main. A aprovação das decisões de segurança não autoriza merge ou publicação.
+3. Conferir tags/releases existentes e aprovar o versionamento proposto. Somente após autorização específica: integrar PR, verificar CI no SHA resultante e criar tag/release de fontes.
+4. Homologação 19c (AUD-012) depende de instância descartável autorizada. Não utilizar TESTE/PRODUÇÃO empresariais. Não promover compatibilidade documental a teste real. Guardas de versão, casos residuais de isolamento, inicialização integral do Compose e cobertura adicional de metadados permanecem no backlog.
 5. Novas funcionalidades, portal e distribuição PyPI ficam para ciclos posteriores; não são requisitos automaticamente adotados.
 
 Não executados por falta de infraestrutura: 19c, C#/PowerShell, ORDS, AQ, TLS, LDAP, RAC, JasperReports, e-mail e testes de interface DataGrip/SQL Developer. O kit SQL baseado em ALL_ continua sujeito a visibilidade parcial. O oradiag não garante atomicidade, equivalência integral de DDL ou saúde do banco. O executor conserva reconhecimento legado de alguns códigos de erro, não certifica isolamento integral e é exclusivo de laboratório.
