@@ -7,8 +7,9 @@ Ferramenta de linha de comando em Python que lê o **dicionário de dados** de u
 | `snapshot` | Como este schema está **agora**? (grava um JSON determinístico) | Sim, só leitura |
 | `diff` | O que é diferente entre dois snapshots? (teste × produção, antes × depois da implantação) | Não |
 | `doc` | Como documentar este schema para quem chega? (Markdown por tabela + diagrama Mermaid) | Não |
+| `ddl` | Qual DDL o Oracle retorna para um objeto específico? | Sim, só leitura |
 
-O snapshot é a única etapa que toca o banco. Depois dele, `diff` e `doc` trabalham sobre arquivos, o que permite capturar em produção (com um usuário de leitura) e analisar em outro lugar, versionar os snapshots no Git e comparar capturas de meses diferentes.
+Os comandos snapshot e ddl consultam o banco, sem executar DDL. Depois dele, `diff` e `doc` trabalham sobre arquivos, o que permite capturar em produção (com um usuário de leitura) e analisar em outro lugar, versionar os snapshots no Git e comparar capturas de meses diferentes.
 
 ## Instalação
 
@@ -58,9 +59,24 @@ Snapshots de formatos diferentes não são comparáveis. Capturas antigas (forma
 
 ## Fidelidade estrutural (formato 3)
 
-O oradiag 0.4.0 acrescenta semântica BYTE/CHAR, capacidade em bytes, colunas invisíveis de usuário, DEFAULT ON NULL, atributos de identity, condições CHECK via LONG, chave e colunas pai de FK, DEFERRED/RELY e atributos de disparo de triggers. O nome da sequence interna de identity e nomes de constraints pai gerados não são usados como identidade semântica. Opções de identity são registradas como retornadas pelo dicionário (podem exigir revisão manual após alterações de sequence). Referências ou atributos não resolvidos bloqueiam o gate. Formatos 1 e 2 continuam disponíveis para leitura histórica entre capturas do mesmo formato, mas o gate exige formato 3. Novas consultas e testes aguardam execução no CI; DDL integral, consistência de captura e dependências permanecem pendentes.
+O oradiag 0.4.0 acrescenta semântica BYTE/CHAR, capacidade em bytes, colunas invisíveis de usuário, DEFAULT ON NULL, atributos de identity, condições CHECK via LONG, chave e colunas pai de FK, DEFERRED/RELY e atributos de disparo de triggers. O nome da sequence interna de identity e nomes de constraints pai gerados não são usados como identidade semântica. Opções de identity são registradas como retornadas pelo dicionário (podem exigir revisão manual após alterações de sequence). Referências ou atributos não resolvidos bloqueiam o gate. Formatos 1 e 2 continuam disponíveis para leitura histórica entre capturas do mesmo formato, mas a versão 0.5.0 passou a exigir formato 4. Novas consultas e testes aguardam execução no CI; DDL integral, consistência de captura e dependências permanecem pendentes.
 
 Referência Oracle 19c: [ALL_TAB_COLS](https://docs.oracle.com/en/database/oracle/oracle-database/19/refrn/ALL_TAB_COLS.html), [ALL_TAB_IDENTITY_COLS](https://docs.oracle.com/en/database/oracle/oracle-database/19/refrn/ALL_TAB_IDENTITY_COLS.html), [ALL_CONSTRAINTS](https://docs.oracle.com/en/database/oracle/oracle-database/19/refrn/ALL_CONSTRAINTS.html), [ALL_TRIGGERS](https://docs.oracle.com/en/database/oracle/oracle-database/19/refrn/ALL_TRIGGERS.html).
+
+## Dependências, ordenação e DDL (formato 4)
+
+O oradiag 0.5.0 registra dependências estáticas das visões ALL_DEPENDENCIES/DBA_DEPENDENCIES e as relações FOLLOWS/PRECEDES das visões ALL_TRIGGER_ORDERING/DBA_TRIGGER_ORDERING. SQL dinâmico pode não aparecer; a ordenação declarada não representa uma ordem global garantida de disparo. Triggers simples usam TRIGGER_TYPE para o momento de disparo; compostos usam indicadores de seções. Os indicadores brutos permanecem registrados. O CI anterior confirmou que BEFORE_ROW não estava marcado no trigger simples criado pelo teste; não basta usar os indicadores de seções para todos os tipos.
+
+```bash
+python -m oradiag ddl --tipo TABLE --nome CLIENTES -o clientes.sql
+python -m oradiag ddl --tipo PACKAGE_BODY --schema VENDAS --nome PKG_VENDAS -o pacote.sql
+```
+
+O comando ddl chama GET_DDL com parâmetros de ligação, lê o CLOB retornado sem normalização e não executa o texto. Informe nomes exatamente como aparecem no dicionário (incluindo maiúsculas/minúsculas); o schema omitido é o usuário da sessão. O arquivo de saída deve ser novo. O DDL representa o objeto consultado conforme as transformações padrão do Oracle; não constitui um pacote de implantação com dependências, grants, rollback ou ordem de execução. Acesso a objetos de terceiros depende das permissões específicas do DBMS_METADATA; não conceda privilégios amplos apenas para contornar erro de acesso. Não publique DDL de ambientes empresariais em repositório público.
+
+Fontes oficiais: [ALL_TRIGGER_ORDERING](https://docs.oracle.com/en/database/oracle/oracle-database/19/refrn/ALL_TRIGGER_ORDERING.html), [ALL_DEPENDENCIES](https://docs.oracle.com/en/database/oracle/oracle-database/19/refrn/ALL_DEPENDENCIES.html), [DBMS_METADATA](https://docs.oracle.com/en/database/oracle/oracle-database/19/arpls/DBMS_METADATA.html).
+
+O gate agora exige formato 4 e cobertura correspondente. Formatos anteriores são apenas históricos; recapture ambos os lados. Novos testes aguardam CI. A extração é pontual, não compara DDL automaticamente; captura consistente sob DDL concorrente continua pendente.
 
 ## Exemplo real
 

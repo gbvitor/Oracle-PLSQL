@@ -4,7 +4,7 @@
     python -m oradiag diff vendas-hml.json vendas-prod.json -o diferencas.md [--falhar-se-diferente]
     python -m oradiag doc vendas-prod.json -o docs/vendas
 
-Conexão (só o snapshot conecta): ORA_USER, ORA_PASSWORD, ORA_DSN, ou --usuario/--dsn.
+Conexão (snapshot e ddl conectam): ORA_USER, ORA_PASSWORD, ORA_DSN, ou --usuario/--dsn.
 Sem ORA_PASSWORD, a senha é pedida no terminal. Nunca grave a senha em arquivo.
 """
 from __future__ import annotations
@@ -77,6 +77,24 @@ def cmd_diff(args) -> int:
     return 1 if args.falhar_se_diferente and ha_diferenca(res) else 0
 
 
+def cmd_ddl(args) -> int:
+    from .ddl import extrair
+
+    try:
+        with _conectar(args) as con:
+            texto = extrair(con, args.tipo, args.nome, args.schema)
+        if args.saida:
+            # Não sobrescrever evidência anterior por acidente.
+            with Path(args.saida).open("x", encoding="utf-8", newline="") as arq:
+                arq.write(texto)
+        else:
+            sys.stdout.write(texto)
+    except (ValueError, FileExistsError) as exc:
+        print(f"erro: {exc}", file=sys.stderr)
+        return 2
+    return 0
+
+
 def cmd_doc(args) -> int:
     from .doc import gerar
 
@@ -112,6 +130,16 @@ def main(argv: list[str] | None = None) -> int:
     g.add_argument("snapshot")
     g.add_argument("-o", "--saida", required=True, help="pasta de destino")
     g.set_defaults(func=cmd_doc)
+
+    from .ddl import TIPOS
+    ddl = sub.add_parser("ddl", help="extrai o DDL real de um objeto (somente leitura)")
+    ddl.add_argument("--tipo", required=True, choices=TIPOS)
+    ddl.add_argument("--nome", required=True, help="nome exato no dicionário, inclusive caixa")
+    ddl.add_argument("--schema", help="nome exato no dicionário; padrão: SESSION_USER")
+    ddl.add_argument("--usuario")
+    ddl.add_argument("--dsn")
+    ddl.add_argument("-o", "--saida", help="arquivo novo; não sobrescreve (padrão: stdout)")
+    ddl.set_defaults(func=cmd_ddl)
 
     args = ap.parse_args(argv)
     return args.func(args)

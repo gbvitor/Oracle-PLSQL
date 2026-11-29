@@ -57,6 +57,7 @@ def test_fidelidade_metadados_oracle():
     sufixo = uuid4().hex[:10].upper()
     pai, filho = "TMP_OD_P_" + sufixo, "TMP_OD_F_" + sufixo
     tr = "TMP_OD_T_" + sufixo
+    tr2 = "TMP_OD_S_" + sufixo
     criados = []
     with oracledb.connect(user=os.environ["ORA_USER"], password=os.environ["ORA_PASSWORD"],
                           dsn=os.environ["ORA_DSN"]) as con:
@@ -71,6 +72,7 @@ def test_fidelidade_metadados_oracle():
                 CONSTRAINT {filho}_CK CHECK (b IN ('A  B','C')))""")
             criados.append(filho)
             cur.execute(f"CREATE TRIGGER {tr} BEFORE INSERT ON {filho} FOR EACH ROW BEGIN NULL; END;")
+            cur.execute(f"CREATE TRIGGER {tr2} BEFORE INSERT ON {filho} FOR EACH ROW FOLLOWS {tr} BEGIN NULL; END;")
             a = capturar(con, con.username, dicionario="dba")
             t = a["tabelas"][filho]
             assert t["colunas"]["B"]["tipo"] == "VARCHAR2(15 BYTE)"
@@ -83,6 +85,9 @@ def test_fidelidade_metadados_oracle():
             assert "'A  B'" in t["constraints"][filho + "_CK"]["condicao"]
             assert a["triggers"][tr]["dono_tabela"] == "(schema)"
             assert "before_row" in a["triggers"][tr]["secoes"]
+            assert {"dono": "(schema)", "trigger": tr, "tipo": "FOLLOWS"} in a["triggers"][tr2]["ordenacao"]
+            assert any(r["nome"] == filho and r["dono"] == "(schema)"
+                       for r in a["dependencias"]["TRIGGER " + tr]["referencias"])
             cur.execute(f"ALTER TABLE {filho} DROP CONSTRAINT {filho}_FK")
             cur.execute(f"ALTER TABLE {filho} ADD CONSTRAINT {filho}_FK FOREIGN KEY (ref) REFERENCES {pai}(id)")
             b = capturar(con, con.username, dicionario="dba")
@@ -91,3 +96,14 @@ def test_fidelidade_metadados_oracle():
         finally:
             for tab in reversed(criados):
                 cur.execute(f"DROP TABLE {tab} PURGE")
+
+
+
+def test_ddl_real_somente_leitura():
+    import oracledb
+    from oradiag.ddl import extrair
+    with oracledb.connect(user=os.environ["ORA_USER"], password=os.environ["ORA_PASSWORD"],
+                          dsn=os.environ["ORA_DSN"]) as con:
+        ddl = extrair(con, "TABLE", "CLIENTES")
+        assert "CREATE TABLE" in ddl.upper()
+        assert '"CLIENTES"' in ddl

@@ -5,13 +5,13 @@ SUFIXOS = (
     "TABLES", "TAB_COMMENTS", "TAB_COLS", "COL_COMMENTS", "CONS_COLUMNS",
     "CONSTRAINTS", "IND_COLUMNS", "IND_EXPRESSIONS", "INDEXES", "VIEWS",
     "SOURCE", "TRIGGERS", "SEQUENCES", "SYNONYMS", "OBJECTS", "TAB_PRIVS",
-    "TAB_IDENTITY_COLS",
+    "TAB_IDENTITY_COLS", "TRIGGER_ORDERING", "DEPENDENCIES",
 )
 VISOES_DBA = tuple("DBA_" + s for s in SUFIXOS) + (
     "DBA_USERS", "DBA_SYS_PRIVS", "DBA_ROLE_PRIVS",
 )
 RE_VIEW = re.compile(r"\bALL_(" + "|".join(SUFIXOS) + r")\b", re.I)
-CATEGORIAS = ("tabelas", "views", "codigo", "triggers", "sequencias", "sinonimos", "objetos")
+CATEGORIAS = ("tabelas", "views", "codigo", "triggers", "dependencias", "sequencias", "sinonimos", "objetos")
 
 
 def sem_acesso(exc):
@@ -51,9 +51,9 @@ def motivos_gate(snap):
     meta = snap.get("meta", {})
     cobertura = meta.get("cobertura", {})
     motivos = []
-    if snap.get("formato") != 3:
+    if snap.get("formato") != 4:
         motivos.append("formato legado ou desconhecido")
-    if cobertura.get("versao") != 2 or cobertura.get("dicionario") != "DBA":
+    if cobertura.get("versao") != 3 or cobertura.get("dicionario") != "DBA":
         motivos.append("visibilidade integral das categorias coletadas não comprovada por DBA")
     if cobertura.get("schema_existe") is not True:
         motivos.append("existência do schema não confirmada")

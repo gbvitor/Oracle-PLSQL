@@ -6,6 +6,7 @@ Nada é alterado no banco.
 from __future__ import annotations
 
 import datetime as _dt
+import json
 from collections import defaultdict
 from typing import Any
 
@@ -43,6 +44,22 @@ def tipo_coluna(c: dict[str, Any]) -> str:
     return t
 
 
+SECOES = ("before_statement", "before_row", "after_row", "after_statement", "instead_of_row")
+MOMENTOS = {"BEFORE STATEMENT": "before_statement", "BEFORE EACH ROW": "before_row",
+            "AFTER STATEMENT": "after_statement", "AFTER EACH ROW": "after_row",
+            "INSTEAD OF": "instead_of_row"}
+
+
+def secoes_trigger(t: dict) -> list[str]:
+    """Triggers simples: TRIGGER_TYPE; compostos: indicadores de seções."""
+    if t["trigger_type"] == "COMPOUND":
+        return [sec for sec in SECOES if t.get(sec) == "YES"]
+    if t["base_object_type"] in ("TABLE", "VIEW"):
+        momento = MOMENTOS.get(t["trigger_type"])
+        return [momento] if momento else []
+    return []
+
+
 def capturar(con, schema: str, com_fonte: bool = False, dicionario: str = 'auto') -> dict[str, Any]:
     o = schema.upper()
     cur = con.cursor()
@@ -64,7 +81,7 @@ def capturar(con, schema: str, com_fonte: bool = False, dicionario: str = 'auto'
         if not encontrado:
             avisos.append('Existência do schema não confirmada pelas visões disponíveis.')
     pendencias: list[str] = []
-    cobertura = {'versao': 2, 'dicionario': modo, 'pedido': dicionario,
+    cobertura = {'versao': 3, 'dicionario': modo, 'pedido': dicionario,
                  'pendencias': pendencias,
                  'schema_existe': True if encontrado else None,
                  'grants_recebidos': 'nao_coletado', 'dba_inacessiveis': faltam}
@@ -91,6 +108,7 @@ def capturar(con, schema: str, com_fonte: bool = False, dicionario: str = 'auto'
         "views": {},
         "codigo": {},
         "triggers": {},
+        "dependencias": {},
         "sequencias": {},
         "sinonimos": {},
         "objetos": {},
@@ -291,10 +309,42 @@ def capturar(con, schema: str, com_fonte: bool = False, dicionario: str = 'auto'
             "dono_tabela": "(schema)" if t["table_owner"] == o else t["table_owner"],
             "acao": t["action_type"], "referencing": t["referencing_names"],
             "crossedition": t["crossedition"],
-            "secoes": [sec for sec in ("before_statement", "before_row", "after_row",
-                       "after_statement", "instead_of_row") if t[sec] == "YES"],
+            "secoes": secoes_trigger(t),
+            "indicadores_secoes": {sec: t[sec] for sec in SECOES},
+            "ordenacao": [],
             "fire_once": t["fire_once"], "apply_server_only": t["apply_server_only"],
         }
+
+    # FOLLOWS/PRECEDES declarados, não uma ordem global de execução.
+    for r in ler("""
+            SELECT trigger_name, referenced_trigger_owner, referenced_trigger_name, ordering_type
+              FROM all_trigger_ordering WHERE trigger_owner = :o""", o=o):
+        t = snap["triggers"].get(r["trigger_name"])
+        if t is None:
+            pendencias.append("ordenação sem trigger visível: " + r["trigger_name"])
+            continue
+        t["ordenacao"].append({
+            "dono": "(schema)" if r["referenced_trigger_owner"] == o else r["referenced_trigger_owner"],
+            "trigger": r["referenced_trigger_name"], "tipo": r["ordering_type"],
+        })
+    for t in snap["triggers"].values():
+        t["ordenacao"].sort(key=lambda x: json.dumps(x, sort_keys=True))
+
+    # Dependências registradas pelo Oracle; SQL dinâmico pode não aparecer.
+    for r in ler("""
+            SELECT name, type, referenced_owner, referenced_name, referenced_type,
+                   referenced_link_name, dependency_type
+              FROM all_dependencies WHERE owner = :o""", o=o):
+        chave = f"{r['type']} {r['name']}"
+        dono = r["referenced_owner"]
+        if dono == o and not r["referenced_link_name"]:
+            dono = "(schema)"
+        snap["dependencias"].setdefault(chave, {"referencias": []})["referencias"].append({
+            "dono": dono, "nome": r["referenced_name"], "tipo": r["referenced_type"],
+            "link": r["referenced_link_name"], "dependencia": r["dependency_type"],
+        })
+    for d in snap["dependencias"].values():
+        d["referencias"].sort(key=lambda x: json.dumps(x, sort_keys=True))
 
     for s in ler("""
             SELECT sequence_name, increment_by, min_value, max_value, cache_size, cycle_flag, order_flag

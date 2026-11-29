@@ -55,8 +55,9 @@ def test_sql_dicionario():
 
 def completo(snap):
     a = copy.deepcopy(snap)
-    a["formato"] = 3
-    a["meta"]["cobertura"] = {"versao": 2, "dicionario": "DBA", "schema_existe": True, "pendencias": [],
+    a["formato"] = 4
+    a["dependencias"] = {}
+    a["meta"]["cobertura"] = {"versao": 3, "dicionario": "DBA", "schema_existe": True, "pendencias": [],
                              "grants_recebidos": "coletado"}
     return a
 

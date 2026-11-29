@@ -148,6 +148,8 @@ independente feita (14 arquivos, nenhum erro grave, 13 ajustes aplicados).
 
 **Estabilização, etapa 6 (AUD-007, primeira parte):** CI #23 (a4ceb23) aprovado em Oracle 21c XE: 245 unidades, zero falhas; 21 testes do executor, 28 unitários do oradiag e 2 integrações aprovados. Oradiag 0.4.0/formato 3 amplia atributos de colunas, FKs, CHECKs, identity e triggers, com teste de alteração de FK apontando para outra chave da mesma tabela. Teste DDL habilitado exclusivamente no container descartável do CI. As consultas e os novos testes ainda não foram executados nesta versão. DDL integral, dependências, consistência da captura e homologação em 19c permanecem pendentes.
 
+**Estabilização, etapa 7 (AUD-007):** CI #24 (95ec3c3): 245 unidades SQL sem falha, 21 testes do executor e 32 unitários oradiag aprovados; integração 2 aprovados, 1 falha (indicador BEFORE_ROW do trigger simples não marcado). A correção usa TRIGGER_TYPE para triggers simples, preserva indicadores brutos e usa os indicadores para compound triggers. Oradiag 0.5.0/formato 4 registra dependências e FOLLOWS/PRECEDES; novo comando ddl extrai GET_DDL pontual, sem execução. Acrescentados testes unitários e integração Oracle de ordenação, dependência e DDL. Validação desta versão pendente; consistência da captura e comparação automatizada do DDL continuam pendentes. Não houve teste em 19c.
+
 **Pendências de código e conteúdo** (ver também a seção 6):
 - `kit/` ainda lê visões `ALL_` em vários scripts; o `oradiag` agora seleciona DBA/ALL, aguardando validação integrada. Ampliar a fidelidade dos metadados e testar outro schema com usuário de diagnóstico.
 - `oradiag checar` (regras de qualidade para CI) não foi feito.

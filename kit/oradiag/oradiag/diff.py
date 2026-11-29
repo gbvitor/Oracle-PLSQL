@@ -15,6 +15,7 @@ CATEGORIAS = [
     ("views", "Views"),
     ("codigo", "Código PL/SQL"),
     ("triggers", "Triggers"),
+    ("dependencias", "Dependências registradas"),
     ("sequencias", "Sequences"),
     ("sinonimos", "Sinônimos"),
     ("objetos", "Status de objetos"),
@@ -68,10 +69,12 @@ def _detalhe_fonte(a: dict, b: dict) -> dict[str, Any]:
 
 
 def comparar(a: dict, b: dict) -> dict[str, Any]:
-    if a.get('formato') != b.get('formato') or a.get('formato') not in (1, 2, 3):
+    if a.get('formato') != b.get('formato') or a.get('formato') not in (1, 2, 3, 4):
         raise ValueError('formatos de snapshot incompatíveis; recapture os dois com a mesma versão')
     res: dict[str, Any] = {}
     for cat, _ in CATEGORIAS:
+        if cat == "dependencias" and a["formato"] < 4:
+            continue  # categoria ausente nos formatos anteriores
         detalhar = {"tabelas": _detalhe_tabela, "views": _detalhe_fonte,
                     "codigo": _detalhe_fonte}.get(cat)
         if detalhar is None:
@@ -109,6 +112,8 @@ def relatorio(a: dict, b: dict, res: dict[str, Diferencas]) -> str:
         out.append("> Aviso: snapshots legados (formato 1) podem ocultar diferenças de espaços em literais; recapture antes de homologar.")
     elif a.get("formato") == 2 or b.get("formato") == 2:
         out.append("> Aviso: formato 2 não contém todos os atributos estruturais do formato 3; recapture antes de homologar.")
+    elif a.get("formato") == 3 or b.get("formato") == 3:
+        out.append("> Aviso: formato 3 não registra dependências e ordenação de triggers; recapture antes de homologar.")
     for snap, rot in ((a, "A"), (b, "B")):
         for av in snap["meta"].get("avisos", []):
             out.append(f"> Aviso ({rot}): {av}")
