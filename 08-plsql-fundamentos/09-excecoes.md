@@ -100,3 +100,7 @@ Engolir o erro faz o programa terminar como se tudo tivesse dado certo. O dado f
 
 - [PL/SQL Language Reference — PL/SQL Error Handling](https://docs.oracle.com/en/database/oracle/oracle-database/19/lnpls/plsql-error-handling.html)
 - [PL/SQL Language Reference — EXCEPTION_INIT Pragma](https://docs.oracle.com/en/database/oracle/oracle-database/19/lnpls/EXCEPTION_INIT-pragma.html)
+
+## Veja também
+
+- Onde capturar, onde relançar, códigos de aplicação catalogados e o aviso PLW-06009: [arquitetura de tratamento de erros](../20-engenharia-de-software/02-tratamento-de-erros.md).

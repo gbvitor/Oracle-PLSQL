@@ -157,6 +157,10 @@ def avaliar(res: Resultado, texto_script: str, saida: str, rc: int) -> None:
     # "Criado com advertências de compilação" (SP2-0804 etc.) é aviso, não erro.
     avisos = set(re.findall(r"^(SP2-\d{4}): .*(?:advert[eê]ncia|warning)", saida, re.M | re.I))
     inesperados = [e for e in obtidos if e not in citados and e not in MOLDURA and e not in avisos]
+    # Cabeçalho "-- Teste  : automatico — saída lista erros como dado": a saída mostra
+    # códigos de erro como conteúdo (histórico de jobs, alert log), não como falha.
+    if re.search(r"^--\s*Teste\s*:.*erros como dado", texto_script[:3000], re.M | re.I):
+        inesperados = []
     res.erros_inesperados = inesperados
     if rc == -999:
         res.observacoes.append("timeout (provável espera por trava ou entrada)")

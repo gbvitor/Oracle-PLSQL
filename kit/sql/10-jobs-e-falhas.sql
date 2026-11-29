@@ -5,7 +5,7 @@
 -- Requer : ALL_SCHEDULER_JOBS, ALL_SCHEDULER_RUNNING_JOBS,
 --          ALL_SCHEDULER_JOB_RUN_DETAILS; DBA_JOBS (consulta 5) exige
 --          SELECT ANY DICTIONARY ou SELECT_CATALOG_ROLE
--- Teste  : automatico
+-- Teste  : automatico — saída lista erros como dado
 -- Validado: 21c XE 21.3 e 26ai Free 23.26.4 (2026-11-28)
 --
 -- Somente leitura. Parâmetros:

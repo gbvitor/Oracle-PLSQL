@@ -77,3 +77,7 @@ UTL_FILE.FCLOSE(v_arq);
 - [DBMS_APPLICATION_INFO](https://docs.oracle.com/en/database/oracle/oracle-database/19/arpls/DBMS_APPLICATION_INFO.html)
 - [DBMS_LOB](https://docs.oracle.com/en/database/oracle/oracle-database/19/arpls/DBMS_LOB.html)
 - [UTL_FILE](https://docs.oracle.com/en/database/oracle/oracle-database/19/arpls/UTL_FILE.html)
+
+## Veja também
+
+- `DBMS_APPLICATION_INFO` e log com correlação usados como instrumentação: [instrumentação](../20-engenharia-de-software/03-instrumentacao.md).

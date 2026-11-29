@@ -4,7 +4,7 @@
 
 | Verificação | Como |
 |---|---|
-| Erro inesperado | Códigos `ORA-`/`PLS-`/`SP2-` da saída que o script **não cita** (em `-- Esperado:`, `RAISE_APPLICATION_ERROR(-20xxx` ou `EXCEPTION_INIT`). Linhas de detalhe do 23ai (`ORA-03301: (detalhes do erro ...)`) e avisos de compilação não contam |
+| Erro inesperado | Códigos (exceto em script cujo cabeçalho diz `saída lista erros como dado`) `ORA-`/`PLS-`/`SP2-` da saída que o script **não cita** (em `-- Esperado:`, `RAISE_APPLICATION_ERROR(-20xxx` ou `EXCEPTION_INIT`). Linhas de detalhe do 23ai (`ORA-03301: (detalhes do erro ...)`) e avisos de compilação não contam |
 | Compilação com erro | "criado com erros de compilação" sem o script tratar disso |
 | Travamento | Timeout (padrão 180 s): espera por trava ou por entrada |
 | Objetos deixados para trás | Diferença em `USER_OBJECTS` antes/depois (exceto `instalar.sql` e `00-*`, que criam de propósito) |

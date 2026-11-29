@@ -71,3 +71,7 @@ A especificação precisa existir antes do corpo. Corpo inválido não invalida 
 - [PL/SQL Language Reference — PL/SQL Packages](https://docs.oracle.com/en/database/oracle/oracle-database/19/lnpls/plsql-packages.html)
 - [PL/SQL Language Reference — Overloaded Subprograms](https://docs.oracle.com/en/database/oracle/oracle-database/19/lnpls/plsql-subprograms.html)
 - [PL/SQL Language Reference — SERIALLY_REUSABLE Pragma](https://docs.oracle.com/en/database/oracle/oracle-database/19/lnpls/SERIALLY_REUSABLE-pragma.html)
+
+## Veja também
+
+- Como organizar várias packages em camadas (API de dados, regra, integração): [arquitetura de código](../20-engenharia-de-software/01-arquitetura-de-codigo.md).

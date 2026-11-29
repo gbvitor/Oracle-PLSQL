@@ -54,3 +54,7 @@ Análise de impacto antes de alterar: a árvore de dependentes (script, passo 6)
 - [Database Development Guide — Schema Object Dependency](https://docs.oracle.com/en/database/oracle/oracle-database/19/adfns/schema-object-dependency.html)
 - [PL/SQL Packages and Types Reference — DBMS_UTILITY.COMPILE_SCHEMA](https://docs.oracle.com/en/database/oracle/oracle-database/19/arpls/DBMS_UTILITY.html)
 - [Database Development Guide — Using Edition-Based Redefinition](https://docs.oracle.com/en/database/oracle/oracle-database/19/adfns/editions.html)
+
+## Veja também
+
+- Implantar sem quebrar quem usa (ORA-04068, EBR, foto antes, rollback de código): [implantação e rollback](../20-engenharia-de-software/09-implantacao-e-rollback.md).

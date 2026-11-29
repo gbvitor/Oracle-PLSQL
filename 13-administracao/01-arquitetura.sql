@@ -1,6 +1,7 @@
 -- =============================================================================
 -- Tópico : Arquitetura — memória, processos e arquivos vistos pelas V$ e DBA_
 -- Seção  : 13-administracao
+-- Teste  : automatico — saída lista erros como dado
 -- Versão : 19c
 -- Requer : SELECT_CATALOG_ROLE ou SELECT ANY DICTIONARY (00-ambiente).
 --          Só consultas: nada é alterado.
