@@ -22,19 +22,27 @@ Licenças existentes: MIT para código e CC BY 4.0 para textos, conforme o READM
 
 ## Evidência da auditoria de segurança #2
 
-[Execução de segurança #2](https://github.com/gbvitor/Oracle-PLSQL/actions/runs/46304707801), commit 8b65e44: Gitleaks retornou 1 no histórico e 1 na árvore atual, em ambos os casos com um achado generic-api-key. Não há prova de que seja o mesmo valor ou de que seja credencial real. A localização não está nos logs públicos por desenho. A triagem privada continua obrigatória; nenhuma exclusão ou aprovação foi adotada.
+[Execução de segurança #2](https://github.com/gbvitor/Oracle-PLSQL/actions/runs/46304707801), commit 8b65e44: Gitleaks retornou 1 no histórico e 1 na árvore atual, em ambos os casos com um achado generic-api-key. A localização não está nos logs públicos por desenho. A triagem privada posterior (relatório abaixo) classificou os dois achados como um único literal fictício. Nenhuma exclusão foi adotada.
 
 OSV examinou oito manifestos/lockfiles e não reportou vulnerabilidades conhecidas. O filtro de licenças identificou os seguintes três pacotes:
 
 | Pacote | Versão | Evidência de licença |
 |---|---|---|
 | com.oracle.database.jdbc:ojdbc11 | 23.26.4.0.0 | [Metadados Maven Central](https://central.sonatype.com/artifact/com.oracle.database.jdbc/ojdbc11): Oracle Free Use Terms and Conditions (FUTC) |
-| com.oracle.database.jdbc:ucp11 | 23.26.4.0.0 | FUTC consta no [BOM da mesma release](https://central.sonatype.com/artifact/com.oracle.database.jdbc/ojdbc-bom/23.26.4.0.0) e no [POM UCP 23.26.3.0.0](https://central.sonatype.com/artifact/com.oracle.database.jdbc/ucp11/23.26.3.0.0); o texto do pacote UCP na versão exata não foi acessível na consulta pública, verificar antes de aprovar |
+| com.oracle.database.jdbc:ucp11 | 23.26.4.0.0 | [POM da versão exata](https://central.sonatype.com/artifact/com.oracle.database.jdbc/ucp11/23.26.4.0.0) declara FUTC; segundo a auditoria local relatada, META-INF/license.txt do JAR tem título Oracle Free Distribution, Hosting, and Use Terms and Conditions. Divergência textual requer revisão humana antes de redistribuição |
 | Oracle.ManagedDataAccess.Core | 23.26.401 | [Licença do pacote NuGet](https://www.nuget.org/packages/Oracle.ManagedDataAccess.Core/23.26.401/License): Oracle Free Distribution, Hosting, and Use Terms and Conditions |
 
 As licenças Oracle não são MIT nem CC BY. O texto FUTC ([Oracle](https://www.oracle.com/downloads/licenses/oracle-free-license.html)) concede direitos condicionados de uso interno e redistribuição do programa não modificado, com preservação de avisos e licença; a autorização de treinamento para terceiros tem condição própria. O texto do NuGet tem termos específicos para treinamento, hospedagem e redistribuição, também sujeitos a condições. Não são declarações de ausência de licença nem, por si só, prova de infração.
 
 Na árvore verificada de 8bb1eed não foram localizados arquivos JAR, DLL ou NUPKG nos caminhos examinados; os manifestos declaram dependências externas. Recomendação para a candidata: distribuir apenas fontes próprias e manifestos, sem incorporar binários Oracle, e orientar cada usuário a obter os drivers pelos canais oficiais e observar os termos aplicáveis. Aprovação final do escopo e eventual exceção por pacote e versão dependem do mantenedor; não adicionar non-standard a uma lista global de licenças permitidas. A auditoria de licença não constitui parecer jurídico, e a inspeção de todo o histórico e de artefatos futuros não foi concluída.
+
+## Resultado da triagem privada (relatório do Claude, commit a4e4b1e)
+
+O mantenedor forneceu relatório de execução em clone completo (70 commits), Gitleaks 8.30.1, digest coincidente com o CI, sem rede e com valores mascarados. Foi identificado o mesmo literal de teste no workflow de validação do Compose, introduzido em b6aad42. A leitura independente do workflow confirma que a atribuição é usada apenas no comando docker compose config e na comparação da configuração resultante; esse passo não inicia um banco. Classificação: dado fictício de teste, não credencial operacional segundo a evidência examinada. Não há indicação de necessidade de rotação ou reescrita de histórico para esse item. O valor não é reproduzido.
+
+O teste foi alterado para gerar valor efêmero por secrets.token_hex e comparar a variável em memória, sem imprimir o valor. O próximo CI deve comprovar que o achado da árvore atual desapareceu. O histórico permanece intacto e pode continuar sinalizado; não será ignorado automaticamente. Se o mantenedor aprovar, uma futura exceção individual deve usar o fingerprint exato do relatório local, sem exceção global de regra, caminho ou licença. O fingerprint não foi incluído no relatório recebido.
+
+Para UCP 23.26.4.0.0, o relatório local informa POM e JAR obtidos do Maven Central, SHA-1 conferidos com os publicados, MANIFEST.MF com versão exata e Oracle Corporation, POM declarando FUTC sem pai ou dependências e texto embutido no JAR com título distinto. Os valores dos SHA-1 não foram fornecidos; não foram inventados. A verificação dos binários e checksums é relatada pelo auditor externo, não repetida nesta revisão. A identificação documental da licença declarada está concluída; a divergência do texto embutido e aprovação da distribuição permanecem pendentes.
 
 ## Triagem local de achados de segredo
 

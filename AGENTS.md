@@ -42,7 +42,7 @@ Cada assunto precisa ter relação clara com o ecossistema Oracle.
   `## Veja também`.
 - **Confidencialidade:** repositório público. Nada de nomes de clientes, tabelas proprietárias de
   ERPs, endereços internos, credenciais, dados pessoais. Exemplos fictícios sobre o schema de exemplo.
-  Somente credenciais fictícias explicitamente destinadas a laboratórios descartáveis podem aparecer nos exemplos e no CI; nunca reutilize credenciais reais. Snapshots, DDL e logs empresariais também são potencialmente confidenciais.
+  Somente credenciais fictícias explicitamente destinadas a laboratórios descartáveis podem aparecer nos exemplos e no CI; nunca reutilize credenciais reais. Snapshots, DDL e logs empresariais também são potencialmente confidenciais. Para novos testes de configuração que não dependam de credencial fixa de laboratório, gere valores fictícios em tempo de execução e não os imprima; não grave literais com aparência de senha no código. Exceções históricas de scanner exigem evidência e aprovação individual do mantenedor.
 
 ## Regras de scripts `.sql`
 

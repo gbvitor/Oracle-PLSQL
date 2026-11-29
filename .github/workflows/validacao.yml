@@ -37,7 +37,10 @@ jobs:
         run: |
           set -o pipefail
           env -u ORACLE_PASSWORD docker compose --env-file /dev/null -f 00-ambiente/compose/compose.yaml config -q && exit 1
-          ORACLE_PASSWORD=SenhaFicticiaCI_2026 docker compose --env-file /dev/null -f 00-ambiente/compose/compose.yaml config --format json | python3 -c 'import json,sys; s=json.load(sys.stdin)["services"]["oracle"]; assert s["ports"][0]["host_ip"] == "127.0.0.1"; assert s["environment"]["ORACLE_PASSWORD"] == "SenhaFicticiaCI_2026"'
+          # Valor efêmero usado somente para validar a configuração; nenhum banco é iniciado.
+          export ORACLE_PASSWORD="$(python3 -c 'import secrets; print(secrets.token_hex(12))')"
+          docker compose --env-file /dev/null -f 00-ambiente/compose/compose.yaml config --format json | python3 -c 'import json,os,sys; s=json.load(sys.stdin)["services"]["oracle"]; assert s["ports"][0]["host_ip"] == "127.0.0.1"; assert s["environment"]["ORACLE_PASSWORD"] == os.environ["ORACLE_PASSWORD"]'
+          unset ORACLE_PASSWORD
       - name: Testes unitários do executor SQL
         run: python3 -m unittest discover -s testes -p 'test_*.py' -v
       - name: Testes unitários do oradiag

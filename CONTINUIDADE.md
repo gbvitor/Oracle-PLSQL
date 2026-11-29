@@ -180,6 +180,8 @@ independente feita (14 arquivos, nenhum erro grave, 13 ajustes aplicados).
 
 **Estabilização, etapa 20:** CI #37 (8b65e44) aprovado. Auditoria #2: Gitleaks generic-api-key no histórico e na árvore atual (um por escopo, sem prova de identidade); localização privada pendente. OSV sem vulnerabilidades conhecidas reportadas, três pacotes non-standard identificados: ojdbc11, ucp11 e Oracle.ManagedDataAccess.Core. Evidências oficiais e ressalva da versão exata UCP registradas em .github/SECURITY.md. Recomendação de distribuição somente de fontes e manifestos, sem binários Oracle; não adotada como decisão jurídica. Não suprimir alertas nem reescrever histórico sem triagem e aprovação. Release bloqueada. 19c permanece não homologado.
 
+**Estabilização, etapa 21:** CI funcional #38 (a4e4b1e) aprovado. Relatório local do Claude reproduziu o alerta de Gitleaks e classificou o literal do teste de configuração Compose como fictício; leitura do workflow confirma uso somente em config. Substituído por valor efêmero, sem alterar histórico ou ignorar alertas. UCP na versão exata: POM FUTC e texto distinto embutido no JAR, conforme relatório externo; SHA-1 conferidos pelo auditor, valores não fornecidos. Licenças Oracle ainda exigem aprovação de escopo. Próximo CI deve verificar a árvore atual; histórico e licenças permanecem bloqueantes até decisão do mantenedor. Nenhuma exceção, tag, release ou merge.
+
 ## 6. Próximos passos vigentes
 
 1. Confirmar CI do catálogo e documentação consolidada; corrigir divergências sem ignorar verificações.
