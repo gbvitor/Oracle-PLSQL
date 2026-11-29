@@ -1,0 +1,252 @@
+# Glossário bilíngue — parte 4: termos das seções 17, 19 e 20. Campos em termos-1.toml.
+
+[[termo]]
+en = "Oracle Net"
+pt = "Oracle Net (camada de rede do Oracle)"
+cat = "rede"
+def = "Software de rede que transporta conexões entre cliente e banco: nomeação, listener, protocolo, criptografia."
+contexto = "Configurado por tnsnames.ora, sqlnet.ora e listener.ora."
+rel = ["Listener"]
+onde = ["17-conectividade/01-caminho-de-uma-conexao.md"]
+
+[[termo]]
+en = "Easy Connect Plus"
+pt = "Easy Connect Plus"
+sigla = "EZCONNECT"
+cat = "rede"
+def = "Sintaxe de conexão na própria string, sem tnsnames.ora; no 19c ganhou protocolo, vários hosts e parâmetros ?chave=valor."
+contexto = "tcp://host1,host2:1521/servico?connect_timeout=10&retry_count=3"
+rel = ["Naming method"]
+onde = ["17-conectividade/02-metodos-de-nomeacao.md"]
+
+[[termo]]
+en = "Naming method"
+pt = "método de nomeação"
+cat = "rede"
+def = "Forma de traduzir o identificador de conexão em endereço e serviço: Easy Connect, local naming (tnsnames.ora), diretório (LDAP)."
+contexto = "Ordem definida por NAMES.DIRECTORY_PATH no sqlnet.ora."
+rel = ["Easy Connect Plus", "TNS_ADMIN"]
+onde = ["17-conectividade/02-metodos-de-nomeacao.md"]
+
+[[termo]]
+en = "TNS_ADMIN"
+pt = "TNS_ADMIN (pasta de configuração do Oracle Net)"
+cat = "rede"
+def = "Variável de ambiente com a pasta onde o cliente procura tnsnames.ora e sqlnet.ora."
+contexto = "Erro ORA-12154 muitas vezes é TNS_ADMIN apontando para outra pasta."
+onde = ["17-conectividade/02-metodos-de-nomeacao.md"]
+
+[[termo]]
+en = "Dynamic service registration"
+pt = "registro dinâmico de serviços"
+cat = "rede"
+def = "Anúncio automático dos serviços da instância ao listener, feito pelo processo LREG (12c+; antes, PMON)."
+contexto = "Serviço registrado aparece como READY em lsnrctl status; registro estático aparece como UNKNOWN."
+rel = ["Listener"]
+onde = ["17-conectividade/03-listener-e-servicos.md"]
+
+[[termo]]
+en = "Connection storm"
+pt = "tempestade de conexões"
+cat = "rede"
+def = "Rajada de logins simultâneos, típica de pools que crescem sob carga, que sobrecarrega o banco no pior momento."
+contexto = "Motivo para configurar o pool com mínimo igual ao máximo."
+rel = ["Connection pool"]
+onde = ["17-conectividade/06-connection-pools.md"]
+
+[[termo]]
+en = "Connection leak"
+pt = "vazamento de conexão"
+cat = "rede"
+def = "Conexão emprestada do pool e nunca devolvida; esgota o pool e acumula sessões ociosas no banco."
+contexto = "Prevenção: try-with-resources / with; detector de vazamento do pool."
+rel = ["Connection pool"]
+onde = ["17-conectividade/06-connection-pools.md"]
+
+[[termo]]
+en = "Native Network Encryption"
+pt = "criptografia nativa de rede"
+sigla = "NNE"
+cat = "seguranca"
+def = "Criptografia e checksum do tráfego Oracle Net configurados no sqlnet.ora (SQLNET.ENCRYPTION_*), sem certificados."
+contexto = "Incluída em todas as edições; python-oracledb thin não suporta (DPY-3001)."
+onde = ["17-conectividade/04-sqlnet-e-seguranca-de-rede.md"]
+
+[[termo]]
+en = "Client identifier"
+pt = "identificador do cliente"
+cat = "rede"
+def = "Texto definido pela aplicação (DBMS_SESSION.SET_IDENTIFIER) dizendo qual usuário final está por trás da sessão."
+contexto = "Aparece em V$SESSION.CLIENT_IDENTIFIER e na auditoria unificada; sobrevive à devolução ao pool."
+onde = ["17-conectividade/07-identidade-e-instrumentacao.md"]
+
+[[termo]]
+en = "End-to-end metrics"
+pt = "métricas de ponta a ponta"
+cat = "rede"
+def = "Campos MODULE, ACTION, CLIENT_INFO e CLIENT_IDENTIFIER enviados pelo driver junto com a próxima chamada."
+contexto = "JDBC: setClientInfo com chaves OCSID.*; python-oracledb: conn.module, conn.action..."
+rel = ["Client identifier"]
+onde = ["17-conectividade/07-identidade-e-instrumentacao.md"]
+
+[[termo]]
+en = "In-doubt transaction"
+pt = "transação em dúvida"
+cat = "transacao"
+def = "Transação distribuída que preparou mas não recebeu a decisão final por falha de rede ou banco."
+contexto = "Linhas ficam travadas (ORA-01591); o RECO resolve ao reconectar ou o DBA força."
+rel = ["Two-phase commit"]
+onde = ["17-conectividade/08-database-links.md"]
+
+[[termo]]
+en = "DRIVING_SITE"
+pt = "DRIVING_SITE (hint de site executor)"
+cat = "performance"
+def = "Hint que pede para a consulta distribuída ser executada no banco da tabela indicada, evitando trazer a tabela grande pela rede."
+contexto = "Join entre tabela local pequena e remota grande via database link."
+rel = ["Database link", "Hint"]
+onde = ["17-conectividade/08-database-links.md"]
+
+[[termo]]
+en = "Dead connection detection"
+pt = "detecção de conexão morta"
+sigla = "DCD"
+cat = "rede"
+def = "Sondagem periódica das conexões (SQLNET.EXPIRE_TIME) para descobrir clientes mortos e manter viva conexão ociosa diante de firewall."
+contexto = "Remédio para ORA-03113/ORA-03135 após longos períodos ociosos."
+rel = ["Connection pool"]
+onde = ["17-conectividade/04-sqlnet-e-seguranca-de-rede.md"]
+
+[[termo]]
+en = "Quality gate"
+pt = "portão de qualidade"
+cat = "engenharia"
+def = "Etapa automática do pipeline que reprova a mudança se um critério falhar (objeto inválido, aviso tratado como erro)"
+contexto = "CI de banco: COMPILE_SCHEMA com PLSQL_WARNINGS e saída com código de erro"
+onde = ["20-engenharia-de-software/08-ci-cd.md"]
+
+[[termo]]
+en = "Migration-based / state-based"
+pt = "migrações versionadas / estado desejado"
+cat = "engenharia"
+def = "Versionar o banco como sequência de scripts de mudança, ou como o DDL final de cada objeto comparado com o banco"
+contexto = "Flyway e Liquibase (migrações); SQLcl Projects gera migrações a partir do estado"
+onde = ["20-engenharia-de-software/07-versionamento.md"]
+
+[[termo]]
+en = "Changeset"
+pt = "changeset (conjunto de mudança)"
+cat = "engenharia"
+def = "Unidade de mudança do Liquibase, com autor e id, registrada em DATABASECHANGELOG"
+contexto = "Gerado pelo 'project stage' do SQLcl"
+onde = ["20-engenharia-de-software/07-versionamento.md"]
+
+[[termo]]
+en = "Expand and contract"
+pt = "expandir e contrair"
+cat = "engenharia"
+def = "Mudança de estrutura em duas implantações: cria a nova ao lado da antiga, migra os leitores, só depois remove a antiga"
+contexto = "Torna reversível uma mudança que sozinha não teria rollback (DROP COLUMN, troca de tipo)"
+onde = ["20-engenharia-de-software/09-implantacao-e-rollback.md"]
+
+[[termo]]
+en = "DDL_LOCK_TIMEOUT"
+pt = "tempo de espera de trava para DDL"
+cat = "transacao"
+def = "Parâmetro de sessão [11g+]: segundos que uma DDL espera por trava antes de falhar com ORA-00054"
+contexto = "ALTER TABLE em tabela movimentada durante implantação"
+onde = ["20-engenharia-de-software/09-implantacao-e-rollback.md"]
+
+[[termo]]
+en = "Library cache pin"
+pt = "pin de library cache"
+cat = "performance"
+def = "Trava que protege um objeto PL/SQL em execução; recompilá-lo espera as sessões que o executam (ORA-04021 se esgotar)"
+contexto = "CREATE OR REPLACE de package em uso em produção"
+onde = ["20-engenharia-de-software/09-implantacao-e-rollback.md"]
+
+[[termo]]
+en = "Injected clock"
+pt = "relógio injetado"
+cat = "engenharia"
+def = "Parâmetro de data com DEFAULT SYSDATE: produção não passa nada, o teste passa uma data fixa"
+contexto = "Testes determinísticos de regras que dependem da data"
+rel = ["utPLSQL"]
+onde = ["20-engenharia-de-software/05-testes.md"]
+
+[[termo]]
+en = "Hierarchical profiler"
+pt = "profiler hierárquico"
+cat = "performance"
+def = "DBMS_HPROF: mede tempo por subprograma e por SQL, com árvore de chamadas; em tabelas desde o 18c"
+contexto = "Achar onde o tempo vai num processo PL/SQL; exige EXECUTE concedido por SYS"
+onde = ["20-engenharia-de-software/04-debugging.md"]
+
+[[termo]]
+en = "TAPI (Table API)"
+pt = "API de tabela"
+cat = "engenharia"
+def = "Package gerada por tabela com ins/upd/del/get"
+contexto = "Comparada com APIs por operação de negócio (SmartDB / Thick Database)"
+onde = ["20-engenharia-de-software/01-arquitetura-de-codigo.md"]
+
+[[termo]]
+en = "Program (Scheduler)"
+pt = "programa do agendador"
+cat = "admin"
+def = "Objeto do DBMS_SCHEDULER que define o que executar e quais argumentos aceita, reaproveitável por vários jobs."
+contexto = "Separar o que roda (program) de quando roda (schedule)."
+rel = ["Job class"]
+onde = ["19-automacao-e-dados/01-scheduler-em-producao.md"]
+
+[[termo]]
+en = "Job class"
+pt = "classe de job"
+cat = "admin"
+def = "Agrupamento de jobs com nível de log, retenção de histórico e grupo de consumo do Resource Manager em comum. Criada com MANAGE SCHEDULER."
+contexto = "Padronizar log e limitar recursos dos jobs de carga."
+onde = ["19-automacao-e-dados/01-scheduler-em-producao.md"]
+
+[[termo]]
+en = "Bad file / discard file"
+pt = "arquivo de rejeitadas / arquivo de descartadas"
+cat = "dados"
+def = "Arquivos com as linhas que falharam na conversão (bad) e as que não atenderam à condição WHEN (discard)."
+contexto = "SQL*Loader e external tables."
+rel = ["SQL*Loader", "External table"]
+onde = ["19-automacao-e-dados/03-carga-de-arquivos.md"]
+
+[[termo]]
+en = "Control file (SQL*Loader)"
+pt = "arquivo de controle"
+cat = "dados"
+def = "Arquivo que descreve para o SQL*Loader o formato dos dados e o destino. Não confundir com o control file do banco."
+contexto = "sqlldr."
+rel = ["SQL*Loader"]
+onde = ["19-automacao-e-dados/03-carga-de-arquivos.md"]
+
+[[termo]]
+en = "Chunk"
+pt = "pedaço (fatia)"
+cat = "dados"
+def = "Faixa de linhas processada numa transação própria pelo DBMS_PARALLEL_EXECUTE."
+contexto = "Atualização de grande volume com retomada."
+onde = ["19-automacao-e-dados/05-processamento-paralelo.md"]
+
+[[termo]]
+en = "Non-additive measure"
+pt = "medida não aditiva"
+cat = "dados"
+def = "Medida que não pode ser somada entre grupos para obter o total: contagem distinta, média, percentual."
+contexto = "Subtotais em BI e relatórios."
+rel = ["Star schema"]
+onde = ["19-automacao-e-dados/06-modelagem-analitica-e-bi.md"]
+
+[[termo]]
+en = "Atomic refresh"
+pt = "atualização atômica"
+cat = "dados"
+def = "Modo de refresh de materialized view em uma transação (DELETE + INSERT); leitores continuam vendo os dados anteriores durante o refresh."
+contexto = "MV de painel."
+rel = ["Materialized view"]
+onde = ["19-automacao-e-dados/06-modelagem-analitica-e-bi.md"]

@@ -25,9 +25,12 @@
    "citado_por": [
     "09-plsql-avancado/14-authid.md",
     "12-sqlplus-sqlcl/01-conexao.md",
+    "17-conectividade/08-database-links.md",
     "18-integracoes/02-python.md",
     "18-integracoes/README.md",
     "20-engenharia-de-software/03-instrumentacao.md",
+    "20-engenharia-de-software/08-ci-cd.md",
+    "20-engenharia-de-software/README.md",
     "README.md",
     "indices/por-problema.md",
     "indices/trilhas.md",
@@ -443,6 +446,8 @@
    ],
    "citado_por": [
     "02-clausulas/README.md",
+    "19-automacao-e-dados/06-modelagem-analitica-e-bi.md",
+    "19-automacao-e-dados/README.md",
     "indices/trilhas.md"
    ]
   },
@@ -519,6 +524,7 @@
     "02-clausulas/02-from.md",
     "02-clausulas/README.md",
     "05-consultas/README.md",
+    "22-ia-aplicada/05-busca-vetorial.md",
     "indices/por-problema.md",
     "indices/trilhas.md",
     "referencias/05-glossario.md"
@@ -829,7 +835,8 @@
    ],
    "citado_por": [
     "03-expressoes-e-condicoes/README.md",
-    "04-funcoes/05-tratamento-de-null.md"
+    "04-funcoes/05-tratamento-de-null.md",
+    "referencias/04-erros-ora.md"
    ]
   },
   {
@@ -855,6 +862,7 @@
    "citado_por": [
     "03-expressoes-e-condicoes/README.md",
     "04-funcoes/03-data-e-hora.md",
+    "19-automacao-e-dados/07-relatorios.md",
     "indices/trilhas.md",
     "playbooks/03-divergencia-de-dados.md"
    ]
@@ -912,7 +920,11 @@
     "06-dml-e-transacoes/01-insert.md",
     "07-ddl-e-objetos/04-indices.md",
     "18-integracoes/01-principios.md",
+    "19-automacao-e-dados/07-relatorios.md",
     "20-engenharia-de-software/04-debugging.md",
+    "20-engenharia-de-software/10-comparacao-de-ambientes-e-checklist.md",
+    "21-ferramentas/02-datagrip.md",
+    "22-ia-aplicada/03-fluxo-verificavel-e-prompts.md",
     "indices/por-problema.md",
     "indices/trilhas.md",
     "playbooks/08-lentidao.md",
@@ -965,6 +977,7 @@
    ],
    "citado_por": [
     "03-expressoes-e-condicoes/README.md",
+    "22-ia-aplicada/03-fluxo-verificavel-e-prompts.md",
     "indices/trilhas.md",
     "referencias/05-glossario.md"
    ]
@@ -990,6 +1003,7 @@
     "03-expressoes-e-condicoes/12-exists.md",
     "03-expressoes-e-condicoes/README.md",
     "05-consultas/05-subqueries.md",
+    "20-engenharia-de-software/10-comparacao-de-ambientes-e-checklist.md",
     "indices/por-problema.md",
     "indices/trilhas.md",
     "playbooks/06-duplicidades-e-orfaos.md",
@@ -1206,6 +1220,7 @@
    "citado_por": [
     "04-funcoes/03-data-e-hora.md",
     "04-funcoes/README.md",
+    "19-automacao-e-dados/03-carga-de-arquivos.md",
     "indices/trilhas.md",
     "referencias/05-glossario.md"
    ]
@@ -1258,6 +1273,7 @@
    ],
    "citado_por": [
     "04-funcoes/README.md",
+    "19-automacao-e-dados/06-modelagem-analitica-e-bi.md",
     "indices/trilhas.md"
    ]
   },
@@ -1334,6 +1350,7 @@
    ],
    "citado_por": [
     "04-funcoes/README.md",
+    "19-automacao-e-dados/06-modelagem-analitica-e-bi.md",
     "indices/por-problema.md",
     "playbooks/04-integridade-de-estoque.md",
     "playbooks/11-calculo-divergente.md",
@@ -1466,6 +1483,7 @@
    ],
    "citado_por": [
     "05-consultas/README.md",
+    "22-ia-aplicada/03-fluxo-verificavel-e-prompts.md",
     "indices/trilhas.md",
     "playbooks/03-divergencia-de-dados.md",
     "referencias/05-glossario.md"
@@ -1744,12 +1762,14 @@
     "Valores padrão e colunas geradas",
     "Carga em volume",
     "Armadilhas",
-    "Documentação oficial"
+    "Documentação oficial",
+    "Veja também"
    ],
    "links": [
     "02-clausulas/12-returning-into.md",
     "03-expressoes-e-condicoes/06-conversao-implicita.md",
-    "06-dml-e-transacoes/02-insert-all-first.md"
+    "06-dml-e-transacoes/02-insert-all-first.md",
+    "19-automacao-e-dados/04-padroes-etl-elt.md"
    ],
    "sql": [
     "01-insert.sql"
@@ -1757,7 +1777,8 @@
    "citado_por": [
     "06-dml-e-transacoes/README.md",
     "07-ddl-e-objetos/07-sequences-e-identity.md",
-    "11-performance/08-hints.md"
+    "11-performance/08-hints.md",
+    "19-automacao-e-dados/04-padroes-etl-elt.md"
    ]
   },
   {
@@ -1777,7 +1798,8 @@
    ],
    "citado_por": [
     "06-dml-e-transacoes/01-insert.md",
-    "06-dml-e-transacoes/README.md"
+    "06-dml-e-transacoes/README.md",
+    "19-automacao-e-dados/04-padroes-etl-elt.md"
    ]
   },
   {
@@ -1853,6 +1875,8 @@
     "06-dml-e-transacoes/README.md",
     "08-plsql-fundamentos/06-cursores-implicitos.md",
     "15-casos-de-uso/07-carga-incremental-merge.md",
+    "19-automacao-e-dados/04-padroes-etl-elt.md",
+    "19-automacao-e-dados/README.md",
     "indices/por-problema.md",
     "indices/trilhas.md",
     "playbooks/04-integridade-de-estoque.md",
@@ -1887,6 +1911,7 @@
     "08-plsql-fundamentos/11-escopo-e-propagacao.md",
     "14-sgbds/02-acid-e-concorrencia.md",
     "14-sgbds/10-transacoes-e-ddl.md",
+    "17-conectividade/08-database-links.md",
     "18-integracoes/01-principios.md",
     "18-integracoes/03-java-jdbc.md",
     "18-integracoes/README.md",
@@ -1920,6 +1945,7 @@
     "06-dml-e-transacoes/09-isolamento.md",
     "06-dml-e-transacoes/README.md",
     "14-sgbds/02-acid-e-concorrencia.md",
+    "21-ferramentas/01-escolha-de-ferramenta.md",
     "indices/por-problema.md",
     "playbooks/09-sessoes-e-bloqueios.md",
     "referencias/05-glossario.md"
@@ -1953,6 +1979,9 @@
     "10-dicionario-de-dados/03-constraints-e-chaves.md",
     "13-administracao/07-locks-e-bloqueios.md",
     "18-integracoes/07-http-de-dentro-do-banco.md",
+    "19-automacao-e-dados/02-cadeias-e-dependencias.md",
+    "19-automacao-e-dados/05-processamento-paralelo.md",
+    "21-ferramentas/02-datagrip.md",
     "playbooks/04-integridade-de-estoque.md",
     "playbooks/09-sessoes-e-bloqueios.md",
     "referencias/05-glossario.md"
@@ -2005,6 +2034,8 @@
    "citado_por": [
     "06-dml-e-transacoes/README.md",
     "09-plsql-avancado/08-bulk-collect-forall.md",
+    "19-automacao-e-dados/03-carga-de-arquivos.md",
+    "19-automacao-e-dados/04-padroes-etl-elt.md",
     "20-engenharia-de-software/02-tratamento-de-erros.md",
     "20-engenharia-de-software/06-antipadroes.md",
     "indices/por-problema.md",
@@ -2143,6 +2174,7 @@
     "10-dicionario-de-dados/04-indices.md",
     "11-performance/06-quando-o-indice-e-usado.md",
     "20-engenharia-de-software/06-antipadroes.md",
+    "22-ia-aplicada/05-busca-vetorial.md",
     "playbooks/06-duplicidades-e-orfaos.md",
     "playbooks/08-lentidao.md",
     "referencias/05-glossario.md"
@@ -2171,6 +2203,7 @@
    "citado_por": [
     "07-ddl-e-objetos/README.md",
     "09-plsql-avancado/06-triggers-instead-of-e-sistema.md",
+    "19-automacao-e-dados/06-modelagem-analitica-e-bi.md",
     "referencias/05-glossario.md"
    ]
   },
@@ -2187,10 +2220,12 @@
     "MV log",
     "Situação no dicionário",
     "Query rewrite",
-    "Documentação oficial"
+    "Documentação oficial",
+    "Veja também"
    ],
    "links": [
-    "13-administracao/README.md"
+    "13-administracao/README.md",
+    "19-automacao-e-dados/06-modelagem-analitica-e-bi.md"
    ],
    "sql": [
     "06-materialized-views.sql"
@@ -2198,6 +2233,8 @@
    "citado_por": [
     "07-ddl-e-objetos/README.md",
     "14-sgbds/03-normalizacao.md",
+    "17-conectividade/08-database-links.md",
+    "19-automacao-e-dados/06-modelagem-analitica-e-bi.md",
     "referencias/05-glossario.md"
    ]
   },
@@ -2308,6 +2345,7 @@
    ],
    "citado_por": [
     "07-ddl-e-objetos/README.md",
+    "19-automacao-e-dados/04-padroes-etl-elt.md",
     "referencias/05-glossario.md"
    ]
   },
@@ -2320,10 +2358,12 @@
     "COMMENT ON",
     "DBMS_METADATA.GET_DDL",
     "No SQL*Plus / SQLcl",
-    "Documentação oficial"
+    "Documentação oficial",
+    "Veja também"
    ],
    "links": [
-    "12-sqlplus-sqlcl/README.md"
+    "12-sqlplus-sqlcl/README.md",
+    "20-engenharia-de-software/07-versionamento.md"
    ],
    "sql": [
     "12-comentarios-e-dbms-metadata.sql"
@@ -2331,7 +2371,9 @@
    "citado_por": [
     "07-ddl-e-objetos/README.md",
     "10-dicionario-de-dados/05-objetos-e-codigo.md",
+    "19-automacao-e-dados/06-modelagem-analitica-e-bi.md",
     "20-engenharia-de-software/07-versionamento.md",
+    "21-ferramentas/03-sqlcl-avancado.md",
     "kit/oradiag/README.md",
     "playbooks/01-estrutura-desconhecida.md",
     "playbooks/02-objeto-dependencias-versao.md",
@@ -2583,12 +2625,14 @@
     "Exceção do usuário",
     "PRAGMA EXCEPTION_INIT",
     "WHEN OTHERS THEN NULL",
-    "Documentação oficial"
+    "Documentação oficial",
+    "Veja também"
    ],
    "links": [
     "08-plsql-fundamentos/10-raise-e-sqlerrm.md",
     "08-plsql-fundamentos/11-escopo-e-propagacao.md",
-    "09-plsql-avancado/03-packages.md"
+    "09-plsql-avancado/03-packages.md",
+    "20-engenharia-de-software/02-tratamento-de-erros.md"
    ],
    "sql": [
     "09-excecoes.sql"
@@ -2596,6 +2640,7 @@
    "citado_por": [
     "08-plsql-fundamentos/README.md",
     "20-engenharia-de-software/02-tratamento-de-erros.md",
+    "20-engenharia-de-software/README.md",
     "indices/trilhas.md",
     "playbooks/07-erro-procedure-trigger-job.md",
     "referencias/05-glossario.md"
@@ -2711,6 +2756,7 @@
     "09-plsql-avancado/01-procedures.md",
     "09-plsql-avancado/03-packages.md",
     "09-plsql-avancado/10-ref-cursor.md",
+    "20-engenharia-de-software/README.md",
     "README.md"
    ]
   },
@@ -2782,11 +2828,13 @@
     "Overloading",
     "Limites ao usar a partir de SQL",
     "Ordem de compilação",
-    "Documentação oficial"
+    "Documentação oficial",
+    "Veja também"
    ],
    "links": [
     "08-plsql-fundamentos/README.md",
-    "09-plsql-avancado/15-dependencias.md"
+    "09-plsql-avancado/15-dependencias.md",
+    "20-engenharia-de-software/01-arquitetura-de-codigo.md"
    ],
    "sql": [
     "03-packages.sql"
@@ -2795,8 +2843,10 @@
     "08-plsql-fundamentos/09-excecoes.md",
     "09-plsql-avancado/15-dependencias.md",
     "09-plsql-avancado/README.md",
+    "17-conectividade/06-connection-pools.md",
     "18-integracoes/10-quando-nao-usar-plsql.md",
     "20-engenharia-de-software/01-arquitetura-de-codigo.md",
+    "20-engenharia-de-software/README.md",
     "indices/trilhas.md",
     "playbooks/02-objeto-dependencias-versao.md",
     "referencias/05-glossario.md"
@@ -2825,6 +2875,7 @@
     "09-plsql-avancado/README.md",
     "13-administracao/12-auditoria.md",
     "18-integracoes/10-quando-nao-usar-plsql.md",
+    "21-ferramentas/02-datagrip.md",
     "indices/trilhas.md",
     "playbooks/02-objeto-dependencias-versao.md",
     "referencias/05-glossario.md"
@@ -2945,8 +2996,10 @@
     "15-casos-de-uso/11-processamento-em-lote.md",
     "18-integracoes/01-principios.md",
     "18-integracoes/02-python.md",
+    "19-automacao-e-dados/05-processamento-paralelo.md",
     "20-engenharia-de-software/02-tratamento-de-erros.md",
     "20-engenharia-de-software/06-antipadroes.md",
+    "20-engenharia-de-software/10-comparacao-de-ambientes-e-checklist.md",
     "indices/por-problema.md",
     "indices/trilhas.md",
     "playbooks/07-erro-procedure-trigger-job.md",
@@ -2984,7 +3037,10 @@
     "15-casos-de-uso/13-texto-delimitado.md",
     "16-mini-projetos/05-api-com-utplsql/README.md",
     "18-integracoes/01-principios.md",
+    "19-automacao-e-dados/07-relatorios.md",
     "20-engenharia-de-software/06-antipadroes.md",
+    "20-engenharia-de-software/10-comparacao-de-ambientes-e-checklist.md",
+    "22-ia-aplicada/03-fluxo-verificavel-e-prompts.md",
     "indices/trilhas.md",
     "playbooks/01-estrutura-desconhecida.md",
     "referencias/05-glossario.md"
@@ -3021,6 +3077,7 @@
     "18-integracoes/02-python.md",
     "18-integracoes/03-java-jdbc.md",
     "18-integracoes/README.md",
+    "19-automacao-e-dados/07-relatorios.md",
     "referencias/05-glossario.md"
    ]
   },
@@ -3078,8 +3135,11 @@
     "13-administracao/08-dbms-scheduler.md",
     "15-casos-de-uso/11-processamento-em-lote.md",
     "18-integracoes/07-http-de-dentro-do-banco.md",
+    "19-automacao-e-dados/01-scheduler-em-producao.md",
+    "19-automacao-e-dados/README.md",
     "20-engenharia-de-software/02-tratamento-de-erros.md",
     "20-engenharia-de-software/06-antipadroes.md",
+    "20-engenharia-de-software/README.md",
     "indices/trilhas.md",
     "playbooks/07-erro-procedure-trigger-job.md",
     "referencias/04-erros-ora.md",
@@ -3108,6 +3168,7 @@
     "09-plsql-avancado/16-pacotes-nativos.md",
     "09-plsql-avancado/README.md",
     "16-mini-projetos/04-log-e-auditoria/README.md",
+    "19-automacao-e-dados/01-scheduler-em-producao.md",
     "20-engenharia-de-software/02-tratamento-de-erros.md",
     "20-engenharia-de-software/04-debugging.md",
     "indices/por-problema.md",
@@ -3144,7 +3205,9 @@
     "13-administracao/08-dbms-scheduler.md",
     "15-casos-de-uso/10-exportar-csv.md",
     "18-integracoes/08-ords.md",
+    "19-automacao-e-dados/01-scheduler-em-producao.md",
     "20-engenharia-de-software/03-instrumentacao.md",
+    "20-engenharia-de-software/10-comparacao-de-ambientes-e-checklist.md",
     "indices/por-problema.md",
     "indices/trilhas.md",
     "playbooks/07-erro-procedure-trigger-job.md",
@@ -3163,11 +3226,13 @@
     "O que invalida",
     "Recompilação",
     "Por que isso importa em produção",
-    "Documentação oficial"
+    "Documentação oficial",
+    "Veja também"
    ],
    "links": [
     "09-plsql-avancado/03-packages.md",
-    "09-plsql-avancado/09-sql-dinamico.md"
+    "09-plsql-avancado/09-sql-dinamico.md",
+    "20-engenharia-de-software/09-implantacao-e-rollback.md"
    ],
    "sql": [
     "15-dependencias.sql"
@@ -3179,6 +3244,8 @@
     "09-plsql-avancado/README.md",
     "10-dicionario-de-dados/06-dependencias.md",
     "20-engenharia-de-software/01-arquitetura-de-codigo.md",
+    "20-engenharia-de-software/09-implantacao-e-rollback.md",
+    "20-engenharia-de-software/README.md",
     "indices/por-problema.md",
     "playbooks/02-objeto-dependencias-versao.md",
     "playbooks/12-teste-producao-implantacao.md",
@@ -3198,7 +3265,8 @@
     "DBMS_LOB",
     "UTL_FILE",
     "Outras que vale conhecer",
-    "Documentação oficial"
+    "Documentação oficial",
+    "Veja também"
    ],
    "links": [
     "07-ddl-e-objetos/README.md",
@@ -3206,7 +3274,8 @@
     "09-plsql-avancado/13-rastreamento-de-erro.md",
     "09-plsql-avancado/15-dependencias.md",
     "11-performance/README.md",
-    "13-administracao/README.md"
+    "13-administracao/README.md",
+    "20-engenharia-de-software/03-instrumentacao.md"
    ],
    "sql": [
     "16-pacotes-nativos.sql"
@@ -3216,6 +3285,8 @@
     "11-performance/09-sql-lento-em-plsql.md",
     "12-sqlplus-sqlcl/06-spool.md",
     "13-administracao/06-sessoes.md",
+    "17-conectividade/07-identidade-e-instrumentacao.md",
+    "19-automacao-e-dados/08-automacao-de-relatorios.md",
     "20-engenharia-de-software/03-instrumentacao.md",
     "playbooks/01-estrutura-desconhecida.md",
     "playbooks/09-sessoes-e-bloqueios.md"
@@ -3233,9 +3304,12 @@
     "Expectativas",
     "Executar",
     "O que testar",
-    "Documentação"
+    "Documentação",
+    "Veja também"
    ],
-   "links": [],
+   "links": [
+    "20-engenharia-de-software/05-testes.md"
+   ],
    "sql": [
     "17-utplsql.sql"
    ],
@@ -3244,6 +3318,8 @@
     "16-mini-projetos/01-estoque/README.md",
     "16-mini-projetos/05-api-com-utplsql/README.md",
     "20-engenharia-de-software/05-testes.md",
+    "20-engenharia-de-software/08-ci-cd.md",
+    "22-ia-aplicada/03-fluxo-verificavel-e-prompts.md",
     "indices/por-problema.md",
     "indices/trilhas.md",
     "playbooks/07-erro-procedure-trigger-job.md",
@@ -3291,6 +3367,7 @@
     "08-plsql-fundamentos/12-records.md",
     "08-plsql-fundamentos/README.md",
     "10-dicionario-de-dados/07-triggers.md",
+    "20-engenharia-de-software/README.md",
     "README.md",
     "referencias/05-glossario.md"
    ]
@@ -3340,6 +3417,7 @@
    ],
    "citado_por": [
     "10-dicionario-de-dados/README.md",
+    "22-ia-aplicada/02-contexto-de-schema.md",
     "playbooks/01-estrutura-desconhecida.md"
    ]
   },
@@ -3369,6 +3447,7 @@
     "10-dicionario-de-dados/README.md",
     "13-administracao/07-locks-e-bloqueios.md",
     "20-engenharia-de-software/06-antipadroes.md",
+    "22-ia-aplicada/02-contexto-de-schema.md",
     "playbooks/06-duplicidades-e-orfaos.md",
     "playbooks/09-sessoes-e-bloqueios.md",
     "referencias/05-glossario.md"
@@ -3446,6 +3525,7 @@
    "citado_por": [
     "10-dicionario-de-dados/05-objetos-e-codigo.md",
     "10-dicionario-de-dados/README.md",
+    "17-conectividade/08-database-links.md",
     "kit/oradiag/README.md",
     "playbooks/01-estrutura-desconhecida.md",
     "playbooks/02-objeto-dependencias-versao.md",
@@ -3525,6 +3605,7 @@
     "11-performance/10-ferramentas.md",
     "13-administracao/06-sessoes.md",
     "13-administracao/07-locks-e-bloqueios.md",
+    "17-conectividade/07-identidade-e-instrumentacao.md",
     "20-engenharia-de-software/03-instrumentacao.md",
     "playbooks/09-sessoes-e-bloqueios.md",
     "referencias/05-glossario.md"
@@ -3554,6 +3635,10 @@
     "10-dicionario-de-dados/README.md",
     "14-sgbds/11-dicionario-de-dados.md",
     "18-integracoes/10-quando-nao-usar-plsql.md",
+    "20-engenharia-de-software/10-comparacao-de-ambientes-e-checklist.md",
+    "21-ferramentas/02-datagrip.md",
+    "22-ia-aplicada/01-panorama.md",
+    "22-ia-aplicada/02-contexto-de-schema.md",
     "indices/por-problema.md",
     "indices/trilhas.md",
     "kit/README.md",
@@ -3587,6 +3672,8 @@
     "09-plsql-avancado/README.md",
     "12-sqlplus-sqlcl/08-describe-e-show.md",
     "14-sgbds/11-dicionario-de-dados.md",
+    "21-ferramentas/02-datagrip.md",
+    "22-ia-aplicada/README.md",
     "README.md",
     "indices/trilhas.md",
     "kit/README.md",
@@ -3679,7 +3766,10 @@
     "11-performance/README.md",
     "12-sqlplus-sqlcl/04-bind-variables.md",
     "13-administracao/06-sessoes.md",
+    "19-automacao-e-dados/07-relatorios.md",
     "20-engenharia-de-software/04-debugging.md",
+    "21-ferramentas/02-datagrip.md",
+    "22-ia-aplicada/03-fluxo-verificavel-e-prompts.md",
     "indices/por-problema.md",
     "indices/trilhas.md",
     "playbooks/08-lentidao.md",
@@ -3706,6 +3796,9 @@
    ],
    "citado_por": [
     "11-performance/README.md",
+    "19-automacao-e-dados/05-processamento-paralelo.md",
+    "22-ia-aplicada/01-panorama.md",
+    "22-ia-aplicada/03-fluxo-verificavel-e-prompts.md",
     "indices/trilhas.md",
     "playbooks/08-lentidao.md",
     "referencias/05-glossario.md"
@@ -3736,6 +3829,8 @@
     "11-performance/08-hints.md",
     "11-performance/README.md",
     "20-engenharia-de-software/05-testes.md",
+    "20-engenharia-de-software/10-comparacao-de-ambientes-e-checklist.md",
+    "21-ferramentas/03-sqlcl-avancado.md",
     "indices/trilhas.md",
     "playbooks/08-lentidao.md",
     "referencias/02-folha-plsql.md",
@@ -3766,6 +3861,7 @@
     "11-performance/03-display-cursor.md",
     "11-performance/README.md",
     "14-sgbds/05-tipos-de-dados.md",
+    "19-automacao-e-dados/07-relatorios.md",
     "20-engenharia-de-software/06-antipadroes.md",
     "indices/trilhas.md",
     "playbooks/08-lentidao.md",
@@ -3802,7 +3898,9 @@
     "11-performance/README.md",
     "15-casos-de-uso/13-texto-delimitado.md",
     "18-integracoes/01-principios.md",
+    "19-automacao-e-dados/07-relatorios.md",
     "20-engenharia-de-software/06-antipadroes.md",
+    "21-ferramentas/02-datagrip.md",
     "indices/trilhas.md",
     "playbooks/08-lentidao.md",
     "referencias/05-glossario.md"
@@ -3831,6 +3929,7 @@
     "11-performance/02-explain-plan.md",
     "11-performance/03-display-cursor.md",
     "11-performance/README.md",
+    "17-conectividade/08-database-links.md",
     "indices/trilhas.md",
     "playbooks/08-lentidao.md",
     "referencias/05-glossario.md"
@@ -3890,6 +3989,8 @@
     "11-performance/02-explain-plan.md",
     "11-performance/README.md",
     "13-administracao/01-arquitetura.md",
+    "17-conectividade/07-identidade-e-instrumentacao.md",
+    "21-ferramentas/04-sql-developer-e-vscode.md",
     "kit/README.md",
     "playbooks/08-lentidao.md",
     "referencias/05-glossario.md"
@@ -3928,6 +4029,9 @@
     "10-dicionario-de-dados/README.md",
     "14-sgbds/01-sgbd-relacional-e-nao-relacional.md",
     "20-engenharia-de-software/03-instrumentacao.md",
+    "20-engenharia-de-software/10-comparacao-de-ambientes-e-checklist.md",
+    "22-ia-aplicada/01-panorama.md",
+    "22-ia-aplicada/README.md",
     "README.md",
     "playbooks/08-lentidao.md"
    ]
@@ -3942,16 +4046,22 @@
     "A senha fora da linha de comando",
     "Dentro da sessão",
     "Erros comuns",
-    "Documentação oficial"
+    "Documentação oficial",
+    "Veja também"
    ],
    "links": [
-    "00-ambiente/README.md"
+    "00-ambiente/README.md",
+    "17-conectividade/02-metodos-de-nomeacao.md",
+    "17-conectividade/09-diagnostico-de-conexao.md"
    ],
    "sql": [
     "01-conexao.sql"
    ],
    "citado_por": [
     "12-sqlplus-sqlcl/README.md",
+    "17-conectividade/01-caminho-de-uma-conexao.md",
+    "17-conectividade/02-metodos-de-nomeacao.md",
+    "17-conectividade/README.md",
     "referencias/04-erros-ora.md",
     "referencias/05-glossario.md"
    ]
@@ -3977,6 +4087,7 @@
    "citado_por": [
     "12-sqlplus-sqlcl/08-describe-e-show.md",
     "12-sqlplus-sqlcl/README.md",
+    "21-ferramentas/06-produtividade.md",
     "playbooks/12-teste-producao-implantacao.md"
    ]
   },
@@ -4081,6 +4192,10 @@
     "12-sqlplus-sqlcl/README.md",
     "15-casos-de-uso/10-exportar-csv.md",
     "18-integracoes/05-csharp-powershell-shell.md",
+    "19-automacao-e-dados/08-automacao-de-relatorios.md",
+    "21-ferramentas/01-escolha-de-ferramenta.md",
+    "21-ferramentas/02-datagrip.md",
+    "21-ferramentas/06-produtividade.md",
     "indices/por-problema.md"
    ]
   },
@@ -4107,6 +4222,9 @@
     "12-sqlplus-sqlcl/02-executar-scripts.md",
     "12-sqlplus-sqlcl/README.md",
     "18-integracoes/05-csharp-powershell-shell.md",
+    "20-engenharia-de-software/08-ci-cd.md",
+    "21-ferramentas/01-escolha-de-ferramenta.md",
+    "21-ferramentas/03-sqlcl-avancado.md",
     "playbooks/12-teste-producao-implantacao.md"
    ]
   },
@@ -4147,7 +4265,8 @@
    ],
    "sql": [],
    "citado_por": [
-    "12-sqlplus-sqlcl/README.md"
+    "12-sqlplus-sqlcl/README.md",
+    "21-ferramentas/06-produtividade.md"
    ]
   },
   {
@@ -4172,7 +4291,12 @@
     "12-sqlplus-sqlcl/09-login-sql.md",
     "12-sqlplus-sqlcl/README.md",
     "15-casos-de-uso/10-exportar-csv.md",
-    "20-engenharia-de-software/07-versionamento.md"
+    "17-conectividade/05-drivers-e-clientes.md",
+    "19-automacao-e-dados/08-automacao-de-relatorios.md",
+    "20-engenharia-de-software/07-versionamento.md",
+    "21-ferramentas/01-escolha-de-ferramenta.md",
+    "21-ferramentas/02-datagrip.md",
+    "21-ferramentas/03-sqlcl-avancado.md"
    ]
   },
   {
@@ -4200,6 +4324,9 @@
     "07-ddl-e-objetos/12-comentarios-e-dbms-metadata.md",
     "11-performance/README.md",
     "18-integracoes/05-csharp-powershell-shell.md",
+    "20-engenharia-de-software/README.md",
+    "21-ferramentas/01-escolha-de-ferramenta.md",
+    "21-ferramentas/README.md",
     "README.md",
     "referencias/05-glossario.md"
    ]
@@ -4228,6 +4355,7 @@
    ],
    "citado_por": [
     "13-administracao/README.md",
+    "17-conectividade/01-caminho-de-uma-conexao.md",
     "indices/trilhas.md",
     "referencias/05-glossario.md"
    ]
@@ -4252,6 +4380,10 @@
    ],
    "citado_por": [
     "13-administracao/README.md",
+    "17-conectividade/01-caminho-de-uma-conexao.md",
+    "17-conectividade/02-metodos-de-nomeacao.md",
+    "17-conectividade/03-listener-e-servicos.md",
+    "17-conectividade/README.md",
     "indices/trilhas.md",
     "referencias/05-glossario.md"
    ]
@@ -4275,6 +4407,9 @@
    "citado_por": [
     "13-administracao/04-privilegios-e-roles.md",
     "13-administracao/README.md",
+    "17-conectividade/04-sqlnet-e-seguranca-de-rede.md",
+    "17-conectividade/09-diagnostico-de-conexao.md",
+    "22-ia-aplicada/04-agentes-e-mcp.md",
     "indices/trilhas.md",
     "playbooks/09-sessoes-e-bloqueios.md",
     "playbooks/10-usuarios-e-permissoes.md",
@@ -4306,8 +4441,14 @@
    "citado_por": [
     "10-dicionario-de-dados/08-privilegios.md",
     "13-administracao/README.md",
+    "17-conectividade/04-sqlnet-e-seguranca-de-rede.md",
+    "17-conectividade/08-database-links.md",
     "18-integracoes/07-http-de-dentro-do-banco.md",
     "18-integracoes/08-ords.md",
+    "19-automacao-e-dados/06-modelagem-analitica-e-bi.md",
+    "20-engenharia-de-software/10-comparacao-de-ambientes-e-checklist.md",
+    "21-ferramentas/04-sql-developer-e-vscode.md",
+    "22-ia-aplicada/04-agentes-e-mcp.md",
     "indices/trilhas.md",
     "kit/README.md",
     "playbooks/10-usuarios-e-permissoes.md",
@@ -4347,12 +4488,15 @@
     "Identificar",
     "Monitorar",
     "Encerrar",
-    "Documentação oficial"
+    "Documentação oficial",
+    "Veja também"
    ],
    "links": [
     "09-plsql-avancado/16-pacotes-nativos.md",
     "10-dicionario-de-dados/09-visoes-v.md",
-    "11-performance/03-display-cursor.md"
+    "11-performance/03-display-cursor.md",
+    "17-conectividade/06-connection-pools.md",
+    "17-conectividade/07-identidade-e-instrumentacao.md"
    ],
    "sql": [
     "06-sessoes.sql"
@@ -4363,8 +4507,15 @@
     "13-administracao/README.md",
     "15-casos-de-uso/06-auditoria-com-trigger.md",
     "16-mini-projetos/04-log-e-auditoria/README.md",
+    "17-conectividade/01-caminho-de-uma-conexao.md",
+    "17-conectividade/07-identidade-e-instrumentacao.md",
+    "17-conectividade/README.md",
     "18-integracoes/01-principios.md",
+    "19-automacao-e-dados/01-scheduler-em-producao.md",
+    "19-automacao-e-dados/06-modelagem-analitica-e-bi.md",
     "20-engenharia-de-software/03-instrumentacao.md",
+    "21-ferramentas/02-datagrip.md",
+    "22-ia-aplicada/04-agentes-e-mcp.md",
     "indices/trilhas.md",
     "playbooks/09-sessoes-e-bloqueios.md",
     "referencias/05-glossario.md"
@@ -4396,7 +4547,10 @@
    ],
    "citado_por": [
     "13-administracao/README.md",
+    "17-conectividade/06-connection-pools.md",
+    "17-conectividade/07-identidade-e-instrumentacao.md",
     "18-integracoes/07-http-de-dentro-do-banco.md",
+    "20-engenharia-de-software/09-implantacao-e-rollback.md",
     "indices/trilhas.md",
     "kit/README.md",
     "playbooks/09-sessoes-e-bloqueios.md",
@@ -4423,6 +4577,8 @@
    "links": [
     "09-plsql-avancado/12-transacao-autonoma.md",
     "09-plsql-avancado/14-authid.md",
+    "19-automacao-e-dados/01-scheduler-em-producao.md",
+    "19-automacao-e-dados/02-cadeias-e-dependencias.md",
     "playbooks/07-erro-procedure-trigger-job.md"
    ],
    "sql": [
@@ -4432,6 +4588,9 @@
     "13-administracao/README.md",
     "16-mini-projetos/02-biblioteca/README.md",
     "18-integracoes/09-padroes-de-integracao.md",
+    "19-automacao-e-dados/01-scheduler-em-producao.md",
+    "19-automacao-e-dados/README.md",
+    "20-engenharia-de-software/09-implantacao-e-rollback.md",
     "indices/por-problema.md",
     "indices/trilhas.md",
     "kit/README.md",
@@ -4463,6 +4622,7 @@
     "13-administracao/README.md",
     "14-sgbds/10-transacoes-e-ddl.md",
     "15-casos-de-uso/06-auditoria-com-trigger.md",
+    "20-engenharia-de-software/09-implantacao-e-rollback.md",
     "indices/por-problema.md",
     "indices/trilhas.md",
     "playbooks/10-usuarios-e-permissoes.md",
@@ -4489,6 +4649,8 @@
    ],
    "citado_por": [
     "13-administracao/README.md",
+    "17-conectividade/08-database-links.md",
+    "21-ferramentas/02-datagrip.md",
     "referencias/05-glossario.md"
    ]
   },
@@ -4512,6 +4674,8 @@
     "13-administracao/01-arquitetura.md",
     "13-administracao/README.md",
     "14-sgbds/05-tipos-de-dados.md",
+    "17-conectividade/03-listener-e-servicos.md",
+    "21-ferramentas/06-produtividade.md",
     "indices/por-problema.md",
     "indices/trilhas.md",
     "playbooks/12-teste-producao-implantacao.md",
@@ -4541,7 +4705,10 @@
     "13-administracao/README.md",
     "15-casos-de-uso/06-auditoria-com-trigger.md",
     "16-mini-projetos/04-log-e-auditoria/README.md",
+    "17-conectividade/04-sqlnet-e-seguranca-de-rede.md",
+    "17-conectividade/07-identidade-e-instrumentacao.md",
     "18-integracoes/10-quando-nao-usar-plsql.md",
+    "22-ia-aplicada/04-agentes-e-mcp.md",
     "indices/por-problema.md",
     "indices/trilhas.md",
     "playbooks/10-usuarios-e-permissoes.md",
@@ -4672,6 +4839,8 @@
     "14-sgbds/03-normalizacao.md",
     "14-sgbds/README.md",
     "15-casos-de-uso/08-calendario.md",
+    "19-automacao-e-dados/04-padroes-etl-elt.md",
+    "19-automacao-e-dados/06-modelagem-analitica-e-bi.md",
     "referencias/05-glossario.md"
    ]
   },
@@ -4850,6 +5019,8 @@
     "00-ambiente/README.md",
     "01-fundamentos/10-categorias-de-comando.md",
     "13-administracao/README.md",
+    "22-ia-aplicada/01-panorama.md",
+    "22-ia-aplicada/05-busca-vetorial.md",
     "README.md",
     "indices/trilhas.md"
    ]
@@ -4894,6 +5065,7 @@
    ],
    "citado_por": [
     "15-casos-de-uso/README.md",
+    "19-automacao-e-dados/06-modelagem-analitica-e-bi.md",
     "indices/por-problema.md",
     "playbooks/11-calculo-divergente.md",
     "referencias/05-glossario.md"
@@ -4937,6 +5109,7 @@
    ],
    "citado_por": [
     "15-casos-de-uso/README.md",
+    "19-automacao-e-dados/06-modelagem-analitica-e-bi.md",
     "indices/por-problema.md"
    ]
   },
@@ -5003,18 +5176,22 @@
     "Os passos",
     "Comparação que trata NULL",
     "Incremental na origem: marca d'água",
-    "Documentação oficial"
+    "Documentação oficial",
+    "Veja também"
    ],
    "links": [
-    "06-dml-e-transacoes/05-merge.md"
+    "06-dml-e-transacoes/05-merge.md",
+    "19-automacao-e-dados/04-padroes-etl-elt.md"
    ],
    "sql": [
     "07-carga-incremental-merge.sql"
    ],
    "citado_por": [
     "15-casos-de-uso/README.md",
+    "17-conectividade/08-database-links.md",
     "18-integracoes/06-json-e-xml-na-fronteira.md",
     "18-integracoes/09-padroes-de-integracao.md",
+    "19-automacao-e-dados/04-padroes-etl-elt.md",
     "20-engenharia-de-software/07-versionamento.md",
     "indices/por-problema.md",
     "playbooks/06-duplicidades-e-orfaos.md",
@@ -5041,7 +5218,8 @@
     "08-calendario.sql"
    ],
    "citado_por": [
-    "15-casos-de-uso/README.md"
+    "15-casos-de-uso/README.md",
+    "19-automacao-e-dados/06-modelagem-analitica-e-bi.md"
    ]
   },
   {
@@ -5095,6 +5273,8 @@
    "citado_por": [
     "15-casos-de-uso/README.md",
     "18-integracoes/05-csharp-powershell-shell.md",
+    "19-automacao-e-dados/03-carga-de-arquivos.md",
+    "19-automacao-e-dados/08-automacao-de-relatorios.md",
     "indices/por-problema.md",
     "referencias/05-glossario.md"
    ]
@@ -5110,12 +5290,14 @@
     "O desenho",
     "O log",
     "O que este exemplo não cobre",
-    "Documentação oficial"
+    "Documentação oficial",
+    "Veja também"
    ],
    "links": [
     "09-plsql-avancado/08-bulk-collect-forall.md",
     "09-plsql-avancado/12-transacao-autonoma.md",
-    "11-performance/09-sql-lento-em-plsql.md"
+    "11-performance/09-sql-lento-em-plsql.md",
+    "19-automacao-e-dados/05-processamento-paralelo.md"
    ],
    "sql": [
     "11-processamento-em-lote.sql"
@@ -5124,7 +5306,11 @@
     "15-casos-de-uso/README.md",
     "18-integracoes/09-padroes-de-integracao.md",
     "18-integracoes/10-quando-nao-usar-plsql.md",
+    "19-automacao-e-dados/01-scheduler-em-producao.md",
+    "19-automacao-e-dados/04-padroes-etl-elt.md",
+    "19-automacao-e-dados/05-processamento-paralelo.md",
     "20-engenharia-de-software/06-antipadroes.md",
+    "20-engenharia-de-software/09-implantacao-e-rollback.md",
     "indices/por-problema.md",
     "playbooks/06-duplicidades-e-orfaos.md",
     "playbooks/09-sessoes-e-bloqueios.md",
@@ -5146,6 +5332,7 @@
     "Veja também"
    ],
    "links": [
+    "17-conectividade/08-database-links.md",
     "kit/oradiag/README.md"
    ],
    "sql": [
@@ -5153,8 +5340,11 @@
    ],
    "citado_por": [
     "15-casos-de-uso/README.md",
+    "17-conectividade/08-database-links.md",
     "18-integracoes/09-padroes-de-integracao.md",
+    "19-automacao-e-dados/04-padroes-etl-elt.md",
     "20-engenharia-de-software/05-testes.md",
+    "20-engenharia-de-software/10-comparacao-de-ambientes-e-checklist.md",
     "indices/por-problema.md",
     "kit/oradiag/README.md",
     "playbooks/03-divergencia-de-dados.md",
@@ -5186,6 +5376,7 @@
    "citado_por": [
     "15-casos-de-uso/README.md",
     "18-integracoes/06-json-e-xml-na-fronteira.md",
+    "19-automacao-e-dados/03-carga-de-arquivos.md",
     "indices/por-problema.md"
    ]
   },
@@ -5328,6 +5519,7 @@
    "sql": [],
    "citado_por": [
     "16-mini-projetos/README.md",
+    "17-conectividade/07-identidade-e-instrumentacao.md",
     "18-integracoes/09-padroes-de-integracao.md",
     "20-engenharia-de-software/01-arquitetura-de-codigo.md",
     "20-engenharia-de-software/02-tratamento-de-erros.md",
@@ -5363,6 +5555,8 @@
     "18-integracoes/10-quando-nao-usar-plsql.md",
     "20-engenharia-de-software/01-arquitetura-de-codigo.md",
     "20-engenharia-de-software/05-testes.md",
+    "20-engenharia-de-software/10-comparacao-de-ambientes-e-checklist.md",
+    "22-ia-aplicada/03-fluxo-verificavel-e-prompts.md",
     "indices/por-problema.md",
     "referencias/05-glossario.md"
    ]
@@ -5386,8 +5580,379 @@
     "15-casos-de-uso/09-cpf-cnpj.md",
     "15-casos-de-uso/README.md",
     "20-engenharia-de-software/05-testes.md",
+    "20-engenharia-de-software/README.md",
     "README.md",
     "indices/trilhas.md"
+   ]
+  },
+  {
+   "caminho": "17-conectividade/01-caminho-de-uma-conexao.md",
+   "area": "17-conectividade",
+   "titulo": "O caminho de uma conexão",
+   "resumo": "Quase todo problema de conexão fica mais simples quando se sabe **em que etapa** ele acontece. Uma conexão Oracle não é \"abrir uma porta e mandar SQL\": passa por resolução de nome, listener, serviço, criação de processo, autenticação e só então vira uma sessão.",
+   "secoes": [
+    "As etapas",
+    "Três arquiteturas de processo servidor",
+    "A sessão que eu ganhei",
+    "Armadilhas",
+    "Veja também",
+    "Documentação oficial"
+   ],
+   "links": [
+    "12-sqlplus-sqlcl/01-conexao.md",
+    "13-administracao/01-arquitetura.md",
+    "13-administracao/02-multitenant.md",
+    "13-administracao/06-sessoes.md",
+    "17-conectividade/02-metodos-de-nomeacao.md",
+    "17-conectividade/03-listener-e-servicos.md",
+    "17-conectividade/04-sqlnet-e-seguranca-de-rede.md",
+    "17-conectividade/06-connection-pools.md",
+    "17-conectividade/09-diagnostico-de-conexao.md",
+    "18-integracoes/01-principios.md"
+   ],
+   "sql": [
+    "01-caminho-de-uma-conexao.sql"
+   ],
+   "citado_por": [
+    "17-conectividade/03-listener-e-servicos.md",
+    "17-conectividade/04-sqlnet-e-seguranca-de-rede.md",
+    "17-conectividade/09-diagnostico-de-conexao.md",
+    "17-conectividade/README.md",
+    "referencias/05-glossario.md"
+   ]
+  },
+  {
+   "caminho": "17-conectividade/02-metodos-de-nomeacao.md",
+   "area": "17-conectividade",
+   "titulo": "Métodos de nomeação: Easy Connect, tnsnames.ora, LDAP",
+   "resumo": "O **identificador de conexão** (o que vem depois do `@`) precisa virar um endereço de rede e um nome de serviço. Quem faz essa tradução é o **método de nomeação** (*naming method*). Os três usados na prática:",
+   "secoes": [
+    "Easy Connect",
+    "Easy Connect Plus `[19c]`",
+    "tnsnames.ora",
+    "SERVICE_NAME × SID",
+    "URLs do JDBC thin",
+    "Armadilhas",
+    "Veja também",
+    "Documentação oficial"
+   ],
+   "links": [
+    "12-sqlplus-sqlcl/01-conexao.md",
+    "13-administracao/02-multitenant.md",
+    "17-conectividade/03-listener-e-servicos.md",
+    "17-conectividade/09-diagnostico-de-conexao.md",
+    "17-conectividade/modelos/README.md",
+    "18-integracoes/02-python.md",
+    "18-integracoes/03-java-jdbc.md"
+   ],
+   "sql": [],
+   "citado_por": [
+    "12-sqlplus-sqlcl/01-conexao.md",
+    "17-conectividade/01-caminho-de-uma-conexao.md",
+    "17-conectividade/03-listener-e-servicos.md",
+    "17-conectividade/04-sqlnet-e-seguranca-de-rede.md",
+    "17-conectividade/05-drivers-e-clientes.md",
+    "17-conectividade/08-database-links.md",
+    "17-conectividade/09-diagnostico-de-conexao.md",
+    "17-conectividade/README.md",
+    "17-conectividade/modelos/README.md",
+    "21-ferramentas/02-datagrip.md",
+    "referencias/05-glossario.md"
+   ]
+  },
+  {
+   "caminho": "17-conectividade/03-listener-e-servicos.md",
+   "area": "17-conectividade",
+   "titulo": "Listener e serviços",
+   "resumo": "O **listener** é o processo que escuta a porta (normalmente 1521), recebe o pedido de conexão e o entrega a um processo servidor. Ele não executa SQL e não participa da sessão depois de criada (01). O **serviço** é o nome lógico que o cliente pede: ele separa \"para onde conectar\" de \"qual…",
+   "secoes": [
+    "Como o listener conhece os serviços",
+    "Comandos do lsnrctl (no servidor)",
+    "Serviço por aplicação",
+    "Consultas úteis",
+    "Armadilhas",
+    "Veja também",
+    "Documentação oficial"
+   ],
+   "links": [
+    "13-administracao/02-multitenant.md",
+    "13-administracao/11-parametros-e-nls.md",
+    "17-conectividade/01-caminho-de-uma-conexao.md",
+    "17-conectividade/02-metodos-de-nomeacao.md",
+    "17-conectividade/07-identidade-e-instrumentacao.md",
+    "17-conectividade/09-diagnostico-de-conexao.md"
+   ],
+   "sql": [
+    "03-listener-e-servicos.sql"
+   ],
+   "citado_por": [
+    "17-conectividade/01-caminho-de-uma-conexao.md",
+    "17-conectividade/02-metodos-de-nomeacao.md",
+    "17-conectividade/09-diagnostico-de-conexao.md",
+    "17-conectividade/README.md",
+    "21-ferramentas/02-datagrip.md",
+    "referencias/05-glossario.md"
+   ]
+  },
+  {
+   "caminho": "17-conectividade/04-sqlnet-e-seguranca-de-rede.md",
+   "area": "17-conectividade",
+   "titulo": "sqlnet.ora e segurança na rede",
+   "resumo": "O `sqlnet.ora` configura o comportamento do Oracle Net **no lado em que está**: no cliente, vale para as conexões que saem dele; no servidor, para as que chegam. Fica na mesma pasta do `tnsnames.ora` (`TNS_ADMIN` ou `$ORACLE_HOME/network/admin`). Modelos comentados: cliente e servidor.",
+   "secoes": [
+    "Criptografia: duas opções",
+    "Timeouts",
+    "Autenticação e controle de acesso",
+    "Veja também",
+    "Documentação oficial"
+   ],
+   "links": [
+    "13-administracao/03-usuarios-e-perfis.md",
+    "13-administracao/04-privilegios-e-roles.md",
+    "13-administracao/12-auditoria.md",
+    "17-conectividade/01-caminho-de-uma-conexao.md",
+    "17-conectividade/02-metodos-de-nomeacao.md",
+    "17-conectividade/05-drivers-e-clientes.md",
+    "17-conectividade/06-connection-pools.md",
+    "17-conectividade/09-diagnostico-de-conexao.md",
+    "18-integracoes/01-principios.md"
+   ],
+   "sql": [],
+   "citado_por": [
+    "17-conectividade/01-caminho-de-uma-conexao.md",
+    "17-conectividade/05-drivers-e-clientes.md",
+    "17-conectividade/06-connection-pools.md",
+    "17-conectividade/09-diagnostico-de-conexao.md",
+    "17-conectividade/README.md",
+    "17-conectividade/modelos/README.md",
+    "21-ferramentas/05-git-no-dia-a-dia.md",
+    "referencias/04-erros-ora.md",
+    "referencias/05-glossario.md"
+   ]
+  },
+  {
+   "caminho": "17-conectividade/05-drivers-e-clientes.md",
+   "area": "17-conectividade",
+   "titulo": "Drivers e clientes",
+   "resumo": "Todo acesso ao Oracle passa por um driver que fala o protocolo do Oracle Net. A grande divisão é entre drivers **thin** (implementam o protocolo na própria linguagem, sem instalar nada) e **thick** (usam a biblioteca C do Oracle Client, o OCI, que vem no **Instant Client**).",
+   "secoes": [
+    "Comparação",
+    "Versões: cliente × servidor",
+    "Identificar o driver de uma sessão",
+    "O código de cada linguagem",
+    "Armadilhas",
+    "Veja também",
+    "Documentação oficial"
+   ],
+   "links": [
+    "12-sqlplus-sqlcl/10-sqlcl.md",
+    "17-conectividade/02-metodos-de-nomeacao.md",
+    "17-conectividade/04-sqlnet-e-seguranca-de-rede.md",
+    "17-conectividade/06-connection-pools.md",
+    "18-integracoes/01-principios.md",
+    "18-integracoes/02-python.md",
+    "18-integracoes/03-java-jdbc.md",
+    "18-integracoes/04-node-typescript.md",
+    "18-integracoes/05-csharp-powershell-shell.md",
+    "18-integracoes/README.md"
+   ],
+   "sql": [],
+   "citado_por": [
+    "17-conectividade/04-sqlnet-e-seguranca-de-rede.md",
+    "17-conectividade/README.md"
+   ]
+  },
+  {
+   "caminho": "17-conectividade/06-connection-pools.md",
+   "area": "17-conectividade",
+   "titulo": "Connection pools",
+   "resumo": "Criar uma sessão Oracle custa caro: processo (ou thread) no servidor, memória, autenticação, às vezes dezenas de milissegundos. Uma aplicação que abre e fecha conexão a cada requisição gasta mais tempo conectando do que trabalhando. O **pool** mantém sessões abertas e as **empresta** a quem precisa.",
+   "secoes": [
+    "Onde fica o pool",
+    "Dimensionamento: menor do que parece",
+    "DRCP",
+    "Validação, vida máxima e vazamento",
+    "Estado residual: o que vem junto com a conexão emprestada",
+    "Veja também",
+    "Documentação oficial"
+   ],
+   "links": [
+    "09-plsql-avancado/03-packages.md",
+    "13-administracao/07-locks-e-bloqueios.md",
+    "17-conectividade/04-sqlnet-e-seguranca-de-rede.md",
+    "17-conectividade/07-identidade-e-instrumentacao.md",
+    "18-integracoes/01-principios.md",
+    "18-integracoes/02-python.md",
+    "18-integracoes/03-java-jdbc.md",
+    "referencias/03-mascaras-de-formato.md"
+   ],
+   "sql": [
+    "06-connection-pools.sql"
+   ],
+   "citado_por": [
+    "13-administracao/06-sessoes.md",
+    "17-conectividade/01-caminho-de-uma-conexao.md",
+    "17-conectividade/04-sqlnet-e-seguranca-de-rede.md",
+    "17-conectividade/05-drivers-e-clientes.md",
+    "17-conectividade/07-identidade-e-instrumentacao.md",
+    "17-conectividade/README.md",
+    "referencias/04-erros-ora.md",
+    "referencias/05-glossario.md"
+   ]
+  },
+  {
+   "caminho": "17-conectividade/07-identidade-e-instrumentacao.md",
+   "area": "17-conectividade",
+   "titulo": "Identidade e instrumentação da sessão",
+   "resumo": "Quando um servidor de aplicação conecta com **um único usuário do banco** (o caso de quase todo ERP e sistema web), o banco vê dezenas de sessões idênticas: mesmo `USERNAME`, mesma `MACHINE`, mesmo `PROGRAM`. Sem instrumentação, perguntas como \"qual usuário do sistema está travando a tabela?\" ou…",
+   "secoes": [
+    "Os quatro campos",
+    "Onde a instrumentação aparece",
+    "O contexto USERENV",
+    "Padrões",
+    "Quando não vale",
+    "Veja também",
+    "Documentação oficial"
+   ],
+   "links": [
+    "09-plsql-avancado/16-pacotes-nativos.md",
+    "10-dicionario-de-dados/09-visoes-v.md",
+    "11-performance/10-ferramentas.md",
+    "13-administracao/06-sessoes.md",
+    "13-administracao/07-locks-e-bloqueios.md",
+    "13-administracao/12-auditoria.md",
+    "16-mini-projetos/04-log-e-auditoria/README.md",
+    "17-conectividade/06-connection-pools.md",
+    "18-integracoes/03-java-jdbc.md"
+   ],
+   "sql": [
+    "07-identidade-e-instrumentacao.sql"
+   ],
+   "citado_por": [
+    "13-administracao/06-sessoes.md",
+    "17-conectividade/03-listener-e-servicos.md",
+    "17-conectividade/06-connection-pools.md",
+    "17-conectividade/README.md",
+    "referencias/05-glossario.md"
+   ]
+  },
+  {
+   "caminho": "17-conectividade/08-database-links.md",
+   "area": "17-conectividade",
+   "titulo": "Database links",
+   "resumo": "Um **database link** é um objeto que permite a uma sessão acessar objetos de **outro banco** como se fossem locais: `SELECT * FROM clientes@lnk_erp`. Por baixo, a sessão local abre uma sessão no banco remoto, por Oracle Net, com as regras de nomeação de 02.",
+   "secoes": [
+    "Tipos",
+    "O que o script demonstra (testado em 21c e 26ai)",
+    "Transação distribuída e two-phase commit",
+    "Performance",
+    "Segurança",
+    "Quando usar e quando evitar",
+    "Armadilhas",
+    "Veja também",
+    "Documentação oficial"
+   ],
+   "links": [
+    "00-ambiente/README.md",
+    "06-dml-e-transacoes/06-transacoes.md",
+    "07-ddl-e-objetos/06-materialized-views.md",
+    "10-dicionario-de-dados/06-dependencias.md",
+    "11-performance/08-hints.md",
+    "13-administracao/04-privilegios-e-roles.md",
+    "13-administracao/10-data-pump.md",
+    "15-casos-de-uso/07-carga-incremental-merge.md",
+    "15-casos-de-uso/12-comparar-tabelas.md",
+    "17-conectividade/02-metodos-de-nomeacao.md",
+    "18-integracoes/09-padroes-de-integracao.md"
+   ],
+   "sql": [
+    "08-database-links.sql"
+   ],
+   "citado_por": [
+    "15-casos-de-uso/12-comparar-tabelas.md",
+    "17-conectividade/README.md",
+    "referencias/04-erros-ora.md",
+    "referencias/05-glossario.md"
+   ]
+  },
+  {
+   "caminho": "17-conectividade/09-diagnostico-de-conexao.md",
+   "area": "17-conectividade",
+   "titulo": "Diagnóstico de falhas de conexão",
+   "resumo": "Erro de conexão se resolve **localizando a etapa** que falhou (01): nome, rede, listener, serviço, processo, autenticação ou sessão já estabelecida. O código do erro quase sempre diz a etapa; o texto engana (ORA-01017 parece \"senha errada\" e muitas vezes é \"banco errado\").",
+   "secoes": [
+    "Árvore de decisão",
+    "Tabela de erros",
+    "Roteiro passo a passo",
+    "Veja também",
+    "Documentação oficial"
+   ],
+   "links": [
+    "13-administracao/03-usuarios-e-perfis.md",
+    "17-conectividade/01-caminho-de-uma-conexao.md",
+    "17-conectividade/02-metodos-de-nomeacao.md",
+    "17-conectividade/03-listener-e-servicos.md",
+    "17-conectividade/04-sqlnet-e-seguranca-de-rede.md",
+    "playbooks/09-sessoes-e-bloqueios.md",
+    "referencias/04-erros-ora.md"
+   ],
+   "sql": [
+    "09-diagnostico-de-conexao.sql"
+   ],
+   "citado_por": [
+    "12-sqlplus-sqlcl/01-conexao.md",
+    "17-conectividade/01-caminho-de-uma-conexao.md",
+    "17-conectividade/02-metodos-de-nomeacao.md",
+    "17-conectividade/03-listener-e-servicos.md",
+    "17-conectividade/04-sqlnet-e-seguranca-de-rede.md",
+    "17-conectividade/README.md",
+    "referencias/04-erros-ora.md"
+   ]
+  },
+  {
+   "caminho": "17-conectividade/README.md",
+   "area": "17-conectividade",
+   "titulo": "17 — Conectividade e sessões",
+   "resumo": "Como um cliente chega ao banco e o que acontece no caminho: Oracle Net, nomeação (Easy Connect, `tnsnames.ora`), listener e serviços, segurança de rede, drivers, pools, identidade da sessão, database links e diagnóstico de falhas de conexão.",
+   "secoes": [
+    "Validação"
+   ],
+   "links": [
+    "12-sqlplus-sqlcl/01-conexao.md",
+    "13-administracao/02-multitenant.md",
+    "13-administracao/06-sessoes.md",
+    "17-conectividade/01-caminho-de-uma-conexao.md",
+    "17-conectividade/02-metodos-de-nomeacao.md",
+    "17-conectividade/03-listener-e-servicos.md",
+    "17-conectividade/04-sqlnet-e-seguranca-de-rede.md",
+    "17-conectividade/05-drivers-e-clientes.md",
+    "17-conectividade/06-connection-pools.md",
+    "17-conectividade/07-identidade-e-instrumentacao.md",
+    "17-conectividade/08-database-links.md",
+    "17-conectividade/09-diagnostico-de-conexao.md",
+    "17-conectividade/exemplos/README.md",
+    "17-conectividade/modelos/README.md",
+    "18-integracoes/README.md"
+   ],
+   "sql": [],
+   "citado_por": [
+    "18-integracoes/01-principios.md",
+    "18-integracoes/02-python.md",
+    "18-integracoes/03-java-jdbc.md",
+    "18-integracoes/04-node-typescript.md",
+    "18-integracoes/05-csharp-powershell-shell.md",
+    "18-integracoes/07-http-de-dentro-do-banco.md",
+    "18-integracoes/README.md",
+    "19-automacao-e-dados/08-automacao-de-relatorios.md",
+    "20-engenharia-de-software/10-comparacao-de-ambientes-e-checklist.md",
+    "21-ferramentas/01-escolha-de-ferramenta.md",
+    "README.md",
+    "indices/por-problema.md",
+    "indices/trilhas.md",
+    "playbooks/08-lentidao.md",
+    "playbooks/10-usuarios-e-permissoes.md",
+    "playbooks/12-teste-producao-implantacao.md",
+    "referencias/05-glossario.md"
    ]
   },
   {
@@ -5396,9 +5961,15 @@
    "titulo": "Modelos de configuração do Oracle Net",
    "resumo": "Arquivos de exemplo com valores **fictícios** (domínio `example.com`, serviços inventados). Copie, ajuste e nunca versione o arquivo real de um ambiente com senha, host interno ou wallet: o .gitignore do repositório ignora `tnsnames.ora`, `sqlnet.ora` e `wallet/` em qualquer pasta — por isso os…",
    "secoes": [],
-   "links": [],
+   "links": [
+    "17-conectividade/02-metodos-de-nomeacao.md",
+    "17-conectividade/04-sqlnet-e-seguranca-de-rede.md"
+   ],
    "sql": [],
-   "citado_por": []
+   "citado_por": [
+    "17-conectividade/02-metodos-de-nomeacao.md",
+    "17-conectividade/README.md"
+   ]
   },
   {
    "caminho": "18-integracoes/01-principios.md",
@@ -5427,18 +5998,24 @@
     "09-plsql-avancado/10-ref-cursor.md",
     "11-performance/07-bind-variables.md",
     "13-administracao/06-sessoes.md",
+    "17-conectividade/README.md",
     "18-integracoes/02-python.md",
     "18-integracoes/03-java-jdbc.md",
     "18-integracoes/04-node-typescript.md",
     "18-integracoes/05-csharp-powershell-shell.md",
     "18-integracoes/10-quando-nao-usar-plsql.md",
     "20-engenharia-de-software/02-tratamento-de-erros.md",
+    "20-engenharia-de-software/README.md",
     "referencias/04-erros-ora.md"
    ],
    "sql": [],
    "citado_por": [
     "09-plsql-avancado/10-ref-cursor.md",
     "11-performance/07-bind-variables.md",
+    "17-conectividade/01-caminho-de-uma-conexao.md",
+    "17-conectividade/04-sqlnet-e-seguranca-de-rede.md",
+    "17-conectividade/05-drivers-e-clientes.md",
+    "17-conectividade/06-connection-pools.md",
     "18-integracoes/02-python.md",
     "18-integracoes/03-java-jdbc.md",
     "18-integracoes/04-node-typescript.md",
@@ -5446,6 +6023,7 @@
     "18-integracoes/08-ords.md",
     "18-integracoes/10-quando-nao-usar-plsql.md",
     "18-integracoes/README.md",
+    "19-automacao-e-dados/03-carga-de-arquivos.md",
     "referencias/05-glossario.md"
    ]
   },
@@ -5467,12 +6045,17 @@
     "00-ambiente/README.md",
     "09-plsql-avancado/08-bulk-collect-forall.md",
     "09-plsql-avancado/10-ref-cursor.md",
+    "17-conectividade/README.md",
     "18-integracoes/01-principios.md",
     "18-integracoes/10-quando-nao-usar-plsql.md",
+    "19-automacao-e-dados/README.md",
     "kit/README.md"
    ],
    "sql": [],
    "citado_por": [
+    "17-conectividade/02-metodos-de-nomeacao.md",
+    "17-conectividade/05-drivers-e-clientes.md",
+    "17-conectividade/06-connection-pools.md",
     "18-integracoes/01-principios.md",
     "18-integracoes/README.md",
     "18-integracoes/python/README.md"
@@ -5495,6 +6078,7 @@
    "links": [
     "06-dml-e-transacoes/06-transacoes.md",
     "09-plsql-avancado/10-ref-cursor.md",
+    "17-conectividade/README.md",
     "18-integracoes/01-principios.md",
     "18-integracoes/10-quando-nao-usar-plsql.md",
     "20-engenharia-de-software/02-tratamento-de-erros.md",
@@ -5502,10 +6086,15 @@
    ],
    "sql": [],
    "citado_por": [
+    "17-conectividade/02-metodos-de-nomeacao.md",
+    "17-conectividade/05-drivers-e-clientes.md",
+    "17-conectividade/06-connection-pools.md",
+    "17-conectividade/07-identidade-e-instrumentacao.md",
     "18-integracoes/01-principios.md",
     "18-integracoes/10-quando-nao-usar-plsql.md",
     "18-integracoes/README.md",
-    "18-integracoes/java/README.md"
+    "18-integracoes/java/README.md",
+    "19-automacao-e-dados/07-relatorios.md"
    ]
   },
   {
@@ -5522,12 +6111,14 @@
     "Documentação oficial"
    ],
    "links": [
+    "17-conectividade/README.md",
     "18-integracoes/01-principios.md",
     "18-integracoes/08-ords.md",
     "18-integracoes/09-padroes-de-integracao.md"
    ],
    "sql": [],
    "citado_por": [
+    "17-conectividade/05-drivers-e-clientes.md",
     "18-integracoes/01-principios.md",
     "18-integracoes/README.md",
     "18-integracoes/node/README.md"
@@ -5550,16 +6141,21 @@
     "12-sqlplus-sqlcl/07-whenever-sqlerror.md",
     "12-sqlplus-sqlcl/README.md",
     "15-casos-de-uso/10-exportar-csv.md",
-    "18-integracoes/01-principios.md"
+    "17-conectividade/README.md",
+    "18-integracoes/01-principios.md",
+    "19-automacao-e-dados/README.md"
    ],
    "sql": [],
    "citado_por": [
     "12-sqlplus-sqlcl/07-whenever-sqlerror.md",
+    "17-conectividade/05-drivers-e-clientes.md",
     "18-integracoes/01-principios.md",
     "18-integracoes/README.md",
     "18-integracoes/csharp/README.md",
     "18-integracoes/powershell/README.md",
     "18-integracoes/shell/README.md",
+    "19-automacao-e-dados/03-carga-de-arquivos.md",
+    "19-automacao-e-dados/08-automacao-de-relatorios.md",
     "referencias/05-glossario.md"
    ]
   },
@@ -5612,6 +6208,7 @@
     "09-plsql-avancado/12-transacao-autonoma.md",
     "13-administracao/04-privilegios-e-roles.md",
     "13-administracao/07-locks-e-bloqueios.md",
+    "17-conectividade/README.md",
     "18-integracoes/09-padroes-de-integracao.md",
     "18-integracoes/10-quando-nao-usar-plsql.md"
    ],
@@ -5622,6 +6219,8 @@
     "18-integracoes/09-padroes-de-integracao.md",
     "18-integracoes/10-quando-nao-usar-plsql.md",
     "18-integracoes/README.md",
+    "19-automacao-e-dados/08-automacao-de-relatorios.md",
+    "referencias/04-erros-ora.md",
     "referencias/05-glossario.md"
    ]
   },
@@ -5643,7 +6242,8 @@
     "13-administracao/04-privilegios-e-roles.md",
     "18-integracoes/01-principios.md",
     "18-integracoes/06-json-e-xml-na-fronteira.md",
-    "18-integracoes/09-padroes-de-integracao.md"
+    "18-integracoes/09-padroes-de-integracao.md",
+    "20-engenharia-de-software/README.md"
    ],
    "sql": [],
    "citado_por": [
@@ -5680,17 +6280,22 @@
     "18-integracoes/06-json-e-xml-na-fronteira.md",
     "18-integracoes/07-http-de-dentro-do-banco.md",
     "18-integracoes/08-ords.md",
+    "19-automacao-e-dados/README.md",
     "playbooks/README.md"
    ],
    "sql": [],
    "citado_por": [
     "02-clausulas/11-for-update.md",
+    "17-conectividade/08-database-links.md",
     "18-integracoes/04-node-typescript.md",
     "18-integracoes/06-json-e-xml-na-fronteira.md",
     "18-integracoes/07-http-de-dentro-do-banco.md",
     "18-integracoes/08-ords.md",
     "18-integracoes/10-quando-nao-usar-plsql.md",
     "18-integracoes/README.md",
+    "19-automacao-e-dados/02-cadeias-e-dependencias.md",
+    "19-automacao-e-dados/04-padroes-etl-elt.md",
+    "referencias/04-erros-ora.md",
     "referencias/05-glossario.md"
    ]
   },
@@ -5720,7 +6325,8 @@
     "18-integracoes/01-principios.md",
     "18-integracoes/03-java-jdbc.md",
     "18-integracoes/07-http-de-dentro-do-banco.md",
-    "18-integracoes/09-padroes-de-integracao.md"
+    "18-integracoes/09-padroes-de-integracao.md",
+    "20-engenharia-de-software/README.md"
    ],
    "sql": [],
    "citado_por": [
@@ -5729,6 +6335,7 @@
     "18-integracoes/03-java-jdbc.md",
     "18-integracoes/07-http-de-dentro-do-banco.md",
     "18-integracoes/README.md",
+    "19-automacao-e-dados/04-padroes-etl-elt.md",
     "referencias/05-glossario.md"
    ]
   },
@@ -5744,6 +6351,7 @@
     "00-ambiente/README.md",
     "06-dml-e-transacoes/06-transacoes.md",
     "09-plsql-avancado/10-ref-cursor.md",
+    "17-conectividade/README.md",
     "18-integracoes/01-principios.md",
     "18-integracoes/02-python.md",
     "18-integracoes/03-java-jdbc.md",
@@ -5753,10 +6361,17 @@
     "18-integracoes/07-http-de-dentro-do-banco.md",
     "18-integracoes/08-ords.md",
     "18-integracoes/09-padroes-de-integracao.md",
-    "18-integracoes/10-quando-nao-usar-plsql.md"
+    "18-integracoes/10-quando-nao-usar-plsql.md",
+    "19-automacao-e-dados/README.md"
    ],
    "sql": [],
    "citado_por": [
+    "17-conectividade/05-drivers-e-clientes.md",
+    "17-conectividade/README.md",
+    "19-automacao-e-dados/08-automacao-de-relatorios.md",
+    "19-automacao-e-dados/README.md",
+    "21-ferramentas/03-sqlcl-avancado.md",
+    "22-ia-aplicada/05-busca-vetorial.md",
     "README.md",
     "indices/por-problema.md",
     "indices/trilhas.md",
@@ -5834,7 +6449,373 @@
     "18-integracoes/05-csharp-powershell-shell.md"
    ],
    "sql": [],
-   "citado_por": []
+   "citado_por": [
+    "19-automacao-e-dados/08-automacao-de-relatorios.md"
+   ]
+  },
+  {
+   "caminho": "19-automacao-e-dados/01-scheduler-em-producao.md",
+   "area": "19-automacao-e-dados",
+   "titulo": "DBMS_SCHEDULER em produção",
+   "resumo": "O básico — criar um job, escrever o calendário, consultar as execuções — está em Jobs: DBMS_SCHEDULER. Este tópico trata do que muda quando o job sustenta um processo de negócio: ele vai falhar algum dia, vai rodar duas vezes por engano, vai ser esquecido desligado. O desenho precisa prever isso.",
+   "secoes": [
+    "O que um job de produção precisa ter",
+    "Program, schedule e job",
+    "O job que falha em silêncio",
+    "Limites e estados",
+    "Job classes",
+    "Notificação",
+    "O painel de saúde",
+    "Armadilhas",
+    "Quando não usar o agendador do banco",
+    "Versão",
+    "Documentação oficial",
+    "Veja também"
+   ],
+   "links": [
+    "09-plsql-avancado/12-transacao-autonoma.md",
+    "09-plsql-avancado/13-rastreamento-de-erro.md",
+    "09-plsql-avancado/14-authid.md",
+    "13-administracao/06-sessoes.md",
+    "13-administracao/08-dbms-scheduler.md",
+    "15-casos-de-uso/11-processamento-em-lote.md",
+    "19-automacao-e-dados/02-cadeias-e-dependencias.md",
+    "playbooks/07-erro-procedure-trigger-job.md"
+   ],
+   "sql": [
+    "01-scheduler-em-producao.sql"
+   ],
+   "citado_por": [
+    "13-administracao/08-dbms-scheduler.md",
+    "19-automacao-e-dados/02-cadeias-e-dependencias.md",
+    "19-automacao-e-dados/04-padroes-etl-elt.md",
+    "19-automacao-e-dados/05-processamento-paralelo.md",
+    "19-automacao-e-dados/08-automacao-de-relatorios.md",
+    "19-automacao-e-dados/README.md",
+    "referencias/05-glossario.md"
+   ]
+  },
+  {
+   "caminho": "19-automacao-e-dados/02-cadeias-e-dependencias.md",
+   "area": "19-automacao-e-dados",
+   "titulo": "Cadeias e dependências entre jobs",
+   "resumo": "Um processo noturno raramente é um passo só: extrair, validar, carregar, recalcular resumos, gerar o relatório. Cada passo só pode começar se o anterior terminou bem, e uma falha precisa desviar para um caminho de aviso. Três formas de resolver, em ordem de complexidade:",
+   "secoes": [
+    "O problema",
+    "Como uma cadeia funciona",
+    "O que o teste mostrou",
+    "Operar uma cadeia em execução",
+    "Quando um orquestrador externo é melhor",
+    "Armadilhas",
+    "Documentação oficial",
+    "Veja também"
+   ],
+   "links": [
+    "06-dml-e-transacoes/08-locks.md",
+    "18-integracoes/09-padroes-de-integracao.md",
+    "19-automacao-e-dados/01-scheduler-em-producao.md",
+    "19-automacao-e-dados/04-padroes-etl-elt.md",
+    "playbooks/07-erro-procedure-trigger-job.md"
+   ],
+   "sql": [
+    "02-cadeias-e-dependencias.sql"
+   ],
+   "citado_por": [
+    "13-administracao/08-dbms-scheduler.md",
+    "19-automacao-e-dados/01-scheduler-em-producao.md",
+    "19-automacao-e-dados/04-padroes-etl-elt.md",
+    "19-automacao-e-dados/06-modelagem-analitica-e-bi.md",
+    "19-automacao-e-dados/README.md"
+   ]
+  },
+  {
+   "caminho": "19-automacao-e-dados/03-carga-de-arquivos.md",
+   "area": "19-automacao-e-dados",
+   "titulo": "Carga de arquivos: external tables e SQL*Loader",
+   "resumo": "Chegam arquivos — CSV de um parceiro, extrato de outro sistema, planilha exportada — e o conteúdo precisa virar linhas em tabela, com as linhas ruins separadas e explicadas. As duas ferramentas nativas do Oracle resolvem isso de lados diferentes da rede.",
+   "secoes": [
+    "O problema",
+    "DIRECTORY",
+    "External table: tipada ou crua",
+    "SQL*Loader",
+    "Armadilhas",
+    "Documentação oficial",
+    "Veja também"
+   ],
+   "links": [
+    "04-funcoes/04-conversao.md",
+    "06-dml-e-transacoes/10-dml-error-logging.md",
+    "15-casos-de-uso/10-exportar-csv.md",
+    "15-casos-de-uso/13-texto-delimitado.md",
+    "18-integracoes/01-principios.md",
+    "18-integracoes/05-csharp-powershell-shell.md",
+    "19-automacao-e-dados/04-padroes-etl-elt.md",
+    "19-automacao-e-dados/sqlldr/README.md",
+    "playbooks/03-divergencia-de-dados.md",
+    "referencias/03-mascaras-de-formato.md"
+   ],
+   "sql": [
+    "03-carga-de-arquivos.sql"
+   ],
+   "citado_por": [
+    "19-automacao-e-dados/04-padroes-etl-elt.md",
+    "19-automacao-e-dados/README.md",
+    "19-automacao-e-dados/sqlldr/README.md",
+    "referencias/05-glossario.md"
+   ]
+  },
+  {
+   "caminho": "19-automacao-e-dados/04-padroes-etl-elt.md",
+   "area": "19-automacao-e-dados",
+   "titulo": "Padrões de ETL e ELT no Oracle",
+   "resumo": "Com Oracle como destino, ELT costuma ganhar: SQL *set-based* (um comando para o lote inteiro) é ordens de grandeza mais rápido que linha a linha, e a lógica fica versionável junto com o schema. ETL externo faz sentido quando a transformação exige o que SQL não faz bem (chamar APIs, bibliotecas…",
+   "secoes": [
+    "ETL ou ELT",
+    "O pipeline",
+    "As peças e por que existem",
+    "Carga direta e volume",
+    "Quando não fazer no banco",
+    "Armadilhas",
+    "Documentação oficial",
+    "Veja também"
+   ],
+   "links": [
+    "06-dml-e-transacoes/01-insert.md",
+    "06-dml-e-transacoes/02-insert-all-first.md",
+    "06-dml-e-transacoes/05-merge.md",
+    "06-dml-e-transacoes/10-dml-error-logging.md",
+    "07-ddl-e-objetos/11-particionamento.md",
+    "14-sgbds/04-oltp-olap-e-data-warehouse.md",
+    "15-casos-de-uso/07-carga-incremental-merge.md",
+    "15-casos-de-uso/11-processamento-em-lote.md",
+    "15-casos-de-uso/12-comparar-tabelas.md",
+    "18-integracoes/09-padroes-de-integracao.md",
+    "18-integracoes/10-quando-nao-usar-plsql.md",
+    "19-automacao-e-dados/01-scheduler-em-producao.md",
+    "19-automacao-e-dados/02-cadeias-e-dependencias.md",
+    "19-automacao-e-dados/03-carga-de-arquivos.md",
+    "19-automacao-e-dados/05-processamento-paralelo.md",
+    "playbooks/03-divergencia-de-dados.md"
+   ],
+   "sql": [
+    "04-padroes-etl-elt.sql"
+   ],
+   "citado_por": [
+    "06-dml-e-transacoes/01-insert.md",
+    "15-casos-de-uso/07-carga-incremental-merge.md",
+    "19-automacao-e-dados/02-cadeias-e-dependencias.md",
+    "19-automacao-e-dados/03-carga-de-arquivos.md",
+    "19-automacao-e-dados/05-processamento-paralelo.md",
+    "19-automacao-e-dados/README.md"
+   ]
+  },
+  {
+   "caminho": "19-automacao-e-dados/05-processamento-paralelo.md",
+   "area": "19-automacao-e-dados",
+   "titulo": "Processamento paralelo",
+   "resumo": "Os binds do comando têm nome fixo: `:start_id` e `:end_id`. Acompanhe por `USER_PARALLEL_EXECUTE_TASKS` (estado da tarefa) e `USER_PARALLEL_EXECUTE_CHUNKS` (estado, erro e faixa de cada chunk). Exige `CREATE JOB`.",
+   "secoes": [
+    "Duas coisas diferentes com o mesmo nome",
+    "DBMS_PARALLEL_EXECUTE",
+    "Execução paralela (Enterprise Edition)",
+    "Quando paralelo atrapalha",
+    "Alternativas",
+    "Documentação oficial",
+    "Veja também"
+   ],
+   "links": [
+    "06-dml-e-transacoes/08-locks.md",
+    "09-plsql-avancado/08-bulk-collect-forall.md",
+    "11-performance/04-lendo-um-plano.md",
+    "15-casos-de-uso/11-processamento-em-lote.md",
+    "19-automacao-e-dados/01-scheduler-em-producao.md",
+    "19-automacao-e-dados/04-padroes-etl-elt.md"
+   ],
+   "sql": [
+    "05-processamento-paralelo.sql"
+   ],
+   "citado_por": [
+    "15-casos-de-uso/11-processamento-em-lote.md",
+    "19-automacao-e-dados/04-padroes-etl-elt.md",
+    "19-automacao-e-dados/README.md",
+    "referencias/05-glossario.md"
+   ]
+  },
+  {
+   "caminho": "19-automacao-e-dados/06-modelagem-analitica-e-bi.md",
+   "area": "19-automacao-e-dados",
+   "titulo": "Modelagem analítica e BI",
+   "resumo": "Quem precisa entregar dados do Oracle para Power BI, Metabase, Tableau, Superset, Looker Studio, uma planilha ou um painel caseiro — e quer que os números batam com o sistema e continuem batendo depois da próxima mudança de estrutura. Conceitos de OLTP × OLAP e data warehouse estão em 14/04;…",
+   "secoes": [
+    "Para quem",
+    "Star schema em uma página",
+    "A view de consumo é o contrato",
+    "Totais: calcule no banco",
+    "Materialized view para painel",
+    "Boas práticas com ferramentas de BI",
+    "Documentação oficial",
+    "Veja também"
+   ],
+   "links": [
+    "02-clausulas/04-group-by.md",
+    "04-funcoes/06-agregacao.md",
+    "04-funcoes/09-analiticas-janelas.md",
+    "07-ddl-e-objetos/05-views.md",
+    "07-ddl-e-objetos/06-materialized-views.md",
+    "07-ddl-e-objetos/12-comentarios-e-dbms-metadata.md",
+    "13-administracao/04-privilegios-e-roles.md",
+    "13-administracao/06-sessoes.md",
+    "14-sgbds/04-oltp-olap-e-data-warehouse.md",
+    "15-casos-de-uso/02-acumulado-mensal.md",
+    "15-casos-de-uso/04-curva-abc.md",
+    "15-casos-de-uso/08-calendario.md",
+    "19-automacao-e-dados/02-cadeias-e-dependencias.md",
+    "19-automacao-e-dados/07-relatorios.md"
+   ],
+   "sql": [
+    "06-modelagem-analitica-e-bi.sql"
+   ],
+   "citado_por": [
+    "07-ddl-e-objetos/06-materialized-views.md",
+    "19-automacao-e-dados/07-relatorios.md",
+    "19-automacao-e-dados/README.md",
+    "referencias/05-glossario.md"
+   ]
+  },
+  {
+   "caminho": "19-automacao-e-dados/07-relatorios.md",
+   "area": "19-automacao-e-dados",
+   "titulo": "Relatórios: JasperReports e afins",
+   "resumo": "Num relatório — JasperReports, Oracle Reports/BI Publisher, Crystal, um relatório de ERP — o **SQL é o contrato**: ele decide quais linhas entram, como os valores são calculados e quanto o banco trabalha. O layout só apresenta. Por isso o SQL do relatório merece o mesmo cuidado de qualquer…",
+   "secoes": [
+    "O princípio",
+    "Parâmetros: bind ou texto",
+    "Datas",
+    "Performance",
+    "Testar o SQL fora da ferramenta",
+    "Onde colocar a lógica",
+    "Documentação oficial",
+    "Veja também"
+   ],
+   "links": [
+    "03-expressoes-e-condicoes/04-datas-e-intervalos.md",
+    "03-expressoes-e-condicoes/06-conversao-implicita.md",
+    "09-plsql-avancado/09-sql-dinamico.md",
+    "09-plsql-avancado/10-ref-cursor.md",
+    "11-performance/03-display-cursor.md",
+    "11-performance/06-quando-o-indice-e-usado.md",
+    "11-performance/07-bind-variables.md",
+    "18-integracoes/03-java-jdbc.md",
+    "19-automacao-e-dados/06-modelagem-analitica-e-bi.md",
+    "19-automacao-e-dados/08-automacao-de-relatorios.md",
+    "playbooks/08-lentidao.md",
+    "playbooks/11-calculo-divergente.md"
+   ],
+   "sql": [
+    "07-relatorios.sql"
+   ],
+   "citado_por": [
+    "19-automacao-e-dados/06-modelagem-analitica-e-bi.md",
+    "19-automacao-e-dados/08-automacao-de-relatorios.md",
+    "19-automacao-e-dados/README.md"
+   ]
+  },
+  {
+   "caminho": "19-automacao-e-dados/08-automacao-de-relatorios.md",
+   "area": "19-automacao-e-dados",
+   "titulo": "Automação de relatórios e exportações",
+   "resumo": "Todo mês alguém roda a mesma consulta, exporta para planilha e manda por e-mail. Automatizar parece simples, mas obriga a responder: **onde** o arquivo é gerado, **quem** dispara, **como** ele sai do servidor, e **como se sabe** que deu certo. As formas de gerar CSV (SQL*Plus, SQLcl, function…",
+   "secoes": [
+    "O problema",
+    "Dentro ou fora do banco",
+    "Padrões que valem nos dois casos",
+    "E-mail a partir do banco",
+    "Armadilhas",
+    "Documentação oficial",
+    "Veja também"
+   ],
+   "links": [
+    "09-plsql-avancado/16-pacotes-nativos.md",
+    "12-sqlplus-sqlcl/06-spool.md",
+    "12-sqlplus-sqlcl/10-sqlcl.md",
+    "15-casos-de-uso/10-exportar-csv.md",
+    "17-conectividade/README.md",
+    "18-integracoes/05-csharp-powershell-shell.md",
+    "18-integracoes/07-http-de-dentro-do-banco.md",
+    "18-integracoes/README.md",
+    "18-integracoes/shell/README.md",
+    "19-automacao-e-dados/01-scheduler-em-producao.md",
+    "19-automacao-e-dados/07-relatorios.md"
+   ],
+   "sql": [
+    "08-automacao-de-relatorios.sql"
+   ],
+   "citado_por": [
+    "19-automacao-e-dados/07-relatorios.md",
+    "19-automacao-e-dados/README.md"
+   ]
+  },
+  {
+   "caminho": "19-automacao-e-dados/README.md",
+   "area": "19-automacao-e-dados",
+   "titulo": "19 — Automação, ETL e dados analíticos",
+   "resumo": "Para quem precisa que o banco trabalhe sozinho e entregue dados confiáveis: jobs que rodam de madrugada, cargas de arquivos e de outros sistemas, resumos para painel, relatórios e exportações agendadas. O foco é o que separa o exemplo de livro do processo de produção — idempotência, retomada,…",
+   "secoes": [
+    "Preparação",
+    "Achados dos testes",
+    "Ferramentas relacionadas"
+   ],
+   "links": [
+    "02-clausulas/04-group-by.md",
+    "06-dml-e-transacoes/05-merge.md",
+    "09-plsql-avancado/12-transacao-autonoma.md",
+    "13-administracao/08-dbms-scheduler.md",
+    "18-integracoes/README.md",
+    "19-automacao-e-dados/01-scheduler-em-producao.md",
+    "19-automacao-e-dados/02-cadeias-e-dependencias.md",
+    "19-automacao-e-dados/03-carga-de-arquivos.md",
+    "19-automacao-e-dados/04-padroes-etl-elt.md",
+    "19-automacao-e-dados/05-processamento-paralelo.md",
+    "19-automacao-e-dados/06-modelagem-analitica-e-bi.md",
+    "19-automacao-e-dados/07-relatorios.md",
+    "19-automacao-e-dados/08-automacao-de-relatorios.md",
+    "19-automacao-e-dados/sqlldr/README.md",
+    "20-engenharia-de-software/README.md",
+    "playbooks/03-divergencia-de-dados.md",
+    "playbooks/07-erro-procedure-trigger-job.md"
+   ],
+   "sql": [],
+   "citado_por": [
+    "18-integracoes/02-python.md",
+    "18-integracoes/05-csharp-powershell-shell.md",
+    "18-integracoes/09-padroes-de-integracao.md",
+    "18-integracoes/README.md",
+    "README.md",
+    "indices/por-problema.md",
+    "indices/trilhas.md",
+    "playbooks/03-divergencia-de-dados.md",
+    "playbooks/04-integridade-de-estoque.md",
+    "playbooks/05-operacoes-entre-empresas.md",
+    "playbooks/07-erro-procedure-trigger-job.md",
+    "referencias/05-glossario.md"
+   ]
+  },
+  {
+   "caminho": "19-automacao-e-dados/sqlldr/README.md",
+   "area": "19-automacao-e-dados",
+   "titulo": "SQL*Loader — exemplo executável",
+   "resumo": "Roteiro do tópico Carga de arquivos. O `sqlldr` roda na máquina que tem o cliente Oracle (ou dentro do container do laboratório) e lê o arquivo **local**, ao contrário da external table, que lê no servidor.",
+   "secoes": [
+    "Rodar no container do laboratório"
+   ],
+   "links": [
+    "19-automacao-e-dados/03-carga-de-arquivos.md"
+   ],
+   "sql": [],
+   "citado_por": [
+    "19-automacao-e-dados/03-carga-de-arquivos.md",
+    "19-automacao-e-dados/README.md"
+   ]
   },
   {
    "caminho": "20-engenharia-de-software/01-arquitetura-de-codigo.md",
@@ -5863,17 +6844,22 @@
     "16-mini-projetos/05-api-com-utplsql/README.md",
     "20-engenharia-de-software/02-tratamento-de-erros.md",
     "20-engenharia-de-software/06-antipadroes.md",
+    "20-engenharia-de-software/09-implantacao-e-rollback.md",
     "CONVENCOES.md"
    ],
    "sql": [
     "01-arquitetura-de-codigo.sql"
    ],
    "citado_por": [
+    "09-plsql-avancado/03-packages.md",
     "20-engenharia-de-software/02-tratamento-de-erros.md",
     "20-engenharia-de-software/03-instrumentacao.md",
     "20-engenharia-de-software/05-testes.md",
     "20-engenharia-de-software/06-antipadroes.md",
-    "20-engenharia-de-software/07-versionamento.md"
+    "20-engenharia-de-software/07-versionamento.md",
+    "20-engenharia-de-software/10-comparacao-de-ambientes-e-checklist.md",
+    "20-engenharia-de-software/README.md",
+    "referencias/05-glossario.md"
    ]
   },
   {
@@ -5906,18 +6892,25 @@
     "20-engenharia-de-software/01-arquitetura-de-codigo.md",
     "20-engenharia-de-software/03-instrumentacao.md",
     "20-engenharia-de-software/06-antipadroes.md",
+    "20-engenharia-de-software/08-ci-cd.md",
     "referencias/04-erros-ora.md"
    ],
    "sql": [
     "02-tratamento-de-erros.sql"
    ],
    "citado_por": [
+    "08-plsql-fundamentos/09-excecoes.md",
     "18-integracoes/01-principios.md",
     "18-integracoes/03-java-jdbc.md",
     "20-engenharia-de-software/01-arquitetura-de-codigo.md",
     "20-engenharia-de-software/03-instrumentacao.md",
     "20-engenharia-de-software/04-debugging.md",
-    "20-engenharia-de-software/06-antipadroes.md"
+    "20-engenharia-de-software/06-antipadroes.md",
+    "20-engenharia-de-software/08-ci-cd.md",
+    "20-engenharia-de-software/10-comparacao-de-ambientes-e-checklist.md",
+    "20-engenharia-de-software/README.md",
+    "22-ia-aplicada/03-fluxo-verificavel-e-prompts.md",
+    "referencias/04-erros-ora.md"
    ]
   },
   {
@@ -5954,8 +6947,12 @@
     "03-instrumentacao.sql"
    ],
    "citado_por": [
+    "09-plsql-avancado/16-pacotes-nativos.md",
     "20-engenharia-de-software/02-tratamento-de-erros.md",
-    "20-engenharia-de-software/04-debugging.md"
+    "20-engenharia-de-software/04-debugging.md",
+    "20-engenharia-de-software/10-comparacao-de-ambientes-e-checklist.md",
+    "20-engenharia-de-software/README.md",
+    "21-ferramentas/04-sql-developer-e-vscode.md"
    ]
   },
   {
@@ -5984,6 +6981,8 @@
     "20-engenharia-de-software/02-tratamento-de-erros.md",
     "20-engenharia-de-software/03-instrumentacao.md",
     "20-engenharia-de-software/05-testes.md",
+    "20-engenharia-de-software/10-comparacao-de-ambientes-e-checklist.md",
+    "21-ferramentas/README.md",
     "playbooks/07-erro-procedure-trigger-job.md",
     "playbooks/README.md"
    ],
@@ -5991,7 +6990,10 @@
     "04-debugging.sql"
    ],
    "citado_por": [
-    "20-engenharia-de-software/03-instrumentacao.md"
+    "20-engenharia-de-software/03-instrumentacao.md",
+    "20-engenharia-de-software/README.md",
+    "21-ferramentas/04-sql-developer-e-vscode.md",
+    "referencias/05-glossario.md"
    ]
   },
   {
@@ -6016,14 +7018,23 @@
     "16-mini-projetos/05-api-com-utplsql/README.md",
     "16-mini-projetos/README.md",
     "20-engenharia-de-software/01-arquitetura-de-codigo.md",
+    "20-engenharia-de-software/08-ci-cd.md",
     "playbooks/11-calculo-divergente.md"
    ],
    "sql": [
     "05-testes.sql"
    ],
    "citado_por": [
+    "09-plsql-avancado/17-utplsql.md",
     "20-engenharia-de-software/04-debugging.md",
-    "20-engenharia-de-software/06-antipadroes.md"
+    "20-engenharia-de-software/06-antipadroes.md",
+    "20-engenharia-de-software/08-ci-cd.md",
+    "20-engenharia-de-software/10-comparacao-de-ambientes-e-checklist.md",
+    "20-engenharia-de-software/README.md",
+    "21-ferramentas/04-sql-developer-e-vscode.md",
+    "22-ia-aplicada/01-panorama.md",
+    "22-ia-aplicada/03-fluxo-verificavel-e-prompts.md",
+    "referencias/05-glossario.md"
    ]
   },
   {
@@ -6058,6 +7069,7 @@
     "20-engenharia-de-software/02-tratamento-de-erros.md",
     "20-engenharia-de-software/05-testes.md",
     "20-engenharia-de-software/07-versionamento.md",
+    "20-engenharia-de-software/10-comparacao-de-ambientes-e-checklist.md",
     "playbooks/06-duplicidades-e-orfaos.md",
     "playbooks/08-lentidao.md"
    ],
@@ -6066,7 +7078,11 @@
    ],
    "citado_por": [
     "20-engenharia-de-software/01-arquitetura-de-codigo.md",
-    "20-engenharia-de-software/02-tratamento-de-erros.md"
+    "20-engenharia-de-software/02-tratamento-de-erros.md",
+    "20-engenharia-de-software/10-comparacao-de-ambientes-e-checklist.md",
+    "20-engenharia-de-software/README.md",
+    "22-ia-aplicada/01-panorama.md",
+    "22-ia-aplicada/03-fluxo-verificavel-e-prompts.md"
    ]
   },
   {
@@ -6091,13 +7107,722 @@
     "12-sqlplus-sqlcl/10-sqlcl.md",
     "15-casos-de-uso/07-carga-incremental-merge.md",
     "20-engenharia-de-software/01-arquitetura-de-codigo.md",
+    "20-engenharia-de-software/08-ci-cd.md",
+    "20-engenharia-de-software/09-implantacao-e-rollback.md",
+    "20-engenharia-de-software/10-comparacao-de-ambientes-e-checklist.md",
     "kit/oradiag/README.md"
    ],
    "sql": [
     "07-versionamento.sql"
    ],
    "citado_por": [
-    "20-engenharia-de-software/06-antipadroes.md"
+    "07-ddl-e-objetos/12-comentarios-e-dbms-metadata.md",
+    "20-engenharia-de-software/06-antipadroes.md",
+    "20-engenharia-de-software/08-ci-cd.md",
+    "20-engenharia-de-software/09-implantacao-e-rollback.md",
+    "20-engenharia-de-software/10-comparacao-de-ambientes-e-checklist.md",
+    "20-engenharia-de-software/README.md",
+    "21-ferramentas/01-escolha-de-ferramenta.md",
+    "21-ferramentas/02-datagrip.md",
+    "21-ferramentas/03-sqlcl-avancado.md",
+    "21-ferramentas/05-git-no-dia-a-dia.md",
+    "referencias/05-glossario.md"
+   ]
+  },
+  {
+   "caminho": "20-engenharia-de-software/08-ci-cd.md",
+   "area": "20-engenharia-de-software",
+   "titulo": "CI/CD para banco de dados",
+   "resumo": "Integração contínua para banco significa: a cada mudança no repositório, **um banco descartável** recebe o código, compila, roda os testes e diz \"aprovado\" ou \"reprovado\" antes de alguém revisar. Entrega contínua é levar o mesmo pacote, já validado, pelos ambientes até produção, com o mínimo de…",
+   "secoes": [
+    "O pipeline",
+    "O portão de qualidade",
+    "Entrega: do pacote à produção",
+    "Modelo de workflow",
+    "Armadilhas",
+    "Documentação oficial",
+    "Veja também"
+   ],
+   "links": [
+    "00-ambiente/README.md",
+    "09-plsql-avancado/17-utplsql.md",
+    "12-sqlplus-sqlcl/07-whenever-sqlerror.md",
+    "20-engenharia-de-software/02-tratamento-de-erros.md",
+    "20-engenharia-de-software/05-testes.md",
+    "20-engenharia-de-software/07-versionamento.md",
+    "20-engenharia-de-software/09-implantacao-e-rollback.md",
+    "20-engenharia-de-software/10-comparacao-de-ambientes-e-checklist.md"
+   ],
+   "sql": [],
+   "citado_por": [
+    "20-engenharia-de-software/02-tratamento-de-erros.md",
+    "20-engenharia-de-software/05-testes.md",
+    "20-engenharia-de-software/07-versionamento.md",
+    "20-engenharia-de-software/09-implantacao-e-rollback.md",
+    "20-engenharia-de-software/10-comparacao-de-ambientes-e-checklist.md",
+    "20-engenharia-de-software/README.md",
+    "21-ferramentas/03-sqlcl-avancado.md",
+    "21-ferramentas/05-git-no-dia-a-dia.md",
+    "referencias/05-glossario.md"
+   ]
+  },
+  {
+   "caminho": "20-engenharia-de-software/09-implantacao-e-rollback.md",
+   "area": "20-engenharia-de-software",
+   "titulo": "Implantação controlada e rollback",
+   "resumo": "A implantação é o momento em que o código testado encontra o banco de produção: dados reais, sessões ativas, travas, horário. A maioria dos incidentes de implantação não vem de código errado, e sim de **condições do ambiente** que o teste não tinha: uma package em uso, uma tabela grande travada,…",
+   "secoes": [
+    "O roteiro",
+    "Antes: checklist",
+    "Durante: o script de implantação",
+    "O caminho de volta",
+    "Edition-Based Redefinition (EBR)",
+    "Janela e comunicação",
+    "Armadilhas",
+    "Documentação oficial",
+    "Veja também"
+   ],
+   "links": [
+    "09-plsql-avancado/15-dependencias.md",
+    "13-administracao/07-locks-e-bloqueios.md",
+    "13-administracao/08-dbms-scheduler.md",
+    "13-administracao/09-flashback.md",
+    "15-casos-de-uso/11-processamento-em-lote.md",
+    "20-engenharia-de-software/07-versionamento.md",
+    "20-engenharia-de-software/08-ci-cd.md",
+    "20-engenharia-de-software/10-comparacao-de-ambientes-e-checklist.md",
+    "kit/oradiag/README.md",
+    "playbooks/12-teste-producao-implantacao.md",
+    "playbooks/modelo-registro.md"
+   ],
+   "sql": [
+    "09-implantacao-e-rollback.sql"
+   ],
+   "citado_por": [
+    "09-plsql-avancado/15-dependencias.md",
+    "20-engenharia-de-software/01-arquitetura-de-codigo.md",
+    "20-engenharia-de-software/07-versionamento.md",
+    "20-engenharia-de-software/08-ci-cd.md",
+    "20-engenharia-de-software/10-comparacao-de-ambientes-e-checklist.md",
+    "20-engenharia-de-software/README.md",
+    "21-ferramentas/05-git-no-dia-a-dia.md",
+    "22-ia-aplicada/03-fluxo-verificavel-e-prompts.md",
+    "22-ia-aplicada/04-agentes-e-mcp.md",
+    "referencias/05-glossario.md"
+   ]
+  },
+  {
+   "caminho": "20-engenharia-de-software/10-comparacao-de-ambientes-e-checklist.md",
+   "area": "20-engenharia-de-software",
+   "titulo": "Comparação entre ambientes e checklist de revisão",
+   "resumo": "\"Em teste funciona, em produção não\" quase sempre tem uma diferença concreta por trás: uma versão de objeto, um índice, um grant, um parâmetro NLS, um dado de configuração. Este tópico mostra **o que comparar** e **como comparar sem ferramenta paga**; termina com o checklist de revisão de…",
+   "secoes": [
+    "O que comparar",
+    "Como comparar: inventário com assinatura",
+    "Checklist de revisão de código",
+    "Documentação oficial",
+    "Veja também"
+   ],
+   "links": [
+    "03-expressoes-e-condicoes/06-conversao-implicita.md",
+    "03-expressoes-e-condicoes/09-in-not-in.md",
+    "09-plsql-avancado/08-bulk-collect-forall.md",
+    "09-plsql-avancado/09-sql-dinamico.md",
+    "09-plsql-avancado/14-authid.md",
+    "10-dicionario-de-dados/10-roteiro-de-descoberta.md",
+    "11-performance/05-estatisticas.md",
+    "11-performance/README.md",
+    "13-administracao/04-privilegios-e-roles.md",
+    "15-casos-de-uso/12-comparar-tabelas.md",
+    "16-mini-projetos/05-api-com-utplsql/README.md",
+    "17-conectividade/README.md",
+    "20-engenharia-de-software/01-arquitetura-de-codigo.md",
+    "20-engenharia-de-software/02-tratamento-de-erros.md",
+    "20-engenharia-de-software/03-instrumentacao.md",
+    "20-engenharia-de-software/05-testes.md",
+    "20-engenharia-de-software/06-antipadroes.md",
+    "20-engenharia-de-software/07-versionamento.md",
+    "20-engenharia-de-software/08-ci-cd.md",
+    "20-engenharia-de-software/09-implantacao-e-rollback.md",
+    "kit/oradiag/README.md",
+    "playbooks/10-usuarios-e-permissoes.md",
+    "playbooks/12-teste-producao-implantacao.md"
+   ],
+   "sql": [],
+   "citado_por": [
+    "20-engenharia-de-software/04-debugging.md",
+    "20-engenharia-de-software/06-antipadroes.md",
+    "20-engenharia-de-software/07-versionamento.md",
+    "20-engenharia-de-software/08-ci-cd.md",
+    "20-engenharia-de-software/09-implantacao-e-rollback.md",
+    "20-engenharia-de-software/README.md",
+    "21-ferramentas/02-datagrip.md",
+    "21-ferramentas/05-git-no-dia-a-dia.md"
+   ]
+  },
+  {
+   "caminho": "20-engenharia-de-software/README.md",
+   "area": "20-engenharia-de-software",
+   "titulo": "20 — Engenharia de software com banco de dados",
+   "resumo": "As seções 08 e 09 ensinam a linguagem. Esta trata do que separa um conjunto de procedures de um **sistema que dá para manter**: onde cada coisa mora, como os erros viajam, como o código conta o que está fazendo, como se testa, versiona, implanta e volta atrás.",
+   "secoes": [
+    "Ordem sugerida",
+    "Fatos verificados no laboratório",
+    "Pré-requisitos"
+   ],
+   "links": [
+    "00-ambiente/README.md",
+    "08-plsql-fundamentos/09-excecoes.md",
+    "08-plsql-fundamentos/README.md",
+    "09-plsql-avancado/03-packages.md",
+    "09-plsql-avancado/12-transacao-autonoma.md",
+    "09-plsql-avancado/15-dependencias.md",
+    "09-plsql-avancado/README.md",
+    "12-sqlplus-sqlcl/README.md",
+    "16-mini-projetos/README.md",
+    "20-engenharia-de-software/01-arquitetura-de-codigo.md",
+    "20-engenharia-de-software/02-tratamento-de-erros.md",
+    "20-engenharia-de-software/03-instrumentacao.md",
+    "20-engenharia-de-software/04-debugging.md",
+    "20-engenharia-de-software/05-testes.md",
+    "20-engenharia-de-software/06-antipadroes.md",
+    "20-engenharia-de-software/07-versionamento.md",
+    "20-engenharia-de-software/08-ci-cd.md",
+    "20-engenharia-de-software/09-implantacao-e-rollback.md",
+    "20-engenharia-de-software/10-comparacao-de-ambientes-e-checklist.md",
+    "21-ferramentas/README.md",
+    "playbooks/README.md"
+   ],
+   "sql": [],
+   "citado_por": [
+    "18-integracoes/01-principios.md",
+    "18-integracoes/08-ords.md",
+    "18-integracoes/10-quando-nao-usar-plsql.md",
+    "19-automacao-e-dados/README.md",
+    "21-ferramentas/README.md",
+    "22-ia-aplicada/README.md",
+    "README.md",
+    "indices/por-problema.md",
+    "indices/trilhas.md",
+    "playbooks/02-objeto-dependencias-versao.md",
+    "playbooks/07-erro-procedure-trigger-job.md",
+    "playbooks/11-calculo-divergente.md",
+    "playbooks/12-teste-producao-implantacao.md",
+    "playbooks/README.md",
+    "referencias/05-glossario.md"
+   ]
+  },
+  {
+   "caminho": "21-ferramentas/01-escolha-de-ferramenta.md",
+   "area": "21-ferramentas",
+   "titulo": "Escolha de ferramenta: qual cliente para qual tarefa",
+   "resumo": "Não existe \"a\" ferramenta Oracle. Cada cliente resolve bem um conjunto de tarefas e mal outro. Quem trabalha com banco todo dia costuma usar **dois**: uma IDE gráfica para explorar e escrever, e um cliente de linha de comando para tudo que precisa ser repetível (deploy, script agendado, coleta…",
+   "secoes": [
+    "O que é",
+    "As opções",
+    "Tarefa × ferramenta",
+    "Quando usar e quando evitar",
+    "Armadilhas",
+    "Veja também"
+   ],
+   "links": [
+    "06-dml-e-transacoes/07-consistencia-de-leitura.md",
+    "12-sqlplus-sqlcl/06-spool.md",
+    "12-sqlplus-sqlcl/07-whenever-sqlerror.md",
+    "12-sqlplus-sqlcl/10-sqlcl.md",
+    "12-sqlplus-sqlcl/README.md",
+    "17-conectividade/README.md",
+    "20-engenharia-de-software/07-versionamento.md",
+    "21-ferramentas/02-datagrip.md",
+    "21-ferramentas/03-sqlcl-avancado.md",
+    "21-ferramentas/04-sql-developer-e-vscode.md",
+    "22-ia-aplicada/04-agentes-e-mcp.md",
+    "kit/oradiag/README.md"
+   ],
+   "sql": [],
+   "citado_por": [
+    "21-ferramentas/02-datagrip.md",
+    "21-ferramentas/03-sqlcl-avancado.md",
+    "21-ferramentas/04-sql-developer-e-vscode.md",
+    "21-ferramentas/README.md"
+   ]
+  },
+  {
+   "caminho": "21-ferramentas/02-datagrip.md",
+   "area": "21-ferramentas",
+   "titulo": "DataGrip (e Database Tools do IntelliJ) com Oracle",
+   "resumo": "DataGrip é a IDE de banco de dados da JetBrains. O mesmo motor existe como plugin **Database Tools and SQL** nas IDEs pagas da JetBrains (IntelliJ IDEA Ultimate e outras): tudo deste tópico vale para os dois. Conecta ao Oracle por **JDBC** (driver thin da Oracle, baixado pela própria IDE), então…",
+   "secoes": [
+    "O que é",
+    "Configurar a conexão",
+    "Introspecção: por que a árvore demora em banco grande",
+    "Console, sessão e transação",
+    "Executar: instrução, seleção, script",
+    "Parâmetros e binds",
+    "Live templates para Oracle",
+    "Comparar schemas",
+    "Editor de dados",
+    "Exportação",
+    "Armadilhas",
+    "Documentação oficial",
+    "Veja também"
+   ],
+   "links": [
+    "03-expressoes-e-condicoes/06-conversao-implicita.md",
+    "06-dml-e-transacoes/08-locks.md",
+    "09-plsql-avancado/04-triggers.md",
+    "10-dicionario-de-dados/10-roteiro-de-descoberta.md",
+    "10-dicionario-de-dados/README.md",
+    "11-performance/03-display-cursor.md",
+    "11-performance/07-bind-variables.md",
+    "12-sqlplus-sqlcl/06-spool.md",
+    "12-sqlplus-sqlcl/10-sqlcl.md",
+    "13-administracao/06-sessoes.md",
+    "13-administracao/10-data-pump.md",
+    "17-conectividade/02-metodos-de-nomeacao.md",
+    "17-conectividade/03-listener-e-servicos.md",
+    "20-engenharia-de-software/07-versionamento.md",
+    "20-engenharia-de-software/10-comparacao-de-ambientes-e-checklist.md",
+    "21-ferramentas/01-escolha-de-ferramenta.md",
+    "21-ferramentas/05-git-no-dia-a-dia.md",
+    "21-ferramentas/06-produtividade.md",
+    "kit/README.md",
+    "kit/oradiag/README.md",
+    "playbooks/09-sessoes-e-bloqueios.md",
+    "playbooks/README.md",
+    "referencias/04-erros-ora.md"
+   ],
+   "sql": [],
+   "citado_por": [
+    "21-ferramentas/01-escolha-de-ferramenta.md",
+    "21-ferramentas/06-produtividade.md",
+    "21-ferramentas/README.md"
+   ]
+  },
+  {
+   "caminho": "21-ferramentas/03-sqlcl-avancado.md",
+   "area": "21-ferramentas",
+   "titulo": "SQLcl além do SQL*Plus",
+   "resumo": "O básico do SQLcl (formatos de saída, `DDL`, `INFO`, `HISTORY`, `ALIAS`, `LOAD`/`UNLOAD`) está em 12/10 — SQLcl. Este tópico cobre o que aparece no uso diário avançado e nas versões recentes: conexões salvas, execução não interativa, formatação de código, extensões em JavaScript, Liquibase e…",
+   "secoes": [
+    "O que é",
+    "Versões",
+    "Conexões salvas (CONNMGR)",
+    "Execução não interativa",
+    "FORMAT: padronizar o código",
+    "INFO+ e DDL: o que esperar",
+    "ALIAS e HISTORY",
+    "SCRIPT: extensões em JavaScript",
+    "Liquibase e Projects",
+    "Servidor MCP",
+    "Armadilhas",
+    "Documentação oficial",
+    "Veja também"
+   ],
+   "links": [
+    "07-ddl-e-objetos/12-comentarios-e-dbms-metadata.md",
+    "11-performance/05-estatisticas.md",
+    "12-sqlplus-sqlcl/07-whenever-sqlerror.md",
+    "12-sqlplus-sqlcl/10-sqlcl.md",
+    "18-integracoes/README.md",
+    "20-engenharia-de-software/07-versionamento.md",
+    "20-engenharia-de-software/08-ci-cd.md",
+    "21-ferramentas/01-escolha-de-ferramenta.md",
+    "21-ferramentas/05-git-no-dia-a-dia.md",
+    "22-ia-aplicada/04-agentes-e-mcp.md",
+    "kit/README.md"
+   ],
+   "sql": [
+    "03-sqlcl-avancado.sql"
+   ],
+   "citado_por": [
+    "21-ferramentas/01-escolha-de-ferramenta.md",
+    "21-ferramentas/05-git-no-dia-a-dia.md",
+    "21-ferramentas/06-produtividade.md",
+    "21-ferramentas/README.md",
+    "22-ia-aplicada/04-agentes-e-mcp.md"
+   ]
+  },
+  {
+   "caminho": "21-ferramentas/04-sql-developer-e-vscode.md",
+   "area": "21-ferramentas",
+   "titulo": "SQL Developer e a extensão para VS Code",
+   "resumo": "**SQL Developer** é a IDE gratuita da Oracle, em Java, focada em Oracle. A **extensão SQL Developer para VS Code** leva conexões, planilhas SQL e navegação de objetos para dentro do VS Code. A Oracle tem apresentado a extensão como a direção principal das ferramentas de desenvolvimento; a IDE…",
+   "secoes": [
+    "O que é",
+    "Recursos que fazem diferença",
+    "Debugger ou instrumentação?",
+    "Armadilhas",
+    "Documentação oficial",
+    "Veja também"
+   ],
+   "links": [
+    "11-performance/10-ferramentas.md",
+    "13-administracao/04-privilegios-e-roles.md",
+    "20-engenharia-de-software/03-instrumentacao.md",
+    "20-engenharia-de-software/04-debugging.md",
+    "20-engenharia-de-software/05-testes.md",
+    "21-ferramentas/01-escolha-de-ferramenta.md",
+    "21-ferramentas/05-git-no-dia-a-dia.md",
+    "kit/oradiag/README.md"
+   ],
+   "sql": [],
+   "citado_por": [
+    "21-ferramentas/01-escolha-de-ferramenta.md",
+    "21-ferramentas/README.md"
+   ]
+  },
+  {
+   "caminho": "21-ferramentas/05-git-no-dia-a-dia.md",
+   "area": "21-ferramentas",
+   "titulo": "Git no dia a dia de quem mexe com banco",
+   "resumo": "Como estruturar um repositório de objetos de banco, migrações e pipeline está em versionamento e CI/CD. Este tópico é sobre o **uso diário**: o fluxo de uma correção, o que nunca versionar, como fazer o diff de PL/SQL ficar legível e uma proteção simples contra senha no commit.",
+   "secoes": [
+    "O que é",
+    "Fluxo de uma correção",
+    "O que nunca versionar",
+    "Hook de pré-commit",
+    "Diff de PL/SQL legível",
+    "Armadilhas",
+    "Documentação oficial",
+    "Veja também"
+   ],
+   "links": [
+    "17-conectividade/04-sqlnet-e-seguranca-de-rede.md",
+    "20-engenharia-de-software/07-versionamento.md",
+    "20-engenharia-de-software/08-ci-cd.md",
+    "20-engenharia-de-software/09-implantacao-e-rollback.md",
+    "20-engenharia-de-software/10-comparacao-de-ambientes-e-checklist.md",
+    "21-ferramentas/03-sqlcl-avancado.md",
+    "kit/oradiag/README.md",
+    "playbooks/README.md"
+   ],
+   "sql": [],
+   "citado_por": [
+    "21-ferramentas/02-datagrip.md",
+    "21-ferramentas/03-sqlcl-avancado.md",
+    "21-ferramentas/04-sql-developer-e-vscode.md",
+    "21-ferramentas/06-produtividade.md",
+    "21-ferramentas/README.md"
+   ]
+  },
+  {
+   "caminho": "21-ferramentas/06-produtividade.md",
+   "area": "21-ferramentas",
+   "titulo": "Produtividade: o ambiente de quem investiga banco todo dia",
+   "resumo": "Produtividade com banco não é digitar mais rápido. É **chegar à evidência certa com menos passos e menos risco**: saber em que banco você está, ter à mão as consultas de investigação, gerar saída que se anexa a um chamado, e não refazer amanhã o que foi descoberto hoje.",
+   "secoes": [
+    "O que é",
+    "1. Saber sempre onde está",
+    "2. Consultas de investigação à mão",
+    "3. Evidência que se anexa",
+    "4. Não redescobrir",
+    "5. Formatação sem briga",
+    "Armadilhas",
+    "Veja também"
+   ],
+   "links": [
+    "12-sqlplus-sqlcl/02-executar-scripts.md",
+    "12-sqlplus-sqlcl/06-spool.md",
+    "12-sqlplus-sqlcl/09-login-sql.md",
+    "13-administracao/11-parametros-e-nls.md",
+    "21-ferramentas/02-datagrip.md",
+    "21-ferramentas/03-sqlcl-avancado.md",
+    "21-ferramentas/05-git-no-dia-a-dia.md",
+    "22-ia-aplicada/README.md",
+    "22-ia-aplicada/rag/README.md",
+    "indices/por-problema.md",
+    "indices/trilhas.md",
+    "kit/README.md",
+    "playbooks/README.md"
+   ],
+   "sql": [],
+   "citado_por": [
+    "21-ferramentas/02-datagrip.md",
+    "21-ferramentas/README.md",
+    "22-ia-aplicada/06-repositorio-como-base-de-conhecimento.md"
+   ]
+  },
+  {
+   "caminho": "21-ferramentas/README.md",
+   "area": "21-ferramentas",
+   "titulo": "21 — Ferramentas e produtividade",
+   "resumo": "Para quem já escreve SQL e PL/SQL e quer escolher a ferramenta certa para cada tarefa, configurar a IDE sem riscar a produção, aproveitar o que o SQLcl moderno oferece e usar Git no trabalho diário com banco.",
+   "secoes": [],
+   "links": [
+    "12-sqlplus-sqlcl/README.md",
+    "20-engenharia-de-software/README.md",
+    "21-ferramentas/01-escolha-de-ferramenta.md",
+    "21-ferramentas/02-datagrip.md",
+    "21-ferramentas/03-sqlcl-avancado.md",
+    "21-ferramentas/04-sql-developer-e-vscode.md",
+    "21-ferramentas/05-git-no-dia-a-dia.md",
+    "21-ferramentas/06-produtividade.md",
+    "22-ia-aplicada/README.md"
+   ],
+   "sql": [],
+   "citado_por": [
+    "20-engenharia-de-software/04-debugging.md",
+    "20-engenharia-de-software/README.md",
+    "README.md",
+    "indices/trilhas.md",
+    "playbooks/09-sessoes-e-bloqueios.md",
+    "referencias/05-glossario.md"
+   ]
+  },
+  {
+   "caminho": "22-ia-aplicada/01-panorama.md",
+   "area": "22-ia-aplicada",
+   "titulo": "Panorama honesto: onde a IA ajuda e onde falha em SQL e PL/SQL",
+   "resumo": "Modelos de linguagem (LLMs) escrevem SQL plausível muito rápido. **Plausível** é a palavra: o texto tem a forma certa, mas o modelo não conhece o seu banco, os seus dados nem as regras do seu negócio, a não ser pelo que você contar. Este tópico separa as tarefas em que a IA economiza tempo de…",
+   "secoes": [
+    "O que é",
+    "Onde ajuda",
+    "Onde falha (e como cada falha aparece)",
+    "Quando usar e quando evitar",
+    "Armadilhas",
+    "Veja também"
+   ],
+   "links": [
+    "10-dicionario-de-dados/10-roteiro-de-descoberta.md",
+    "11-performance/04-lendo-um-plano.md",
+    "11-performance/README.md",
+    "14-sgbds/README.md",
+    "20-engenharia-de-software/05-testes.md",
+    "20-engenharia-de-software/06-antipadroes.md",
+    "22-ia-aplicada/02-contexto-de-schema.md",
+    "22-ia-aplicada/03-fluxo-verificavel-e-prompts.md",
+    "22-ia-aplicada/04-agentes-e-mcp.md",
+    "playbooks/README.md",
+    "referencias/04-erros-ora.md",
+    "referencias/05-glossario.md"
+   ],
+   "sql": [],
+   "citado_por": [
+    "22-ia-aplicada/02-contexto-de-schema.md",
+    "22-ia-aplicada/03-fluxo-verificavel-e-prompts.md",
+    "22-ia-aplicada/04-agentes-e-mcp.md",
+    "22-ia-aplicada/05-busca-vetorial.md",
+    "22-ia-aplicada/README.md"
+   ]
+  },
+  {
+   "caminho": "22-ia-aplicada/02-contexto-de-schema.md",
+   "area": "22-ia-aplicada",
+   "titulo": "Dar contexto ao modelo: o schema, sem os dados",
+   "resumo": "A causa nº 1 de SQL errado gerado por IA é o modelo não saber como o seu banco é. A solução não é colar dados: é entregar uma **descrição compacta da estrutura** — tabelas, colunas e tipos, chaves, ligações, domínios declarados e comentários — tirada do dicionário de dados, que não contém…",
+   "secoes": [
+    "O que é",
+    "Como: o script",
+    "O que mais vale entregar",
+    "O que nunca enviar",
+    "Anonimizar quando precisar de exemplo",
+    "Armadilhas",
+    "Veja também"
+   ],
+   "links": [
+    "10-dicionario-de-dados/02-tabelas-e-colunas.md",
+    "10-dicionario-de-dados/03-constraints-e-chaves.md",
+    "10-dicionario-de-dados/10-roteiro-de-descoberta.md",
+    "22-ia-aplicada/01-panorama.md",
+    "22-ia-aplicada/03-fluxo-verificavel-e-prompts.md",
+    "kit/oradiag/README.md"
+   ],
+   "sql": [
+    "02-contexto-de-schema.sql"
+   ],
+   "citado_por": [
+    "22-ia-aplicada/01-panorama.md",
+    "22-ia-aplicada/03-fluxo-verificavel-e-prompts.md",
+    "22-ia-aplicada/README.md"
+   ]
+  },
+  {
+   "caminho": "22-ia-aplicada/03-fluxo-verificavel-e-prompts.md",
+   "area": "22-ia-aplicada",
+   "titulo": "Fluxo verificável e prompts-modelo",
+   "resumo": "Usar IA em banco com segurança é uma questão de **processo**, não de prompt mágico. A IA entra como geradora de hipóteses e rascunhos; a evidência vem do banco; a decisão é sua. É o mesmo método dos playbooks: descobrir, medir, formular hipótese, testar, validar, concluir.",
+   "secoes": [
+    "O que é",
+    "O fluxo",
+    "Checklist de revisão de SQL gerado por IA",
+    "Prompts-modelo",
+    "Armadilhas",
+    "Veja também"
+   ],
+   "links": [
+    "03-expressoes-e-condicoes/06-conversao-implicita.md",
+    "03-expressoes-e-condicoes/08-logica-e-null.md",
+    "05-consultas/01-inner-join.md",
+    "09-plsql-avancado/09-sql-dinamico.md",
+    "09-plsql-avancado/17-utplsql.md",
+    "11-performance/03-display-cursor.md",
+    "11-performance/04-lendo-um-plano.md",
+    "16-mini-projetos/05-api-com-utplsql/README.md",
+    "20-engenharia-de-software/02-tratamento-de-erros.md",
+    "20-engenharia-de-software/05-testes.md",
+    "20-engenharia-de-software/06-antipadroes.md",
+    "20-engenharia-de-software/09-implantacao-e-rollback.md",
+    "22-ia-aplicada/01-panorama.md",
+    "22-ia-aplicada/02-contexto-de-schema.md",
+    "playbooks/README.md"
+   ],
+   "sql": [],
+   "citado_por": [
+    "22-ia-aplicada/01-panorama.md",
+    "22-ia-aplicada/02-contexto-de-schema.md",
+    "22-ia-aplicada/04-agentes-e-mcp.md",
+    "22-ia-aplicada/README.md"
+   ]
+  },
+  {
+   "caminho": "22-ia-aplicada/04-agentes-e-mcp.md",
+   "area": "22-ia-aplicada",
+   "titulo": "Agentes, MCP e o risco de dar acesso ao banco",
+   "resumo": "Um **agente** é um assistente de IA que executa ações — roda comandos, lê arquivos, consulta bancos — em vez de só responder texto. O **MCP** (*Model Context Protocol*) é um protocolo aberto pelo qual um agente descobre e chama ferramentas oferecidas por um servidor. O SQLcl traz um servidor…",
+   "secoes": [
+    "O que é",
+    "O servidor MCP do SQLcl",
+    "Configuração segura",
+    "Agentes que trabalham neste repositório",
+    "Quando usar e quando evitar",
+    "Armadilhas",
+    "Documentação oficial",
+    "Veja também"
+   ],
+   "links": [
+    "13-administracao/03-usuarios-e-perfis.md",
+    "13-administracao/04-privilegios-e-roles.md",
+    "13-administracao/06-sessoes.md",
+    "13-administracao/12-auditoria.md",
+    "20-engenharia-de-software/09-implantacao-e-rollback.md",
+    "21-ferramentas/03-sqlcl-avancado.md",
+    "22-ia-aplicada/01-panorama.md",
+    "22-ia-aplicada/03-fluxo-verificavel-e-prompts.md",
+    "AGENTS.md",
+    "CLAUDE.md"
+   ],
+   "sql": [],
+   "citado_por": [
+    "21-ferramentas/01-escolha-de-ferramenta.md",
+    "21-ferramentas/03-sqlcl-avancado.md",
+    "22-ia-aplicada/01-panorama.md",
+    "22-ia-aplicada/06-repositorio-como-base-de-conhecimento.md",
+    "22-ia-aplicada/README.md"
+   ]
+  },
+  {
+   "caminho": "22-ia-aplicada/05-busca-vetorial.md",
+   "area": "22-ia-aplicada",
+   "titulo": "IA dentro do banco: AI Vector Search `[23ai+]` e Select AI",
+   "resumo": "**Busca vetorial** encontra itens por **semelhança de significado** em vez de igualdade de texto. Um modelo de *embeddings* transforma cada texto (ou imagem) num vetor de números; textos parecidos viram vetores próximos; a consulta é \"os N vetores mais próximos deste\". É a base de RAG…",
+   "secoes": [
+    "O que é",
+    "Sintaxe",
+    "Exemplo executável",
+    "De onde vêm os vetores",
+    "Select AI",
+    "Quando usar e quando evitar",
+    "Armadilhas",
+    "Versão",
+    "Documentação oficial",
+    "Veja também"
+   ],
+   "links": [
+    "02-clausulas/07-fetch-offset.md",
+    "07-ddl-e-objetos/04-indices.md",
+    "14-sgbds/README.md",
+    "18-integracoes/README.md",
+    "22-ia-aplicada/01-panorama.md",
+    "22-ia-aplicada/06-repositorio-como-base-de-conhecimento.md"
+   ],
+   "sql": [
+    "05-busca-vetorial.sql"
+   ],
+   "citado_por": [
+    "22-ia-aplicada/06-repositorio-como-base-de-conhecimento.md",
+    "22-ia-aplicada/README.md"
+   ]
+  },
+  {
+   "caminho": "22-ia-aplicada/06-repositorio-como-base-de-conhecimento.md",
+   "area": "22-ia-aplicada",
+   "titulo": "Este repositório como base de conhecimento para IA",
+   "resumo": "Uma base de conhecimento serve a uma IA quando dá para **recuperar o trecho certo** e **citar de onde ele veio**. Este repositório foi organizado para isso: tópicos curtos com seções `##` previsíveis, links internos explícitos, rótulos de evidência (**Documentado**, **Testado**...), versões…",
+   "secoes": [
+    "O que é",
+    "As peças",
+    "Busca local: rag/buscar.py",
+    "Por que lexical e não vetorial (por enquanto)",
+    "Boas práticas para quem escreve (e mantém útil para IA)",
+    "Armadilhas",
+    "Veja também"
+   ],
+   "links": [
+    "21-ferramentas/06-produtividade.md",
+    "22-ia-aplicada/04-agentes-e-mcp.md",
+    "22-ia-aplicada/05-busca-vetorial.md",
+    "22-ia-aplicada/rag/README.md",
+    "AGENTS.md",
+    "CONVENCOES.md",
+    "indices/README.md",
+    "indices/trilhas.md",
+    "referencias/05-glossario.md"
+   ],
+   "sql": [],
+   "citado_por": [
+    "22-ia-aplicada/05-busca-vetorial.md",
+    "22-ia-aplicada/README.md",
+    "22-ia-aplicada/rag/README.md"
+   ]
+  },
+  {
+   "caminho": "22-ia-aplicada/README.md",
+   "area": "22-ia-aplicada",
+   "titulo": "22 — Inteligência artificial aplicada a SQL e PL/SQL",
+   "resumo": "Para quem já usa ou pretende usar assistentes de IA no trabalho com Oracle e quer fazer isso com método: saber onde a IA ajuda e onde inventa, dar contexto sem expor dados, verificar tudo no banco antes de confiar, conectar agentes sem entregar a produção, e usar busca vetorial dentro do próprio…",
+   "secoes": [],
+   "links": [
+    "10-dicionario-de-dados/README.md",
+    "11-performance/README.md",
+    "20-engenharia-de-software/README.md",
+    "22-ia-aplicada/01-panorama.md",
+    "22-ia-aplicada/02-contexto-de-schema.md",
+    "22-ia-aplicada/03-fluxo-verificavel-e-prompts.md",
+    "22-ia-aplicada/04-agentes-e-mcp.md",
+    "22-ia-aplicada/05-busca-vetorial.md",
+    "22-ia-aplicada/06-repositorio-como-base-de-conhecimento.md",
+    "22-ia-aplicada/rag/README.md",
+    "playbooks/README.md"
+   ],
+   "sql": [],
+   "citado_por": [
+    "21-ferramentas/06-produtividade.md",
+    "21-ferramentas/README.md",
+    "README.md",
+    "indices/por-problema.md",
+    "indices/trilhas.md",
+    "referencias/05-glossario.md"
+   ]
+  },
+  {
+   "caminho": "22-ia-aplicada/rag/README.md",
+   "area": "22-ia-aplicada",
+   "titulo": "rag/ — busca lexical nos documentos do repositório",
+   "resumo": "`buscar.py` acha a seção certa de qualquer `.md` do repositório por palavras, com BM25, e monta um bloco de contexto citável. Só a biblioteca padrão do Python 3.9+; não chama nenhum serviço externo. Explicação e motivos em 06 — repositório como base de conhecimento.",
+   "secoes": [
+    "Uso",
+    "Limites"
+   ],
+   "links": [
+    "22-ia-aplicada/06-repositorio-como-base-de-conhecimento.md",
+    "indices/por-problema.md"
+   ],
+   "sql": [],
+   "citado_por": [
+    "21-ferramentas/06-produtividade.md",
+    "22-ia-aplicada/06-repositorio-como-base-de-conhecimento.md",
+    "22-ia-aplicada/README.md"
    ]
   },
   {
@@ -6120,6 +7845,8 @@
    ],
    "sql": [],
    "citado_por": [
+    "22-ia-aplicada/04-agentes-e-mcp.md",
+    "22-ia-aplicada/06-repositorio-como-base-de-conhecimento.md",
     "README.md"
    ]
   },
@@ -6131,7 +7858,9 @@
    "secoes": [],
    "links": [],
    "sql": [],
-   "citado_por": []
+   "citado_por": [
+    "22-ia-aplicada/04-agentes-e-mcp.md"
+   ]
   },
   {
    "caminho": "CONTINUIDADE.md",
@@ -6144,6 +7873,7 @@
     "3. Etapas concluídas",
     "4. Rascunhos parciais (escritos por fluxos paralelos interrompidos pelo limite de uso)",
     "5. Falhas reais na base existente (lista do 21c)",
+    "5b. Concluído na sessão de 2026-11-28 (continuação)",
     "6. Próximos passos (ordem recomendada)",
     "7. Como reproduzir o laboratório de validação"
    ],
@@ -6178,6 +7908,7 @@
    "citado_por": [
     "08-plsql-fundamentos/11-escopo-e-propagacao.md",
     "20-engenharia-de-software/01-arquitetura-de-codigo.md",
+    "22-ia-aplicada/06-repositorio-como-base-de-conhecimento.md",
     "AGENTS.md",
     "README.md"
    ]
@@ -6212,7 +7943,12 @@
     "14-sgbds/README.md",
     "15-casos-de-uso/README.md",
     "16-mini-projetos/README.md",
+    "17-conectividade/README.md",
     "18-integracoes/README.md",
+    "19-automacao-e-dados/README.md",
+    "20-engenharia-de-software/README.md",
+    "21-ferramentas/README.md",
+    "22-ia-aplicada/README.md",
     "AGENTS.md",
     "CONTINUIDADE.md",
     "CONVENCOES.md",
@@ -6248,6 +7984,7 @@
    ],
    "sql": [],
    "citado_por": [
+    "22-ia-aplicada/06-repositorio-como-base-de-conhecimento.md",
     "README.md"
    ]
   },
@@ -6306,7 +8043,11 @@
     "15-casos-de-uso/13-texto-delimitado.md",
     "16-mini-projetos/04-log-e-auditoria/README.md",
     "16-mini-projetos/05-api-com-utplsql/README.md",
+    "17-conectividade/README.md",
     "18-integracoes/README.md",
+    "19-automacao-e-dados/README.md",
+    "20-engenharia-de-software/README.md",
+    "22-ia-aplicada/README.md",
     "indices/catalogo.md",
     "indices/trilhas.md",
     "kit/oradiag/README.md",
@@ -6329,6 +8070,8 @@
    ],
    "sql": [],
    "citado_por": [
+    "21-ferramentas/06-produtividade.md",
+    "22-ia-aplicada/rag/README.md",
     "CONVENCOES.md",
     "README.md",
     "indices/README.md",
@@ -6419,7 +8162,12 @@
     "13-administracao/12-auditoria.md",
     "14-sgbds/README.md",
     "16-mini-projetos/README.md",
+    "17-conectividade/README.md",
     "18-integracoes/README.md",
+    "19-automacao-e-dados/README.md",
+    "20-engenharia-de-software/README.md",
+    "21-ferramentas/README.md",
+    "22-ia-aplicada/README.md",
     "indices/catalogo.md",
     "indices/por-problema.md",
     "kit/README.md",
@@ -6444,6 +8192,8 @@
    ],
    "sql": [],
    "citado_por": [
+    "21-ferramentas/06-produtividade.md",
+    "22-ia-aplicada/06-repositorio-como-base-de-conhecimento.md",
     "CONVENCOES.md",
     "README.md",
     "indices/README.md",
@@ -6478,6 +8228,9 @@
    "citado_por": [
     "10-dicionario-de-dados/10-roteiro-de-descoberta.md",
     "18-integracoes/02-python.md",
+    "21-ferramentas/02-datagrip.md",
+    "21-ferramentas/03-sqlcl-avancado.md",
+    "21-ferramentas/06-produtividade.md",
     "README.md",
     "indices/trilhas.md",
     "kit/oradiag/README.md",
@@ -6522,6 +8275,13 @@
     "10-dicionario-de-dados/10-roteiro-de-descoberta.md",
     "15-casos-de-uso/12-comparar-tabelas.md",
     "20-engenharia-de-software/07-versionamento.md",
+    "20-engenharia-de-software/09-implantacao-e-rollback.md",
+    "20-engenharia-de-software/10-comparacao-de-ambientes-e-checklist.md",
+    "21-ferramentas/01-escolha-de-ferramenta.md",
+    "21-ferramentas/02-datagrip.md",
+    "21-ferramentas/04-sql-developer-e-vscode.md",
+    "21-ferramentas/05-git-no-dia-a-dia.md",
+    "22-ia-aplicada/02-contexto-de-schema.md",
     "indices/por-problema.md",
     "indices/trilhas.md",
     "kit/README.md",
@@ -6596,6 +8356,7 @@
     "10-dicionario-de-dados/05-objetos-e-codigo.md",
     "10-dicionario-de-dados/06-dependencias.md",
     "10-dicionario-de-dados/07-triggers.md",
+    "20-engenharia-de-software/README.md",
     "playbooks/01-estrutura-desconhecida.md",
     "playbooks/07-erro-procedure-trigger-job.md",
     "playbooks/12-teste-producao-implantacao.md"
@@ -6636,6 +8397,7 @@
     "05-consultas/02-outer-join.md",
     "05-consultas/06-operadores-de-conjunto.md",
     "15-casos-de-uso/12-comparar-tabelas.md",
+    "19-automacao-e-dados/README.md",
     "playbooks/04-integridade-de-estoque.md",
     "playbooks/05-operacoes-entre-empresas.md",
     "playbooks/06-duplicidades-e-orfaos.md",
@@ -6645,6 +8407,9 @@
     "03-divergencia-de-dados.sql"
    ],
    "citado_por": [
+    "19-automacao-e-dados/03-carga-de-arquivos.md",
+    "19-automacao-e-dados/04-padroes-etl-elt.md",
+    "19-automacao-e-dados/README.md",
     "indices/por-problema.md",
     "indices/trilhas.md",
     "playbooks/05-operacoes-entre-empresas.md",
@@ -6676,6 +8441,7 @@
     "06-dml-e-transacoes/08-locks.md",
     "07-ddl-e-objetos/02-constraints.md",
     "16-mini-projetos/01-estoque/README.md",
+    "19-automacao-e-dados/README.md",
     "playbooks/01-estrutura-desconhecida.md",
     "playbooks/05-operacoes-entre-empresas.md",
     "playbooks/11-calculo-divergente.md"
@@ -6716,6 +8482,7 @@
     "15-casos-de-uso/05-anti-join.md",
     "15-casos-de-uso/12-comparar-tabelas.md",
     "18-integracoes/README.md",
+    "19-automacao-e-dados/README.md",
     "playbooks/03-divergencia-de-dados.md",
     "playbooks/04-integridade-de-estoque.md",
     "playbooks/06-duplicidades-e-orfaos.md"
@@ -6810,6 +8577,8 @@
     "09-plsql-avancado/17-utplsql.md",
     "13-administracao/08-dbms-scheduler.md",
     "16-mini-projetos/04-log-e-auditoria/README.md",
+    "19-automacao-e-dados/README.md",
+    "20-engenharia-de-software/README.md",
     "playbooks/02-objeto-dependencias-versao.md",
     "playbooks/04-integridade-de-estoque.md",
     "playbooks/06-duplicidades-e-orfaos.md",
@@ -6822,6 +8591,9 @@
    "citado_por": [
     "06-dml-e-transacoes/10-dml-error-logging.md",
     "13-administracao/08-dbms-scheduler.md",
+    "19-automacao-e-dados/01-scheduler-em-producao.md",
+    "19-automacao-e-dados/02-cadeias-e-dependencias.md",
+    "19-automacao-e-dados/README.md",
     "20-engenharia-de-software/04-debugging.md",
     "indices/por-problema.md",
     "indices/trilhas.md",
@@ -6860,6 +8632,7 @@
     "11-performance/09-sql-lento-em-plsql.md",
     "11-performance/10-ferramentas.md",
     "11-performance/README.md",
+    "17-conectividade/README.md",
     "kit/README.md",
     "playbooks/09-sessoes-e-bloqueios.md"
    ],
@@ -6867,6 +8640,7 @@
     "08-lentidao.sql"
    ],
    "citado_por": [
+    "19-automacao-e-dados/07-relatorios.md",
     "20-engenharia-de-software/06-antipadroes.md",
     "indices/por-problema.md",
     "indices/trilhas.md",
@@ -6902,6 +8676,7 @@
     "13-administracao/06-sessoes.md",
     "13-administracao/07-locks-e-bloqueios.md",
     "15-casos-de-uso/11-processamento-em-lote.md",
+    "21-ferramentas/README.md",
     "kit/README.md",
     "playbooks/08-lentidao.md",
     "playbooks/modelo-registro.md"
@@ -6911,6 +8686,8 @@
    ],
    "citado_por": [
     "13-administracao/07-locks-e-bloqueios.md",
+    "17-conectividade/09-diagnostico-de-conexao.md",
+    "21-ferramentas/02-datagrip.md",
     "indices/por-problema.md",
     "indices/trilhas.md",
     "playbooks/08-lentidao.md",
@@ -6943,12 +8720,14 @@
     "13-administracao/03-usuarios-e-perfis.md",
     "13-administracao/04-privilegios-e-roles.md",
     "13-administracao/09-flashback.md",
-    "13-administracao/12-auditoria.md"
+    "13-administracao/12-auditoria.md",
+    "17-conectividade/README.md"
    ],
    "sql": [
     "10-usuarios-e-permissoes.sql"
    ],
    "citado_por": [
+    "20-engenharia-de-software/10-comparacao-de-ambientes-e-checklist.md",
     "indices/por-problema.md",
     "playbooks/README.md",
     "referencias/05-glossario.md"
@@ -6978,6 +8757,7 @@
     "15-casos-de-uso/02-acumulado-mensal.md",
     "15-casos-de-uso/03-ranking-com-empate.md",
     "16-mini-projetos/03-faturamento/README.md",
+    "20-engenharia-de-software/README.md",
     "playbooks/03-divergencia-de-dados.md"
    ],
    "sql": [
@@ -6985,6 +8765,7 @@
    ],
    "citado_por": [
     "04-funcoes/09-analiticas-janelas.md",
+    "19-automacao-e-dados/07-relatorios.md",
     "20-engenharia-de-software/05-testes.md",
     "indices/por-problema.md",
     "indices/trilhas.md",
@@ -7019,6 +8800,8 @@
     "13-administracao/11-parametros-e-nls.md",
     "14-sgbds/10-transacoes-e-ddl.md",
     "15-casos-de-uso/12-comparar-tabelas.md",
+    "17-conectividade/README.md",
+    "20-engenharia-de-software/README.md",
     "kit/README.md",
     "playbooks/02-objeto-dependencias-versao.md",
     "playbooks/08-lentidao.md"
@@ -7028,6 +8811,8 @@
    ],
    "citado_por": [
     "12-sqlplus-sqlcl/07-whenever-sqlerror.md",
+    "20-engenharia-de-software/09-implantacao-e-rollback.md",
+    "20-engenharia-de-software/10-comparacao-de-ambientes-e-checklist.md",
     "indices/por-problema.md",
     "indices/trilhas.md",
     "playbooks/02-objeto-dependencias-versao.md",
@@ -7053,6 +8838,7 @@
     "00-ambiente/README.md",
     "10-dicionario-de-dados/10-roteiro-de-descoberta.md",
     "15-casos-de-uso/README.md",
+    "20-engenharia-de-software/README.md",
     "kit/README.md",
     "playbooks/01-estrutura-desconhecida.md",
     "playbooks/02-objeto-dependencias-versao.md",
@@ -7074,6 +8860,13 @@
     "18-integracoes/03-java-jdbc.md",
     "18-integracoes/09-padroes-de-integracao.md",
     "20-engenharia-de-software/04-debugging.md",
+    "20-engenharia-de-software/README.md",
+    "21-ferramentas/02-datagrip.md",
+    "21-ferramentas/05-git-no-dia-a-dia.md",
+    "21-ferramentas/06-produtividade.md",
+    "22-ia-aplicada/01-panorama.md",
+    "22-ia-aplicada/03-fluxo-verificavel-e-prompts.md",
+    "22-ia-aplicada/README.md",
     "README.md",
     "indices/por-problema.md",
     "indices/trilhas.md",
@@ -7098,6 +8891,7 @@
    ],
    "sql": [],
    "citado_por": [
+    "20-engenharia-de-software/09-implantacao-e-rollback.md",
     "indices/trilhas.md",
     "playbooks/01-estrutura-desconhecida.md",
     "playbooks/09-sessoes-e-bloqueios.md",
@@ -7184,6 +8978,8 @@
    ],
    "sql": [],
    "citado_por": [
+    "17-conectividade/06-connection-pools.md",
+    "19-automacao-e-dados/03-carga-de-arquivos.md",
     "indices/por-problema.md",
     "indices/trilhas.md",
     "referencias/01-folha-sql.md",
@@ -7207,12 +9003,14 @@
     "Objetos inválidos e dependências",
     "Privilégio, conta e espaço",
     "Conexão",
+    "Integração, rede de saída e tempo de leitura",
     "PLS- (compilação)",
     "SP2- (SQL*Plus)",
     "Documentação oficial"
    ],
    "links": [
     "01-fundamentos/09-ordem-logica-do-select.md",
+    "03-expressoes-e-condicoes/03-decode.md",
     "07-ddl-e-objetos/03-estados-de-constraint.md",
     "09-plsql-avancado/05-tabela-mutante.md",
     "09-plsql-avancado/08-bulk-collect-forall.md",
@@ -7225,13 +9023,23 @@
     "13-administracao/03-usuarios-e-perfis.md",
     "13-administracao/04-privilegios-e-roles.md",
     "13-administracao/07-locks-e-bloqueios.md",
+    "17-conectividade/04-sqlnet-e-seguranca-de-rede.md",
+    "17-conectividade/06-connection-pools.md",
+    "17-conectividade/08-database-links.md",
+    "17-conectividade/09-diagnostico-de-conexao.md",
+    "18-integracoes/07-http-de-dentro-do-banco.md",
+    "18-integracoes/09-padroes-de-integracao.md",
+    "20-engenharia-de-software/02-tratamento-de-erros.md",
     "playbooks/09-sessoes-e-bloqueios.md",
     "referencias/03-mascaras-de-formato.md"
    ],
    "sql": [],
    "citado_por": [
+    "17-conectividade/09-diagnostico-de-conexao.md",
     "18-integracoes/01-principios.md",
     "20-engenharia-de-software/02-tratamento-de-erros.md",
+    "21-ferramentas/02-datagrip.md",
+    "22-ia-aplicada/01-panorama.md",
     "README.md",
     "indices/por-problema.md",
     "indices/trilhas.md",
@@ -7374,6 +9182,14 @@
     "16-mini-projetos/03-faturamento/README.md",
     "16-mini-projetos/04-log-e-auditoria/README.md",
     "16-mini-projetos/05-api-com-utplsql/README.md",
+    "17-conectividade/01-caminho-de-uma-conexao.md",
+    "17-conectividade/02-metodos-de-nomeacao.md",
+    "17-conectividade/03-listener-e-servicos.md",
+    "17-conectividade/04-sqlnet-e-seguranca-de-rede.md",
+    "17-conectividade/06-connection-pools.md",
+    "17-conectividade/07-identidade-e-instrumentacao.md",
+    "17-conectividade/08-database-links.md",
+    "17-conectividade/README.md",
     "18-integracoes/01-principios.md",
     "18-integracoes/05-csharp-powershell-shell.md",
     "18-integracoes/07-http-de-dentro-do-banco.md",
@@ -7381,6 +9197,20 @@
     "18-integracoes/09-padroes-de-integracao.md",
     "18-integracoes/10-quando-nao-usar-plsql.md",
     "18-integracoes/README.md",
+    "19-automacao-e-dados/01-scheduler-em-producao.md",
+    "19-automacao-e-dados/03-carga-de-arquivos.md",
+    "19-automacao-e-dados/05-processamento-paralelo.md",
+    "19-automacao-e-dados/06-modelagem-analitica-e-bi.md",
+    "19-automacao-e-dados/README.md",
+    "20-engenharia-de-software/01-arquitetura-de-codigo.md",
+    "20-engenharia-de-software/04-debugging.md",
+    "20-engenharia-de-software/05-testes.md",
+    "20-engenharia-de-software/07-versionamento.md",
+    "20-engenharia-de-software/08-ci-cd.md",
+    "20-engenharia-de-software/09-implantacao-e-rollback.md",
+    "20-engenharia-de-software/README.md",
+    "21-ferramentas/README.md",
+    "22-ia-aplicada/README.md",
     "README.md",
     "kit/README.md",
     "kit/oradiag/README.md",
@@ -7399,6 +9229,8 @@
    ],
    "sql": [],
    "citado_por": [
+    "22-ia-aplicada/01-panorama.md",
+    "22-ia-aplicada/06-repositorio-como-base-de-conhecimento.md",
     "README.md",
     "indices/README.md",
     "indices/por-problema.md",
