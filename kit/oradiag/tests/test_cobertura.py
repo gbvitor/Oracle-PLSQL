@@ -55,8 +55,8 @@ def test_sql_dicionario():
 
 def completo(snap):
     a = copy.deepcopy(snap)
-    a["formato"] = 2
-    a["meta"]["cobertura"] = {"versao": 1, "dicionario": "DBA", "schema_existe": True,
+    a["formato"] = 3
+    a["meta"]["cobertura"] = {"versao": 2, "dicionario": "DBA", "schema_existe": True, "pendencias": [],
                              "grants_recebidos": "coletado"}
     return a
 
@@ -91,3 +91,15 @@ def test_cli_gate(snap, tmp_path):
     a["meta"]["cobertura"]["dicionario"] = "ALL"
     q.write_text(json.dumps(a))
     assert main(args) == 2
+
+
+def test_gate_recusa_fk_nao_resolvida(snap):
+    a = completo(snap)
+    a["meta"]["cobertura"]["pendencias"] = ["FK com referência não resolvida"]
+    assert motivos_gate(a)
+
+
+def test_gate_recusa_formato_2(snap):
+    a = completo(snap)
+    a["formato"] = 2
+    assert motivos_gate(a)

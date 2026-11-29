@@ -56,6 +56,12 @@ A partir do oradiag 0.2.0 (formato 2), defaults e expressões preservam os espa�
 
 Snapshots de formatos diferentes não são comparáveis. Capturas antigas (formato 1) podem ser lidas para análise histórica, com aviso, mas não são aceitas como gate de homologação com `--falhar-se-diferente`. Recapture ambos os ambientes antes de homologar. Capturas formato 2 anteriores ao oradiag 0.3.0 não registram a nova cobertura; podem ser lidas, mas não servem como gate. Recapture ambos. Igualdade do snapshot não comprova igualdade integral do schema.
 
+## Fidelidade estrutural (formato 3)
+
+O oradiag 0.4.0 acrescenta semântica BYTE/CHAR, capacidade em bytes, colunas invisíveis de usuário, DEFAULT ON NULL, atributos de identity, condições CHECK via LONG, chave e colunas pai de FK, DEFERRED/RELY e atributos de disparo de triggers. O nome da sequence interna de identity e nomes de constraints pai gerados não são usados como identidade semântica. Opções de identity são registradas como retornadas pelo dicionário (podem exigir revisão manual após alterações de sequence). Referências ou atributos não resolvidos bloqueiam o gate. Formatos 1 e 2 continuam disponíveis para leitura histórica entre capturas do mesmo formato, mas o gate exige formato 3. Novas consultas e testes aguardam execução no CI; DDL integral, consistência de captura e dependências permanecem pendentes.
+
+Referência Oracle 19c: [ALL_TAB_COLS](https://docs.oracle.com/en/database/oracle/oracle-database/19/refrn/ALL_TAB_COLS.html), [ALL_TAB_IDENTITY_COLS](https://docs.oracle.com/en/database/oracle/oracle-database/19/refrn/ALL_TAB_IDENTITY_COLS.html), [ALL_CONSTRAINTS](https://docs.oracle.com/en/database/oracle/oracle-database/19/refrn/ALL_CONSTRAINTS.html), [ALL_TRIGGERS](https://docs.oracle.com/en/database/oracle/oracle-database/19/refrn/ALL_TRIGGERS.html).
+
 ## Exemplo real
 
 Executado em 2026-11-28 no Oracle 21c XE: dois usuários com o schema de exemplo do repositório ([00-ambiente](../../00-ambiente/README.md)) e o mesmo package; no segundo (`LAB_KIT2`), três mudanças de estrutura e uma de código. Trecho do relatório gerado (completo em [exemplos/diff-lab_kit-x-lab_kit2.md](exemplos/diff-lab_kit-x-lab_kit2.md)):
@@ -119,7 +125,7 @@ Em modo DBA, as consultas abaixo usam as visões DBA_ equivalentes; em ALL, as o
 - **Código wrapped** é comparado pelo texto ofuscado: mesma origem, wraps diferentes podem divergir.
 - Views com mais de alguns MB de texto e LONG muito grandes não foram testados.
 - O diagrama Mermaid usa o tipo sem tamanho (`VARCHAR2`, não `VARCHAR2(60)`), por limitação de sintaxe do `erDiagram`. A sintaxe gerada **não foi validada num renderizador** nesta versão; o GitHub renderiza blocos `mermaid` em Markdown.
-- A versão original foi testada em Oracle 21c XE (21.3) e 26ai Free (23.26.4). A nova seleção DBA/ALL aguarda execução integrada. **19c não testado**; as visões e colunas usadas existem desde o 12.2 (`SEARCH_CONDITION_VC` em `ALL_CONSTRAINTS` é a mais recente).
+- A versão original foi testada em Oracle 21c XE (21.3) e 26ai Free (23.26.4). A nova seleção DBA/ALL aguarda execução integrada. **19c não testado**; as visões e colunas usadas existem desde o 12.2 (confira as referências oficiais acima).
 
 ## Cenários de uso
 
@@ -138,6 +144,8 @@ python -m pytest tests
 
 - Testes unitários (normalização, diff, documentação) rodam sem banco, sobre um snapshot fictício em `tests/conftest.py`.
 - `tests/test_integracao.py` só roda com `ORA_DSN`, `ORA_USER` e `ORA_PASSWORD` definidos, apontando para um schema com o schema de exemplo instalado; sem eles, é pulado.
+
+O teste de fidelidade que cria e remove objetos exclusivos exige também `ORA_TESTE_DDL=1`, exclusivamente em laboratório descartável; nunca habilite em produção.
 
 Resultado em 2026-11-28: 13 testes unitários aprovados; integração aprovada no 21c XE e no 26ai Free.
 

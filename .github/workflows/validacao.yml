@@ -67,6 +67,7 @@ jobs:
           ORA_USER: estudo
           ORA_PASSWORD: Estudo#2026
           ORA_DSN: localhost:1521/XEPDB1
+          ORA_TESTE_DDL: '1' # somente container descartável do CI
         run: |
           pip install -r kit/oradiag/requirements-dev.txt
           cd kit/oradiag && python -m pytest -q -m integracao

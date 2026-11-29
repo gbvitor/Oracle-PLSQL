@@ -146,6 +146,8 @@ independente feita (14 arquivos, nenhum erro grave, 13 ajustes aplicados).
 
 **Estabilização, etapa 5 (AUD-006):** CI #22, commit cd63333, aprovado: 245 unidades (230 executadas, 15 manuais), zero falhas; 21 testes do executor, 18 unitários oradiag aprovados, 1 integração ignorada. Oradiag 0.3.0 agora seleciona ALL ou DBA de forma explícita ou automática, registra cobertura e recusa gate com metadados incompletos/legados. Integração real habilitada no CI de 21c. Novos testes aguardam execução. A cobertura DBA não substitui validação de DDL real nem inclui categorias ainda não implementadas.
 
+**Estabilização, etapa 6 (AUD-007, primeira parte):** CI #23 (a4ceb23) aprovado em Oracle 21c XE: 245 unidades, zero falhas; 21 testes do executor, 28 unitários do oradiag e 2 integrações aprovados. Oradiag 0.4.0/formato 3 amplia atributos de colunas, FKs, CHECKs, identity e triggers, com teste de alteração de FK apontando para outra chave da mesma tabela. Teste DDL habilitado exclusivamente no container descartável do CI. As consultas e os novos testes ainda não foram executados nesta versão. DDL integral, dependências, consistência da captura e homologação em 19c permanecem pendentes.
+
 **Pendências de código e conteúdo** (ver também a seção 6):
 - `kit/` ainda lê visões `ALL_` em vários scripts; o `oradiag` agora seleciona DBA/ALL, aguardando validação integrada. Ampliar a fidelidade dos metadados e testar outro schema com usuário de diagnóstico.
 - `oradiag checar` (regras de qualidade para CI) não foi feito.

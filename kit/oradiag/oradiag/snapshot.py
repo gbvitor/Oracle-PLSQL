@@ -26,8 +26,11 @@ def tipo_coluna(c: dict[str, Any]) -> str:
     """Tipo legível: VARCHAR2(60 CHAR), NUMBER(10,2), DATE, TIMESTAMP(6)..."""
     t = c["data_type"]
     if t in ("VARCHAR2", "NVARCHAR2", "CHAR", "NCHAR"):
-        sem = " CHAR" if c.get("char_used") == "C" and t in ("VARCHAR2", "CHAR") else ""
-        return f"{t}({c['char_length']}{sem})"
+        sem = c.get("char_used")
+        if t in ("VARCHAR2", "CHAR") and sem == "B":
+            return f"{t}({c['data_length']} BYTE)"
+        sufixo = " CHAR" if t in ("VARCHAR2", "CHAR") and sem == "C" else ""
+        return f"{t}({c['char_length']}{sufixo})"
     if t == "RAW":
         return f"RAW({c['data_length']})"
     if t == "NUMBER":
@@ -60,7 +63,9 @@ def capturar(con, schema: str, com_fonte: bool = False, dicionario: str = 'auto'
             avisos.append('Fallback para ALL; views DBA inacessíveis: ' + ', '.join(faltam))
         if not encontrado:
             avisos.append('Existência do schema não confirmada pelas visões disponíveis.')
-    cobertura = {'versao': 1, 'dicionario': modo, 'pedido': dicionario,
+    pendencias: list[str] = []
+    cobertura = {'versao': 2, 'dicionario': modo, 'pedido': dicionario,
+                 'pendencias': pendencias,
                  'schema_existe': True if encontrado else None,
                  'grants_recebidos': 'nao_coletado', 'dba_inacessiveis': faltam}
 
@@ -115,22 +120,62 @@ def capturar(con, schema: str, com_fonte: bool = False, dicionario: str = 'auto'
     for c in ler("""
             SELECT c.table_name, c.column_name, c.column_id, c.data_type, c.data_length,
                    c.char_length, c.char_used, c.data_precision, c.data_scale, c.nullable,
-                   c.data_default, c.virtual_column, c.identity_column, cc.comments
+                   c.data_default, c.virtual_column, c.identity_column, cc.comments,
+                   c.default_on_null, c.hidden_column, c.char_col_decl_length,
+                   c.data_type_owner, c.collation
               FROM all_tab_cols c
               LEFT JOIN all_col_comments cc
                 ON cc.owner = c.owner AND cc.table_name = c.table_name AND cc.column_name = c.column_name
-             WHERE c.owner = :o AND c.hidden_column = 'NO'""", o=o):
+             WHERE c.owner = :o AND (c.hidden_column = 'NO' OR c.user_generated = 'YES')""", o=o):
         if c["table_name"] not in tabelas:
             continue  # coluna de view ou de tabela excluída
         tabelas[c["table_name"]]["colunas"][c["column_name"]] = {
             "posicao": c["column_id"],
             "tipo": tipo_coluna(c),
+            "dono_tipo": "(schema)" if c["data_type_owner"] == o else c["data_type_owner"],
+            "semantica": c["char_used"],
+            "bytes_max": c["data_length"] if c["char_used"] in ("B", "C") else None,
+            "caracteres_max": c["char_length"] if c["char_used"] in ("B", "C") else None,
+            "comprimento_declarado": c["char_col_decl_length"] if c["char_used"] in ("B", "C") else None,
+            "collation": c["collation"],
+            "invisivel": c["hidden_column"] == "YES",
+            "default_on_null": c["default_on_null"] == "YES",
             "nulo": c["nullable"] == "Y",
             "default": None if c["identity_column"] == "YES" else valor(c["data_default"]),
             "virtual": c["virtual_column"] == "YES",
             "identity": c["identity_column"] == "YES",
             "comentario": c["comments"],
         }
+
+    # O nome da sequence interna é gerado e não é comparado; opções e modo são.
+    for ident in ler("""
+            SELECT table_name, column_name, generation_type, identity_options
+              FROM all_tab_identity_cols WHERE owner = :o""", o=o):
+        coluna = tabelas.get(ident["table_name"], {}).get("colunas", {}).get(ident["column_name"])
+        if coluna is not None:
+            coluna["identity_geracao"] = ident["generation_type"]
+            coluna["identity_opcoes"] = ident["identity_options"]
+    for tab, t in tabelas.items():
+        for nome, c in t["colunas"].items():
+            if c["identity"] and not c.get("identity_geracao"):
+                pendencias.append(f"identity sem metadados: {tab}.{nome}")
+
+    # LONG deve ser lido diretamente: SEARCH_CONDITION_VC pode truncar.
+    condicoes = {r["constraint_name"]: valor(r["search_condition"])
+                 for r in ler("""
+                     SELECT constraint_name, search_condition
+                       FROM all_constraints
+                      WHERE owner = :o AND constraint_type = 'C'""", o=o)}
+    # A chave pai pode estar em outro schema e pode ser UNIQUE, não só PK.
+    cols_pai: dict[str, list[str]] = defaultdict(list)
+    for r in ler("""
+            SELECT k.constraint_name, c.column_name
+              FROM all_constraints k
+              JOIN all_cons_columns c ON c.owner = k.r_owner
+                                     AND c.constraint_name = k.r_constraint_name
+             WHERE k.owner = :o AND k.constraint_type = 'R'
+             ORDER BY k.constraint_name, c.position""", o=o):
+        cols_pai[r["constraint_name"]].append(r["column_name"])
 
     cols_cons: dict[str, list[str]] = defaultdict(list)
     for r in ler("""
@@ -139,20 +184,31 @@ def capturar(con, schema: str, com_fonte: bool = False, dicionario: str = 'auto'
         cols_cons[r["constraint_name"]].append(r["column_name"])
 
     for k in ler("""
-            SELECT k.constraint_name, k.constraint_type, k.table_name, k.search_condition_vc,
-                   r.owner AS r_owner, r.table_name AS r_table, k.delete_rule, k.status,
-                   k.validated, k.deferrable, k.generated
+            SELECT k.constraint_name, k.constraint_type, k.table_name,
+                   k.r_owner, k.r_constraint_name, r.table_name AS r_table,
+                   r.generated AS r_generated, r.constraint_type AS r_tipo,
+                   k.delete_rule, k.status, k.validated, k.deferrable, k.generated,
+                   k.deferred, k.rely
               FROM all_constraints k
               LEFT JOIN all_constraints r ON r.owner = k.r_owner AND r.constraint_name = k.r_constraint_name
              WHERE k.owner = :o AND k.constraint_type IN ('P', 'U', 'R', 'C')""", o=o):
         if k["table_name"] not in tabelas:
             continue
-        cond = valor(k["search_condition_vc"])
+        cond = condicoes.get(k["constraint_name"])
+        if k["constraint_type"] == "C" and cond is None:
+            pendencias.append("CHECK sem condição: " + k["constraint_name"])
+        if k["constraint_type"] == "R" and (not k["r_table"] or not cols_pai.get(k["constraint_name"])):
+            pendencias.append("FK com referência não resolvida: " + k["constraint_name"])
         gerado = k["generated"] == "GENERATED NAME"
         cols = cols_cons.get(k["constraint_name"], [])
-        if k["constraint_type"] == "C" and gerado and cond and cond.upper().endswith("IS NOT NULL") \
-                and len(cols) == 1:
-            continue  # NOT NULL já está na coluna
+        # Só omite NOT NULL gerado e simples, já refletido no atributo nulo.
+        if k["constraint_type"] == "C" and gerado and cond and len(cols) == 1:
+            citado = '"' + cols[0].replace('"', '""') + '"'
+            col = tabelas[k["table_name"]]["colunas"].get(cols[0], {})
+            if (cond == citado + " IS NOT NULL" and col.get("nulo") is False
+                    and k["status"] == "ENABLED" and k["validated"] == "VALIDATED"
+                    and k["deferrable"] == "NOT DEFERRABLE"):
+                continue
         # Nome gerado (SYS_C...) muda de um ambiente para outro: a chave vira a assinatura.
         chave = (f"(gerado) {k['constraint_type']} {','.join(cols)} {cond or ''}".strip()
                  if gerado else k["constraint_name"])
@@ -162,7 +218,13 @@ def capturar(con, schema: str, com_fonte: bool = False, dicionario: str = 'auto'
             "condicao": cond,
             "referencia": (f"{k['r_owner']}.{k['r_table']}" if k["r_owner"] and k["r_owner"] != o
                            else k["r_table"]),
+            "referencia_dono": "(schema)" if k["r_owner"] == o else k["r_owner"],
+            "referencia_colunas": cols_pai.get(k["constraint_name"]) if k["constraint_type"] == "R" else None,
+            "referencia_tipo": k["r_tipo"],
+            "referencia_constraint": k["r_constraint_name"] if k["r_generated"] == "USER NAME" else None,
             "on_delete": k["delete_rule"] if k["constraint_type"] == "R" else None,
+            "inicialmente_deferred": k["deferred"] == "DEFERRED",
+            "rely": k["rely"] if k["validated"] != "VALIDATED" else None,
             "status": k["status"],
             "validada": k["validated"] == "VALIDATED",
             "deferrable": k["deferrable"] == "DEFERRABLE",
@@ -218,12 +280,20 @@ def capturar(con, schema: str, com_fonte: bool = False, dicionario: str = 'auto'
 
     for t in ler("""
             SELECT trigger_name, table_name, trigger_type, triggering_event, base_object_type,
-                   status, when_clause
+                   status, when_clause, table_owner, action_type, referencing_names,
+                   crossedition, before_statement, before_row, after_row, after_statement,
+                   instead_of_row, fire_once, apply_server_only
               FROM all_triggers WHERE owner = :o""", o=o):
         snap["triggers"][t["trigger_name"]] = {
             "tabela": t["table_name"], "momento": t["trigger_type"],
             "evento": t["triggering_event"], "objeto_base": t["base_object_type"],
             "status": t["status"], "when": valor(t["when_clause"]),
+            "dono_tabela": "(schema)" if t["table_owner"] == o else t["table_owner"],
+            "acao": t["action_type"], "referencing": t["referencing_names"],
+            "crossedition": t["crossedition"],
+            "secoes": [sec for sec in ("before_statement", "before_row", "after_row",
+                       "after_statement", "instead_of_row") if t[sec] == "YES"],
+            "fire_once": t["fire_once"], "apply_server_only": t["apply_server_only"],
         }
 
     for s in ler("""

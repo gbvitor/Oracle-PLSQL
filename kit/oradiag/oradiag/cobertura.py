@@ -5,6 +5,7 @@ SUFIXOS = (
     "TABLES", "TAB_COMMENTS", "TAB_COLS", "COL_COMMENTS", "CONS_COLUMNS",
     "CONSTRAINTS", "IND_COLUMNS", "IND_EXPRESSIONS", "INDEXES", "VIEWS",
     "SOURCE", "TRIGGERS", "SEQUENCES", "SYNONYMS", "OBJECTS", "TAB_PRIVS",
+    "TAB_IDENTITY_COLS",
 )
 VISOES_DBA = tuple("DBA_" + s for s in SUFIXOS) + (
     "DBA_USERS", "DBA_SYS_PRIVS", "DBA_ROLE_PRIVS",
@@ -50,14 +51,16 @@ def motivos_gate(snap):
     meta = snap.get("meta", {})
     cobertura = meta.get("cobertura", {})
     motivos = []
-    if snap.get("formato") != 2:
+    if snap.get("formato") != 3:
         motivos.append("formato legado ou desconhecido")
-    if cobertura.get("versao") != 1 or cobertura.get("dicionario") != "DBA":
+    if cobertura.get("versao") != 2 or cobertura.get("dicionario") != "DBA":
         motivos.append("visibilidade integral das categorias coletadas não comprovada por DBA")
     if cobertura.get("schema_existe") is not True:
         motivos.append("existência do schema não confirmada")
     if cobertura.get("grants_recebidos") != "coletado":
         motivos.append("grants recebidos não coletados")
+    if cobertura.get("pendencias") != []:
+        motivos.append("atributos estruturais não coletados ou não resolvidos")
     for cat in CATEGORIAS:
         if not isinstance(snap.get(cat), dict):
             motivos.append("categoria ausente ou inválida: " + cat)
