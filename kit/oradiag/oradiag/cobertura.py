@@ -1,6 +1,8 @@
 """Seleção explícita do dicionário e limites da evidência de comparação."""
 import re
 
+from .janela import janela_estavel
+
 SUFIXOS = (
     "TABLES", "TAB_COMMENTS", "TAB_COLS", "COL_COMMENTS", "CONS_COLUMNS",
     "CONSTRAINTS", "IND_COLUMNS", "IND_EXPRESSIONS", "INDEXES", "VIEWS",
@@ -53,12 +55,14 @@ def motivos_gate(snap):
     motivos = []
     if snap.get("formato") != 4:
         motivos.append("formato legado ou desconhecido")
-    if cobertura.get("versao") != 3 or cobertura.get("dicionario") != "DBA":
+    if cobertura.get("versao") != 4 or cobertura.get("dicionario") != "DBA":
         motivos.append("visibilidade integral das categorias coletadas não comprovada por DBA")
     if cobertura.get("schema_existe") is not True:
         motivos.append("existência do schema não confirmada")
     if cobertura.get("grants_recebidos") != "coletado":
         motivos.append("grants recebidos não coletados")
+    if not janela_estavel(cobertura.get("janela", {})):
+        motivos.append("estabilidade temporal não comprovada pela sondagem do inventário")
     if cobertura.get("pendencias") != []:
         motivos.append("atributos estruturais não coletados ou não resolvidos")
     for cat in CATEGORIAS:

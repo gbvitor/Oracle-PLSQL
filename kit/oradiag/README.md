@@ -76,7 +76,15 @@ O comando ddl chama GET_DDL com parâmetros de ligação, lê o CLOB retornado s
 
 Fontes oficiais: [ALL_TRIGGER_ORDERING](https://docs.oracle.com/en/database/oracle/oracle-database/19/refrn/ALL_TRIGGER_ORDERING.html), [ALL_DEPENDENCIES](https://docs.oracle.com/en/database/oracle/oracle-database/19/refrn/ALL_DEPENDENCIES.html), [DBMS_METADATA](https://docs.oracle.com/en/database/oracle/oracle-database/19/arpls/DBMS_METADATA.html).
 
-O gate agora exige formato 4 e cobertura correspondente. Formatos anteriores são apenas históricos; recapture ambos os lados. Novos testes aguardam CI. A extração é pontual, não compara DDL automaticamente; captura consistente sob DDL concorrente continua pendente.
+O gate exige formato 4 e cobertura correspondente. Formatos anteriores são apenas históricos; recapture ambos os lados. A versão 0.5.0 foi validada no CI #25 em 21c XE (41 unitários e 4 integrações). A extração é pontual, não compara DDL automaticamente.
+
+## Estabilidade temporal (0.6.0)
+
+A captura registra a impressão digital do inventário de objetos antes e depois das consultas, usando IDs, nomes, tipos, status, edição e LAST_DDL_TIME. Registra horários UTC e contagens; se os marcos divergirem, o relatório alerta e o gate retorna 2. Capturas anteriores sem esta evidência não servem mais como gate, embora o formato estrutural 4 permaneça comparável.
+
+Isso é uma sondagem, não uma garantia de consistência transacional: alterações e reversões entre os marcos, DDL dentro da mesma resolução de segundos de LAST_DDL_TIME, mudanças de privilégios/objetos externos e outras alterações invisíveis ao inventário podem escapar. Faça capturas em janela controlada sem DDL concorrente. A ferramenta não inicia nem encerra transações do chamador. A captura de metadados continua somente SELECT. Teste com DDL de outra sessão adicionado ao laboratório descartável; validação desta versão pendente.
+
+Referência oficial: [ALL_OBJECTS 19c](https://docs.oracle.com/en/database/oracle/oracle-database/19/refrn/ALL_OBJECTS.html) e [consistência de leitura](https://docs.oracle.com/en/database/oracle/oracle-database/19/cncpt/data-concurrency-and-consistency.html).
 
 ## Exemplo real
 

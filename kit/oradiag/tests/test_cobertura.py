@@ -6,6 +6,7 @@ import pytest
 
 from oradiag.cobertura import escolher, sql_dicionario, motivos_gate, VISOES_DBA
 from oradiag.cli import main
+from oradiag.janela import assinatura, avaliar_janela
 from oradiag.diff import comparar, relatorio
 
 
@@ -57,7 +58,8 @@ def completo(snap):
     a = copy.deepcopy(snap)
     a["formato"] = 4
     a["dependencias"] = {}
-    a["meta"]["cobertura"] = {"versao": 3, "dicionario": "DBA", "schema_existe": True, "pendencias": [],
+    a["meta"]["cobertura"] = {"versao": 4, "dicionario": "DBA", "schema_existe": True, "pendencias": [],
+                             "janela": avaliar_janela(assinatura([]), assinatura([])),
                              "grants_recebidos": "coletado"}
     return a
 
@@ -103,4 +105,16 @@ def test_gate_recusa_fk_nao_resolvida(snap):
 def test_gate_recusa_formato_2(snap):
     a = completo(snap)
     a["formato"] = 2
+    assert motivos_gate(a)
+
+
+def test_gate_recusa_janela_alterada(snap):
+    a = completo(snap)
+    a["meta"]["cobertura"]["janela"] = avaliar_janela(assinatura([]), assinatura([{"id": 1}]))
+    assert motivos_gate(a)
+
+
+def test_gate_recusa_snapshot_antigo_sem_janela(snap):
+    a = completo(snap)
+    del a["meta"]["cobertura"]["janela"]
     assert motivos_gate(a)

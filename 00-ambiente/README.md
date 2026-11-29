@@ -31,14 +31,16 @@ Banco completo na sua máquina, com acesso de administrador. Requer Docker ou Po
 ### Subir o banco
 
 ```bash
+read -r -s -p 'Senha administrativa do laboratorio: ' ORACLE_PWD; echo
+export ORACLE_PWD
 docker run -d --name oracle-free \
-  -p 1521:1521 \
-  -e ORACLE_PWD='Oracle#2026' \
+  -p 127.0.0.1:1521:1521 \
+  -e ORACLE_PWD \
   -v oracle-free-data:/opt/oracle/oradata \
   container-registry.oracle.com/database/free:latest
 ```
 
-- `ORACLE_PWD` define a senha de SYS, SYSTEM e PDBADMIN.
+- `ORACLE_PWD` define a senha de SYS, SYSTEM e PDBADMIN. Use uma senha exclusiva do laboratório; não reutilize credenciais reais. Após iniciar, execute `unset ORACLE_PWD` no shell. Usuários com acesso ao Docker ainda podem inspecionar variáveis do container.
 - O volume `oracle-free-data` mantém os dados quando o container é recriado.
 - A primeira inicialização leva alguns minutos. Acompanhe com `docker logs -f oracle-free` até aparecer `DATABASE IS READY TO USE!`.
 - Para trocar a senha depois: `docker exec oracle-free /opt/oracle/setPassword.sh <nova_senha>`.
@@ -62,7 +64,7 @@ O CDB raiz (serviço `FREE`) não deve receber objetos de estudo; use sempre o P
 docker cp 00-ambiente oracle-free:/tmp/00-ambiente
 
 # cria o usuário de estudo
-docker exec -it oracle-free sqlplus system/'Oracle#2026'@FREEPDB1 @/tmp/00-ambiente/01-criar-usuario.sql
+docker exec -it oracle-free sqlplus system@FREEPDB1 @/tmp/00-ambiente/01-criar-usuario.sql
 
 # instala o schema como o usuário de estudo
 docker exec -it oracle-free sqlplus estudo/'Estudo#2026'@FREEPDB1 @/tmp/00-ambiente/instalar.sql
@@ -76,11 +78,14 @@ A pasta [compose/](compose/compose.yaml) sobe o Oracle Free (imagem comunitária
 
 ```bash
 cd 00-ambiente/compose
+read -r -s -p 'Senha administrativa do laboratorio: ' ORACLE_PASSWORD; echo
+export ORACLE_PASSWORD
 docker compose up -d
-docker compose logs -f oracle     # esperar DATABASE IS READY TO USE!
+docker compose logs -f oracle     # esperar DATABASE IS READY TO USE!, Ctrl+C
+unset ORACLE_PASSWORD
 ```
 
-Conexão: `estudo/Estudo#2026@localhost:1521/FREEPDB1` (outra porta: `ORACLE_PORTA=1530 docker compose up -d`). **Testado** em 2026-11-28 com o 26ai Free: a conferência da carga sai toda `OK`. A senha de SYSTEM vem da variável `ORACLE_PASSWORD` (há um padrão de laboratório no arquivo). Para o 21c XE, o mais próximo do 19c, troque a imagem por `gvenzl/oracle-xe:21-slim` e `PDB` por `XEPDB1`. É a mesma imagem que o [executor de testes](../testes/README.md) e o CI usam.
+Conexão: `estudo/Estudo#2026@localhost:1521/FREEPDB1` (outra porta: defina `ORACLE_PORTA=1530` antes de iniciar). **Testado** em 2026-11-28 com o 26ai Free: a conferência da carga sai toda `OK`. A senha de SYSTEM vem da variável obrigatória `ORACLE_PASSWORD` (sem padrão); para o script SQL*Plus use senha forte compatível com o formato de conexão, sem aspas duplas. Em comandos Compose que releem a configuração, informe novamente a variável; não grave credenciais em arquivos versionados. Alterar a variável não troca automaticamente a senha de um banco existente. A porta fica vinculada a 127.0.0.1 e o usuário de estudo ainda tem credencial pública e privilégios elevados por necessidade didática: use somente em laboratório local descartável. Docker Engine anterior ao 28 pode permitir acesso a portas localhost a partir do mesmo segmento L2; atualize e use firewall. Consulte [Port publishing](https://docs.docker.com/engine/network/port-publishing/). O novo padrão de segurança aguarda teste de inicialização completo. Para o 21c XE, o mais próximo do 19c, troque a imagem por `gvenzl/oracle-xe:21-slim` e `PDB` por `XEPDB1`. É a mesma imagem que o [executor de testes](../testes/README.md) e o CI usam.
 
 ## Opção 3 — Instalação local
 

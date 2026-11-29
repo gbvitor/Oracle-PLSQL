@@ -10,9 +10,10 @@ services:
     image: gvenzl/oracle-free:slim
     container_name: oracle-lab
     ports:
-      - "${ORACLE_PORTA:-1521}:1521"
+      # Nunca publique este laboratório didático em todas as interfaces.
+      - "127.0.0.1:${ORACLE_PORTA:-1521}:1521"
     environment:
-      ORACLE_PASSWORD: ${ORACLE_PASSWORD:-Lab#Sys2026}
+      ORACLE_PASSWORD: ${ORACLE_PASSWORD:?Defina ORACLE_PASSWORD para o laboratorio}
       PDB: FREEPDB1
     volumes:
       - oracle-lab-dados:/opt/oracle/oradata

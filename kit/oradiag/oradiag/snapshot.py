@@ -13,6 +13,7 @@ from typing import Any
 from . import FORMATO, __version__
 from .normalizar import fonte, linhas, sha256, valor
 from .cobertura import escolher, sql_dicionario, sem_acesso
+from .janela import marco, avaliar_janela
 
 TIPOS_CODIGO = ("PACKAGE", "PACKAGE BODY", "PROCEDURE", "FUNCTION", "TRIGGER", "TYPE", "TYPE BODY")
 
@@ -81,7 +82,7 @@ def capturar(con, schema: str, com_fonte: bool = False, dicionario: str = 'auto'
         if not encontrado:
             avisos.append('Existência do schema não confirmada pelas visões disponíveis.')
     pendencias: list[str] = []
-    cobertura = {'versao': 3, 'dicionario': modo, 'pedido': dicionario,
+    cobertura = {'versao': 4, 'dicionario': modo, 'pedido': dicionario,
                  'pendencias': pendencias,
                  'schema_existe': True if encontrado else None,
                  'grants_recebidos': 'nao_coletado', 'dba_inacessiveis': faltam}
@@ -115,6 +116,9 @@ def capturar(con, schema: str, com_fonte: bool = False, dicionario: str = 'auto'
         "grants_concedidos": [],
         "grants_recebidos": [],
     }
+
+    inicio_janela = _dt.datetime.now(_dt.timezone.utc).isoformat(timespec='seconds')
+    antes = marco(ler, o)
 
     # Tabelas -------------------------------------------------------------------
     for t in ler("""
@@ -393,4 +397,11 @@ def capturar(con, schema: str, com_fonte: bool = False, dicionario: str = 'auto'
     else:
         cobertura["grants_recebidos"] = "coletado"
     snap["grants_recebidos"] = sorted(recebidos)
+    depois = marco(ler, o)
+    janela = avaliar_janela(antes, depois)
+    janela["inicio_utc"] = inicio_janela
+    janela["fim_utc"] = _dt.datetime.now(_dt.timezone.utc).isoformat(timespec="seconds")
+    cobertura["janela"] = janela
+    if janela["estado"] == "mudanca_detectada":
+        avisos.append("Inventário mudou durante a captura; não use este snapshot para homologação. Recapture em janela sem alterações.")
     return snap

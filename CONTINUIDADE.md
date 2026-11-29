@@ -150,6 +150,8 @@ independente feita (14 arquivos, nenhum erro grave, 13 ajustes aplicados).
 
 **Estabilização, etapa 7 (AUD-007):** CI #24 (95ec3c3): 245 unidades SQL sem falha, 21 testes do executor e 32 unitários oradiag aprovados; integração 2 aprovados, 1 falha (indicador BEFORE_ROW do trigger simples não marcado). A correção usa TRIGGER_TYPE para triggers simples, preserva indicadores brutos e usa os indicadores para compound triggers. Oradiag 0.5.0/formato 4 registra dependências e FOLLOWS/PRECEDES; novo comando ddl extrai GET_DDL pontual, sem execução. Acrescentados testes unitários e integração Oracle de ordenação, dependência e DDL. Validação desta versão pendente; consistência da captura e comparação automatizada do DDL continuam pendentes. Não houve teste em 19c.
 
+**Estabilização, etapa 8 (AUD-007/008):** CI #25 (d5bd5b5) aprovado: 230 scripts automáticos, 15 manuais, zero falhas; 21 testes do executor, 41 unitários oradiag e 4 integrações aprovados. Oradiag 0.6.0 registra marcos do inventário antes/depois, bloqueia o gate diante de mudança ou ausência da sondagem, sem alegar atomicidade. Teste de DDL de outra sessão no laboratório descartável. Compose restringe porta a localhost e exige senha administrativa explícita; exemplos locais e validação de configuração no CI atualizados. A senha didática fixa continua apenas para o schema de laboratório. Inicialização completa do Compose, novos testes e homologação 19c pendentes. Perfis de privilégios são a próxima frente.
+
 **Pendências de código e conteúdo** (ver também a seção 6):
 - `kit/` ainda lê visões `ALL_` em vários scripts; o `oradiag` agora seleciona DBA/ALL, aguardando validação integrada. Ampliar a fidelidade dos metadados e testar outro schema com usuário de diagnóstico.
 - `oradiag checar` (regras de qualidade para CI) não foi feito.
@@ -178,8 +180,8 @@ independente feita (14 arquivos, nenhum erro grave, 13 ajustes aplicados).
 
 ```bash
 dockerd &                      # se o daemon não estiver rodando (ambiente de nuvem)
-docker run -d --name ora21 -p 1521:1521 -e ORACLE_PASSWORD='<senha>' gvenzl/oracle-xe:21-slim
-docker run -d --name ora23 -p 1522:1521 -e ORACLE_PASSWORD='<senha>' gvenzl/oracle-free:slim
+docker run -d --name ora21 -p 127.0.0.1:1521:1521 -e ORACLE_PASSWORD='<senha>' gvenzl/oracle-xe:21-slim
+docker run -d --name ora23 -p 127.0.0.1:1522:1521 -e ORACLE_PASSWORD='<senha>' gvenzl/oracle-free:slim
 docker logs -f ora21           # esperar DATABASE IS READY TO USE!
 python3 testes/executar_sql.py --container ora21 --pdb XEPDB1   --senha-sys '<senha>'
 python3 testes/executar_sql.py --container ora23 --pdb FREEPDB1 --senha-sys '<senha>'

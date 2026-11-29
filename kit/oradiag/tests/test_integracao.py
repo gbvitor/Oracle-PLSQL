@@ -107,3 +107,40 @@ def test_ddl_real_somente_leitura():
         ddl = extrair(con, "TABLE", "CLIENTES")
         assert "CREATE TABLE" in ddl.upper()
         assert '"CLIENTES"' in ddl
+
+
+
+@pytest.mark.skipif(os.environ.get("ORA_TESTE_DDL") != "1", reason="DDL apenas em laboratório descartável autorizado")
+def test_detecta_ddl_de_outra_sessao_durante_captura(monkeypatch):
+    import oracledb
+    from uuid import uuid4
+    from oradiag import snapshot
+    from oradiag.cobertura import motivos_gate
+
+    tab = "TMP_OD_J_" + uuid4().hex[:10].upper()
+    args = dict(user=os.environ["ORA_USER"], password=os.environ["ORA_PASSWORD"],
+                dsn=os.environ["ORA_DSN"])
+    with oracledb.connect(**args) as con, oracledb.connect(**args) as outra:
+        original = snapshot.marco
+        criado = False
+
+        def marco_intercalado(ler, dono):
+            nonlocal criado
+            m = original(ler, dono)
+            if not criado:
+                with outra.cursor() as cur:
+                    cur.execute(f"CREATE TABLE {tab} (id NUMBER)")
+                criado = True
+            return m
+
+        monkeypatch.setattr(snapshot, "marco", marco_intercalado)
+        try:
+            a = snapshot.capturar(con, con.username, dicionario="dba")
+            j = a["meta"]["cobertura"]["janela"]
+            assert j["estado"] == "mudanca_detectada"
+            assert j["antes"]["sha256"] != j["depois"]["sha256"]
+            assert any("temporal" in m for m in motivos_gate(a))
+        finally:
+            if criado:
+                with outra.cursor() as cur:
+                    cur.execute(f"DROP TABLE {tab} PURGE")

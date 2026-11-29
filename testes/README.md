@@ -21,7 +21,7 @@ O cabeçalho `-- Teste  :` classifica o script: `automatico` (padrão), `dba` (r
 ## Como rodar
 
 ```bash
-docker run -d --name ora21 -p 1521:1521 -e ORACLE_PASSWORD='<senha>' gvenzl/oracle-xe:21-slim
+docker run -d --name ora21 -p 127.0.0.1:1521:1521 -e ORACLE_PASSWORD='<senha>' gvenzl/oracle-xe:21-slim
 docker logs -f ora21      # até "DATABASE IS READY TO USE!"
 python3 testes/executar_sql.py --container ora21 --pdb XEPDB1 --senha-sys '<senha>'
 ```
