@@ -1,102 +1,152 @@
 -- =============================================================================
--- Kit    : Em que tabela e coluna está gravado este valor? Busca de um valor em
---          todas as colunas de texto (e de número, se o valor for numérico)
+-- Kit    : Busca limitada de um valor nas colunas de tabelas visíveis
 -- Seção  : kit/sql
 -- Versão : 19c (VALIDATE_CONVERSION exige 12.2+)
--- Requer : ALL_TAB_COLUMNS, ALL_TABLES e SELECT nas tabelas pesquisadas
+-- Requer : ALL_TAB_COLUMNS, ALL_TABLES e acesso de leitura aos objetos
 -- Teste  : automatico
--- Validado: 21c XE 21.3 e 26ai Free 23.26.4 (2026-11-28)
+-- Erros esperados: nenhum
+-- Validado: revisão dos limites pendente de execução integrada.
 --
--- Somente leitura (só executa SELECT COUNT). Parâmetros:
---   :valor       valor procurado
---   :dono        schema (padrão: usuário conectado)
---   :modo        IGUAL (padrão; usa índice quando existe) ou CONTEM (LIKE '%valor%',
---                lê a tabela inteira; muito mais caro)
---   :max_linhas  pula tabelas com mais linhas que isto pelas estatísticas
---                (padrão: 1.000.000); as puladas são listadas no fim
--- Colunas CHAR são comparadas sem completar com espaços: em CHAR(10), 'ABC'
--- não casa com 'ABC       ' no modo IGUAL; use CONTEM nesse caso.
--- Uso típico: um número de documento aparece na tela do sistema e ninguém sabe
--- em que tabela ele fica. Rode em homologação ou fora do pico: são várias
--- consultas por tabela.
+-- Somente leitura. Padrão: uma tabela do laboratório, até 10000 linhas por
+-- consulta e 20 colunas. Para busca no schema visível inteiro, informe
+-- :tabela = NULL e :todas = 'S' conscientemente.
+-- NUM_ROWS é informativo; não autoriza ignorar o limite de leitura lógica.
+-- Cada consulta agrega no máximo max_linhas + 1 linhas da tabela, antes de
+-- testar o valor. Se ultrapassar o limite, a coluna é NÃO MEDIDA.
+-- Isso limita linhas entregues à agregação, não I/O, CPU ou tempo de execução.
+-- Sem ORDER BY: a seleção limitada não é amostra representativa.
+-- IGUAL usa igualdade (CHAR/NCHAR: remove espaços finais da coluna).
+-- CONTEM usa INSTR (texto literal, sem curingas LIKE); não pesquisa NUMBER.
+-- Comparações e conversão numérica seguem a sessão/NLS. Sem garantia de
+-- consistência entre consultas; ALL_ não garante visibilidade de todo o schema.
+-- Não imprime os valores armazenados. Rode primeiro em ambiente não produtivo.
 -- =============================================================================
 
 SET SERVEROUTPUT ON SIZE UNLIMITED
 SET FEEDBACK OFF
 
-VARIABLE valor      VARCHAR2(4000)
-VARIABLE dono       VARCHAR2(128)
-VARIABLE modo       VARCHAR2(10)
-VARIABLE max_linhas NUMBER
+VARIABLE valor       VARCHAR2(4000)
+VARIABLE dono        VARCHAR2(128)
+VARIABLE tabela      VARCHAR2(128)
+VARIABLE todas       VARCHAR2(1)
+VARIABLE modo        VARCHAR2(10)
+VARIABLE max_linhas  NUMBER
+VARIABLE max_colunas NUMBER
 EXEC :valor := '10000000000103'
 EXEC :dono := USER
+EXEC :tabela := 'CLIENTES'
+EXEC :todas := 'N'
 EXEC :modo := 'IGUAL'
-EXEC :max_linhas := 1000000
+EXEC :max_linhas := 10000
+EXEC :max_colunas := 20
 
--- Esperado (schema de exemplo, valor '10000000000103'): CLIENTES.DOCUMENTO com 1 linha.
--- Como o valor é numérico, colunas NUMBER também são pesquisadas (sem achado aqui).
+-- Esperado no exemplo: CLIENTES.DOCUMENTO com 1 linha, sem omissões.
 DECLARE
-    v_valor    VARCHAR2(4000) := :valor;
-    v_dono     VARCHAR2(128)  := NVL(UPPER(:dono), USER);
-    -- Flags em VARCHAR2, não BOOLEAN: até o 21c, variável BOOLEAN não pode ser
-    -- usada dentro de SQL (no 21c: ORA-06550 com ORA-00920); o 23ai passou a aceitar.
-    v_contem   VARCHAR2(1)    := CASE WHEN NVL(UPPER(:modo), 'IGUAL') = 'CONTEM' THEN 'S' ELSE 'N' END;
-    v_max      NUMBER         := NVL(:max_linhas, 1000000);
-    v_numerico VARCHAR2(1);
-    v_sql      VARCHAR2(1000);
-    v_qtd      NUMBER;
-    v_achados  PLS_INTEGER    := 0;
-    v_puladas  VARCHAR2(32767);
+    v_valor     VARCHAR2(4000) := :valor;
+    v_dono      VARCHAR2(128) := NVL(:dono, USER);
+    v_tabela    VARCHAR2(128) := :tabela;
+    v_todas     VARCHAR2(1) := NVL(UPPER(:todas), 'N');
+    v_modo      VARCHAR2(10) := NVL(UPPER(:modo), 'IGUAL');
+    v_max       NUMBER := NVL(:max_linhas, 10000);
+    v_max_col   NUMBER := NVL(:max_colunas, 20);
+    v_numerico  NUMBER;
+    v_sql       VARCHAR2(4000);
+    v_col       VARCHAR2(300);
+    v_pred      VARCHAR2(1000);
+    v_qtd       NUMBER;
+    v_lidas     NUMBER;
+    v_candidatas NUMBER := 0;
+    v_tentadas  NUMBER := 0;
+    v_medidas   NUMBER := 0;
+    v_achados   NUMBER := 0;
+    v_limite    NUMBER := 0;
+    v_erros     NUMBER := 0;
+    v_orcamento NUMBER := 0;
+
+    FUNCTION identificador(p_nome VARCHAR2) RETURN VARCHAR2 IS
+    BEGIN
+        RETURN DBMS_ASSERT.ENQUOTE_NAME('"' || REPLACE(p_nome, '"', '""') || '"', FALSE);
+    END;
 BEGIN
     IF v_valor IS NULL THEN
         RAISE_APPLICATION_ERROR(-20001, 'Informe :valor');
     END IF;
-    SELECT VALIDATE_CONVERSION(v_valor AS NUMBER) INTO v_qtd FROM dual;
-    v_numerico := CASE WHEN v_qtd = 1 THEN 'S' ELSE 'N' END;
-    FOR c IN (SELECT c.table_name, c.column_name, c.data_type, t.num_rows
-                FROM all_tab_columns c
-                JOIN all_tables t
-                  ON t.owner = c.owner
-                 AND t.table_name = c.table_name
-               WHERE c.owner = v_dono
-                 AND t.temporary = 'N'
-                 AND t.nested = 'NO'
-                 AND t.table_name NOT LIKE 'BIN$%'
-                 AND (c.data_type IN ('VARCHAR2', 'CHAR', 'NVARCHAR2', 'NCHAR')
-                      OR (c.data_type = 'NUMBER' AND v_numerico = 'S' AND v_contem = 'N'))
-               ORDER BY c.table_name, c.column_id) LOOP
-        IF c.num_rows > v_max THEN
-            IF v_puladas IS NULL OR INSTR(v_puladas, c.table_name || ' ') = 0 THEN
-                v_puladas := v_puladas || c.table_name || ' ';
-            END IF;
+    IF v_todas NOT IN ('S', 'N') OR (v_tabela IS NULL AND v_todas <> 'S') THEN
+        RAISE_APPLICATION_ERROR(-20002, 'Informe :tabela ou autorize :todas = S');
+    END IF;
+    IF v_modo NOT IN ('IGUAL', 'CONTEM') THEN
+        RAISE_APPLICATION_ERROR(-20003, 'Modo invalido');
+    END IF;
+    IF v_max < 1 OR v_max > 1000000 OR v_max <> TRUNC(v_max)
+        OR v_max_col < 1 OR v_max_col > 1000 OR v_max_col <> TRUNC(v_max_col) THEN
+        RAISE_APPLICATION_ERROR(-20004, 'Limites invalidos: linhas 1..1000000, colunas 1..1000');
+    END IF;
+    SELECT VALIDATE_CONVERSION(v_valor AS NUMBER) INTO v_numerico FROM dual;
+    FOR c IN (
+        SELECT c.table_name, c.column_name, c.data_type
+          FROM all_tab_columns c
+          JOIN all_tables t ON t.owner = c.owner AND t.table_name = c.table_name
+         WHERE c.owner = v_dono
+           AND (v_tabela IS NULL OR c.table_name = v_tabela)
+           AND t.temporary = 'N' AND t.nested = 'NO' AND t.dropped = 'NO'
+           AND t.table_name NOT LIKE 'BIN$%'
+           AND NOT EXISTS (SELECT 1 FROM all_external_tables e
+                            WHERE e.owner = t.owner AND e.table_name = t.table_name)
+           AND (c.data_type IN ('VARCHAR2', 'CHAR', 'NVARCHAR2', 'NCHAR')
+                OR (c.data_type = 'NUMBER' AND v_numerico = 1 AND v_modo = 'IGUAL'))
+         ORDER BY c.table_name, c.column_id
+    ) LOOP
+        v_candidatas := v_candidatas + 1;
+        IF v_tentadas >= v_max_col THEN
+            v_orcamento := v_orcamento + 1;
             CONTINUE;
         END IF;
-        v_sql := 'SELECT COUNT(*) FROM '
-              || DBMS_ASSERT.ENQUOTE_NAME(v_dono, FALSE) || '.'
-              || DBMS_ASSERT.ENQUOTE_NAME(c.table_name, FALSE)
-              || ' WHERE ' || DBMS_ASSERT.ENQUOTE_NAME(c.column_name, FALSE)
-              || CASE
-                     WHEN c.data_type = 'NUMBER' THEN ' = TO_NUMBER(:v)'
-                     WHEN v_contem = 'S'         THEN ' LIKE ''%'' || :v || ''%'''
-                     ELSE ' = :v'
-                 END;
+        v_tentadas := v_tentadas + 1;
         BEGIN
-            EXECUTE IMMEDIATE v_sql INTO v_qtd USING v_valor;
-            IF v_qtd > 0 THEN
-                v_achados := v_achados + 1;
-                DBMS_OUTPUT.PUT_LINE(RPAD(c.table_name || '.' || c.column_name, 60)
-                                     || LPAD(v_qtd, 10) || ' linha(s)');
+            v_col := identificador(c.column_name);
+            -- O alias fixo evita colisão com nomes de coluna da tabela.
+            v_pred := CASE
+                WHEN c.data_type = 'NUMBER' THEN 'x = TO_NUMBER(:v)'
+                WHEN v_modo = 'CONTEM' THEN 'INSTR(x, :v) > 0'
+                WHEN c.data_type IN ('CHAR', 'NCHAR') THEN 'RTRIM(x) = :v'
+                ELSE 'x = :v'
+            END;
+            v_sql := 'SELECT COUNT(*), NVL(SUM(CASE WHEN ' || v_pred
+                  || ' THEN 1 ELSE 0 END),0) FROM (SELECT ' || v_col || ' AS x FROM '
+                  || identificador(v_dono) || '.' || identificador(c.table_name)
+                  || ' WHERE ROWNUM <= :lim)';
+            EXECUTE IMMEDIATE v_sql INTO v_lidas, v_qtd USING v_valor, v_max + 1;
+            IF v_lidas > v_max THEN
+                v_limite := v_limite + 1;
+                DBMS_OUTPUT.PUT_LINE('NAO_MEDIDA ' || c.table_name || '.' || c.column_name
+                                     || ' motivo=LIMITE_LINHAS');
+            ELSE
+                v_medidas := v_medidas + 1;
+                IF v_qtd > 0 THEN
+                    v_achados := v_achados + 1;
+                    DBMS_OUTPUT.PUT_LINE('ACHADO ' || c.table_name || '.' || c.column_name
+                                         || ' linhas=' || v_qtd);
+                END IF;
             END IF;
         EXCEPTION
             WHEN OTHERS THEN
-                DBMS_OUTPUT.PUT_LINE('erro em ' || c.table_name || '.' || c.column_name
-                                     || ': ' || SQLERRM);
+                v_erros := v_erros + 1;
+                DBMS_OUTPUT.PUT_LINE('NAO_MEDIDA ' || c.table_name || '.' || c.column_name
+                                     || ' motivo=ERRO codigo=' || SQLCODE);
         END;
     END LOOP;
-    DBMS_OUTPUT.PUT_LINE(v_achados || ' coluna(s) com o valor.');
-    IF v_puladas IS NOT NULL THEN
-        DBMS_OUTPUT.PUT_LINE('Puladas por tamanho: ' || v_puladas);
+    DBMS_OUTPUT.PUT_LINE('RESUMO candidatas=' || v_candidatas || ' tentadas=' || v_tentadas
+                         || ' medidas=' || v_medidas || ' achados=' || v_achados
+                         || ' limite_linhas=' || v_limite || ' limite_colunas=' || v_orcamento
+                         || ' erros=' || v_erros);
+    IF v_candidatas = 0 OR v_medidas <> v_candidatas THEN
+        DBMS_OUTPUT.PUT_LINE('COBERTURA PARCIAL_OU_NAO_MEDIDA');
+    ELSE
+        DBMS_OUTPUT.PUT_LINE('COBERTURA CANDIDATAS_VISIVEIS_MEDIDAS');
     END IF;
+    -- As falhas de leitura são relatadas com cobertura parcial; não confundir
+    -- resultado parcial com inexistência do valor. O teste de integração verifica
+    -- os contadores do caso nominal e de limites.
 END;
 /
 

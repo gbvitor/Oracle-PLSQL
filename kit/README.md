@@ -2,8 +2,8 @@
 
 Ferramentas prontas para usar no trabalho, não aulas. Cada script responde uma pergunta concreta que aparece ao investigar, manter ou implantar alterações num banco Oracle — principalmente num sistema que você não construiu.
 
-- **[sql/](sql/)** — 16 scripts de consulta ao dicionário de dados e às visões dinâmicas. **Somente leitura**: nenhum altera dados ou estrutura (o único que executa SQL dinâmico, `15-buscar-valor.sql`, só faz `SELECT COUNT`).
-- **[oradiag/](oradiag/README.md)** — ferramenta Python que tira um snapshot do schema em JSON, compara dois snapshots (teste × produção, antes × depois) e gera documentação Markdown com diagrama.
+- **[sql/](sql/)** — 16 scripts de consulta ao dicionário de dados e às visões dinâmicas. **Somente leitura**: nenhum altera dados ou estrutura (o único que executa SQL dinâmico, `15-buscar-valor.sql`, só faz consultas SELECT limitadas por ROWNUM e orçamento de colunas).
+- **[oradiag/](oradiag/README.md)** — ferramenta Python que tira um snapshot do schema em JSON, compara dois snapshots (teste × produção, antes × depois) e gera documentação Markdown com diagrama, extrai DDL e verifica estados estruturais.
 
 A explicação de cada visão do dicionário está na seção [10 — Dicionário de dados](../10-dicionario-de-dados/README.md); o método de investigação que usa estes scripts, nos [playbooks](../playbooks/README.md).
 
@@ -54,14 +54,22 @@ EXEC :dono := 'VENDAS'
 | Só `CREATE SESSION` e acesso aos objetos | Scripts baseados em `ALL_` (01 a 09, 15, 16) enxergam o próprio schema e o que você tem permissão de acessar |
 | `SELECT_CATALOG_ROLE` ou `SELECT ANY DICTIONARY` | `V$` (11, 13) e `DBA_` (12, 14). **Não** amplia as visões `ALL_`: para inspecionar outro schema nos scripts baseados em `ALL_`, é preciso grant nos objetos ou privilégios `ANY` de objeto (testado no 21c: `ALL_OBJECTS` 0 × `DBA_OBJECTS` 25). O usuário de estudo do repositório tem os dois |
 
-Em produção, peça um **usuário de leitura** com `SELECT_CATALOG_ROLE` (privilégio mínimo para `V$` e `DBA_`; `SELECT ANY DICTIONARY` é mais amplo) para diagnóstico — lembrando que `V$SQLAREA` expõe o texto do SQL de todos, que pode conter dados sensíveis — em vez de usar o dono da aplicação: o dono pode alterar dados por engano; o usuário de leitura não.
+Em produção, solicite uma conta dedicada com grants explícitos apenas nas visões e objetos autorizados. SELECT_CATALOG_ROLE é amplo, não é privilégio mínimo obrigatório. V$SQLAREA pode expor SQL de outros usuários e dados sensíveis. Ver [perfis de acesso](../00-ambiente/perfis-de-acesso.md).
 
 ## Cuidados
 
-- **Somente leitura não é custo zero.** `09` com `:medir = 'S'` e `15` leem tabelas inteiras; em produção, rode fora do pico ou numa cópia. `03` sobre `ALL_DEPENDENCIES` pode demorar em bancos com dezenas de milhares de objetos.
+- **Somente leitura não é custo zero.** `09` com `:medir = 'S'` lê tabelas inteiras; `15` limita linhas por coluna e número de colunas, mas não limita I/O, CPU ou tempo. Prefira ambiente não produtivo e escopo explícito. `03` sobre `ALL_DEPENDENCIES` pode demorar em bancos com dezenas de milhares de objetos.
 - **O dicionário mostra a estrutura, não o significado.** Nome de coluna e comentário são pistas; a semântica se confirma olhando os dados e o código que grava (`08`).
 - **V$ é memória, não histórico.** `11` e `13` mostram o agora; o que já saiu da memória só está no AWR/ASH (Diagnostics Pack, licença à parte).
 - Em RAC, troque `V$` por `GV$` e acrescente `INST_ID` nos scripts 11 e 13.
+
+## Busca de valor: limites e interpretação
+
+O script 15 começa em CLIENTES, com 10000 linhas por consulta e 20 colunas. Para pesquisar o schema visível inteiro, deixe :tabela nula e autorize :todas = 'S'. O limite usa ROWNUM antes da agregação, não NUM_ROWS (estatística do otimizador). Se mais linhas forem observadas, a coluna é declarada não medida e nenhum total parcial é apresentado como resultado exato. A busca CONTEM é literal (INSTR), não interpreta % e _ como curingas; IGUAL remove espaços finais de CHAR/NCHAR. Não inclui tabelas temporárias, externas, tipos não suportados ou objetos invisíveis à conta. Use nomes exatos do dicionário para dono e tabela.
+
+COBERTURA CANDIDATAS_VISIVEIS_MEDIDAS significa somente que todas as colunas candidatas visíveis foram medidas dentro dos limites, não que o schema inteiro foi auditado. COBERTURA PARCIAL_OU_NAO_MEDIDA indica omissões, erro ou ausência de candidatas. Cada consulta tem sua própria consistência de leitura. O limite lógico não garante custo físico nem tempo máximo e pode perder a vantagem de índices na busca exata. Em tabelas grandes, prefira consultas específicas sobre colunas confirmadas.
+
+Referências: [ROWNUM](https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/ROWNUM-Pseudocolumn.html), [ALL_TABLES](https://docs.oracle.com/en/database/oracle/oracle-database/19/refrn/ALL_TABLES.html). Novos testes de integração aguardam execução.
 
 ## Validação
 

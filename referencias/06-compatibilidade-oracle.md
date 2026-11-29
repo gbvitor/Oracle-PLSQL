@@ -7,8 +7,8 @@ Oracle 19c é a referência documental do projeto. A versão principal não bast
 | Ambiente | Evidência |
 |---|---|
 | 19c | Alvo documental. Nenhuma execução real comprovada neste repositório. |
-| 21c XE 21.3 | CI #28 aprovado (245 unidades, 0 falhas; 6 integrações). |
-| 26ai Free 23.26.4 | CI #28: 245 unidades, 0 falhas; 5 integrações aprovadas, 1 falha na expectativa do código de erro ORA-41900 (negação de privilégio). Nova execução pendente. |
+| 21c XE 21.3 | CI #29 aprovado (245 unidades, 0 falhas; 6 integrações). |
+| 26ai Free 23.26.4 | CI #29 aprovado (245 unidades, 0 falhas; 6 integrações). |
 
 Os números de unidades do executor incluem scripts manuais e exemplos que apenas verificam a guarda de versão. Uma guarda aprovada em release antiga não testa a funcionalidade nova.
 

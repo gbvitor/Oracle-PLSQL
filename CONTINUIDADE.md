@@ -158,6 +158,8 @@ independente feita (14 arquivos, nenhum erro grave, 13 ajustes aplicados).
 
 **Estabilização, etapa 11 (AUD-009/011/013):** CI #28: docs, 21 testes do executor, 48 unitários aprovados; ambos os bancos com 245 unidades SQL e zero falhas. 21c: 6 integrações aprovadas; 26ai: 5 aprovadas, teste de segurança falhou por ORA-41900 (SELECT FOR UPDATE negado, código de privilégio novo). Ajuste restrito a códigos de falta de privilégio documentados, sem alterar grants. Novo oradiag 0.7.0 inclui checar offline com regras OBJ/IDX/CON/TRG/TAB, severidades e gate opcional; novos testes e reexecução da matriz pendentes. A análise não certifica saúde integral nem substitui homologação em 19c.
 
+**Estabilização, etapa 12 (AUD-014):** CI #29 (2f2d41d) aprovado em 21c e 26ai: 245 unidades SQL por banco, zero falhas, 21 testes do executor, 58 unitários e 6 integrações oradiag em cada banco. Kit 15 revisado: escopo de uma tabela por padrão, autorização explícita para schema, limite lógico ROWNUM por coluna independente de estatísticas, orçamento de colunas, contadores de omissões e erros, CONTEM literal. Sete testes integrados adicionados (um com DDL exclusivo de laboratório), ainda não executados. A busca não garante custo físico, visibilidade integral ou consistência entre consultas. Kit 05 e demais consultas de diagnóstico ainda precisam de revisão direcionada. 19c pendente.
+
 **Pendências de código e conteúdo** (ver também a seção 6):
 - `kit/` ainda lê visões `ALL_` em vários scripts; o `oradiag` agora seleciona DBA/ALL, aguardando validação integrada. Ampliar a fidelidade dos metadados e testar outro schema com usuário de diagnóstico.
 - `oradiag checar` primeira versão implementada; validar matriz, revisar cobertura e ampliar regras apenas com evidência.
