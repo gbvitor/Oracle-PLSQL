@@ -97,8 +97,8 @@ END tmp_preco_final;
 -- Esperado: nenhuma linha inválida (a view revalida sozinha no primeiro uso)
 SELECT object_type AS tipo, object_name AS objeto FROM user_objects WHERE status = 'INVALID'
    AND object_name LIKE 'TMP\_%' ESCAPE '\';
--- Esperado: 9,99 (v1 daria 10)
-SELECT tmp_preco_final(11.10, 10) AS v2 FROM dual;
+-- Esperado: 9,85 (a v1 daria 9,86)
+SELECT tmp_preco_final(10.95, 10) AS v2 FROM dual;
 
 -- -----------------------------------------------------------------------------
 -- 5. Rollback de CÓDIGO: reaplica o DDL guardado na foto.
@@ -113,8 +113,8 @@ BEGIN
 END;
 /
 
--- Esperado: 10 (v1 de volta) e o comentário "-- v1" no fonte
-SELECT tmp_preco_final(11.10, 10) AS depois_do_rollback FROM dual;
+-- Esperado: 9,86 (v1 de volta) e o comentário "-- v1" no fonte
+SELECT tmp_preco_final(10.95, 10) AS depois_do_rollback FROM dual;
 SELECT TRIM(text) AS texto FROM user_source WHERE name = 'TMP_PRECO_FINAL' AND text LIKE '%RETURN%ROUND%';
 
 -- -----------------------------------------------------------------------------
