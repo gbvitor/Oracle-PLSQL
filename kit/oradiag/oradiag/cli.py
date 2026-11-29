@@ -43,7 +43,11 @@ def cmd_snapshot(args) -> int:
 
     with _conectar(args) as con:
         schema = args.schema or con.username
-        snap = capturar(con, schema, com_fonte=args.com_fonte)
+        try:
+            snap = capturar(con, schema, com_fonte=args.com_fonte, dicionario=args.dicionario)
+        except ValueError as exc:
+            print(f'erro: {exc}', file=sys.stderr)
+            return 2
     _salvar(json.dumps(snap, ensure_ascii=False, indent=1, sort_keys=True) + "\n", args.saida)
     for aviso in snap["meta"]["avisos"]:
         print(f"aviso: {aviso}", file=sys.stderr)
@@ -56,6 +60,7 @@ def _ler(caminho: str) -> dict:
 
 def cmd_diff(args) -> int:
     from .diff import comparar, ha_diferenca, relatorio
+    from .cobertura import motivos_gate
 
     a, b = _ler(args.a), _ler(args.b)
     try:
@@ -63,10 +68,12 @@ def cmd_diff(args) -> int:
     except ValueError as exc:
         print(f'erro: {exc}', file=sys.stderr)
         return 2
-    if args.falhar_se_diferente and a.get('formato') == 1:
-        print('erro: snapshots legados não servem como gate de homologação; recapture ambos', file=sys.stderr)
-        return 2
     _salvar(relatorio(a, b, res), args.saida)
+    if args.falhar_se_diferente:
+        motivos = [f'{rot}: {m}' for snap, rot in ((a, 'A'), (b, 'B')) for m in motivos_gate(snap)]
+        if motivos:
+            print('erro: cobertura insuficiente para gate: ' + '; '.join(motivos), file=sys.stderr)
+            return 2
     return 1 if args.falhar_se_diferente and ha_diferenca(res) else 0
 
 
@@ -87,6 +94,8 @@ def main(argv: list[str] | None = None) -> int:
     s = sub.add_parser("snapshot", help="lê o dicionário e grava JSON")
     s.add_argument("--schema", help="schema a capturar (padrão: o usuário conectado)")
     s.add_argument("--usuario")
+    s.add_argument("--dicionario", choices=("auto", "all", "dba"), default="auto",
+                   help="auto detecta views DBA; all limita visibilidade; dba exige acesso")
     s.add_argument("--dsn", help="ex.: localhost:1521/XEPDB1")
     s.add_argument("--com-fonte", action="store_true", help="inclui o fonte PL/SQL (para diff linha a linha)")
     s.add_argument("-o", "--saida", help="arquivo JSON (padrão: saída padrão)")

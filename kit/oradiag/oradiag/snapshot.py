@@ -1,6 +1,6 @@
 """Leitura do dicionário de dados de um schema para um dicionário Python serializável.
 
-Só consultas às visões ALL_ (e DBA_ para grants recebidos, se houver privilégio).
+Consultas às visões ALL_ ou DBA_, conforme a cobertura e os privilégios.
 Nada é alterado no banco.
 """
 from __future__ import annotations
@@ -11,6 +11,7 @@ from typing import Any
 
 from . import FORMATO, __version__
 from .normalizar import fonte, linhas, sha256, valor
+from .cobertura import escolher, sql_dicionario, sem_acesso
 
 TIPOS_CODIGO = ("PACKAGE", "PACKAGE BODY", "PROCEDURE", "FUNCTION", "TRIGGER", "TYPE", "TYPE BODY")
 
@@ -39,11 +40,29 @@ def tipo_coluna(c: dict[str, Any]) -> str:
     return t
 
 
-def capturar(con, schema: str, com_fonte: bool = False) -> dict[str, Any]:
+def capturar(con, schema: str, com_fonte: bool = False, dicionario: str = 'auto') -> dict[str, Any]:
     o = schema.upper()
     cur = con.cursor()
     cur.arraysize = 1000
     avisos: list[str] = []
+    modo, faltam = escolher(cur, dicionario)
+    def ler(sql, **binds):
+        return _linhas(cur, sql_dicionario(sql, modo), **binds)
+
+    # ALL_USERS lista apenas os usuários visíveis; vazio não prova inexistência.
+    visao = 'SYS.DBA_USERS' if modo == 'DBA' else 'SYS.ALL_USERS'
+    encontrado = bool(_linhas(cur, 'SELECT username FROM ' + visao + ' WHERE username = :o', o=o))
+    if modo == 'DBA' and not encontrado:
+        raise ValueError('schema inexistente no container conectado: ' + o)
+    if modo == 'ALL':
+        avisos.append('Escopo ALL: ausência de um objeto não prova inexistência; cobertura limitada.')
+        if faltam:
+            avisos.append('Fallback para ALL; views DBA inacessíveis: ' + ', '.join(faltam))
+        if not encontrado:
+            avisos.append('Existência do schema não confirmada pelas visões disponíveis.')
+    cobertura = {'versao': 1, 'dicionario': modo, 'pedido': dicionario,
+                 'schema_existe': True if encontrado else None,
+                 'grants_recebidos': 'nao_coletado', 'dba_inacessiveis': faltam}
 
     try:
         versao = _linhas(cur, "SELECT banner_full AS v FROM v$version")[0]["v"]
@@ -60,6 +79,7 @@ def capturar(con, schema: str, com_fonte: bool = False) -> dict[str, Any]:
             "ferramenta": f"oradiag {__version__}",
             "com_fonte": com_fonte,
             "avisos": avisos,
+            "cobertura": cobertura,
         },
         "estatisticas": {},
         "tabelas": {},
@@ -74,7 +94,7 @@ def capturar(con, schema: str, com_fonte: bool = False) -> dict[str, Any]:
     }
 
     # Tabelas -------------------------------------------------------------------
-    for t in _linhas(cur, """
+    for t in ler("""
             SELECT t.table_name, t.temporary, t.partitioned, t.iot_type, t.num_rows,
                    TO_CHAR(t.last_analyzed, 'YYYY-MM-DD"T"HH24:MI:SS') AS last_analyzed,
                    c.comments
@@ -92,7 +112,7 @@ def capturar(con, schema: str, com_fonte: bool = False) -> dict[str, Any]:
         snap["estatisticas"][t["table_name"]] = {"linhas": t["num_rows"], "analisada": t["last_analyzed"]}
     tabelas = snap["tabelas"]
 
-    for c in _linhas(cur, """
+    for c in ler("""
             SELECT c.table_name, c.column_name, c.column_id, c.data_type, c.data_length,
                    c.char_length, c.char_used, c.data_precision, c.data_scale, c.nullable,
                    c.data_default, c.virtual_column, c.identity_column, cc.comments
@@ -113,12 +133,12 @@ def capturar(con, schema: str, com_fonte: bool = False) -> dict[str, Any]:
         }
 
     cols_cons: dict[str, list[str]] = defaultdict(list)
-    for r in _linhas(cur, """
+    for r in ler("""
             SELECT constraint_name, column_name FROM all_cons_columns
              WHERE owner = :o ORDER BY constraint_name, position""", o=o):
         cols_cons[r["constraint_name"]].append(r["column_name"])
 
-    for k in _linhas(cur, """
+    for k in ler("""
             SELECT k.constraint_name, k.constraint_type, k.table_name, k.search_condition_vc,
                    r.owner AS r_owner, r.table_name AS r_table, k.delete_rule, k.status,
                    k.validated, k.deferrable, k.generated
@@ -149,7 +169,7 @@ def capturar(con, schema: str, com_fonte: bool = False) -> dict[str, Any]:
         }
 
     cols_ind: dict[str, list[str]] = defaultdict(list)
-    for r in _linhas(cur, """
+    for r in ler("""
             SELECT ic.index_name, ic.column_name, ic.descend, ie.column_expression
               FROM all_ind_columns ic
               LEFT JOIN all_ind_expressions ie
@@ -160,7 +180,7 @@ def capturar(con, schema: str, com_fonte: bool = False) -> dict[str, Any]:
         cols_ind[r["index_name"]].append(nome + (" DESC" if r["descend"] == "DESC" and not
                                                   r["column_expression"] else ""))
 
-    for i in _linhas(cur, """
+    for i in ler("""
             SELECT index_name, table_name, index_type, uniqueness, status, generated, partitioned
               FROM all_indexes
              WHERE owner = :o AND table_owner = :o AND index_type <> 'LOB'""", o=o):
@@ -177,16 +197,16 @@ def capturar(con, schema: str, com_fonte: bool = False) -> dict[str, Any]:
         }
 
     # Views ---------------------------------------------------------------------
-    for v in _linhas(cur, "SELECT view_name, text FROM all_views WHERE owner = :o", o=o):
+    for v in ler("SELECT view_name, text FROM all_views WHERE owner = :o", o=o):
         ls = linhas(v["text"])
         snap["views"][v["view_name"]] = {"hash": sha256(ls), "texto": ls}
 
     # Código armazenado -----------------------------------------------------------
     fontes: dict[str, list[str]] = defaultdict(list)
-    cur.execute("""SELECT type, name, text FROM all_source
+    cur.execute(sql_dicionario("""SELECT type, name, text FROM all_source
                     WHERE owner = :o AND type IN ('PACKAGE','PACKAGE BODY','PROCEDURE','FUNCTION',
                                                   'TRIGGER','TYPE','TYPE BODY')
-                    ORDER BY type, name, line""", o=o)
+                    ORDER BY type, name, line""", modo), o=o)
     for tipo, nome, texto in cur:
         fontes[f"{tipo} {nome}"].append((texto or "").rstrip("\n"))
     for chave, ls in fontes.items():
@@ -196,7 +216,7 @@ def capturar(con, schema: str, com_fonte: bool = False) -> dict[str, Any]:
             item["fonte"] = norm
         snap["codigo"][chave] = item
 
-    for t in _linhas(cur, """
+    for t in ler("""
             SELECT trigger_name, table_name, trigger_type, triggering_event, base_object_type,
                    status, when_clause
               FROM all_triggers WHERE owner = :o""", o=o):
@@ -206,7 +226,7 @@ def capturar(con, schema: str, com_fonte: bool = False) -> dict[str, Any]:
             "status": t["status"], "when": valor(t["when_clause"]),
         }
 
-    for s in _linhas(cur, """
+    for s in ler("""
             SELECT sequence_name, increment_by, min_value, max_value, cache_size, cycle_flag, order_flag
               FROM all_sequences
              WHERE sequence_owner = :o AND sequence_name NOT LIKE 'ISEQ$$%'""", o=o):
@@ -216,12 +236,12 @@ def capturar(con, schema: str, com_fonte: bool = False) -> dict[str, Any]:
             "ciclo": s["cycle_flag"] == "Y", "ordem": s["order_flag"] == "Y",
         }
 
-    for s in _linhas(cur, """SELECT synonym_name, table_owner, table_name, db_link
+    for s in ler("""SELECT synonym_name, table_owner, table_name, db_link
                                FROM all_synonyms WHERE owner = :o""", o=o):
         snap["sinonimos"][s["synonym_name"]] = {
             "alvo": f"{s['table_owner']}.{s['table_name']}" + (f"@{s['db_link']}" if s["db_link"] else "")}
 
-    for ob in _linhas(cur, r"""
+    for ob in ler(r"""
             SELECT object_type, object_name, status FROM all_objects
              WHERE owner = :o AND object_name NOT LIKE 'BIN$%'
                AND object_name NOT LIKE 'SYS\_%' ESCAPE '\' AND object_name NOT LIKE 'ISEQ$$%'
@@ -236,17 +256,21 @@ def capturar(con, schema: str, com_fonte: bool = False) -> dict[str, Any]:
         f"{g['privilege']} ON {'(o próprio usuário)' if g['table_name'] == o else g['table_name']}"
         f" TO {g['grantee']}"
         + (" WITH GRANT OPTION" if g["grantable"] == "YES" else "")
-        for g in _linhas(cur, """SELECT grantee, table_name, privilege, grantable FROM all_tab_privs
+        for g in ler("""SELECT grantee, table_name, privilege, grantable FROM all_tab_privs
                                   WHERE table_schema = :o AND grantee <> :o""", o=o))
     try:
         recebidos = [f"{g['privilege']} ON {g['owner']}.{g['table_name']}" for g in _linhas(
-            cur, "SELECT owner, table_name, privilege FROM dba_tab_privs WHERE grantee = :o", o=o)]
+            cur, "SELECT owner, table_name, privilege FROM SYS.DBA_TAB_PRIVS WHERE grantee = :o", o=o)]
         recebidos += [f"{g['privilege']} (sistema)" for g in _linhas(
-            cur, "SELECT privilege FROM dba_sys_privs WHERE grantee = :o", o=o)]
+            cur, "SELECT privilege FROM SYS.DBA_SYS_PRIVS WHERE grantee = :o", o=o)]
         recebidos += [f"{g['granted_role']} (role)" for g in _linhas(
-            cur, "SELECT granted_role FROM dba_role_privs WHERE grantee = :o", o=o)]
+            cur, "SELECT granted_role FROM SYS.DBA_ROLE_PRIVS WHERE grantee = :o", o=o)]
     except Exception as exc:  # sem SELECT nas DBA_
+        if not sem_acesso(exc) or modo == "DBA":
+            raise
         recebidos = []
         avisos.append(f"grants recebidos não capturados (sem acesso às visões DBA_): {exc}".split("\n")[0])
+    else:
+        cobertura["grants_recebidos"] = "coletado"
     snap["grants_recebidos"] = sorted(recebidos)
     return snap

@@ -9,7 +9,7 @@ def test_snapshot_igual_nao_tem_diferenca(snap):
     outro = dict(snap, meta=dict(snap["meta"], capturado_em="2027-01-01"))
     res = comparar(snap, outro)
     assert not ha_diferenca(res)
-    assert "Nenhuma diferença." in relatorio(snap, outro, res)
+    assert "Nenhuma diferença nos metadados coletados." in relatorio(snap, outro, res)
 
 
 def test_estatisticas_sao_ignoradas(snap):

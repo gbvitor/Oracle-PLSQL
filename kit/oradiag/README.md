@@ -45,15 +45,16 @@ python -m oradiag diff vendas-hml.json vendas-prod.json -o diferencas.md
 python -m oradiag doc vendas-prod.json -o docs/vendas
 ```
 
-- `--schema` captura outro schema que não o do usuário conectado (exige enxergar os objetos dele nas visões `ALL_`: grant nos objetos, ou privilégios `ANY` de objeto como `SELECT ANY TABLE` e `EXECUTE ANY PROCEDURE`). `SELECT ANY DICTIONARY` **não basta**: libera as `DBA_` e `V$`, mas não amplia as `ALL_`. **Testado** (21c XE, 2026-11-29): um usuário com `SELECT ANY DICTIONARY` viu 25 objetos de outro schema em `DBA_OBJECTS` e **0** em `ALL_OBJECTS` e `ALL_SOURCE`. Sem esses privilégios o snapshot sai incompleto; compare a contagem com `DBA_OBJECTS` antes de confiar.
+- `--schema` seleciona o schema no container conectado. `--dicionario auto` (padrão) sonda acesso às visões necessárias; se todas as DBA_ estiverem acessíveis, usa DBA. Caso falte acesso, usa ALL e registra as views inacessíveis. `--dicionario dba` exige acesso a todas; `--dicionario all` força a coleta limitada, sem sondagem DBA inicial. A ferramenta não concede privilégios nem altera objetos.
+- Em DBA, verifica a existência do schema; em ALL, uma ausência pode significar falta de visibilidade, e não inexistência. O JSON registra a cobertura e se os grants recebidos foram coletados. A Oracle distingue a abrangência de ALL_ e DBA_ ([referência 19c](https://docs.oracle.com/en/database/oracle/oracle-database/19/refrn/about-static-data-dictionary-views.html)). Não conceda privilégios amplos só para obter um relatório verde.
 - `--com-fonte` inclui o fonte PL/SQL no JSON. Sem ele, o código entra só como hash SHA-256 e número de linhas: o `diff` aponta **que** mudou, mas não **o quê**. Views sempre vão com o texto.
-- `--falhar-se-diferente` (no `diff`) devolve código de saída 1 quando há diferença: serve como verificação em pipeline de CI/CD ("o schema de homologação está igual ao esperado?").
+- `--falhar-se-diferente` (no `diff`): código 0 para igualdade dos metadados coletados com cobertura DBA comprovada, 1 para diferenças, 2 para cobertura insuficiente, formato incompatível ou legado. Não certifica igualdade integral do schema.
 
 ## Formato do snapshot e normalização
 
 A partir do oradiag 0.2.0 (formato 2), defaults e expressões preservam os espaços internos; fontes e views preservam espaços e quebras de linha, inclusive em literais. Isso evita ocultar diferenças semânticas. Diferenças meramente de formatação podem aparecer: prefira revisá-las a ocultar uma alteração real. Continua a remoção intencional do prefixo de schema na primeira linha do fonte.
 
-Snapshots de formatos diferentes não são comparáveis. Capturas antigas (formato 1) podem ser lidas para análise histórica, com aviso, mas não são aceitas como gate de homologação com `--falhar-se-diferente`. Recapture ambos os ambientes antes de homologar. A cobertura do dicionário continua limitada às visões descritas abaixo; igualdade do snapshot não comprova igualdade integral do schema.
+Snapshots de formatos diferentes não são comparáveis. Capturas antigas (formato 1) podem ser lidas para análise histórica, com aviso, mas não são aceitas como gate de homologação com `--falhar-se-diferente`. Recapture ambos os ambientes antes de homologar. Capturas formato 2 anteriores ao oradiag 0.3.0 não registram a nova cobertura; podem ser lidas, mas não servem como gate. Recapture ambos. Igualdade do snapshot não comprova igualdade integral do schema.
 
 ## Exemplo real
 
@@ -91,6 +92,8 @@ A documentação gerada para o schema de exemplo está em [exemplos/doc-schema-e
 
 ## O que o snapshot lê
 
+Em modo DBA, as consultas abaixo usam as visões DBA_ equivalentes; em ALL, as originais. Em ambos, grants recebidos são consultados nas DBA_ quando acessíveis.
+
 | Parte do JSON | Visões | Observação |
 |---|---|---|
 | `tabelas` (colunas, constraints, índices, comentários) | `ALL_TABLES`, `ALL_TAB_COLS`, `ALL_TAB_COMMENTS`, `ALL_COL_COMMENTS`, `ALL_CONSTRAINTS`, `ALL_CONS_COLUMNS`, `ALL_INDEXES`, `ALL_IND_COLUMNS`, `ALL_IND_EXPRESSIONS` | `NOT NULL` gerado vira atributo da coluna, não constraint |
@@ -104,7 +107,7 @@ A documentação gerada para o schema de exemplo está em [exemplos/doc-schema-e
 | `grants_recebidos` | `DBA_TAB_PRIVS`, `DBA_SYS_PRIVS`, `DBA_ROLE_PRIVS` | Sem acesso às DBA_, fica vazio e o JSON registra um aviso |
 | `estatisticas` | `ALL_TABLES.NUM_ROWS`, `LAST_ANALYZED` | Só para o `doc`; o `diff` ignora |
 
-**Privilégios:** `CREATE SESSION` e enxergar os objetos do schema. Para o próprio schema não precisa de mais nada. Para outro schema, a ferramenta lê as visões `ALL_`, que só mostram objetos com grant ou privilégio `ANY` de objeto — `SELECT ANY DICTIONARY` e `SELECT_CATALOG_ROLE` não bastam (ver `--schema` acima). Ler as `DBA_` quando houver acesso é melhoria pendente. A ferramenta só executa `SELECT`.
+**Privilégios:** conexão e leitura das views necessárias, com menor privilégio possível. A coleta ALL não prova completude nem mesmo quando o próprio schema é capturado, pois existem metadados externos e grants não necessariamente acessíveis. O modo DBA abrange as categorias implementadas, não todos os aspectos do banco. Para grants recebidos, ausência de acesso é registrada separadamente de uma lista vazia. A ferramenta só executa consultas SELECT.
 
 ## Limitações (o que não é comparado)
 
@@ -116,7 +119,7 @@ A documentação gerada para o schema de exemplo está em [exemplos/doc-schema-e
 - **Código wrapped** é comparado pelo texto ofuscado: mesma origem, wraps diferentes podem divergir.
 - Views com mais de alguns MB de texto e LONG muito grandes não foram testados.
 - O diagrama Mermaid usa o tipo sem tamanho (`VARCHAR2`, não `VARCHAR2(60)`), por limitação de sintaxe do `erDiagram`. A sintaxe gerada **não foi validada num renderizador** nesta versão; o GitHub renderiza blocos `mermaid` em Markdown.
-- Testado em Oracle 21c XE (21.3) e 26ai Free (23.26.4). **19c não testado**; as visões e colunas usadas existem desde o 12.2 (`SEARCH_CONDITION_VC` em `ALL_CONSTRAINTS` é a mais recente).
+- A versão original foi testada em Oracle 21c XE (21.3) e 26ai Free (23.26.4). A nova seleção DBA/ALL aguarda execução integrada. **19c não testado**; as visões e colunas usadas existem desde o 12.2 (`SEARCH_CONDITION_VC` em `ALL_CONSTRAINTS` é a mais recente).
 
 ## Cenários de uso
 

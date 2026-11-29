@@ -144,9 +144,10 @@ independente feita (14 arquivos, nenhum erro grave, 13 ajustes aplicados).
 
 **Estabilização, etapa 4 (AUD-003/005):** CI #21 executou os 245 scripts no 21c XE e reprovou somente kit/sql/10-jobs-e-falhas.sql (códigos históricos classificados como diagnósticos). Playbooks 02 e 10 aprovados. A consulta 3 do kit passa a emitir CSV com aspas e quebras de linha representadas por separadores, sem relaxar o avaliador. Oradiag 0.2.0/formato 2 preserva espaços internos das expressões e texto de fontes/views; formatos mistos são recusados e formato 1 não serve como gate. Novos testes de regressão adicionados; execução CI e validação Oracle após estas alterações pendentes. Ainda não houve homologação em 19c nem reexecução integrada em 26ai após o patch do playbook 10.
 
+**Estabilização, etapa 5 (AUD-006):** CI #22, commit cd63333, aprovado: 245 unidades (230 executadas, 15 manuais), zero falhas; 21 testes do executor, 18 unitários oradiag aprovados, 1 integração ignorada. Oradiag 0.3.0 agora seleciona ALL ou DBA de forma explícita ou automática, registra cobertura e recusa gate com metadados incompletos/legados. Integração real habilitada no CI de 21c. Novos testes aguardam execução. A cobertura DBA não substitui validação de DDL real nem inclui categorias ainda não implementadas.
+
 **Pendências de código e conteúdo** (ver também a seção 6):
-- `kit/` e `oradiag` leem visões `ALL_`: para outro schema, só enxergam com grant nos objetos ou privilégios
-  `ANY` de objeto (testado: `SELECT ANY DICTIONARY` não basta). Melhoria: ler `DBA_` quando houver acesso.
+- `kit/` ainda lê visões `ALL_` em vários scripts; o `oradiag` agora seleciona DBA/ALL, aguardando validação integrada. Ampliar a fidelidade dos metadados e testar outro schema com usuário de diagnóstico.
 - `oradiag checar` (regras de qualidade para CI) não foi feito.
 - Não executados por falta de infraestrutura: 19c, C#/PowerShell, ORDS, AQ, TLS, LDAP, RAC, JasperReports,
   e-mail, DataGrip/SQL Developer (descritos e marcados no texto).

@@ -62,6 +62,14 @@ jobs:
             --container "${{ job.services.oracle.id }}" \
             --pdb XEPDB1 --senha-sys 'CiLab#2026' \
             --saida resultados-ci
+      - name: Integração do oradiag no Oracle 21c XE
+        env:
+          ORA_USER: estudo
+          ORA_PASSWORD: Estudo#2026
+          ORA_DSN: localhost:1521/XEPDB1
+        run: |
+          pip install -r kit/oradiag/requirements-dev.txt
+          cd kit/oradiag && python -m pytest -q -m integracao
       - name: Publicar relatório
         if: always()
         uses: actions/upload-artifact@v4

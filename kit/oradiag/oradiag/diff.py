@@ -8,6 +8,8 @@ import difflib
 from dataclasses import dataclass, field
 from typing import Any
 
+from .cobertura import motivos_gate
+
 CATEGORIAS = [
     ("tabelas", "Tabelas"),
     ("views", "Views"),
@@ -108,12 +110,21 @@ def relatorio(a: dict, b: dict, res: dict[str, Diferencas]) -> str:
     for snap, rot in ((a, "A"), (b, "B")):
         for av in snap["meta"].get("avisos", []):
             out.append(f"> Aviso ({rot}): {av}")
+    limitado = False
+    for snap, rot in ((a, "A"), (b, "B")):
+        motivos = motivos_gate(snap)
+        if motivos:
+            limitado = True
+            out.append(f"> Cobertura não comprovada ({rot}): " + "; ".join(motivos))
+    out.append("\nComparação restrita aos metadados coletados. Não comprova igualdade integral do schema.")
+    if limitado:
+        out.append("Ausências em um lado podem decorrer de visibilidade ou coleta incompleta.")
     out += ["## Resumo", "", "| Categoria | Só em A | Só em B | Diferentes | Iguais |", "|---|---|---|---|---|"]
     nomes = dict(CATEGORIAS) | {"grants_concedidos": "Grants concedidos", "grants_recebidos": "Grants recebidos"}
     for cat, d in res.items():
         out.append(f"| {nomes[cat]} | {len(d.so_a)} | {len(d.so_b)} | {len(d.diferentes)} | {d.iguais} |")
     if not ha_diferenca(res):
-        out += ["", "Nenhuma diferença."]
+        out += ["", "Nenhuma diferença nos metadados coletados."]
         return "\n".join(out) + "\n"
 
     for cat, d in res.items():
