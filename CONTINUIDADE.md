@@ -160,6 +160,8 @@ independente feita (14 arquivos, nenhum erro grave, 13 ajustes aplicados).
 
 **Estabilização, etapa 12 (AUD-014):** CI #29 (2f2d41d) aprovado em 21c e 26ai: 245 unidades SQL por banco, zero falhas, 21 testes do executor, 58 unitários e 6 integrações oradiag em cada banco. Kit 15 revisado: escopo de uma tabela por padrão, autorização explícita para schema, limite lógico ROWNUM por coluna independente de estatísticas, orçamento de colunas, contadores de omissões e erros, CONTEM literal. Sete testes integrados adicionados (um com DDL exclusivo de laboratório), ainda não executados. A busca não garante custo físico, visibilidade integral ou consistência entre consultas. Kit 05 e demais consultas de diagnóstico ainda precisam de revisão direcionada. 19c pendente.
 
+**Estabilização, etapa 13 (AUD-014):** CI #30 (d5764a8) aprovado nos dois bancos: 245 unidades por banco, 0 falhas; 21 testes do executor, 58 unitários e 13 integrações por banco, incluindo os sete testes do kit 15. Kit 05 revisado para classificar candidatos visíveis, manter FK com pai invisível, distinguir índices particionados/invisíveis/inutilizáveis, não gerar DDL e explicitar escopo ALL_. Três testes integrados adicionados; reexecução pendente. Não comprova locks, planos nem cobertura administrativa. Próximo: isolamento do executor e catálogo. 19c pendente.
+
 **Pendências de código e conteúdo** (ver também a seção 6):
 - `kit/` ainda lê visões `ALL_` em vários scripts; o `oradiag` agora seleciona DBA/ALL, aguardando validação integrada. Ampliar a fidelidade dos metadados e testar outro schema com usuário de diagnóstico.
 - `oradiag checar` primeira versão implementada; validar matriz, revisar cobertura e ampliar regras apenas com evidência.
