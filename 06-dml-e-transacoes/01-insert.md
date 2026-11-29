@@ -46,3 +46,7 @@ Para recuperar a chave gerada, `RETURNING ... INTO` ([seção 02, tópico 12](..
 ## Documentação oficial
 
 - [SQL Language Reference — INSERT](https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/INSERT.html)
+
+## Veja também
+
+- **Testado:** ler a tabela na mesma transação logo após `INSERT /*+ APPEND */` dá ORA-12838 no 21c; no 26ai, a leitura é permitida. Ver [padrões ETL/ELT](../19-automacao-e-dados/04-padroes-etl-elt.md).

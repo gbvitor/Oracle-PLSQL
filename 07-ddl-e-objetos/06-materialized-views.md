@@ -56,3 +56,7 @@ Com `ENABLE QUERY REWRITE` na MV, o otimizador pode reescrever uma consulta feit
 
 - [SQL Language Reference — CREATE MATERIALIZED VIEW](https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/CREATE-MATERIALIZED-VIEW.html)
 - [Data Warehousing Guide — Basic Materialized Views](https://docs.oracle.com/en/database/oracle/oracle-database/19/dwhsg/basic-materialized-views.html)
+
+## Veja também
+
+- MV como fonte de painel, refresh agendado e `atomic_refresh`: [modelagem analítica e BI](../19-automacao-e-dados/06-modelagem-analitica-e-bi.md).

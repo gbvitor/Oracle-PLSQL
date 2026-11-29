@@ -72,7 +72,8 @@ CREATE OR REPLACE PROCEDURE tmp_proc_resumo_dia (
     v_qtd     NUMBER;
 
     PROCEDURE registrar (p_situacao IN VARCHAR2, p_msg IN VARCHAR2) IS
-        PRAGMA AUTONOMOUS_TRANSACTION;   -- o registro sobrevive ao ROLLBACK da rotina
+        -- o registro sobrevive ao ROLLBACK da rotina
+        PRAGMA AUTONOMOUS_TRANSACTION;
     BEGIN
         MERGE INTO tmp_exec_rotina e
         USING (SELECT c_rotina AS rotina, v_data AS data_ref FROM dual) s
@@ -96,11 +97,13 @@ BEGIN
 
     IF v_sit = 'OK' AND p_reprocessar = 'N' THEN
         DBMS_OUTPUT.PUT_LINE('ja processado: ' || p_data_ref);
-        RETURN;                                   -- segunda execução não faz nada
+        -- segunda execução não faz nada
+        RETURN;
     END IF;
 
     registrar('EXECUTANDO', NULL);
-    DBMS_APPLICATION_INFO.SET_MODULE('RESUMO_DIA', p_data_ref);   -- aparece em V$SESSION
+    -- aparece em V$SESSION
+    DBMS_APPLICATION_INFO.SET_MODULE('RESUMO_DIA', p_data_ref);
 
     MERGE INTO tmp_resumo_dia r
     USING (SELECT v_data AS data_ref,
@@ -124,7 +127,8 @@ EXCEPTION
         ROLLBACK;
         registrar('ERRO', SUBSTR(SQLERRM || ' | ' || DBMS_UTILITY.FORMAT_ERROR_BACKTRACE, 1, 400));
         DBMS_APPLICATION_INFO.SET_MODULE(NULL, NULL);
-        RAISE;                                    -- o job PRECISA terminar FAILED
+        -- o job PRECISA terminar FAILED
+        RAISE;
 END tmp_proc_resumo_dia;
 /
 
@@ -236,7 +240,8 @@ CREATE OR REPLACE PROCEDURE tmp_proc_silenciosa IS
     v NUMBER;
 BEGIN
     DBMS_OUTPUT.PUT_LINE('inicio');
-    v := 1 / 0;                                   -- ORA-01476, que ninguém verá
+    -- ORA-01476, que ninguém verá
+    v := 1 / 0;
     DBMS_OUTPUT.PUT_LINE('fim');
 EXCEPTION
     WHEN OTHERS THEN NULL;

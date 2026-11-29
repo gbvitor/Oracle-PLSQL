@@ -78,3 +78,4 @@ A API antiga (`DBMS_JOB.SUBMIT`, intervalo como expressão de data: `'SYSDATE + 
 
 - Script pronto para achar jobs com falha: [kit/sql/10-jobs-e-falhas.sql](../kit/sql/10-jobs-e-falhas.sql). **Testado** (21c XE): o histórico em `*_SCHEDULER_JOB_RUN_DETAILS` sobrevive ao `DROP USER` do dono do job.
 - Job com erro: [playbook 07](../playbooks/07-erro-procedure-trigger-job.md).
+- Jobs de produção: idempotência, falha silenciosa (**testado**: `WHEN OTHERS THEN NULL` deixa o job SUCCEEDED), limites, cadeias e painel: [scheduler em produção](../19-automacao-e-dados/01-scheduler-em-producao.md), [cadeias](../19-automacao-e-dados/02-cadeias-e-dependencias.md).

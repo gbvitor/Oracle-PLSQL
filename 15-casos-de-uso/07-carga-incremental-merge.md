@@ -47,3 +47,7 @@ Limitações: exclusões na origem não aparecem (precisam de exclusão lógica 
 ## Documentação oficial
 
 - [SQL Language Reference — MERGE](https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/MERGE.html)
+
+## Veja também
+
+- Pipeline completo com controle de lote, watermark e reconciliação: [padrões ETL/ELT](../19-automacao-e-dados/04-padroes-etl-elt.md).

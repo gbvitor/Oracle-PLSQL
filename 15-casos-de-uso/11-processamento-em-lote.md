@@ -43,3 +43,7 @@ O log é gravado por uma procedure com `PRAGMA AUTONOMOUS_TRANSACTION` ([seção
 
 - [PL/SQL Language Reference — FORALL Statement](https://docs.oracle.com/en/database/oracle/oracle-database/19/lnpls/FORALL-statement.html)
 - [Database PL/SQL Packages and Types Reference — DBMS_PARALLEL_EXECUTE](https://docs.oracle.com/en/database/oracle/oracle-database/19/arpls/DBMS_PARALLEL_EXECUTE.html)
+
+## Veja também
+
+- Dividir o trabalho em blocos paralelos com retomada (`DBMS_PARALLEL_EXECUTE`): [processamento paralelo](../19-automacao-e-dados/05-processamento-paralelo.md).
