@@ -133,6 +133,24 @@ A mensagem exata varia com o idioma da sessão (`NLS_LANGUAGE`); o número não.
 | ORA-12541 | TNS: no listener | Listener parado ou porta errada | Subir o listener; conferir a porta |
 | ORA-12170 / ORA-12535 | TNS: connect timeout occurred | Firewall, host inalcançável | Rede |
 | ORA-01033 | ORACLE initialization or shutdown in progress | Banco subindo ou PDB fechado | Esperar; `ALTER PLUGGABLE DATABASE ... OPEN` (DBA) |
+| ORA-12545 | Connect failed because target host or object does not exist | Host errado ou que não resolve no DNS | Conferir o nome do host; testar resolução fora do Oracle ([diagnóstico de conexão](../17-conectividade/09-diagnostico-de-conexao.md)) |
+| ORA-12519 / ORA-12520 | TNS:no appropriate service handler found / listener could not find available handler | Limite de processos ou sessões da instância atingido; serviço bloqueado | Ver `V$RESOURCE_LIMIT`; revisar pool de conexões que não devolve ([pools](../17-conectividade/06-connection-pools.md)) |
+| ORA-28040 | No matching authentication protocol | Cliente antigo demais (ou novo demais) para o protocolo de senha aceito pelo servidor | Atualizar o cliente; ajuste de `SQLNET.ALLOWED_LOGON_VERSION_*` é decisão de segurança |
+| ORA-12638 | Credential retrieval failed | Autenticação do sistema operacional configurada no `sqlnet.ora` do cliente sem funcionar | Conferir `SQLNET.AUTHENTICATION_SERVICES` no cliente |
+| ORA-02019 | connection description for remote database not found | Database link inexistente ou com nome diferente (incluindo o domínio) | `ALL_DB_LINKS`; ver [database links](../17-conectividade/08-database-links.md) |
+| ORA-02063 | preceding line from <link> | Moldura: o erro de cima aconteceu no banco remoto | Ler a linha anterior, que é o erro real |
+| ORA-02080 | database link is in use | Tentar fechar ou remover link com transação aberta que o usa | `COMMIT`/`ROLLBACK` antes de `ALTER SESSION CLOSE DATABASE LINK` |
+| ORA-22992 | cannot use LOB locators selected from remote tables | Operação com LOB vindo por database link que exige localizador | **Testado:** CLOB remoto simples funcionou no 21c e no 26ai; `TO_CLOB` sobre `dual@link` deu ORA-22992 só no 21c |
+| DPY-3001 | (python-oracledb) recurso só disponível no modo thick | **Testado:** servidor exigindo criptografia nativa de rede recusa o modo thin | Modo thick (Instant Client) ou TLS ([segurança de rede](../17-conectividade/04-sqlnet-e-seguranca-de-rede.md)) |
+
+## Integração, rede de saída e tempo de leitura
+
+| Erro | Mensagem | Causa típica | Correção |
+|---|---|---|---|
+| ORA-24247 | network access denied by access control list (ACL) | `UTL_HTTP`/`UTL_SMTP` sem ACE para o host e a porta | DBA concede com `DBMS_NETWORK_ACL_ADMIN.APPEND_HOST_ACE` ([HTTP de dentro do banco](../18-integracoes/07-http-de-dentro-do-banco.md)) |
+| ORA-29273 | HTTP request failed | Moldura dos erros de `UTL_HTTP`; a causa vem na linha seguinte | Ler a pilha inteira |
+| ORA-29276 | transfer timeout | Servidor remoto não respondeu dentro do `UTL_HTTP.SET_TRANSFER_TIMEOUT` | Timeout explícito, retentativa fora da transação de negócio ([padrões](../18-integracoes/09-padroes-de-integracao.md)) |
+| ORA-01466 | unable to read data - table definition has changed | Flashback query (`AS OF`, `VERSIONS`) num instante anterior à criação ou alteração da tabela | Consultar um instante posterior à DDL; **testado**: tabela criada segundos antes já dá o erro |
 
 ## PLS- (compilação)
 
@@ -148,6 +166,10 @@ A mensagem exata varia com o idioma da sessão (`NLS_LANGUAGE`); o número não.
 | PLS-00428 | `SELECT` sem `INTO` dentro de PL/SQL |
 | PLS-00049 | Variável bind inválida: em trigger, `:NEW.coluna` com nome errado |
 | PLS-00905 | Objeto inválido referenciado |
+| PLS-00204 | `DECODE` (e outras funções só de SQL) numa expressão PL/SQL; use `CASE` ou comparação explícita ([DECODE](../03-expressoes-e-condicoes/03-decode.md)) |
+| PLS-00231 | Função local do bloco ou privada do package chamada dentro de um SQL; atribua o resultado a uma variável antes |
+| PLW-06009 | Aviso: `WHEN OTHERS` que não termina em `RAISE`; relance, ou registre e relance ([tratamento de erros](../20-engenharia-de-software/02-tratamento-de-erros.md)) |
+| ORA-06553 (PLS-306) | Function com parâmetro OUT chamada em SQL (**testado** no 21c e 26ai), entre outras causas; function usada em SQL só com parâmetros IN |
 
 ## SP2- (SQL*Plus)
 
