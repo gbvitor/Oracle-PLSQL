@@ -58,7 +58,14 @@ def cmd_diff(args) -> int:
     from .diff import comparar, ha_diferenca, relatorio
 
     a, b = _ler(args.a), _ler(args.b)
-    res = comparar(a, b)
+    try:
+        res = comparar(a, b)
+    except ValueError as exc:
+        print(f'erro: {exc}', file=sys.stderr)
+        return 2
+    if args.falhar_se_diferente and a.get('formato') == 1:
+        print('erro: snapshots legados não servem como gate de homologação; recapture ambos', file=sys.stderr)
+        return 2
     _salvar(relatorio(a, b, res), args.saida)
     return 1 if args.falhar_se_diferente and ha_diferenca(res) else 0
 

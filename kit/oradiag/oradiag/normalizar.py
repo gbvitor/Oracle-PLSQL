@@ -13,15 +13,8 @@ _CABECALHO = re.compile(
 
 
 def linhas(texto: str | None) -> list[str]:
-    """Quebra em linhas, tira espaço à direita e linhas vazias do fim."""
-    if not texto:
-        return []
-    ls = [l.rstrip() for l in texto.replace("\r\n", "\n").replace("\r", "\n").split("\n")]
-    while ls and not ls[-1]:
-        ls.pop()
-    while ls and not ls[0]:
-        ls.pop(0)
-    return ls
+    """Preserva o texto, inclusive espaços, CR e linhas vazias em literais."""
+    return texto.split("\n") if texto else []
 
 
 def fonte(texto: str | None) -> list[str]:
@@ -37,7 +30,7 @@ def valor(texto: str | None) -> str | None:
     """Default de coluna, condição de CHECK: sem espaços nas pontas; vazio vira None."""
     if texto is None:
         return None
-    t = " ".join(texto.split())
+    t = texto.strip()
     return t or None
 
 

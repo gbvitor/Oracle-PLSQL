@@ -49,6 +49,12 @@ python -m oradiag doc vendas-prod.json -o docs/vendas
 - `--com-fonte` inclui o fonte PL/SQL no JSON. Sem ele, o código entra só como hash SHA-256 e número de linhas: o `diff` aponta **que** mudou, mas não **o quê**. Views sempre vão com o texto.
 - `--falhar-se-diferente` (no `diff`) devolve código de saída 1 quando há diferença: serve como verificação em pipeline de CI/CD ("o schema de homologação está igual ao esperado?").
 
+## Formato do snapshot e normalização
+
+A partir do oradiag 0.2.0 (formato 2), defaults e expressões preservam os espaços internos; fontes e views preservam espaços e quebras de linha, inclusive em literais. Isso evita ocultar diferenças semânticas. Diferenças meramente de formatação podem aparecer: prefira revisá-las a ocultar uma alteração real. Continua a remoção intencional do prefixo de schema na primeira linha do fonte.
+
+Snapshots de formatos diferentes não são comparáveis. Capturas antigas (formato 1) podem ser lidas para análise histórica, com aviso, mas não são aceitas como gate de homologação com `--falhar-se-diferente`. Recapture ambos os ambientes antes de homologar. A cobertura do dicionário continua limitada às visões descritas abaixo; igualdade do snapshot não comprova igualdade integral do schema.
+
 ## Exemplo real
 
 Executado em 2026-11-28 no Oracle 21c XE: dois usuários com o schema de exemplo do repositório ([00-ambiente](../../00-ambiente/README.md)) e o mesmo package; no segundo (`LAB_KIT2`), três mudanças de estrutura e uma de código. Trecho do relatório gerado (completo em [exemplos/diff-lab_kit-x-lab_kit2.md](exemplos/diff-lab_kit-x-lab_kit2.md)):

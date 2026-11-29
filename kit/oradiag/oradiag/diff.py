@@ -66,6 +66,8 @@ def _detalhe_fonte(a: dict, b: dict) -> dict[str, Any]:
 
 
 def comparar(a: dict, b: dict) -> dict[str, Any]:
+    if a.get('formato') != b.get('formato') or a.get('formato') not in (1, 2):
+        raise ValueError('formatos de snapshot incompatíveis; recapture os dois com a mesma versão')
     res: dict[str, Any] = {}
     for cat, _ in CATEGORIAS:
         detalhar = {"tabelas": _detalhe_tabela, "views": _detalhe_fonte,
@@ -101,6 +103,8 @@ def relatorio(a: dict, b: dict, res: dict[str, Diferencas]) -> str:
     out = ["# Comparação de schemas", "",
            f"- **A:** {rot_a}, capturado em {a['meta'].get('capturado_em')}",
            f"- **B:** {rot_b}, capturado em {b['meta'].get('capturado_em')}", ""]
+    if a.get("formato") == 1 or b.get("formato") == 1:
+        out.append("> Aviso: snapshots legados (formato 1) podem ocultar diferenças de espaços em literais; recapture antes de homologar.")
     for snap, rot in ((a, "A"), (b, "B")):
         for av in snap["meta"].get("avisos", []):
             out.append(f"> Aviso ({rot}): {av}")

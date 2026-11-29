@@ -6,7 +6,8 @@
 --          ALL_SCHEDULER_JOB_RUN_DETAILS; DBA_JOBS (consulta 5) exige
 --          SELECT ANY DICTIONARY ou SELECT_CATALOG_ROLE
 -- Teste  : automatico — saída lista erros como dado
--- Validado: 21c XE 21.3 e 26ai Free 23.26.4 (2026-11-28)
+-- Validado: consultas originais em 21c XE e 26ai Free (2026-11-28);
+--           formatação CSV da consulta 3 pendente de execução integrada
 --
 -- Somente leitura. Parâmetros:
 --   :dono  dono dos jobs (padrão: usuário conectado); '%' = todos os visíveis
@@ -60,18 +61,23 @@ SELECT r.owner, r.job_name, r.session_id, r.elapsed_time, r.cpu_used
 -- 3. Execuções com problema nos últimos :dias dias, com a mensagem de erro.
 -- ERROR# é o código ORA; ERRORS traz a pilha de erro gravada pelo scheduler, e
 -- ADDITIONAL_INFO complementa (por exemplo, o motivo de STOPPED).
+-- SQL*Plus: CSV com aspas e quebras representadas por | mantém cada mensagem
+-- histórica em uma linha de dados, distinta de um diagnóstico ORA do cliente.
+SET MARKUP CSV ON QUOTE ON
 SELECT d.owner,
        d.job_name,
        TO_CHAR(d.actual_start_date, 'YYYY-MM-DD HH24:MI:SS') AS inicio,
        d.run_duration,
        d.status,
        d.error#,
-       NVL(d.errors, d.additional_info) AS erro
+       REPLACE(REPLACE(NVL(d.errors, d.additional_info), CHR(13), ' '),
+               CHR(10), ' | ') AS erro
   FROM all_scheduler_job_run_details d
  WHERE d.owner LIKE NVL(UPPER(:dono), USER)
    AND d.status <> 'SUCCEEDED'
    AND d.log_date >= SYSTIMESTAMP - NUMTODSINTERVAL(NVL(:dias, 7), 'DAY')
  ORDER BY d.log_date DESC;
+SET MARKUP CSV OFF
 
 -- 4. Resumo por job na janela: execuções, falhas, duração média e máxima.
 -- Duração crescendo dia após dia costuma ser volume crescendo ou plano piorando.

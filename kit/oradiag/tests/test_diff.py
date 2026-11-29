@@ -1,5 +1,7 @@
 import copy
 
+import pytest
+
 from oradiag.diff import comparar, ha_diferenca, relatorio
 
 
@@ -55,3 +57,14 @@ def test_tabela_so_em_um_lado_e_grants(snap):
     res = comparar(snap, b)
     assert res["tabelas"].so_a == ["PEDIDOS"]
     assert res["grants_concedidos"].so_a == ["SELECT ON CLIENTES TO RELATORIO"]
+
+
+def test_formatos_incompativeis(snap):
+    b = copy.deepcopy(snap)
+    b["formato"] = 2
+    with pytest.raises(ValueError, match="formatos de snapshot incompatíveis"):
+        comparar(snap, b)
+
+
+def test_aviso_snapshot_legado(snap):
+    assert "snapshots legados" in relatorio(snap, snap, comparar(snap, snap))

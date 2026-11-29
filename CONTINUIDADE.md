@@ -142,6 +142,8 @@ independente feita (14 arquivos, nenhum erro grave, 13 ajustes aplicados).
 
 **Estabilização, etapa 2 (AUD-002/003/004):** 20 testes unitários locais (11 do avaliador, 9 da coleta de evidências). Coleta do inventário passa a reprovar saídas incompletas; execução interrompe após timeout ou perda de isolamento e identifica scripts bloqueados. Playbook 10 recebe marcadores; CI executa testes unitários e cancela execuções superadas na mesma referência. Não houve novo teste Oracle local. Causa raiz, limpeza verificada, validação completa e regeneração do catálogo permanecem pendentes.
 
+**Estabilização, etapa 4 (AUD-003/005):** CI #21 executou os 245 scripts no 21c XE e reprovou somente kit/sql/10-jobs-e-falhas.sql (códigos históricos classificados como diagnósticos). Playbooks 02 e 10 aprovados. A consulta 3 do kit passa a emitir CSV com aspas e quebras de linha representadas por separadores, sem relaxar o avaliador. Oradiag 0.2.0/formato 2 preserva espaços internos das expressões e texto de fontes/views; formatos mistos são recusados e formato 1 não serve como gate. Novos testes de regressão adicionados; execução CI e validação Oracle após estas alterações pendentes. Ainda não houve homologação em 19c nem reexecução integrada em 26ai após o patch do playbook 10.
+
 **Pendências de código e conteúdo** (ver também a seção 6):
 - `kit/` e `oradiag` leem visões `ALL_`: para outro schema, só enxergam com grant nos objetos ou privilégios
   `ANY` de objeto (testado: `SELECT ANY DICTIONARY` não basta). Melhoria: ler `DBA_` quando houver acesso.

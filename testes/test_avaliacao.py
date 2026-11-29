@@ -53,3 +53,17 @@ class TestAvaliacao(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+# Os dados de uma consulta CSV podem conter códigos de erro sem serem
+# diagnósticos do SQL*Plus; a saída do cliente fora da linha deve falhar.
+class TestHistoricoCsv(unittest.TestCase):
+    def test_historico_e_diagnostico(self):
+        script = '-- Teste  : automatico — saída lista erros como dado'
+        linha = '"ESTUDO","JOB","ORA-01476: erro | ORA-06512: linha 1"\n'
+        def resultado(saida):
+            r = SimpleNamespace(objetos_restantes=[], observacoes=[], trecho='')
+            avaliar(r, script, saida, 0)
+            return r.situacao
+        self.assertEqual(resultado(linha), 'ok')
+        self.assertEqual(resultado(linha + 'ORA-00942: tabela inexistente\n'), 'falha')
