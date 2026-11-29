@@ -31,19 +31,14 @@ import time
 from dataclasses import dataclass, field, asdict
 from pathlib import Path
 
+from avaliacao import avaliar, RE_ERRO
+
 RAIZ = Path(__file__).resolve().parent.parent
 DESTINO = "/tmp/repo"
 USUARIO = "estudo"
 SENHA = "Estudo#2026"
 
-# Códigos que aparecem como "moldura" de outro erro e não indicam falha sozinhos.
-MOLDURA = {"ORA-06512", "ORA-06550", "ORA-04088", "ORA-06502"}
-RE_ERRO = re.compile(r"\b(ORA-\d{5}|PLS-\d{5}|SP2-\d{4})\b")
 RE_TESTE = re.compile(r"^--\s*Teste\s*:\s*(\w+)\s*(?:[—-]\s*(.*))?$", re.M | re.I)
-# [23ai+] Linhas de detalhe acrescentadas a um erro principal, ex.:
-#   ORA-03301: (detalhes do erro ORA-00001) a linha com valores ... já existe
-RE_DETALHE = re.compile(r"^(ORA-\d{5}): \((?:detalhes do erro|error details for) ORA-\d{5}\)", re.M | re.I)
-RE_COMPILACAO = re.compile(r"(compilation errors|erros de compila)", re.I)
 
 PREAMBULO = """\
 SET ECHO OFF
@@ -143,45 +138,6 @@ def modo_do_script(texto: str) -> tuple[str, str]:
     if not m:
         return "automatico", ""
     return m.group(1).lower(), (m.group(2) or "").strip()
-
-
-def avaliar(res: Resultado, texto_script: str, saida: str, rc: int) -> None:
-    obtidos = sorted(set(RE_ERRO.findall(saida)))
-    res.erros_obtidos = obtidos
-    detalhes = set(RE_DETALHE.findall(saida))
-    citados = set(RE_ERRO.findall(texto_script)) | detalhes
-    # Códigos de aplicação e exceções nomeadas citados sem o prefixo ORA-.
-    for m in re.finditer(r"(?:RAISE_APPLICATION_ERROR\s*\(\s*|EXCEPTION_INIT\s*\(\s*\w+\s*,\s*)-(\d{4,5})",
-                         texto_script, re.I):
-        citados.add(f"ORA-{int(m.group(1)):05d}")
-    # "Criado com advertências de compilação" (SP2-0804 etc.) é aviso, não erro.
-    avisos = set(re.findall(r"^(SP2-\d{4}): .*(?:advert[eê]ncia|warning)", saida, re.M | re.I))
-    inesperados = [e for e in obtidos if e not in citados and e not in MOLDURA and e not in avisos]
-    # Cabeçalho "-- Teste  : automatico — saída lista erros como dado": a saída mostra
-    # códigos de erro como conteúdo (histórico de jobs, alert log), não como falha.
-    if re.search(r"^--\s*Teste\s*:.*erros como dado", texto_script[:3000], re.M | re.I):
-        inesperados = []
-    res.erros_inesperados = inesperados
-    if rc == -999:
-        res.observacoes.append("timeout (provável espera por trava ou entrada)")
-    if "FALHOU" in saida:
-        res.observacoes.append("teste de aceite com FALHOU")
-    if RE_COMPILACAO.search(saida) and not re.search(r"compila|SHOW ERRORS|PLS-", texto_script, re.I):
-        res.observacoes.append("objeto criado com erro de compilação")
-    falhou = bool(inesperados) or rc == -999 or "FALHOU" in saida or \
-        "objeto criado com erro de compilação" in res.observacoes
-    if falhou:
-        res.situacao = "falha"
-    elif res.objetos_restantes or any(o.startswith("dados de exemplo") for o in res.observacoes):
-        res.situacao = "aviso"
-    else:
-        res.situacao = "ok"
-    # Trecho da saída em volta do primeiro problema, para o relatório.
-    alvo = (inesperados[0] if inesperados else "FALHOU" if "FALHOU" in saida else
-            "TIMEOUT" if rc == -999 else None)
-    if alvo:
-        i = saida.find(alvo)
-        res.trecho = saida[max(0, i - 900): i + 400]
 
 
 def executar_script(db: Banco, rel: str, modo: str, cwd: str, timeout: int,

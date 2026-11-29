@@ -147,6 +147,8 @@ só quando roda depois de `17-conectividade/` no mesmo executor. Evidências já
 Próximo passo: rodar cada script da 17 isolado antes do playbook 10 para achar o responsável (suspeitos:
 08-database-links, que faz UPDATE remoto em clientes id 1, e 09-diagnostico-de-conexao).
 
+**Estabilização independente (branch review/oracle-plsql-stabilization):** primeira revisão do avaliador, com 11 testes unitários locais. A execução Oracle integral, migração dos contratos legados, validação do snapshot do executor e causa raiz do playbook 10 continuam pendentes. Não considerar os relatórios anteriores como nova validação.
+
 **Pendências de código e conteúdo** (ver também a seção 6):
 - `kit/` e `oradiag` leem visões `ALL_`: para outro schema, só enxergam com grant nos objetos ou privilégios
   `ANY` de objeto (testado: `SELECT ANY DICTIONARY` não basta). Melhoria: ler `DBA_` quando houver acesso.

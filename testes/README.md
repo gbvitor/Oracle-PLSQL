@@ -4,12 +4,16 @@
 
 | Verificação | Como |
 |---|---|
-| Erro inesperado | Códigos (exceto em script cujo cabeçalho diz `saída lista erros como dado`) `ORA-`/`PLS-`/`SP2-` da saída que o script **não cita** (em `-- Esperado:`, `RAISE_APPLICATION_ERROR(-20xxx` ou `EXCEPTION_INIT`). Linhas de detalhe do 23ai (`ORA-03301: (detalhes do erro ...)`) e avisos de compilação não contam |
+| Erro inesperado (contrato legado, em migração) | Códigos (em relatórios que declaram `erros como dado`, diagnósticos no início de linha continuam sendo verificados) `ORA-`/`PLS-`/`SP2-` da saída que o script **não cita** (em `-- Esperado:`, `RAISE_APPLICATION_ERROR(-20xxx` ou `EXCEPTION_INIT`). Linhas de detalhe do 23ai (`ORA-03301: (detalhes do erro ...)`) e avisos de compilação não contam |
 | Compilação com erro | "criado com erros de compilação" sem o script tratar disso |
 | Travamento | Timeout (padrão 180 s): espera por trava ou por entrada |
 | Objetos deixados para trás | Diferença em `USER_OBJECTS` antes/depois (exceto `instalar.sql` e `00-*`, que criam de propósito) |
 | Dados de exemplo alterados | Impressão digital por tabela (`COUNT` + soma de `ORA_HASH(JSON_OBJECT(*))`) antes/depois |
 | Testes de aceite | Linha com `FALHOU` na saída |
+
+A classificação agora reprova retorno não zero, timeout, compilação inesperada, resíduos e dados alterados. O cabeçalho opcional `-- Erros esperados: ORA-00001` (ou `nenhum`) exige os códigos declarados; scripts antigos ainda usam o reconhecimento legado, que pode aceitar códigos mencionados fora de contexto. A migração integral e a reexecução em Oracle permanecem pendentes.
+
+Testes unitários da classificação: `python3 -m unittest discover -s testes -p 'test_avaliacao.py' -v`.
 
 O cabeçalho `-- Teste  :` classifica o script: `automatico` (padrão), `dba` (roda como SYSTEM) ou
 `manual — motivo` (não roda: várias sessões, partes como DBA, SQLcl, arquivo no servidor).
