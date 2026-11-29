@@ -32,6 +32,7 @@ from dataclasses import dataclass, field, asdict
 from pathlib import Path
 
 from avaliacao import avaliar, RE_ERRO
+from evidencias import InventarioInvalido, inventario, ultima_etapa, saida_timeout
 
 RAIZ = Path(__file__).resolve().parent.parent
 DESTINO = "/tmp/repo"
@@ -52,8 +53,10 @@ WHENEVER OSERROR CONTINUE
 """
 
 LISTAR_OBJETOS = """\
+WHENEVER SQLERROR EXIT FAILURE ROLLBACK
+WHENEVER OSERROR EXIT FAILURE ROLLBACK
 SET HEADING OFF FEEDBACK OFF PAGESIZE 0 LINESIZE 300 TRIMSPOOL ON
-SELECT object_type || ' ' || object_name FROM user_objects
+SELECT 'OBJ ' || object_type || ' ' || object_name FROM user_objects
  WHERE object_name NOT LIKE 'BIN$%' AND object_name NOT LIKE 'SYS_%'
    AND object_name NOT LIKE 'ISEQ$$%'
  ORDER BY 1;
@@ -67,7 +70,8 @@ SELECT 'DADOS ' || t || ' ' || v FROM (
   SELECT 'produtos',        COUNT(*) || ':' || SUM(ORA_HASH(JSON_OBJECT(*)))   FROM produtos      UNION ALL
   SELECT 'pedidos',         COUNT(*) || ':' || SUM(ORA_HASH(JSON_OBJECT(*)))   FROM pedidos       UNION ALL
   SELECT 'itens_pedido',    COUNT(*) || ':' || SUM(ORA_HASH(JSON_OBJECT(*)))   FROM itens_pedido);
-EXIT
+PROMPT INVENTARIO_FIM_OK
+EXIT SUCCESS ROLLBACK
 """
 
 
@@ -82,6 +86,7 @@ class Resultado:
     objetos_restantes: list[str] = field(default_factory=list)
     observacoes: list[str] = field(default_factory=list)
     trecho: str = ""
+    interromper: bool = False
 
 
 def sh(args: list[str], entrada: str | None = None, timeout: int = 300) -> tuple[int, str]:
@@ -90,10 +95,7 @@ def sh(args: list[str], entrada: str | None = None, timeout: int = 300) -> tuple
                            timeout=timeout, encoding="utf-8", errors="replace")
         return p.returncode, p.stdout + p.stderr
     except subprocess.TimeoutExpired as exc:
-        saida = (exc.stdout or b"")
-        if isinstance(saida, bytes):
-            saida = saida.decode("utf-8", "replace")
-        return -999, saida + "\n<<TIMEOUT>>"
+        return -999, saida_timeout(exc.stdout, exc.stderr)
 
 
 class Banco:
@@ -121,8 +123,8 @@ class Banco:
         return self.sqlplus("system", self.senha_sys, roteiro, cwd, timeout)
 
     def objetos(self) -> set[str]:
-        _, out = self.como_estudo(LISTAR_OBJETOS, timeout=60)
-        return {l.strip() for l in out.splitlines() if l.strip() and not l.startswith("ORA-")}
+        rc, out = self.como_estudo(LISTAR_OBJETOS, timeout=60)
+        return inventario(rc, out)
 
     def copiar_repositorio(self) -> None:
         sh(["docker", "exec", "-u", "0", self.container, "rm", "-rf", self.destino])
@@ -148,7 +150,13 @@ def executar_script(db: Banco, rel: str, modo: str, cwd: str, timeout: int,
         # O instalador chama os outros scripts da pasta: os erros esperados estão neles.
         texto = "\n".join(f.read_text(encoding="utf-8") for f in sorted((RAIZ / rel).parent.glob("*.sql")))
     nome = chamada or Path(rel).name
-    antes = db.objetos()
+    try:
+        antes = db.objetos()
+    except InventarioInvalido as exc:
+        res.situacao = "falha"
+        res.observacoes.append(f"inventário anterior inválido; script não executado: {exc}")
+        res.interromper = True
+        return res
     t0 = time.time()
     roteiro = PREAMBULO + f"@{nome}\nROLLBACK;\nEXIT\n"
     if modo == "dba":
@@ -156,10 +164,21 @@ def executar_script(db: Banco, rel: str, modo: str, cwd: str, timeout: int,
     else:
         rc, saida = db.como_estudo(roteiro, cwd=cwd, timeout=timeout)
     res.segundos = round(time.time() - t0, 1)
-    depois = db.objetos()
+    if rc == -999:
+        res.observacoes.append("última etapa PB10: " + ultima_etapa(saida) if "playbooks/10-" in rel else "estado após timeout não comprovado")
+        res.interromper = True
+        avaliar(res, texto, saida, rc)
+        return res
+    try:
+        depois = db.objetos()
+    except InventarioInvalido as exc:
+        res.observacoes.append(f"inventário posterior inválido: {exc}")
+        res.interromper = True
+        avaliar(res, texto, saida, rc)
+        return res
     dados_antes = {x for x in antes if x.startswith("DADOS ")}
     dados_depois = {x for x in depois if x.startswith("DADOS ")}
-    alteradas = sorted({x.split()[1] for x in dados_depois - dados_antes})
+    alteradas = sorted({x.split()[1] for x in dados_depois ^ dados_antes})
     if alteradas:
         res.observacoes.append("dados de exemplo alterados: " + ", ".join(alteradas))
     antes, depois = antes - dados_antes, depois - dados_depois
@@ -167,6 +186,8 @@ def executar_script(db: Banco, rel: str, modo: str, cwd: str, timeout: int,
     if not (Path(rel).name == "instalar.sql" or Path(rel).name.startswith("00-")):
         res.objetos_restantes = sorted(depois - antes)
     avaliar(res, texto, saida, rc)
+    if rc != 0 or res.objetos_restantes or alteradas:
+        res.interromper = True
     return res
 
 
@@ -222,10 +243,10 @@ def listar_unidades(filtro: str | None) -> list[tuple[str, str]]:
 
 
 def relatorio_md(resultados: list[Resultado], versao: str) -> str:
-    cont = {k: sum(1 for r in resultados if r.situacao == k) for k in ("ok", "aviso", "falha", "ignorado")}
+    cont = {k: sum(1 for r in resultados if r.situacao == k) for k in ("ok", "aviso", "falha", "ignorado", "bloqueado")}
     linhas = [f"# Resultado da execução — {versao}", "",
               f"Scripts: {len(resultados)} · ok {cont['ok']} · aviso {cont['aviso']} · "
-              f"falha {cont['falha']} · não executados {cont['ignorado']}", "",
+              f"falha {cont['falha']} · manuais {cont['ignorado']} · bloqueados {cont['bloqueado']}", "",
               "| Script | Modo | Situação | s | Erros obtidos | Inesperados | Objetos restantes | Observações |",
               "|---|---|---|---|---|---|---|---|"]
     for r in resultados:
@@ -259,15 +280,19 @@ def main() -> int:
         print("Usuário de estudo e schema de exemplo instalados.")
 
     resultados: list[Resultado] = []
+    interrompido = False
     for rel, cwd in listar_unidades(args.filtro):
         texto = (RAIZ / rel).read_text(encoding="utf-8")
         modo, motivo = modo_do_script(texto)
-        if modo == "manual":
+        if interrompido:
+            r = Resultado(script=rel, modo=modo, situacao="bloqueado", observacoes=["execução anterior sem garantia de isolamento"])
+        elif modo == "manual":
             r = Resultado(script=rel, modo=modo, situacao="ignorado", observacoes=[motivo or "manual"])
         else:
             r = executar_script(db, rel, modo, f"{db.destino}/{cwd}", args.timeout)
         resultados.append(r)
-        marca = {"ok": "✔", "aviso": "~", "falha": "✘", "ignorado": "·"}[r.situacao]
+        interrompido = interrompido or r.interromper
+        marca = {"ok": "✔", "aviso": "~", "falha": "✘", "ignorado": "·", "bloqueado": "·"}[r.situacao]
         extra = " ".join(r.erros_inesperados + r.observacoes + r.objetos_restantes[:3])
         print(f"{marca} {rel} ({r.segundos}s) {extra}", flush=True)
 

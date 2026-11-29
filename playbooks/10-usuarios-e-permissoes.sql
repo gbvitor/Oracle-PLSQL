@@ -30,6 +30,7 @@ EXEC :usuario := USER
 -- 1. Roles do usuário, inclusive as recebidas por outras roles (árvore).
 -- Esperado: SELECT_CATALOG_ROLE e as roles que ela contém (HS_ADMIN_SELECT_ROLE...)
 -- -----------------------------------------------------------------------------
+PROMPT PB10_ETAPA: 1 roles
 SELECT LPAD(' ', 2 * (LEVEL - 1)) || granted_role AS caminho, admin_option, default_role
   FROM dba_role_privs
  START WITH grantee = :usuario
@@ -41,6 +42,7 @@ CONNECT BY PRIOR granted_role = grantee;
 -- Esperado: CREATE TABLE, CREATE PROCEDURE... DIRETO; SELECT ANY DICTIONARY
 --           DIRETO marcado ANY
 -- -----------------------------------------------------------------------------
+PROMPT PB10_ETAPA: 2 privilegios de sistema
 WITH roles AS (
     SELECT granted_role AS role
       FROM dba_role_privs
@@ -61,10 +63,13 @@ SELECT p.privilege, 'ROLE ' || p.grantee, p.admin_option,
 -- 3. Privilégios de objeto: o que outros podem fazer nos MEUS objetos, com
 --    PUBLIC em destaque (PUBLIC = todo usuário do banco, atual e futuro).
 -- -----------------------------------------------------------------------------
+PROMPT PB10_ETAPA: 3a criacao da tabela
 CREATE TABLE tmp_pb10_tabela AS SELECT id_cliente, nome, limite_credito FROM clientes;
+PROMPT PB10_ETAPA: 3b grant
 GRANT SELECT ON tmp_pb10_tabela TO PUBLIC;
 
 -- Esperado: TMP_PB10_TABELA, SELECT, PUBLIC
+PROMPT PB10_ETAPA: 3c privilegios de objeto
 SELECT table_name, privilege, grantee, grantable
   FROM dba_tab_privs
  WHERE owner = :usuario
@@ -75,6 +80,7 @@ SELECT table_name, privilege, grantee, grantable
 --    há muito tempo é candidata a bloqueio. Exclui contas mantidas pela Oracle.
 -- Esperado: o usuário de estudo OPEN, com último login de hoje
 -- -----------------------------------------------------------------------------
+PROMPT PB10_ETAPA: 4 contas
 SELECT username, account_status, profile,
        TO_CHAR(last_login, 'DD/MM/YY HH24:MI') AS ultimo_login,
        TRUNC(SYSDATE - CAST(last_login AS DATE)) AS dias_sem_login,
@@ -89,11 +95,14 @@ SELECT username, account_status, profile,
 --    tabela criada segundos antes, a consulta de versões não enxerga nada e
 --    o filtro por tempo dá ORA-01466 (Testado). O valor original é restaurado.
 -- -----------------------------------------------------------------------------
+PROMPT PB10_ETAPA: 5 preparar valor original
 VARIABLE original NUMBER
 EXEC SELECT limite_credito INTO :original FROM clientes WHERE id_cliente = 1
 
+PROMPT PB10_ETAPA: 5 alterar valor
 UPDATE clientes SET limite_credito = 99999 WHERE id_cliente = 1;
 COMMIT;
+PROMPT PB10_ETAPA: 5 restaurar valor
 UPDATE clientes SET limite_credito = :original WHERE id_cliente = 1;
 COMMIT;
 
@@ -101,6 +110,7 @@ COMMIT;
 --     (por linha só se a tabela for criada com ROWDEPENDENCIES). Diz "quando,
 --     mais ou menos", nunca "quem".
 -- Esperado: um SCN recente e um horário de hoje
+PROMPT PB10_ETAPA: 5a SCN
 SELECT id_cliente, limite_credito, ORA_ROWSCN AS scn,
        TO_CHAR(SCN_TO_TIMESTAMP(ORA_ROWSCN), 'DD/MM/YY HH24:MI:SS') AS quando
   FROM clientes WHERE id_cliente = 1;
@@ -110,6 +120,7 @@ SELECT id_cliente, limite_credito, ORA_ROWSCN AS scn,
 --     é FLASHBACK_TRANSACTION_QUERY (SELECT ANY TRANSACTION + supplemental
 --     logging) ou LogMiner. Depois da retenção do undo, não há mais nada.
 -- Esperado: a versão da carga (sem operação, 50000), U 99999 e U 50000
+PROMPT PB10_ETAPA: 5b Flashback Version Query
 SELECT versions_operation AS operacao,
        TO_CHAR(versions_starttime, 'DD/MM/YY HH24:MI:SS') AS inicio,
        versions_xid, limite_credito
@@ -120,4 +131,6 @@ SELECT versions_operation AS operacao,
 -- -----------------------------------------------------------------------------
 -- Limpeza
 -- -----------------------------------------------------------------------------
+PROMPT PB10_ETAPA: 6 limpeza
 DROP TABLE tmp_pb10_tabela PURGE;
+PROMPT PB10_ETAPA: fim

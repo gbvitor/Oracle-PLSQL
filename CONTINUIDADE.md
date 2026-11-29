@@ -149,6 +149,8 @@ Próximo passo: rodar cada script da 17 isolado antes do playbook 10 para achar 
 
 **Estabilização independente (branch review/oracle-plsql-stabilization):** primeira revisão do avaliador, com 11 testes unitários locais. A execução Oracle integral, migração dos contratos legados, validação do snapshot do executor e causa raiz do playbook 10 continuam pendentes. Não considerar os relatórios anteriores como nova validação.
 
+**Estabilização, etapa 2 (AUD-002/003/004):** 20 testes unitários locais (11 do avaliador, 9 da coleta de evidências). Coleta do inventário passa a reprovar saídas incompletas; execução interrompe após timeout ou perda de isolamento e identifica scripts bloqueados. Playbook 10 recebe marcadores; CI executa testes unitários e cancela execuções superadas na mesma referência. Não houve novo teste Oracle local. Causa raiz, limpeza verificada, validação completa e regeneração do catálogo permanecem pendentes.
+
 **Pendências de código e conteúdo** (ver também a seção 6):
 - `kit/` e `oradiag` leem visões `ALL_`: para outro schema, só enxergam com grant nos objetos ou privilégios
   `ANY` de objeto (testado: `SELECT ANY DICTIONARY` não basta). Melhoria: ler `DBA_` quando houver acesso.

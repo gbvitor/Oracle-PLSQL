@@ -29,6 +29,8 @@ python3 testes/executar_sql.py --container ora21 --pdb XEPDB1 --senha-sys '<senh
 - `--filtro 09-plsql` roda só os caminhos que contêm o texto; `--sem-preparo` não recria o usuário.
 - `--usuario outro` usa outro usuário de estudo (execuções em paralelo no mesmo banco).
 - Oracle 26ai Free: `gvenzl/oracle-free:slim`, `--pdb FREEPDB1`.
+- O inventário anterior/posterior exige retorno válido, marcador de fim e as sete impressões digitais do schema didático. Após timeout, inventário inválido, retorno não zero ou resíduo que comprometa o isolamento, os scripts seguintes são registrados como bloqueados (não executados), sem limpeza destrutiva automática. O playbook 10 agora emite marcadores de etapa; o JSON preserva o trecho final da saída, incluindo stderr no timeout. Essas alterações ainda precisam de validação no Oracle real.
+- Testes unitários no CI: `python3 -m unittest discover -s testes -p 'test_*.py' -v`.
 - Relatório em Markdown e JSON na pasta `--saida` (padrão `testes/resultados/`).
 
 Não existe imagem pública de 19c. O 21c XE é a versão disponível mais próxima; o 26ai mostra o que
