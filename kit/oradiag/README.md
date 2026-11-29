@@ -45,7 +45,7 @@ python -m oradiag diff vendas-hml.json vendas-prod.json -o diferencas.md
 python -m oradiag doc vendas-prod.json -o docs/vendas
 ```
 
-- `--schema` captura outro schema que não o do usuário conectado (exige enxergar os objetos dele: privilégios sobre os objetos ou `SELECT ANY DICTIONARY`).
+- `--schema` captura outro schema que não o do usuário conectado (exige enxergar os objetos dele nas visões `ALL_`: grant nos objetos, ou privilégios `ANY` de objeto como `SELECT ANY TABLE` e `EXECUTE ANY PROCEDURE`). `SELECT ANY DICTIONARY` **não basta**: libera as `DBA_` e `V$`, mas não amplia as `ALL_`. **Testado** (21c XE, 2026-11-29): um usuário com `SELECT ANY DICTIONARY` viu 25 objetos de outro schema em `DBA_OBJECTS` e **0** em `ALL_OBJECTS` e `ALL_SOURCE`. Sem esses privilégios o snapshot sai incompleto; compare a contagem com `DBA_OBJECTS` antes de confiar.
 - `--com-fonte` inclui o fonte PL/SQL no JSON. Sem ele, o código entra só como hash SHA-256 e número de linhas: o `diff` aponta **que** mudou, mas não **o quê**. Views sempre vão com o texto.
 - `--falhar-se-diferente` (no `diff`) devolve código de saída 1 quando há diferença: serve como verificação em pipeline de CI/CD ("o schema de homologação está igual ao esperado?").
 
@@ -98,7 +98,7 @@ A documentação gerada para o schema de exemplo está em [exemplos/doc-schema-e
 | `grants_recebidos` | `DBA_TAB_PRIVS`, `DBA_SYS_PRIVS`, `DBA_ROLE_PRIVS` | Sem acesso às DBA_, fica vazio e o JSON registra um aviso |
 | `estatisticas` | `ALL_TABLES.NUM_ROWS`, `LAST_ANALYZED` | Só para o `doc`; o `diff` ignora |
 
-**Privilégios:** `CREATE SESSION` e enxergar os objetos do schema. Para o próprio schema não precisa de mais nada. Para outro schema, o caminho simples é um usuário de leitura com `SELECT ANY DICTIONARY` (ou `SELECT_CATALOG_ROLE`, que também libera as DBA_ dos grants). A ferramenta só executa `SELECT`.
+**Privilégios:** `CREATE SESSION` e enxergar os objetos do schema. Para o próprio schema não precisa de mais nada. Para outro schema, a ferramenta lê as visões `ALL_`, que só mostram objetos com grant ou privilégio `ANY` de objeto — `SELECT ANY DICTIONARY` e `SELECT_CATALOG_ROLE` não bastam (ver `--schema` acima). Ler as `DBA_` quando houver acesso é melhoria pendente. A ferramenta só executa `SELECT`.
 
 ## Limitações (o que não é comparado)
 
@@ -116,7 +116,7 @@ A documentação gerada para o schema de exemplo está em [exemplos/doc-schema-e
 
 - **Teste × produção.** Antes de implantar, `diff` entre o snapshot de homologação e o de produção mostra exatamente o que o pacote de implantação precisa conter — e o que existe em produção e ninguém sabe de onde veio. Ver [playbooks](../../playbooks/README.md).
 - **Auditoria de implantação.** Snapshot antes e depois: o diff é o registro do que mudou de fato, para anexar à mudança e para conferir contra o roteiro planejado.
-- **Detectar mudança não autorizada.** Snapshot diário versionado no Git (com `--com-fonte`); `git log -p` vira o histórico de alterações do schema.
+- **Detectar mudança não autorizada.** Snapshot diário versionado no Git (com `--com-fonte`), **em repositório privado e de acesso restrito** — o JSON traz código-fonte, grants e estrutura; `git log -p` vira o histórico de alterações do schema.
 - **Onboarding em sistema desconhecido.** `doc` gera em segundos um mapa navegável (tabelas, chaves, quem referencia quem, triggers) para começar a investigação — sempre como hipótese a confirmar nos dados (ver [10-dicionario-de-dados/10-roteiro-de-descoberta.md](../../10-dicionario-de-dados/10-roteiro-de-descoberta.md)).
 - **Contexto para IA.** O Markdown do `doc` (ou o JSON) é contexto compacto e factual para um assistente de IA escrever SQL sobre o schema sem inventar nome de coluna. Envie só o que for necessário e nunca estrutura confidencial para serviço externo sem autorização.
 
@@ -149,3 +149,4 @@ oradiag/
 - [Dicionário de dados](../../10-dicionario-de-dados/README.md)
 - [DBMS_METADATA e comentários](../../07-ddl-e-objetos/12-comentarios-e-dbms-metadata.md)
 - [Dependências](../../10-dicionario-de-dados/06-dependencias.md)
+- O `snapshot` e o `doc` servem como contexto de schema para assistentes de IA, sem enviar dados: [contexto de schema](../../22-ia-aplicada/02-contexto-de-schema.md).

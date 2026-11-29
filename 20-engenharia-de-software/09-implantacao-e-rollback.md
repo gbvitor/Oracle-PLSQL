@@ -70,7 +70,7 @@ O código anterior é recuperável se for guardado **antes**:
 |---|---|---|
 | Cópia das linhas afetadas antes (`CREATE TABLE bkp_... AS SELECT`) | Qualquer correção em massa; restaura com `MERGE` (no script, 29 itens) | Espaço; lembrar de apagar a cópia depois de um prazo |
 | [Flashback query / table](../13-administracao/09-flashback.md) | Erro percebido logo depois | Depende do undo disponível (`UNDO_RETENTION`, não garantido); `FLASHBACK TABLE` exige `ROW MOVEMENT` e privilégio |
-| Restore point garantido + `FLASHBACK DATABASE` | Implantação grande, volta o banco inteiro | DBA; exige Flashback Database configurado; derruba o banco para voltar e **desfaz tudo**, inclusive o que os usuários fizeram no meio |
+| Restore point garantido + `FLASHBACK DATABASE` | Implantação grande, volta o banco inteiro | DBA; **Enterprise Edition**; exige Flashback Database configurado (sem ele, o retorno é backup/RMAN ou cópia prévia das linhas); derruba o banco para voltar e **desfaz tudo**, inclusive o que os usuários fizeram no meio |
 | Backup (RMAN, Data Pump) | Desastre | Lento; última opção |
 
 **Recomendação**: para correção de dados, sempre a cópia das linhas afetadas, mesmo com flashback disponível. Ela é barata, explícita, e funciona dias depois. O [playbook de implantação](../playbooks/12-teste-producao-implantacao.md) traz o roteiro de investigação e registro.

@@ -11,3 +11,7 @@ Formas de chegar ao conteúdo sem saber onde ele está.
 | [Glossário bilíngue](../referencias/05-glossario.md) | Termos em inglês e português, por letra, por categoria, siglas e armadilhas de tradução |
 
 O catálogo e o glossário são **gerados**: `python3 manutencao/gerar_catalogo.py` e `python3 manutencao/gerar_glossario.py`. As trilhas e o índice por problema são escritos à mão — ao criar um tópico, acrescente-o onde couber.
+
+## Veja também
+
+- Busca local sobre o catálogo, sem dependências nem API externa: [22-ia-aplicada/rag](../22-ia-aplicada/rag/README.md).

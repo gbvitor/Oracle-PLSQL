@@ -1748,6 +1748,7 @@
     "01-fundamentos/06-pseudocolunas.md",
     "02-clausulas/02-from.md",
     "02-clausulas/07-fetch-offset.md",
+    "CONTINUIDADE.md",
     "README.md"
    ]
   },
@@ -3171,6 +3172,9 @@
     "19-automacao-e-dados/01-scheduler-em-producao.md",
     "20-engenharia-de-software/02-tratamento-de-erros.md",
     "20-engenharia-de-software/04-debugging.md",
+    "AGENTS.md",
+    "CONTINUIDADE.md",
+    "CONVENCOES.md",
     "indices/por-problema.md",
     "indices/trilhas.md",
     "playbooks/07-erro-procedure-trigger-job.md",
@@ -4279,9 +4283,12 @@
     "SET SQLFORMAT",
     "Liquibase",
     "SQL*Plus ou SQLcl?",
-    "Documentação oficial"
+    "Documentação oficial",
+    "Veja também"
    ],
-   "links": [],
+   "links": [
+    "21-ferramentas/03-sqlcl-avancado.md"
+   ],
    "sql": [
     "10-sqlcl.sql"
    ],
@@ -7110,6 +7117,7 @@
     "20-engenharia-de-software/08-ci-cd.md",
     "20-engenharia-de-software/09-implantacao-e-rollback.md",
     "20-engenharia-de-software/10-comparacao-de-ambientes-e-checklist.md",
+    "21-ferramentas/05-git-no-dia-a-dia.md",
     "kit/oradiag/README.md"
    ],
    "sql": [
@@ -7396,7 +7404,8 @@
    "citado_por": [
     "21-ferramentas/01-escolha-de-ferramenta.md",
     "21-ferramentas/06-produtividade.md",
-    "21-ferramentas/README.md"
+    "21-ferramentas/README.md",
+    "referencias/05-glossario.md"
    ]
   },
   {
@@ -7436,11 +7445,13 @@
     "03-sqlcl-avancado.sql"
    ],
    "citado_por": [
+    "12-sqlplus-sqlcl/10-sqlcl.md",
     "21-ferramentas/01-escolha-de-ferramenta.md",
     "21-ferramentas/05-git-no-dia-a-dia.md",
     "21-ferramentas/06-produtividade.md",
     "21-ferramentas/README.md",
-    "22-ia-aplicada/04-agentes-e-mcp.md"
+    "22-ia-aplicada/04-agentes-e-mcp.md",
+    "referencias/05-glossario.md"
    ]
   },
   {
@@ -7499,11 +7510,13 @@
    ],
    "sql": [],
    "citado_por": [
+    "20-engenharia-de-software/07-versionamento.md",
     "21-ferramentas/02-datagrip.md",
     "21-ferramentas/03-sqlcl-avancado.md",
     "21-ferramentas/04-sql-developer-e-vscode.md",
     "21-ferramentas/06-produtividade.md",
-    "21-ferramentas/README.md"
+    "21-ferramentas/README.md",
+    "referencias/05-glossario.md"
    ]
   },
   {
@@ -7603,7 +7616,8 @@
     "22-ia-aplicada/03-fluxo-verificavel-e-prompts.md",
     "22-ia-aplicada/04-agentes-e-mcp.md",
     "22-ia-aplicada/05-busca-vetorial.md",
-    "22-ia-aplicada/README.md"
+    "22-ia-aplicada/README.md",
+    "referencias/05-glossario.md"
    ]
   },
   {
@@ -7634,7 +7648,8 @@
    "citado_por": [
     "22-ia-aplicada/01-panorama.md",
     "22-ia-aplicada/03-fluxo-verificavel-e-prompts.md",
-    "22-ia-aplicada/README.md"
+    "22-ia-aplicada/README.md",
+    "kit/oradiag/README.md"
    ]
   },
   {
@@ -7672,7 +7687,8 @@
     "22-ia-aplicada/01-panorama.md",
     "22-ia-aplicada/02-contexto-de-schema.md",
     "22-ia-aplicada/04-agentes-e-mcp.md",
-    "22-ia-aplicada/README.md"
+    "22-ia-aplicada/README.md",
+    "referencias/05-glossario.md"
    ]
   },
   {
@@ -7708,7 +7724,8 @@
     "21-ferramentas/03-sqlcl-avancado.md",
     "22-ia-aplicada/01-panorama.md",
     "22-ia-aplicada/06-repositorio-como-base-de-conhecimento.md",
-    "22-ia-aplicada/README.md"
+    "22-ia-aplicada/README.md",
+    "referencias/05-glossario.md"
    ]
   },
   {
@@ -7741,7 +7758,8 @@
    ],
    "citado_por": [
     "22-ia-aplicada/06-repositorio-como-base-de-conhecimento.md",
-    "22-ia-aplicada/README.md"
+    "22-ia-aplicada/README.md",
+    "referencias/05-glossario.md"
    ]
   },
   {
@@ -7773,7 +7791,8 @@
    "citado_por": [
     "22-ia-aplicada/05-busca-vetorial.md",
     "22-ia-aplicada/README.md",
-    "22-ia-aplicada/rag/README.md"
+    "22-ia-aplicada/rag/README.md",
+    "referencias/05-glossario.md"
    ]
   },
   {
@@ -7822,7 +7841,8 @@
    "citado_por": [
     "21-ferramentas/06-produtividade.md",
     "22-ia-aplicada/06-repositorio-como-base-de-conhecimento.md",
-    "22-ia-aplicada/README.md"
+    "22-ia-aplicada/README.md",
+    "indices/README.md"
    ]
   },
   {
@@ -7839,6 +7859,7 @@
     "Git"
    ],
    "links": [
+    "09-plsql-avancado/13-rastreamento-de-erro.md",
     "CONTINUIDADE.md",
     "CONVENCOES.md",
     "testes/README.md"
@@ -7877,7 +7898,10 @@
     "6. Próximos passos (ordem recomendada)",
     "7. Como reproduzir o laboratório de validação"
    ],
-   "links": [],
+   "links": [
+    "05-consultas/README.md",
+    "09-plsql-avancado/13-rastreamento-de-erro.md"
+   ],
    "sql": [],
    "citado_por": [
     "AGENTS.md",
@@ -7900,6 +7924,7 @@
     "Conteúdo"
    ],
    "links": [
+    "09-plsql-avancado/13-rastreamento-de-erro.md",
     "indices/por-problema.md",
     "indices/trilhas.md",
     "testes/README.md"
@@ -7975,8 +8000,11 @@
    "area": "indices",
    "titulo": "Índices",
    "resumo": "Formas de chegar ao conteúdo sem saber onde ele está.",
-   "secoes": [],
+   "secoes": [
+    "Veja também"
+   ],
    "links": [
+    "22-ia-aplicada/rag/README.md",
     "indices/catalogo.md",
     "indices/por-problema.md",
     "indices/trilhas.md",
@@ -8265,6 +8293,7 @@
     "10-dicionario-de-dados/10-roteiro-de-descoberta.md",
     "10-dicionario-de-dados/README.md",
     "15-casos-de-uso/12-comparar-tabelas.md",
+    "22-ia-aplicada/02-contexto-de-schema.md",
     "kit/README.md",
     "kit/oradiag/exemplos/diff-lab_kit-x-lab_kit2.md",
     "kit/oradiag/exemplos/doc-schema-exemplo/README.md",
@@ -9209,7 +9238,15 @@
     "20-engenharia-de-software/08-ci-cd.md",
     "20-engenharia-de-software/09-implantacao-e-rollback.md",
     "20-engenharia-de-software/README.md",
+    "21-ferramentas/02-datagrip.md",
+    "21-ferramentas/03-sqlcl-avancado.md",
+    "21-ferramentas/05-git-no-dia-a-dia.md",
     "21-ferramentas/README.md",
+    "22-ia-aplicada/01-panorama.md",
+    "22-ia-aplicada/03-fluxo-verificavel-e-prompts.md",
+    "22-ia-aplicada/04-agentes-e-mcp.md",
+    "22-ia-aplicada/05-busca-vetorial.md",
+    "22-ia-aplicada/06-repositorio-como-base-de-conhecimento.md",
     "22-ia-aplicada/README.md",
     "README.md",
     "kit/README.md",

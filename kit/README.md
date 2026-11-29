@@ -52,9 +52,9 @@ EXEC :dono := 'VENDAS'
 | Nível | O que funciona |
 |---|---|
 | Só `CREATE SESSION` e acesso aos objetos | Scripts baseados em `ALL_` (01 a 09, 15, 16) enxergam o próprio schema e o que você tem permissão de acessar |
-| `SELECT_CATALOG_ROLE` ou `SELECT ANY DICTIONARY` | Tudo, inclusive `V$` (11, 13), `DBA_` (12, 14) e outros schemas. O usuário de estudo do repositório já tem os dois |
+| `SELECT_CATALOG_ROLE` ou `SELECT ANY DICTIONARY` | `V$` (11, 13) e `DBA_` (12, 14). **Não** amplia as visões `ALL_`: para inspecionar outro schema nos scripts baseados em `ALL_`, é preciso grant nos objetos ou privilégios `ANY` de objeto (testado no 21c: `ALL_OBJECTS` 0 × `DBA_OBJECTS` 25). O usuário de estudo do repositório tem os dois |
 
-Em produção, peça um **usuário de leitura** com `SELECT ANY DICTIONARY` para diagnóstico em vez de usar o dono da aplicação: o dono pode alterar dados por engano; o usuário de leitura não.
+Em produção, peça um **usuário de leitura** com `SELECT_CATALOG_ROLE` (privilégio mínimo para `V$` e `DBA_`; `SELECT ANY DICTIONARY` é mais amplo) para diagnóstico — lembrando que `V$SQLAREA` expõe o texto do SQL de todos, que pode conter dados sensíveis — em vez de usar o dono da aplicação: o dono pode alterar dados por engano; o usuário de leitura não.
 
 ## Cuidados
 

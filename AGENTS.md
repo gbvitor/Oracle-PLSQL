@@ -38,7 +38,7 @@ Cada assunto precisa ter relação clara com o ecossistema Oracle.
   (Enterprise Edition, Diagnostics/Tuning Pack, Partitioning, Advanced Security).
 - **Ensine o porquê:** quando usar, quando evitar, alternativas, consequências, exceções.
   Boa prática não é regra absoluta.
-- **Links internos relativos**; nunca "seção 09, tópico 13" sem link. Tópico termina com
+- **Links internos relativos**; nunca "[seção 09, tópico 13](09-plsql-avancado/13-rastreamento-de-erro.md)" sem link. Tópico termina com
   `## Veja também`.
 - **Confidencialidade:** repositório público. Nada de nomes de clientes, tabelas proprietárias de
   ERPs, endereços internos, credenciais, dados pessoais. Exemplos fictícios sobre o schema de exemplo.

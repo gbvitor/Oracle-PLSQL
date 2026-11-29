@@ -89,7 +89,7 @@ A forma padrão de uma procedure devolver linhas à aplicação é um parâmetro
 
 ## 7. Identifique a aplicação na sessão
 
-Defina `module`, `action` e `client_identifier` ao conectar (atributo da conexão nos drivers; `DBMS_APPLICATION_INFO` em PL/SQL). Custa nada e faz a sessão aparecer com nome em `V$SESSION`, no AWR/ASH e na auditoria — sem isso, investigar "quem está travando a tabela" começa por adivinhar ([instrumentação](../20-engenharia-de-software/README.md), [sessões](../13-administracao/06-sessoes.md)).
+Defina `module`, `action` e `client_identifier` ao conectar (atributo da conexão nos drivers; `DBMS_APPLICATION_INFO` em PL/SQL). Custa nada e faz a sessão aparecer com nome em `V$SESSION`, no AWR/ASH (Diagnostics Pack) e na auditoria — sem isso, investigar "quem está travando a tabela" começa por adivinhar ([instrumentação](../20-engenharia-de-software/README.md), [sessões](../13-administracao/06-sessoes.md)).
 
 ## Checklist de revisão de uma integração
 

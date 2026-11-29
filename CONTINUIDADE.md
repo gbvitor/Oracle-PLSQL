@@ -16,8 +16,8 @@ repetir investigação. Atualizar a cada etapa concluída. Branch de trabalho:
      conectividade (Oracle Net, drivers, pools), integrações com outras linguagens e APIs,
      automação/ETL/BI, engenharia de software de banco (versionamento, CI/CD, implantação),
      ferramentas (DataGrip etc.), IA aplicada, playbooks de investigação, kit de diagnóstico.
-  2. Referências cruzadas eram texto ("seção 09, tópico 13"), não links; 3 apontavam para
-     tópico inexistente (numeração antiga da seção 05).
+  2. Referências cruzadas eram texto ("[seção 09, tópico 13](09-plsql-avancado/13-rastreamento-de-erro.md)"), não links; 3 apontavam para
+     tópico inexistente (numeração antiga da [seção 05](05-consultas/README.md)).
   3. Nenhuma evidência de execução dos scripts.
   4. Glossário só em português, sem termo original, sem contexto de uso.
 

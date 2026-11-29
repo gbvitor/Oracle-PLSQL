@@ -17,12 +17,12 @@ Os documentos para onde mais caminhos levam — bons pontos de partida e de revi
 - [Direitos de execução: AUTHID DEFINER e CURRENT_USER](../09-plsql-avancado/14-authid.md) — citado por 16
 - [Playbooks de investigação](../playbooks/README.md) — citado por 16
 - [Conversão implícita de tipos](../03-expressoes-e-condicoes/06-conversao-implicita.md) — citado por 15
+- [Rastreamento de erro: FORMAT_ERROR_BACKTRACE, FORMAT_CALL_STACK e UTL_CALL_STACK](../09-plsql-avancado/13-rastreamento-de-erro.md) — citado por 15
 - [09 — PL/SQL: avançado](../09-plsql-avancado/README.md) — citado por 15
 - [Privilégios de sistema e de objeto, roles, GRANT e REVOKE](../13-administracao/04-privilegios-e-roles.md) — citado por 15
 - [Princípios de integração com o Oracle (valem para qualquer linguagem)](../18-integracoes/01-principios.md) — citado por 15
 - [20 — Engenharia de software com banco de dados](../20-engenharia-de-software/README.md) — citado por 15
 - [00 — Ambiente](../00-ambiente/README.md) — citado por 14
-- [Transações: COMMIT, ROLLBACK e SAVEPOINT](../06-dml-e-transacoes/06-transacoes.md) — citado por 14
 
 ## De A a Z
 

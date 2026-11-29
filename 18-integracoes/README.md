@@ -10,7 +10,7 @@ Rode [00-preparar.sql](00-preparar.sql) antes dos exemplos de linguagem: ele cri
 
 | # | Tópico | Explicação | Código | Validação |
 |---|---|---|---|---|
-| 01 | Princípios: round-trip, bind, lote, fetch, transação, tipos, erros, REF CURSOR, checklist | [md](01-principios.md) | — | Medições dos tópicos 02–04 |
+| 01 | Princípios: round-trip, bind, lote, fetch, transação, tipos, erros, REF CURSOR, checklist | [md](01-principios.md) | — | Medições dos [tópicos 02](02-python.md)–04 |
 | 02 | Python com python-oracledb: pool, executemany, callproc, LOB, DataFrame | [md](02-python.md) | [python/](python/) | 13 testes pytest, 21c e 26ai |
 | 03 | Java com JDBC e UCP; cuidados em scripts BeanShell/Java de ERP | [md](03-java-jdbc.md) | [java/](java/) | 8 verificações, 21c e 26ai |
 | 04 | Node.js e TypeScript com node-oracledb | [md](04-node-typescript.md) | [node/](node/) | 8 verificações + `tsc`, 21c e 26ai |

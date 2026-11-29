@@ -1,0 +1,87 @@
+# Glossário bilíngue — parte 5: termos das seções 21 e 22. Campos em termos-1.toml.
+
+[[termo]]
+en = "Embedding"
+pt = "embedding, vetor de representação"
+cat = "ia"
+def = "Vetor de números que um modelo gera a partir de um texto ou imagem; conteúdos de significado parecido geram vetores próximos."
+contexto = "AI Vector Search [23ai+], RAG, coluna VECTOR."
+nao_confundir = "Os vetores de modelos diferentes não são comparáveis entre si."
+rel = ["Vector search", "RAG", "LLM (Large Language Model)"]
+onde = ["22-ia-aplicada/05-busca-vetorial.md"]
+
+[[termo]]
+en = "LLM (Large Language Model)"
+pt = "modelo de linguagem de grande porte"
+cat = "ia"
+def = "Modelo de IA que gera texto (inclusive SQL e código) prevendo a continuação mais provável."
+contexto = "Assistentes de código, Select AI, agentes."
+nao_confundir = "Texto plausível não é texto verificado: o modelo não conhece o seu banco."
+rel = ["Hallucination", "Agent", "MCP"]
+onde = ["22-ia-aplicada/01-panorama.md"]
+
+[[termo]]
+en = "Hallucination"
+pt = "alucinação"
+cat = "ia"
+def = "Saída de um LLM que parece correta mas é inventada: função, parâmetro, coluna ou referência que não existe."
+contexto = "SQL gerado por IA; defesa: compilar em teste e conferir na documentação."
+rel = ["LLM (Large Language Model)"]
+onde = ["22-ia-aplicada/01-panorama.md", "22-ia-aplicada/03-fluxo-verificavel-e-prompts.md"]
+
+[[termo]]
+en = "Agent"
+pt = "agente"
+cat = "ia"
+def = "Assistente de IA que executa ações (comandos, consultas, edição de arquivos) por meio de ferramentas, em vez de só responder."
+contexto = "Servidor MCP do SQLcl, agentes de programação lendo AGENTS.md."
+nao_confundir = "Um chat sugere; um agente executa. O limite real é a permissão do usuário do banco."
+rel = ["MCP", "LLM (Large Language Model)"]
+onde = ["22-ia-aplicada/04-agentes-e-mcp.md"]
+
+[[termo]]
+en = "BM25"
+pt = "BM25 (sem tradução)"
+cat = "ia"
+def = "Fórmula clássica de pontuação de busca lexical: pesa a frequência do termo no trecho e a raridade dele no conjunto, normalizando pelo tamanho."
+contexto = "Busca local do repositório (22-ia-aplicada/rag)."
+rel = ["RAG", "Chunk"]
+onde = ["22-ia-aplicada/06-repositorio-como-base-de-conhecimento.md"]
+
+[[termo]]
+en = "Chunk / chunking"
+pt = "trecho / fatiamento"
+cat = "ia"
+def = "Divisão de documentos em trechos menores para indexar e recuperar; aqui, um trecho por seção ##."
+contexto = "RAG, busca vetorial e lexical."
+rel = ["RAG", "BM25", "Embedding"]
+onde = ["22-ia-aplicada/06-repositorio-como-base-de-conhecimento.md"]
+
+[[termo]]
+en = "Named connection (CONNMGR)"
+pt = "conexão salva"
+cat = "ferramentas"
+def = "Conexão do SQLcl gravada com nome (CONN -save), opcionalmente com a senha num credentials.sso no perfil do usuário."
+contexto = "sql -name, servidor MCP do SQLcl."
+nao_confundir = "Senha salva = qualquer processo daquele usuário do sistema conecta."
+rel = ["SQL*Plus / SQLcl", "MCP", "Wallet"]
+onde = ["21-ferramentas/03-sqlcl-avancado.md"]
+
+[[termo]]
+en = "Live template"
+pt = "modelo de código (template)"
+cat = "ferramentas"
+def = "Abreviação da IDE JetBrains que se expande num trecho de código com campos a preencher."
+contexto = "DataGrip: consultas de investigação ao dicionário."
+rel = ["Introspection"]
+onde = ["21-ferramentas/02-datagrip.md"]
+
+[[termo]]
+en = "Git hook (pre-commit)"
+pt = "gancho do Git (pré-commit)"
+cat = "ferramentas"
+def = "Script que o Git roda antes de registrar um commit e que pode bloqueá-lo; local de cada clone, pulável com --no-verify."
+contexto = "Impedir senha e IP em scripts de banco."
+rel = []
+onde = ["21-ferramentas/05-git-no-dia-a-dia.md"]
+

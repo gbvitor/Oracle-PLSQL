@@ -39,7 +39,7 @@ LOB pelo link: selecionar, copiar (`CREATE TABLE ... AS SELECT`, `INSERT ... SEL
 
 ## Segurança
 
-- A senha do link fixo fica guardada (cifrada) no dicionário e **qualquer um que use o link age como aquele usuário remoto**. Conceda ao usuário remoto só o necessário — de preferência só leitura nas tabelas necessárias.
+- A senha do link fixo fica guardada no dicionário de forma **ofuscada** (não aparece em `DBA_DB_LINKS`, mas trate como credencial recuperável por quem acessa o dicionário interno ou um export) e **qualquer um que use o link age como aquele usuário remoto**. Conceda ao usuário remoto só o necessário — de preferência só leitura nas tabelas necessárias.
 - Link **público** é visível por todos os usuários do banco local. Evite.
 - **Link de homologação para produção** é risco real: um `UPDATE` de teste com `@lnk_prd` altera produção. Se precisar comparar ambientes ([comparar tabelas](../15-casos-de-uso/12-comparar-tabelas.md)), use um usuário remoto que só tem `SELECT`.
 - Inventário: `DBA_DB_LINKS` (todos os links do banco), `V$DBLINK` (abertos na sessão). Quem usa links que apontam **para** este banco aparece no remoto como uma sessão comum, com `PROGRAM` do processo do banco de origem.

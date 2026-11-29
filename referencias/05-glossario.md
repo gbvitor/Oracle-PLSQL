@@ -4,7 +4,7 @@
 
 Termos como aparecem na documentação oficial (em inglês), com a tradução usada no Brasil, o significado técnico, onde o termo aparece e o que não confundir. Quando a tradução literal atrapalha, o termo em inglês é mantido — é ele que se encontra em mensagens, ferramentas e fóruns.
 
-260 termos · [por letra](#por-letra) · [por categoria](#por-categoria) · [siglas](#siglas) · [armadilhas de tradução](#armadilhas-de-tradução)
+269 termos · [por letra](#por-letra) · [por categoria](#por-categoria) · [siglas](#siglas) · [armadilhas de tradução](#armadilhas-de-tradução)
 
 Para acrescentar ou corrigir: edite `referencias/glossario/*.toml` e rode `python3 manutencao/gerar_glossario.py`.
 
@@ -20,7 +20,7 @@ Para acrescentar ou corrigir: edite `referencias/glossario/*.toml` e rode `pytho
 - **Integração:** [Advanced Queuing](#advanced-queuing) · [Array DML](#array-dml) · [At-least-once delivery](#at-least-once-delivery) · [Autocommit](#autocommit) · [AutoREST](#autorest) · [Bind by name / by position](#bind-by-name--by-position) · [Change Data Capture](#change-data-capture) · [Fetch size](#fetch-size) · [Idempotency](#idempotency) · [Inbox](#inbox) · [Instant Client](#instant-client) · [JSON](#json) · [N+1](#n1) · [ORDS](#ords) · [Outbox pattern](#outbox-pattern) · [REST API](#rest-api) · [Round-trip](#round-trip) · [Thin / thick driver](#thin--thick-driver) · [Webhook](#webhook)
 - **Dados, ETL e analítico:** [Atomic refresh](#atomic-refresh) · [Bad file / discard file](#bad-file--discard-file) · [Business key](#business-key) · [Chunk](#chunk) · [Control file (SQL*Loader)](#control-file-sqlloader) · [Data warehouse](#data-warehouse) · [Direct-path insert](#direct-path-insert) · [DML error logging](#dml-error-logging) · [Duplicate](#duplicate) · [ETL / ELT](#etl--elt) · [Exchange partition](#exchange-partition) · [External table](#external-table) · [Fact / dimension](#fact--dimension) · [Grain](#grain) · [Intercompany transaction](#intercompany-transaction) · [Kardex](#kardex) · [Materialized view](#materialized-view) · [Non-additive measure](#non-additive-measure) · [OLTP / OLAP](#oltp--olap) · [Orphan record](#orphan-record) · [Partitioning](#partitioning) · [Reconciliation](#reconciliation) · [Residual](#residual) · [SQL*Loader](#sqlloader) · [Staging table](#staging-table) · [Star schema](#star-schema) · [Vector search](#vector-search) · [Watermark](#watermark)
 - **Administração:** [Archivelog](#archivelog) · [Data Pump](#data-pump) · [Directory object](#directory-object) · [Flashback](#flashback) · [Flashback Version Query](#flashback-version-query) · [Job chain](#job-chain) · [Job class](#job-class) · [Long Term Release](#long-term-release) · [Program (Scheduler)](#program-scheduler) · [Recycle bin](#recycle-bin) · [Release Update](#release-update) · [RMAN](#rman) · [Scheduler job](#scheduler-job)
-- **Ferramentas:** [Introspection](#introspection) · [MCP](#mcp) · [RAG](#rag) · [Schema diff](#schema-diff) · [Snapshot (of a schema)](#snapshot-of-a-schema) · [SQL*Plus / SQLcl](#sqlplus--sqlcl) · [System-generated name](#system-generated-name)
+- **Ferramentas:** [Git hook (pre-commit)](#git-hook-pre-commit) · [Introspection](#introspection) · [Live template](#live-template) · [MCP](#mcp) · [Named connection (CONNMGR)](#named-connection-connmgr) · [RAG](#rag) · [Schema diff](#schema-diff) · [Snapshot (of a schema)](#snapshot-of-a-schema) · [SQL*Plus / SQLcl](#sqlplus--sqlcl) · [System-generated name](#system-generated-name)
 - **Engenharia de software:** [Antipattern](#antipattern) · [Changeset](#changeset) · [Continuous integration](#continuous-integration) · [Edition-Based Redefinition](#edition-based-redefinition) · [Expand and contract](#expand-and-contract) · [Injected clock](#injected-clock) · [Instrumentation](#instrumentation) · [Migration](#migration) · [Migration-based / state-based](#migration-based--state-based) · [Precondition check](#precondition-check) · [Quality gate](#quality-gate) · [Rollback script](#rollback-script) · [Row-by-row processing](#row-by-row-processing) · [Source fingerprint](#source-fingerprint) · [TAPI (Table API)](#tapi-table-api) · [Thick database / SmartDB](#thick-database--smartdb) · [utPLSQL](#utplsql)
 
 ## Siglas
@@ -141,6 +141,19 @@ Filas de mensagens transacionais dentro do banco (DBMS_AQ, DBMS_AQADM). Transact
 - *Relacionados:* [Outbox pattern](#outbox-pattern)
 
 - *No repositório:* [18-integracoes](../18-integracoes/README.md)
+
+#### Agent
+
+**PT:** agente · **Categoria:** ia  
+Assistente de IA que executa ações (comandos, consultas, edição de arquivos) por meio de ferramentas, em vez de só responder.
+
+- *Onde aparece:* Servidor MCP do SQLcl, agentes de programação lendo AGENTS.md.
+
+- *Não confundir:* Um chat sugere; um agente executa. O limite real é a permissão do usuário do banco.
+
+- *Relacionados:* [MCP](#mcp) · [LLM (Large Language Model)](#llm-large-language-model)
+
+- *No repositório:* [22-ia-aplicada/04-agentes-e-mcp](../22-ia-aplicada/04-agentes-e-mcp.md)
 
 #### Analytic function
 
@@ -365,6 +378,17 @@ Sessão que segura o lock que outra espera. Frequentemente uma transação esque
 
 - *No repositório:* [13-administracao/07-locks-e-bloqueios](../13-administracao/07-locks-e-bloqueios.md) · [playbooks/09-sessoes-e-bloqueios](../playbooks/09-sessoes-e-bloqueios.md)
 
+#### BM25
+
+**PT:** BM25 (sem tradução) · **Categoria:** ia  
+Fórmula clássica de pontuação de busca lexical: pesa a frequência do termo no trecho e a raridade dele no conjunto, normalizando pelo tamanho.
+
+- *Onde aparece:* Busca local do repositório (22-ia-aplicada/rag).
+
+- *Relacionados:* [RAG](#rag) · [Chunk](#chunk)
+
+- *No repositório:* [22-ia-aplicada/06-repositorio-como-base-de-conhecimento](../22-ia-aplicada/06-repositorio-como-base-de-conhecimento.md)
+
 #### Buffer cache
 
 **PT:** cache de buffers · **Categoria:** Arquitetura  
@@ -469,6 +493,17 @@ Faixa de linhas processada numa transação própria pelo DBMS_PARALLEL_EXECUTE.
 - *Onde aparece:* Atualização de grande volume com retomada.
 
 - *No repositório:* [19-automacao-e-dados/05-processamento-paralelo](../19-automacao-e-dados/05-processamento-paralelo.md)
+
+#### Chunk / chunking
+
+**PT:** trecho / fatiamento · **Categoria:** ia  
+Divisão de documentos em trechos menores para indexar e recuperar; aqui, um trecho por seção ##.
+
+- *Onde aparece:* RAG, busca vetorial e lexical.
+
+- *Relacionados:* [RAG](#rag) · [BM25](#bm25) · [Embedding](#embedding)
+
+- *No repositório:* [22-ia-aplicada/06-repositorio-como-base-de-conhecimento](../22-ia-aplicada/06-repositorio-como-base-de-conhecimento.md)
 
 #### Clause
 
@@ -935,6 +970,19 @@ Mecanismo [11gR2+] para ter versões de código PL/SQL e views convivendo (ediç
 
 - *No repositório:* [09-plsql-avancado/15-dependencias](../09-plsql-avancado/15-dependencias.md) · [20-engenharia-de-software](../20-engenharia-de-software/README.md)
 
+#### Embedding
+
+**PT:** embedding, vetor de representação · **Categoria:** ia  
+Vetor de números que um modelo gera a partir de um texto ou imagem; conteúdos de significado parecido geram vetores próximos.
+
+- *Onde aparece:* AI Vector Search [23ai+], RAG, coluna VECTOR.
+
+- *Não confundir:* Os vetores de modelos diferentes não são comparáveis entre si.
+
+- *Relacionados:* [Vector search](#vector-search) · [RAG](#rag) · [LLM (Large Language Model)](#llm-large-language-model)
+
+- *No repositório:* [22-ia-aplicada/05-busca-vetorial](../22-ia-aplicada/05-busca-vetorial.md)
+
 #### End-to-end metrics
 
 **PT:** métricas de ponta a ponta · **Categoria:** Rede e conexão  
@@ -1152,6 +1200,15 @@ Leitura de todos os blocos da tabela até a HWM, em leituras multibloco. Não é
 
 ### G
 
+#### Git hook (pre-commit)
+
+**PT:** gancho do Git (pré-commit) · **Categoria:** Ferramentas  
+Script que o Git roda antes de registrar um commit e que pode bloqueá-lo; local de cada clone, pulável com --no-verify.
+
+- *Onde aparece:* Impedir senha e IP em scripts de banco.
+
+- *No repositório:* [21-ferramentas/05-git-no-dia-a-dia](../21-ferramentas/05-git-no-dia-a-dia.md)
+
 #### Global temporary table
 
 **PT:** tabela temporária global · **Sigla:** GTT · **Categoria:** SQL  
@@ -1172,6 +1229,17 @@ O que uma linha da tabela fato representa (um item de pedido, um pedido, um dia 
 
 
 ### H
+
+#### Hallucination
+
+**PT:** alucinação · **Categoria:** ia  
+Saída de um LLM que parece correta mas é inventada: função, parâmetro, coluna ou referência que não existe.
+
+- *Onde aparece:* SQL gerado por IA; defesa: compilar em teste e conferir na documentação.
+
+- *Relacionados:* [LLM (Large Language Model)](#llm-large-language-model)
+
+- *No repositório:* [22-ia-aplicada/01-panorama](../22-ia-aplicada/01-panorama.md) · [22-ia-aplicada/03-fluxo-verificavel-e-prompts](../22-ia-aplicada/03-fluxo-verificavel-e-prompts.md)
 
 #### Hard parse / soft parse
 
@@ -1536,6 +1604,30 @@ Processo (tnslsnr) que recebe pedidos de conexão numa porta (1521 por padrão) 
 
 - *No repositório:* [17-conectividade](../17-conectividade/README.md) · [12-sqlplus-sqlcl/01-conexao](../12-sqlplus-sqlcl/01-conexao.md)
 
+#### Live template
+
+**PT:** modelo de código (template) · **Categoria:** Ferramentas  
+Abreviação da IDE JetBrains que se expande num trecho de código com campos a preencher.
+
+- *Onde aparece:* DataGrip: consultas de investigação ao dicionário.
+
+- *Relacionados:* [Introspection](#introspection)
+
+- *No repositório:* [21-ferramentas/02-datagrip](../21-ferramentas/02-datagrip.md)
+
+#### LLM (Large Language Model)
+
+**PT:** modelo de linguagem de grande porte · **Categoria:** ia  
+Modelo de IA que gera texto (inclusive SQL e código) prevendo a continuação mais provável.
+
+- *Onde aparece:* Assistentes de código, Select AI, agentes.
+
+- *Não confundir:* Texto plausível não é texto verificado: o modelo não conhece o seu banco.
+
+- *Relacionados:* [Hallucination](#hallucination) · [Agent](#agent) · [MCP](#mcp)
+
+- *No repositório:* [22-ia-aplicada/01-panorama](../22-ia-aplicada/01-panorama.md)
+
 #### Lock
 
 **PT:** trava, bloqueio · **Categoria:** Transação e concorrência  
@@ -1663,6 +1755,19 @@ Uma consulta para obter N linhas seguida de uma consulta por linha.
 - *Relacionados:* [Round-trip](#round-trip)
 
 - *No repositório:* [18-integracoes/01-principios](../18-integracoes/01-principios.md)
+
+#### Named connection (CONNMGR)
+
+**PT:** conexão salva · **Categoria:** Ferramentas  
+Conexão do SQLcl gravada com nome (CONN -save), opcionalmente com a senha num credentials.sso no perfil do usuário.
+
+- *Onde aparece:* sql -name, servidor MCP do SQLcl.
+
+- *Não confundir:* Senha salva = qualquer processo daquele usuário do sistema conecta.
+
+- *Relacionados:* [SQL*Plus / SQLcl](#sqlplus--sqlcl) · [MCP](#mcp) · [Wallet](#wallet)
+
+- *No repositório:* [21-ferramentas/03-sqlcl-avancado](../21-ferramentas/03-sqlcl-avancado.md)
 
 #### Naming method
 

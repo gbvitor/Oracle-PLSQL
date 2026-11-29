@@ -46,7 +46,7 @@ Duas colunas de `USER_SCHEDULER_JOB_RUN_DETAILS` `[12.2+]` ajudam a ver o que ac
 | `max_failures = n` | Depois de *n* falhas **seguidas**, o job vai para `STATE = 'BROKEN'` e `ENABLED = 'FALSE'`: não roda mais até alguém dar `ENABLE` |
 | `max_runs = n` | Depois de *n* execuções, `STATE = 'COMPLETED'` e desligado (ou apagado, com `auto_drop`) |
 | `max_run_duration` | Ao passar do tempo, o agendador gera o evento `JOB_OVER_MAX_DUR`; **não** interrompe a execução. Interromper é `STOP_JOB` |
-| `restartable` | Para jobs de cadeia e de banco que caiu no meio: se `TRUE`, a execução recomeça quando a instância volta. A rotina precisa ser idempotente para isso fazer sentido |
+| `restartable` | Se `TRUE`, a execução que falhou — inclusive por queda da instância — é reiniciada do começo; a documentação descreve novas tentativas automáticas com intervalo crescente. Logo, a rotina **pode rodar mais de uma vez**: só faz sentido se for idempotente |
 | `logging_level` | `LOGGING_OFF`, `LOGGING_RUNS`, `LOGGING_FAILED_RUNS`, `LOGGING_FULL` (inclui criação, alteração, `ENABLE`) |
 
 O nível de log efetivo combina o do job e o da **job class**. **Testado**: job com `logging_level` `OFF` (o valor exibido por padrão) na `DEFAULT_JOB_CLASS` (que é `RUNS`) teve todas as execuções registradas; com `FULL` no job, o log passou a ter também `ENABLE` e `COMPLETED`. Na prática, vale o mais detalhado dos dois.
@@ -92,7 +92,7 @@ A consulta da parte 6 do script devolve só o que merece atenção: jobs `BROKEN
 ## Armadilhas
 
 - **Histórico que não se limpa sozinho rápido**: `PURGE_LOG` exige `MANAGE SCHEDULER` (**Testado**: ORA-27486). O agendador apaga depois de `LOG_HISTORY` dias (padrão 30). Para histórico de negócio mais longo, use a tabela de controle da rotina.
-- **`JOB_QUEUE_PROCESSES = 0`** em banco restaurado para homologação: os jobs ficam `SCHEDULED` e nunca rodam. É de propósito, para a cópia não disparar e-mails e integrações de produção. Confira antes de concluir que "o job não funciona".
+- **`JOB_QUEUE_PROCESSES = 0`** em banco restaurado para homologação: os jobs ficam `SCHEDULED` e nunca rodam. Muitas equipes zeram o parâmetro de propósito, para a cópia não disparar e-mails e integrações de produção — e quem **não** zera tem os jobs de produção rodando na homologação. Confira antes de concluir que "o job não funciona".
 - **Job criado ligado em ambiente errado**: script de implantação que cria job com `enabled => TRUE` em homologação passa a rodar lá. Crie desligado e ligue em um passo explícito.
 - **Fuso horário**: `start_date` com `SYSTIMESTAMP` carrega o fuso do servidor; a execução segue esse fuso, inclusive horário de verão onde houver ([13/08](../13-administracao/08-dbms-scheduler.md)).
 - **Roles não valem**: o job roda com os privilégios diretos do dono, como uma procedure `DEFINER` ([AUTHID](../09-plsql-avancado/14-authid.md)). "Funciona no meu SQL Developer e falha no job" costuma ser isso: ORA-00942 ou ORA-01031 só no job.

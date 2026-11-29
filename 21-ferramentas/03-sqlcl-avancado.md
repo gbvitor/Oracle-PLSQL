@@ -20,7 +20,7 @@ SQL> CONN -name lab21
 $ sql -name lab21
 ```
 
-- **Testado:** as conexões ficam em `~/.dbtools/connections` (pasta do usuário do sistema operacional), com a senha guardada quando se usa `-savepwd`.
+- **Testado:** cada conexão salva vira uma pasta em `~/.dbtools/connections` (perfil do usuário do sistema operacional), com um `dbtools.properties` (nome, usuário, string de conexão) e, com `-savepwd`, a senha num `credentials.sso` (formato de wallet de login automático: qualquer processo daquele usuário do sistema consegue usá-la).
 - O nome salvo é o que o servidor MCP usa (abaixo) e o que evita senha na linha de comando de scripts.
 - **Recomendação:** não salve senha de produção numa máquina compartilhada; sem `-savepwd`, o SQLcl pede a senha ao conectar.
 

@@ -25,6 +25,6 @@ Também na seção:
 
 ## Validação
 
-Scripts e exemplos executados em 2026-11-28 contra Oracle 21c XE 21.3 e Oracle AI Database 26ai Free 23.26.4. Também testados no laboratório: Easy Connect Plus em SQL*Plus 21.3, SQLcl 26.3, python-oracledb 26.2 e JDBC thin 23.26; failover no `tnsnames.ora`; DRCP; criptografia nativa exigida pelo servidor; reprodução dos erros de conexão da tabela do tópico 09. TLS (TCPS), LDAP, shared server e RAC não foram testados (o laboratório não tem essa infraestrutura); o texto sobre eles se apoia na documentação.
+Scripts e exemplos executados em 2026-11-28 contra Oracle 21c XE 21.3 e Oracle AI Database 26ai Free 23.26.4. Também testados no laboratório: Easy Connect Plus em SQL*Plus 21.3, SQLcl 26.3, python-oracledb 26.2 e JDBC thin 23.26; failover no `tnsnames.ora`; DRCP; criptografia nativa exigida pelo servidor; reprodução dos erros de conexão da tabela do [tópico 09](09-diagnostico-de-conexao.md). TLS (TCPS), LDAP, shared server e RAC não foram testados (o laboratório não tem essa infraestrutura); o texto sobre eles se apoia na documentação.
 
 Continua em [18 — Integrações](../18-integracoes/README.md).

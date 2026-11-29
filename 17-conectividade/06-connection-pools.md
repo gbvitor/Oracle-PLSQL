@@ -52,7 +52,7 @@ A sessão emprestada **não é zerada** na devolução. Experimento com pool de 
 |---|---|
 | `ALTER SESSION SET NLS_DATE_FORMAT = 'YYYY'` | **Continua** valendo |
 | `DBMS_SESSION.SET_IDENTIFIER('usuario-A')` | **Continua** (o próximo usuário "vira" o usuário A nos logs e na auditoria) |
-| UPDATE sem COMMIT | Desfeito: o driver faz rollback na devolução |
+| UPDATE sem COMMIT | Desfeito: o python-oracledb faz rollback na devolução (em JDBC/UCP/HikariCP, depende de configuração e versão — confira) |
 | `session_callback` do pool | Rodou **uma vez**, quando a sessão foi criada, não a cada empréstimo |
 
 Outros estados que sobrevivem: variáveis de package (ORA-04068 se o package for recompilado), tabelas temporárias com `ON COMMIT PRESERVE ROWS`, `DBMS_APPLICATION_INFO` (MODULE/ACTION), roles habilitadas com `SET ROLE`.

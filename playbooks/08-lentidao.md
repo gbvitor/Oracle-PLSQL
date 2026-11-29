@@ -91,8 +91,8 @@ flowchart TD
 
 - Corrija **a causa** que o plano mostrou, uma de cada vez: tipo do literal, expressão sobre a coluna, estatística, consulta única no lugar do laço.
 - Índice novo é DDL em produção: custa espaço, deixa toda gravação na tabela mais lenta e pode mudar o plano de **outras** consultas. Crie com evidência e meça as outras consultas da tabela ([índices](../07-ddl-e-objetos/04-indices.md)).
-- Hint é último recurso e documentado no código com o motivo ([hints](../11-performance/08-hints.md)). Para estabilizar um plano sem mudar código, SQL Plan Baselines (exigem cuidado e conhecimento de DBA).
-- Coleta de estatística em produção no meio do dia muda planos de tudo que usa a tabela; prefira a janela de manutenção, ou colete com `no_invalidate` padrão (invalidação gradual).
+- Hint é último recurso e documentado no código com o motivo ([hints](../11-performance/08-hints.md)). Para estabilizar um plano sem mudar código, SQL Plan Baselines (Enterprise Edition; a evolução automática e os SQL Profiles exigem Tuning Pack; pedem cuidado e conhecimento de DBA).
+- Coleta de estatística em produção no meio do dia muda planos de tudo que usa a tabela; prefira a janela de manutenção, sabendo que o `no_invalidate` padrão (`AUTO_INVALIDATE`) só **adia** a troca de plano por algumas horas, de forma imprevisível — não a evita. Para controle, janela de manutenção, ou `LOCK_STATS` e `no_invalidate => FALSE` de forma consciente.
 
 ## Validação
 

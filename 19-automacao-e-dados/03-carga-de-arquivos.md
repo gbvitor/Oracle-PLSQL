@@ -36,6 +36,7 @@ O script [03-carga-de-arquivos.sql](03-carga-de-arquivos.sql) lê o mesmo arquiv
 ```sql
 SELECT codigo,
        CASE
+           -- VALIDATE_CONVERSION [12.2+]
            WHEN VALIDATE_CONVERSION(preco_txt AS NUMBER, '999999D99',
                                     'NLS_NUMERIC_CHARACTERS = '',.''') = 0 THEN 'preco invalido'
            WHEN VALIDATE_CONVERSION(vigencia_txt AS DATE, 'DD/MM/YYYY') = 0 THEN 'data invalida'

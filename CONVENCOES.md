@@ -69,7 +69,7 @@ Nada de função, parâmetro, view ou resultado inventado: o que não foi confir
 
 ## Ligações entre tópicos
 
-- Links internos sempre relativos e em Markdown; nunca "seção 09, tópico 13" em texto puro (`manutencao/converter_referencias.py` converte e acusa).
+- Links internos sempre relativos e em Markdown; nunca "[seção 09, tópico 13](09-plsql-avancado/13-rastreamento-de-erro.md)" em texto puro (`manutencao/converter_referencias.py` converte e acusa).
 - Todo tópico novo termina com `## Veja também`, com 3 a 8 links para tópicos, playbooks, kit ou referências relacionados.
 - Ao criar um tópico, inclua-o no README da seção e, se couber, em [indices/trilhas.md](indices/trilhas.md) e [indices/por-problema.md](indices/por-problema.md); termo novo vai em `referencias/glossario/*.toml`.
 

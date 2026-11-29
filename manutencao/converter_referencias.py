@@ -49,7 +49,7 @@ PADROES = [
     # seções 08 e 09
     re.compile(r"(?P<txt>[Ss]eções (?P<s>\d\d) e (?P<s2>\d\d))"),
     # seção 11
-    re.compile(r"(?P<txt>[Ss]eção (?P<s>\d\d))(?![\d,]| e \d\d|, tópico)"),
+    re.compile(r"(?P<txt>[Ss]eção (?P<s>\d\d))(?![\d,]| e \d\d|, tópico|\s*[–-]\s*\d)"),
     # (tópico 08) — na mesma seção do arquivo
     re.compile(r"(?P<txt>(?<![\[\w])tópicos? (?P<t>\d\d)(?P<resto> a \d\d| e \d\d)?)(?![\d\]])"),
 ]
@@ -108,6 +108,8 @@ def converter_linha(linha: str, arq: Path, problemas: list[str], nlinha: int) ->
 
 def processar(arq: Path, aplicar: bool, problemas: list[str]) -> int:
     linhas = arq.read_text(encoding="utf-8").split("\n")
+    if linhas and "GERADO" in linhas[0]:
+        return 0  # arquivo gerado (catálogo, glossário): não editar
     em_codigo = False
     mudou = 0
     for i, l in enumerate(linhas):

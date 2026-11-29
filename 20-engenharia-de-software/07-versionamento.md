@@ -137,3 +137,4 @@ Com o banco no Git, a revisão acontece no pull request, como em qualquer códig
 - [Comparação entre ambientes](10-comparacao-de-ambientes-e-checklist.md)
 - [Kit: oradiag (snapshot e diff de schema)](../kit/oradiag/README.md)
 - [SQLcl](../12-sqlplus-sqlcl/10-sqlcl.md)
+- Diff de PL/SQL por rotina, `git log -L :rotina:arquivo` e hook de pré-commit contra senha: [Git no dia a dia](../21-ferramentas/05-git-no-dia-a-dia.md).
