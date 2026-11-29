@@ -7,7 +7,10 @@
 -- Não usar no FreeSQL: lá o schema já é criado para a sua conta.
 -- =============================================================================
 
--- Usuário dono do schema de exemplo. Troque a senha se quiser.
+-- Perfil COMPLETO do laboratório descartável, não recomendado para produção ou IA.
+-- Credencial pública de exemplo, usada pela suíte e pelo loopback didático.
+-- Perfis separados: 05-perfis-laboratorio.sql (opcional, após instalar o schema).
+-- Não executar em ambiente empresarial.
 CREATE USER estudo IDENTIFIED BY "Estudo#2026"
     DEFAULT TABLESPACE users
     TEMPORARY TABLESPACE temp

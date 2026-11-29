@@ -137,7 +137,7 @@ Em modo DBA, as consultas abaixo usam as visões DBA_ equivalentes; em ALL, as o
 | `grants_recebidos` | `DBA_TAB_PRIVS`, `DBA_SYS_PRIVS`, `DBA_ROLE_PRIVS` | Sem acesso às DBA_, fica vazio e o JSON registra um aviso |
 | `estatisticas` | `ALL_TABLES.NUM_ROWS`, `LAST_ANALYZED` | Só para o `doc`; o `diff` ignora |
 
-**Privilégios:** conexão e leitura das views necessárias, com menor privilégio possível. A coleta ALL não prova completude nem mesmo quando o próprio schema é capturado, pois existem metadados externos e grants não necessariamente acessíveis. O modo DBA abrange as categorias implementadas, não todos os aspectos do banco. Para grants recebidos, ausência de acesso é registrada separadamente de uma lista vazia. A ferramenta só executa consultas SELECT.
+**Privilégios:** conexão e leitura das views necessárias, com menor privilégio possível. O [perfil opcional de diagnóstico](../../00-ambiente/perfis-de-acesso.md) demonstra os grants explícitos das views DBA exigidas, sem SELECT ANY DICTIONARY. A abrangência é de todo o PDB; não é isolamento por schema. O acesso a GET_DDL de outros usuários segue regras próprias. A coleta ALL não prova completude nem mesmo quando o próprio schema é capturado, pois existem metadados externos e grants não necessariamente acessíveis. O modo DBA abrange as categorias implementadas, não todos os aspectos do banco. Para grants recebidos, ausência de acesso é registrada separadamente de uma lista vazia. A ferramenta só executa consultas SELECT.
 
 ## Limitações (o que não é comparado)
 

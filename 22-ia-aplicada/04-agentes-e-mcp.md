@@ -32,12 +32,12 @@ A lista de ferramentas e o comportamento mudam entre versões do SQLcl: rode o s
 ## Configuração segura
 
 1. **Banco não produtivo.** Laboratório, cópia mascarada ou desenvolvimento. Produção com dados de pessoas não é lugar para agente, salvo política explícita da empresa.
-2. **Usuário dedicado, somente leitura.** `CREATE SESSION` e `SELECT` só nos objetos necessários; sem `SELECT ANY TABLE`, sem roles de DBA. A permissão do usuário é o único limite que o banco garante; instrução no prompt ("não altere nada") não é controle.
+2. **Usuário dedicado, somente leitura.** `CREATE SESSION` e preferencialmente `READ` só nos objetos necessários (desde 12c); sem `SELECT ANY TABLE`, `READ ANY TABLE` ou roles de DBA. READ não autoriza SELECT FOR UPDATE nem LOCK TABLE. Ver [perfis de acesso do laboratório](../00-ambiente/perfis-de-acesso.md). A permissão do usuário é o único limite que o banco garante; instrução no prompt ("não altere nada") não é controle.
 
 ```sql
 CREATE USER agente_leitura IDENTIFIED BY "<senha forte>";
 GRANT CREATE SESSION TO agente_leitura;
-GRANT SELECT ON estudo.clientes TO agente_leitura;
+GRANT READ ON estudo.produtos TO agente_leitura;
 -- ... uma por tabela necessária; nada de ANY
 ```
 

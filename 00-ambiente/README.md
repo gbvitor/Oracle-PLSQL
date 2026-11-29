@@ -11,6 +11,7 @@ Onde rodar os exemplos e como preparar o schema que todo o repositório usa.
 | [02-criar-schema.sql](02-criar-schema.sql) | Cria as sete tabelas, índices e comentários |
 | [03-carregar-dados.sql](03-carregar-dados.sql) | Insere os dados fictícios |
 | [04-conferir-carga.sql](04-conferir-carga.sql) | Confere contagens e totais; tudo deve sair `OK` |
+| [Perfis de acesso](perfis-de-acesso.md) | Papéis opcionais de desenvolvimento, integração, diagnóstico e IA |
 | [99-remover-schema.sql](99-remover-schema.sql) | Apaga as tabelas do schema de exemplo |
 | [instalar.sql](instalar.sql) | Roda 99, 02, 03 e 04 em sequência (SQL*Plus / SQLcl) |
 
@@ -86,6 +87,10 @@ unset ORACLE_PASSWORD
 ```
 
 Conexão: `estudo/Estudo#2026@localhost:1521/FREEPDB1` (outra porta: defina `ORACLE_PORTA=1530` antes de iniciar). **Testado** em 2026-11-28 com o 26ai Free: a conferência da carga sai toda `OK`. A senha de SYSTEM vem da variável obrigatória `ORACLE_PASSWORD` (sem padrão); para o script SQL*Plus use senha forte compatível com o formato de conexão, sem aspas duplas. Em comandos Compose que releem a configuração, informe novamente a variável; não grave credenciais em arquivos versionados. Alterar a variável não troca automaticamente a senha de um banco existente. A porta fica vinculada a 127.0.0.1 e o usuário de estudo ainda tem credencial pública e privilégios elevados por necessidade didática: use somente em laboratório local descartável. Docker Engine anterior ao 28 pode permitir acesso a portas localhost a partir do mesmo segmento L2; atualize e use firewall. Consulte [Port publishing](https://docs.docker.com/engine/network/port-publishing/). O novo padrão de segurança aguarda teste de inicialização completo. Para o 21c XE, o mais próximo do 19c, troque a imagem por `gvenzl/oracle-xe:21-slim` e `PDB` por `XEPDB1`. É a mesma imagem que o [executor de testes](../testes/README.md) e o CI usam.
+
+## Perfis opcionais de acesso
+
+O usuário ESTUDO é o perfil completo para a suíte de laboratório, com senha didática pública e privilégios amplos. Não use esse usuário para agentes, integrações reais ou produção. Para contas novas, consulte [perfis de acesso](perfis-de-acesso.md), que separa os papéis e descreve o roteiro de instalação opcional e validação.
 
 ## Opção 3 — Instalação local
 
