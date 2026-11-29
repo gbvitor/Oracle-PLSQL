@@ -2,8 +2,8 @@
 
 Base de estudo, consulta e resolução de problemas sobre Oracle Database: SQL, PL/SQL, dicionário de dados, performance, administração, conectividade, integrações com outras linguagens, automação, engenharia de software de banco, ferramentas e IA aplicada. Em português do Brasil, com os termos originais em inglês preservados e explicados.
 
-- **Oracle 19c é a referência.** O que depende de outra versão é marcado (`[21c+]`, `[23ai+]`).
-- **Os exemplos rodam.** Todos usam o mesmo schema fictício ([00-ambiente](00-ambiente/README.md)) e são executados em Oracle real (21c XE e 26ai Free) por um [executor automático](testes/README.md), que confere erros esperados, limpeza e integridade dos dados.
+- **Oracle 19c é a referência documental, não uma versão homologada.** Recursos que exigem RU específica ou versão posterior recebem marca própria. Consulte a [matriz de compatibilidade](referencias/06-compatibilidade-oracle.md).
+- **Exemplos executáveis e evidências.** O schema fictício ([00-ambiente](00-ambiente/README.md)) e o [executor automático](testes/README.md) sustentam testes em Oracle real. Scripts manuais e recursos incompatíveis não equivalem a execução funcional aprovada. As versões e limites efetivamente testados constam dos relatórios.
 - **Evidência explícita.** Afirmações não triviais vêm marcadas como **Documentado**, **Testado**, **Recomendação** ou **Depende do contexto**.
 
 ## Por onde entrar
@@ -64,11 +64,12 @@ Base de estudo, consulta e resolução de problemas sobre Oracle Database: SQL, 
 
 | Marca | Significado |
 |---|---|
-| (nenhuma) | Funciona no 19c |
+| (nenhuma) | 19c como alvo documental; confirme RU, edição e evidência de execução |
+| `[19.7+]` / `[19.28+]` | Recurso exige a RU indicada no 19c; não implica suporte em todas as releases intermediárias |
 | `[21c+]` / `[23ai+]` | Exige 21c / 23ai ou superior (o 26ai é a release 23.26) |
 | `[legado]` | Sintaxe antiga, para ler código existente |
 
-Os ambientes gratuitos atuais (FreeSQL e Oracle AI Database Free) rodam 26ai; o Oracle XE 21c é a versão gratuita mais próxima do 19c. Não existe imagem pública de 19c: onde o comportamento observado no 21c ou no 26ai pode diferir do 19c, o texto diz.
+O laboratório automatizado utiliza Oracle XE 21c e Oracle AI Database Free 26ai (release 23.26). Há imagens oficiais Oracle Database 19c Enterprise Edition no Oracle Container Registry, sujeitas aos termos aplicáveis; não são uma edição Free/XE equivalente ao laboratório atual. Não há execução comprovada em 19c. O CI em versões posteriores não certifica compatibilidade retroativa.
 
 ## Contribuir e manter
 

@@ -113,4 +113,4 @@ Os dados de exemplo não têm acento de propósito. Se for inserir texto acentua
 
 ## Versão
 
-Os ambientes desta página rodam 26ai. Todo o repositório é escrito para funcionar também no 19c; o que depende de versão mais nova está marcado com `[23ai+]` ou `[21c+]`.
+Os ambientes gratuitos desta página são 26ai ou XE 21c. O 19c é alvo documental, não homologado; a RU, edição e configuração podem limitar recursos. Veja [compatibilidade Oracle](../referencias/06-compatibilidade-oracle.md).

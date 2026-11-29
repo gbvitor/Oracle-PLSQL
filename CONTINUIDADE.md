@@ -154,6 +154,8 @@ independente feita (14 arquivos, nenhum erro grave, 13 ajustes aplicados).
 
 **Estabilização, etapa 9 (AUD-009):** CI #26 (b6aad42) aprovado: 230 automáticos, 15 manuais, zero falhas; 21 testes do executor, 48 unitários oradiag e 5 integrações. Novos papéis opcionais de laboratório para desenvolvimento, jobs, links, diagnóstico e agente; não alteram ESTUDO, que permanece perfil completo de teste. Diagnóstico recebe somente grants das views DBA necessárias (abrangência PDB), agente recebe READ em PRODUTOS fictícia. Teste de integração com SYS apenas no container autorizado, contas novas e negativas de acesso, aguarda CI. Credencial pública de ESTUDO permanece por compatibilidade do laboratório; inicialização completa do Compose e 19c pendentes.
 
+**Estabilização, etapa 10 (AUD-010/011):** CI #27 (255bef8) aprovado, incluindo o teste de privilégios dos perfis opcionais no 21c XE. Revisão documental direcionada identificou IF EXISTS/IF NOT EXISTS na RU 19.28; corrigidos rótulos de versão e afirmação de inexistência de imagem 19c (Oracle distribui Enterprise Edition, sujeita aos termos). Criada matriz documental de compatibilidade/RU e CI com 21.3.0 XE e 23.26.4 Free, tags explícitas, relatórios independentes. Não há certificação 19c; execução da nova matriz, revisão exaustiva dos exemplos e classificação explícita das guardas permanecem pendentes. Licenciamento de código e documentação não foi alterado.
+
 **Pendências de código e conteúdo** (ver também a seção 6):
 - `kit/` ainda lê visões `ALL_` em vários scripts; o `oradiag` agora seleciona DBA/ALL, aguardando validação integrada. Ampliar a fidelidade dos metadados e testar outro schema com usuário de diagnóstico.
 - `oradiag checar` (regras de qualidade para CI) não foi feito.

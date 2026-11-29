@@ -34,7 +34,7 @@ Cada assunto precisa ter relação clara com o ecossistema Oracle.
   que é documentado ou foi testado. Na dúvida, omita ou escreva que não foi verificado.
 - **Marque a evidência** quando a afirmação não for trivial: **Documentado** (com link oficial),
   **Testado** (versão e data), **Recomendação** (com o motivo), **Depende do contexto** (de quê).
-- **Versão:** referência 19c; marque `[21c+]`, `[23ai+]` etc. Cite licença quando aplicável
+- **Versão:** alvo documental 19c, não homologado; marque RU mínima, `[21c+]`, `[23ai+]` etc., sem presumir suporte em releases intermediárias. Consulte [compatibilidade](referencias/06-compatibilidade-oracle.md). Cite licença quando aplicável
   (Enterprise Edition, Diagnostics/Tuning Pack, Partitioning, Advanced Security).
 - **Ensine o porquê:** quando usar, quando evitar, alternativas, consequências, exceções.
   Boa prática não é regra absoluta.

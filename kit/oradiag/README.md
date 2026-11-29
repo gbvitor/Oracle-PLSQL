@@ -82,7 +82,7 @@ O gate exige formato 4 e cobertura correspondente. Formatos anteriores são apen
 
 A captura registra a impressão digital do inventário de objetos antes e depois das consultas, usando IDs, nomes, tipos, status, edição e LAST_DDL_TIME. Registra horários UTC e contagens; se os marcos divergirem, o relatório alerta e o gate retorna 2. Capturas anteriores sem esta evidência não servem mais como gate, embora o formato estrutural 4 permaneça comparável.
 
-Isso é uma sondagem, não uma garantia de consistência transacional: alterações e reversões entre os marcos, DDL dentro da mesma resolução de segundos de LAST_DDL_TIME, mudanças de privilégios/objetos externos e outras alterações invisíveis ao inventário podem escapar. Faça capturas em janela controlada sem DDL concorrente. A ferramenta não inicia nem encerra transações do chamador. A captura de metadados continua somente SELECT. Teste com DDL de outra sessão adicionado ao laboratório descartável; validação desta versão pendente.
+Isso é uma sondagem, não uma garantia de consistência transacional: alterações e reversões entre os marcos, DDL dentro da mesma resolução de segundos de LAST_DDL_TIME, mudanças de privilégios/objetos externos e outras alterações invisíveis ao inventário podem escapar. Faça capturas em janela controlada sem DDL concorrente. A ferramenta não inicia nem encerra transações do chamador. A captura de metadados continua somente SELECT. Teste com DDL de outra sessão aprovado no CI #26 em 21c XE.
 
 Referência oficial: [ALL_OBJECTS 19c](https://docs.oracle.com/en/database/oracle/oracle-database/19/refrn/ALL_OBJECTS.html) e [consistência de leitura](https://docs.oracle.com/en/database/oracle/oracle-database/19/cncpt/data-concurrency-and-consistency.html).
 
@@ -149,7 +149,7 @@ Em modo DBA, as consultas abaixo usam as visões DBA_ equivalentes; em ALL, as o
 - **Código wrapped** é comparado pelo texto ofuscado: mesma origem, wraps diferentes podem divergir.
 - Views com mais de alguns MB de texto e LONG muito grandes não foram testados.
 - O diagrama Mermaid usa o tipo sem tamanho (`VARCHAR2`, não `VARCHAR2(60)`), por limitação de sintaxe do `erDiagram`. A sintaxe gerada **não foi validada num renderizador** nesta versão; o GitHub renderiza blocos `mermaid` em Markdown.
-- A versão original foi testada em Oracle 21c XE (21.3) e 26ai Free (23.26.4). A nova seleção DBA/ALL aguarda execução integrada. **19c não testado**; as visões e colunas usadas existem desde o 12.2 (confira as referências oficiais acima).
+- A versão original foi testada em Oracle 21c XE (21.3) e 26ai Free (23.26.4). A versão 0.6.0 e os perfis de diagnóstico foram validados no CI #26 e #27 em 21c XE. A nova matriz inclui 26ai Free, ainda pendente de execução. **19c não testado**; confirme a disponibilidade de colunas e visões na RU instalada. Veja [compatibilidade](../../referencias/06-compatibilidade-oracle.md).
 
 ## Cenários de uso
 

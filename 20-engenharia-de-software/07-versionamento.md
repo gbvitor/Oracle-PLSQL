@@ -105,7 +105,7 @@ Script que pode rodar duas vezes sem erro nem efeito duplicado reduz o risco de 
 | Objeto | Idempotente com |
 |---|---|
 | Código (package, view, trigger, type sem dependentes) | `CREATE OR REPLACE` |
-| Tabela, índice, sequence | Bloco que consulta `USER_TABLES`/`USER_INDEXES` antes; no 23ai, `CREATE TABLE IF NOT EXISTS` `[23ai+]` |
+| Tabela, índice, sequence | Bloco que consulta `USER_TABLES`/`USER_INDEXES` antes; nas linhas 23ai/26ai e 19c RU 19.28 em diante, `CREATE TABLE IF NOT EXISTS` (não verifica a estrutura existente) |
 | Coluna nova | Consultar `USER_TAB_COLUMNS` antes do `ALTER` |
 | Dado de configuração | `MERGE` ([carga incremental](../15-casos-de-uso/07-carga-incremental-merge.md)) |
 | Grant | Repetir `GRANT` não dá erro |

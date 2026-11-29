@@ -54,14 +54,14 @@ FLASHBACK TABLE t TO BEFORE DROP [RENAME TO outro_nome];
 
 Recuperada, a tabela volta com os dados; índices e constraints voltam com os nomes `BIN$...` e precisam ser renomeados.
 
-## IF EXISTS / IF NOT EXISTS `[23ai+]`
+## IF EXISTS / IF NOT EXISTS — 19.28 e 23ai
 
 ```sql
 CREATE TABLE IF NOT EXISTS t (...);
 DROP TABLE IF EXISTS t;
 ```
 
-No 19c, scripts que precisam rodar mais de uma vez tratam o erro em PL/SQL: `ORA-00942` (não existe) no `DROP`, `ORA-00955` (já existe) no `CREATE`. O padrão está em `00-ambiente/99-remover-schema.sql`.
+**Documentado:** introduzidos na linha 23ai e disponibilizados na linha 19c a partir da RU 19.28 para os comandos suportados. Não suponha suporte no 21c. Em 19c anterior a 19.28 e em versões sem essa sintaxe, trate especificamente `ORA-00942` no DROP em PL/SQL; para CREATE, valide a natureza e estrutura do objeto existente, pois `ORA-00955` não prova que a tabela tem a definição desejada. Veja [script de remoção didático](../00-ambiente/99-remover-schema.sql) e [compatibilidade Oracle](../referencias/06-compatibilidade-oracle.md). A sintaxe em 19.28 foi confirmada documentalmente, não executada.
 
 ## Armadilhas
 

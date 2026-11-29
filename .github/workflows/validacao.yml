@@ -1,7 +1,6 @@
 # Validação contínua do repositório.
 #  - documentos: links internos, referências textuais, glossário gerado, testes do oradiag;
-#  - sql: executa todos os scripts num Oracle 21c XE efêmero (o mais próximo do 19c com
-#    imagem pública) e falha se algum script tiver erro inesperado.
+#  - sql: matriz de Oracle 21c XE e 26ai Free efêmeros; não certifica 19c.
 # A senha abaixo é de um container descartável, criado e destruído em cada execução.
 name: Validação
 
@@ -45,11 +44,22 @@ jobs:
           cd kit/oradiag && python -m pytest -q
 
   sql:
+    name: SQL e integração (${{ matrix.banco }})
     runs-on: ubuntu-latest
     timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - banco: 21c-xe
+            imagem: gvenzl/oracle-xe:21.3.0-slim
+            pdb: XEPDB1
+          - banco: 26ai-free
+            imagem: gvenzl/oracle-free:23.26.4-slim
+            pdb: FREEPDB1
     services:
       oracle:
-        image: gvenzl/oracle-xe:21-slim
+        image: ${{ matrix.imagem }}
         env:
           ORACLE_PASSWORD: CiLab#2026
         ports:
@@ -61,17 +71,17 @@ jobs:
           --health-retries 60
     steps:
       - uses: actions/checkout@v4
-      - name: Executar todos os scripts no Oracle 21c XE
+      - name: Executar todos os scripts no Oracle da matriz
         run: |
           python3 testes/executar_sql.py \
             --container "${{ job.services.oracle.id }}" \
-            --pdb XEPDB1 --senha-sys 'CiLab#2026' \
+            --pdb "${{ matrix.pdb }}" --senha-sys 'CiLab#2026' \
             --saida resultados-ci
-      - name: Integração do oradiag no Oracle 21c XE
+      - name: Integração do oradiag no Oracle da matriz
         env:
           ORA_USER: estudo
           ORA_PASSWORD: Estudo#2026
-          ORA_DSN: localhost:1521/XEPDB1
+          ORA_DSN: localhost:1521/${{ matrix.pdb }}
           ORA_TESTE_DDL: '1' # somente container descartável do CI
           ORA_SYS_PASSWORD: CiLab#2026 # credencial descartável do serviço CI
         run: |
@@ -81,5 +91,5 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: resultado-sql-21c
+          name: resultado-sql-${{ matrix.banco }}
           path: resultados-ci/

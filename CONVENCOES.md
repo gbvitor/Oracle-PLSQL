@@ -69,7 +69,7 @@ Nada de função, parâmetro, view ou resultado inventado: o que não foi confir
 
 ## Ligações entre tópicos
 
-- Links internos sempre relativos e em Markdown; nunca "[seção 09, tópico 13](09-plsql-avancado/13-rastreamento-de-erro.md)" em texto puro (`manutencao/converter_referencias.py` converte e acusa).
+- Links internos sempre relativos e em Markdown; nunca referências textuais sem link (por exemplo, `seção 09, tópico 13`) (`manutencao/converter_referencias.py` converte e acusa).
 - Todo tópico novo termina com `## Veja também`, com 3 a 8 links para tópicos, playbooks, kit ou referências relacionados.
 - Ao criar um tópico, inclua-o no README da seção e, se couber, em [indices/trilhas.md](indices/trilhas.md) e [indices/por-problema.md](indices/por-problema.md); termo novo vai em `referencias/glossario/*.toml`.
 
@@ -77,12 +77,13 @@ Nada de função, parâmetro, view ou resultado inventado: o que não foi confir
 
 | Marca | Significado |
 |---|---|
-| (nenhuma) | Funciona no 19c |
+| (nenhuma) | Alvo documental 19c; execução não comprovada sem evidência |
+| `[19.7+]`, `[19.28+]` | RU mínima na linha 19c; disponibilidade nas demais linhas deve ser verificada separadamente |
 | `[21c+]` | Exige 21c ou superior |
 | `[23ai+]` | Exige 23ai ou superior (inclui 26ai) |
 | `[legado]` | Sintaxe antiga, mantida para leitura de código existente; não usar em código novo |
 
-Marcas como `[11g+]`, `[12c+]` e `[18c+]` aparecem quando vale saber em que versão o recurso surgiu (para ler código antigo ou trabalhar em banco antigo); todas funcionam no 19c.
+Marcas como `[11g+]`, `[12c+]` e `[18c+]` indicam a origem do recurso, não garantem disponibilidade em toda edição, RU ou configuração. Registre a release completa, edição, limitações e, quando necessário, COMPATIBLE. Não marque como Testado uma inferência documental. Veja [compatibilidade Oracle](referencias/06-compatibilidade-oracle.md).
 
 ## Nomenclatura
 
