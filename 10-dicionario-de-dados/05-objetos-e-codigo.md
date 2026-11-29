@@ -32,11 +32,11 @@ SELECT name, type, line, TRIM(text)
  ORDER BY name, type, line;
 ```
 
-Complementa `USER_DEPENDENCIES` (tópico 06), que não enxerga SQL dinâmico nem comentários. Limites: um nome quebrado em duas linhas não é encontrado; código **wrapped** (ofuscado com `wrap`) não é legível.
+Complementa `USER_DEPENDENCIES` ([tópico 06](06-dependencias.md)), que não enxerga SQL dinâmico nem comentários. Limites: um nome quebrado em duas linhas não é encontrado; código **wrapped** (ofuscado com `wrap`) não é legível.
 
 ## Código completo: DBMS_METADATA
 
-`USER_SOURCE` não traz o `CREATE OR REPLACE` nem o `/`. Para reconstruir o objeto inteiro, pronto para rodar ou versionar, `DBMS_METADATA.GET_DDL('PACKAGE', 'NOME')` (seção 07, tópico 12). Para package, `'PACKAGE'` traz especificação e corpo; `'PACKAGE_SPEC'` e `'PACKAGE_BODY'` separados.
+`USER_SOURCE` não traz o `CREATE OR REPLACE` nem o `/`. Para reconstruir o objeto inteiro, pronto para rodar ou versionar, `DBMS_METADATA.GET_DDL('PACKAGE', 'NOME')` ([seção 07, tópico 12](../07-ddl-e-objetos/12-comentarios-e-dbms-metadata.md)). Para package, `'PACKAGE'` traz especificação e corpo; `'PACKAGE_SPEC'` e `'PACKAGE_BODY'` separados.
 
 ## A API de uma package sem abrir o código
 

@@ -112,7 +112,8 @@ END;
 
 CREATE TABLE tmp_repetivel (id NUMBER);
 
--- [23ai+] Equivalente direto, sem PL/SQL:
+-- Equivalente direto na linha 23ai/26ai e no 19c a partir da RU 19.28
+-- (documentado, não executado no 19c; não presumir suporte no 21c):
 --   DROP TABLE IF EXISTS tmp_repetivel PURGE
 --   CREATE TABLE IF NOT EXISTS tmp_repetivel (id NUMBER)
 

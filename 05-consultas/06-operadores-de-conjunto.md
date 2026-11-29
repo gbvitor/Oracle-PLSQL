@@ -38,7 +38,7 @@
 | Diferenças entre duas tabelas (origem × destino de uma carga) | `(A MINUS B) UNION ALL (B MINUS A)` |
 | Tabela de valores fixos | `SELECT ... FROM dual UNION ALL SELECT ... FROM dual` |
 
-A comparação de tabelas com `MINUS` nos dois sentidos é uma das formas mais simples de conferir se uma migração ou integração copiou tudo, e é usada na seção 15.
+A comparação de tabelas com `MINUS` nos dois sentidos é uma das formas mais simples de conferir se uma migração ou integração copiou tudo, e é usada na [seção 15](../15-casos-de-uso/README.md).
 
 ## Armadilhas
 

@@ -16,6 +16,7 @@ DECLARE
     v_falhas  PLS_INTEGER := 0;
     v_id      NUMBER;
     v_nota    NUMBER;
+    v_titulo  NUMBER;
     v_valor   NUMBER;
     v_valor2  NUMBER;
     v_texto   VARCHAR2(30);
@@ -61,10 +62,13 @@ DECLARE
     END titulo;
 BEGIN
     -- T01: parcelas da nota 1 (30/60/90, 33,33% + 33,33% + 33,34%): a última absorve o arredondamento.
+    -- Função local do bloco não pode ser chamada dentro de SQL (PLS-00231):
+    -- o valor vai antes para uma variável.
+    v_nota := nota(1);
     SELECT SUM(CASE parcela WHEN 1 THEN valor END),
            SUM(CASE parcela WHEN 3 THEN valor END)
       INTO v_valor, v_valor2
-      FROM fat_titulos WHERE id_nota = nota(1);
+      FROM fat_titulos WHERE id_nota = v_nota;
     conferir('T01 nota 1: parcelas 441,27 e última 441,39', v_valor = 441.27 AND v_valor2 = 441.39);
 
     -- T02: soma dos títulos = total da nota, em todas as notas.
@@ -74,8 +78,9 @@ BEGIN
     conferir('T02 soma das parcelas = total em todas as notas', v_valor = 0);
 
     -- T03: encargos da baixa parcial da carga (500,00 com 10 dias): 11,50.
+    v_titulo := titulo(2, 1);
     SELECT encargos INTO v_valor
-      FROM fat_baixas WHERE id_titulo = titulo(2, 1);
+      FROM fat_baixas WHERE id_titulo = v_titulo;
     conferir('T03 encargos da baixa com 10 dias de atraso = 11,50', v_valor = 11.5);
 
     -- T04: função de encargos.
@@ -162,11 +167,13 @@ BEGIN
 
     -- T18: duas baixas parciais quitam o título (antes do vencimento: sem encargos).
     v_id := fat_pkg_faturamento.baixar(titulo(1, 2), 200, c_hoje);
-    SELECT situacao, valor - valor_pago INTO v_texto, v_valor FROM fat_titulos WHERE id_titulo = titulo(1, 2);
+    v_titulo := titulo(1, 2);
+    SELECT situacao, valor - valor_pago INTO v_texto, v_valor FROM fat_titulos WHERE id_titulo = v_titulo;
     conferir('T18 baixa parcial: saldo 241,27, título ABERTO', v_texto = 'ABERTO' AND v_valor = 241.27);
 
     v_id := fat_pkg_faturamento.baixar(titulo(1, 2), 241.27, c_hoje);
-    SELECT situacao INTO v_texto FROM fat_titulos WHERE id_titulo = titulo(1, 2);
+    v_titulo := titulo(1, 2);
+    SELECT situacao INTO v_texto FROM fat_titulos WHERE id_titulo = v_titulo;
     conferir('T19 segunda baixa quita o título', v_texto = 'PAGO');
 
     -- T20: nota com baixa não cancela.
@@ -185,7 +192,8 @@ BEGIN
 
     -- T22: nota 3 cancelada: títulos cancelados, pedido 3 volta a ABERTO.
     fat_pkg_faturamento.cancelar_nota(nota(3), 'Erro de digitação no pedido');
-    SELECT COUNT(*) INTO v_valor FROM fat_titulos WHERE id_nota = nota(3) AND situacao = 'CANCELADO';
+    v_nota := nota(3);
+    SELECT COUNT(*) INTO v_valor FROM fat_titulos WHERE id_nota = v_nota AND situacao = 'CANCELADO';
     SELECT situacao INTO v_texto FROM fat_pedidos WHERE id_pedido = 3;
     conferir('T22 nota 3 cancelada, 2 títulos cancelados, pedido aberto', v_valor = 2 AND v_texto = 'ABERTO');
 
@@ -198,7 +206,7 @@ BEGIN
     SELECT COUNT(*), MIN(numero), MAX(numero) INTO v_id, v_valor, v_valor2 FROM fat_notas WHERE serie = '1';
     conferir('T24 numeração 1 a 5 sem buraco', v_id = 5 AND v_valor = 1 AND v_valor2 = 5);
 
-    -- T25: o índice único parcial barra uma segunda nota emitida para o mesmo pedido.
+    -- T25 (esperado ORA-00001): o índice único parcial barra uma segunda nota emitida para o mesmo pedido.
     BEGIN
         INSERT INTO fat_notas (serie, numero, id_pedido, id_cliente, data_emissao, valor_total)
         VALUES ('1', 99, 1, 1, c_hoje, 10);

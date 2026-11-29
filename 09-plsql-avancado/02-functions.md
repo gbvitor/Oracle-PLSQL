@@ -29,10 +29,10 @@ SELECT id_pedido, valor_pedido(id_pedido) FROM pedidos;
 |---|---|
 | Sem DML (`INSERT`, `UPDATE`, `DELETE`) quando chamada por `SELECT` | ORA-14551 |
 | Sem `COMMIT`/`ROLLBACK` | ORA-14552 |
-| Só parâmetros `IN` | ORA-06572 |
+| Só parâmetros `IN` | ORA-06572 na documentação; **testado** no 21c e no 26ai: ORA-06553 com PLS-306 |
 | Tipos que o SQL conhece (BOOLEAN só a partir do `[23ai+]`) | ORA-06553 (com PLS-00382) |
 
-Uma function chamada por um `UPDATE` também não pode ler ou alterar a tabela que está sendo atualizada (ORA-04091, a mesma "tabela mutante" do tópico 05).
+Uma function chamada por um `UPDATE` também não pode ler ou alterar a tabela que está sendo atualizada (ORA-04091, a mesma "tabela mutante" do [tópico 05](05-tabela-mutante.md)).
 
 ## O custo de chamar PL/SQL a partir do SQL
 

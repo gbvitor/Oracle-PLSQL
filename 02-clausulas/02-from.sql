@@ -11,7 +11,8 @@ SELECT c.nome, c.uf
  WHERE c.uf = 'SP';
 
 -- Com AS: erro no Oracle.
--- Esperado: ORA-00933 (comando SQL não encerrado adequadamente)
+-- Esperado: ORA-00933 (comando SQL não encerrado adequadamente); no 23ai, ORA-03048
+-- (a palavra reservada AS não é sintaticamente válida depois de...)
 SELECT c.nome
   FROM clientes AS c;
 

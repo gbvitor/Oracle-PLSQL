@@ -21,3 +21,5 @@ Material de consulta rápida: a forma dos comandos, as máscaras de formato, os 
 - [SQL*Plus User's Guide and Reference 19c](https://docs.oracle.com/en/database/oracle/oracle-database/19/sqpug/index.html)
 - [Oracle AI Database Free](https://www.oracle.com/database/free/)
 - [Oracle FreeSQL](https://freesql.com/)
+
+- [Compatibilidade Oracle: versão, RU, edição e evidência](06-compatibilidade-oracle.md)

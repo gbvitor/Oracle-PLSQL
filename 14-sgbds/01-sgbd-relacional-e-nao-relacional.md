@@ -8,11 +8,11 @@ Um **Sistema Gerenciador de Banco de Dados** é o software entre os dados e quem
 |---|---|
 | Linguagem de consulta | Pedir *o quê* (SQL), não *como* ler os arquivos |
 | Integridade | Tipos, chaves, constraints: dado inválido é recusado |
-| Concorrência | Muitos usuários lendo e gravando ao mesmo tempo sem se atrapalhar (tópico 02) |
+| Concorrência | Muitos usuários lendo e gravando ao mesmo tempo sem se atrapalhar ([tópico 02](02-acid-e-concorrencia.md)) |
 | Transações | Um conjunto de mudanças acontece por inteiro ou não acontece |
 | Recuperação | Depois de queda de energia ou falha, o banco volta consistente |
 | Segurança | Usuários, privilégios, auditoria |
-| Otimização | O mesmo SQL executado pelo caminho mais barato (seção 11) |
+| Otimização | O mesmo SQL executado pelo caminho mais barato ([seção 11](../11-performance/README.md)) |
 
 ## Modelo relacional
 

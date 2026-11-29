@@ -39,7 +39,7 @@ Um índice que já contém todas as colunas pedidas evita o acesso à tabela (*c
 | `HASH JOIN` | Lê a tabela menor e monta uma tabela hash em memória; depois lê a maior e procura cada linha na hash | Muitas linhas dos dois lados, junção por igualdade. O método típico de relatórios |
 | `MERGE JOIN` (sort merge) | Ordena os dois lados pela chave e percorre juntos | Dados já ordenados (por índice), ou junção por desigualdade (`<`, `BETWEEN`) |
 
-No nested loops, a operação interna aparece com `Starts` igual ao número de linhas da externa (tópico 03). Nested loops com milhões de linhas na externa, escolhido porque o otimizador estimou poucas, é um dos planos ruins mais comuns.
+No nested loops, a operação interna aparece com `Starts` igual ao número de linhas da externa ([tópico 03](03-display-cursor.md)). Nested loops com milhões de linhas na externa, escolhido porque o otimizador estimou poucas, é um dos planos ruins mais comuns.
 
 `[12c+]` **Planos adaptativos** podem trocar nested loops por hash join durante a execução, quando as linhas reais passam de um limite. Aparecem com a nota `this is an adaptive plan` e com o formato `+ADAPTIVE`.
 

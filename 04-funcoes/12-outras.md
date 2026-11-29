@@ -31,7 +31,7 @@ Duas regras que surpreendem:
 | `USER` | Usuário conectado |
 | `SYS_CONTEXT('USERENV', 'parâmetro')` | Informações da sessão: `CURRENT_SCHEMA`, `SESSION_USER`, `OS_USER`, `HOST`, `IP_ADDRESS`, `MODULE`, `CLIENT_IDENTIFIER`, `CON_NAME`, `DB_NAME`, `SID`, `LANG` |
 
-Muito usado em triggers de auditoria para registrar quem e de onde fez a alteração (seção 15).
+Muito usado em triggers de auditoria para registrar quem e de onde fez a alteração ([seção 15](../15-casos-de-uso/README.md)).
 
 ## Inspeção de valores
 

@@ -2,6 +2,7 @@
 -- Tópico : AUTHID DEFINER e CURRENT_USER, roles em rotina armazenada,
 --          ACCESSIBLE BY
 -- Seção  : 09-plsql-avancado
+-- Teste  : manual — três sessões (DBA, dono e um segundo usuário criado no script)
 -- Versão : 19c (ACCESSIBLE BY exige 12c+)
 -- Requer : schema de exemplo (00-ambiente) e acesso de DBA para criar um
 --          segundo usuário. Não funciona no FreeSQL (sem DBA).

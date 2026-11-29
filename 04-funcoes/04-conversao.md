@@ -14,7 +14,7 @@
 O terceiro argumento opcional de `TO_CHAR`, `TO_DATE` e `TO_NUMBER` fixa parâmetros NLS só para aquela chamada, sem depender da sessão:
 
 ```sql
-TO_CHAR(data, 'DD "de" fmMonth "de" YYYY', 'NLS_DATE_LANGUAGE = BRAZILIAN PORTUGUESE')
+TO_CHAR(data, 'DD "de" fmMonth "de" YYYY', 'NLS_DATE_LANGUAGE = ''BRAZILIAN PORTUGUESE''')
 TO_NUMBER('1.234,56', '9G999D99', 'NLS_NUMERIC_CHARACTERS = '',.''')
 ```
 

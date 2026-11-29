@@ -2,7 +2,7 @@
 
 ## INSTEAD OF: DML em view que não é atualizável
 
-View com `GROUP BY`, `DISTINCT`, funções de agregação, operadores de conjunto ou joins sem tabela key-preserved não aceita `INSERT`/`UPDATE`/`DELETE` (ORA-01732, ORA-01779; seção 07, tópico 05). Um trigger `INSTEAD OF` diz ao Oracle o que fazer **no lugar** do DML:
+View com `GROUP BY`, `DISTINCT`, funções de agregação, operadores de conjunto ou joins sem tabela key-preserved não aceita `INSERT`/`UPDATE`/`DELETE` (ORA-01732, ORA-01779; [seção 07, tópico 05](../07-ddl-e-objetos/05-views.md)). Um trigger `INSTEAD OF` diz ao Oracle o que fazer **no lugar** do DML:
 
 ```sql
 CREATE OR REPLACE TRIGGER trg_vw_pedidos_resumo_iod
@@ -49,8 +49,8 @@ Funções de atributo de evento, disponíveis dentro do trigger:
 
 - **Trigger de LOGON com erro impede o login.** Se o corpo falhar, a conexão é recusada para os usuários afetados (o DBA, com `ADMINISTER DATABASE TRIGGER`, ainda entra e pode desabilitar). Teste o corpo num bloco anônimo antes de transformá-lo em trigger, e mantenha-o mínimo.
 - Trigger de DDL dispara também para os scripts de manutenção e para as ferramentas de deploy. Um `BEFORE DROP` que bloqueia demais trava o próprio time.
-- O log gravado por trigger de DDL usa `PRAGMA AUTONOMOUS_TRANSACTION` (tópico 12) para ficar independente da transação de quem executou.
-- Para auditoria formal (quem fez o quê, com retenção e proteção contra adulteração), o recurso próprio é o **Unified Auditing** (seção 13), não triggers.
+- O log gravado por trigger de DDL usa `PRAGMA AUTONOMOUS_TRANSACTION` ([tópico 12](12-transacao-autonoma.md)) para ficar independente da transação de quem executou.
+- Para auditoria formal (quem fez o quê, com retenção e proteção contra adulteração), o recurso próprio é o **Unified Auditing** ([seção 13](../13-administracao/README.md)), não triggers.
 
 ## Documentação oficial
 

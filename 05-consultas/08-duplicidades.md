@@ -44,3 +44,7 @@ Depois de limpar, crie uma constraint `UNIQUE` na chave (ou um índice único so
 ## Documentação oficial
 
 - [SQL Language Reference — ROW_NUMBER](https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/ROW_NUMBER.html)
+
+## Veja também
+
+- Procedimento completo antes de apagar (impacto, remapeamento dos filhos, backup): [playbook 06](../playbooks/06-duplicidades-e-orfaos.md).

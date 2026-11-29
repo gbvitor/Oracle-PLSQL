@@ -1,6 +1,6 @@
 # Privilégios de sistema e de objeto, roles, GRANT e REVOKE
 
-Como consultar os privilégios que você tem está na seção 10 (tópico 08). Este tópico trata de conceder e revogar.
+Como consultar os privilégios que você tem está na [seção 10 (tópico 08)](../10-dicionario-de-dados/08-privilegios.md). Este tópico trata de conceder e revogar.
 
 ## Dois tipos
 
@@ -34,7 +34,7 @@ GRANT leitura_vendas TO ana, bruno;
 ```
 
 - **Roles padrão** (`DEFAULT ROLE`) são ativadas no login. Outras são ativadas com `SET ROLE`. Role protegida por senha (`IDENTIFIED BY`) ou por package (`IDENTIFIED USING pkg`) só é ativada por quem sabe a senha ou pela package: forma de liberar privilégios só dentro da aplicação.
-- **Roles não valem dentro de rotinas armazenadas `AUTHID DEFINER`** (seção 09, tópico 14). Para o código do schema da aplicação, grants diretos.
+- **Roles não valem dentro de rotinas armazenadas `AUTHID DEFINER`** ([seção 09, tópico 14](../09-plsql-avancado/14-authid.md)). Para o código do schema da aplicação, grants diretos.
 - Roles predefinidas: `CONNECT` (só `CREATE SESSION` hoje), `RESOURCE` (criar tabelas, procedures, tipos...; desde o 12c sem `UNLIMITED TABLESPACE`), `DBA` (tudo: nunca para aplicação), `SELECT_CATALOG_ROLE`, `DB_DEVELOPER_ROLE` `[23ai+]`.
 
 ## PUBLIC
@@ -43,7 +43,7 @@ GRANT leitura_vendas TO ana, bruno;
 
 ## Menor privilégio, na prática
 
-1. Um usuário dono dos objetos (de preferência sem login, `NO AUTHENTICATION`, tópico 03).
+1. Um usuário dono dos objetos (de preferência sem login, `NO AUTHENTICATION`, [tópico 03](03-usuarios-e-perfis.md)).
 2. Usuários de aplicação com `EXECUTE` nas packages de API e, quando necessário, `SELECT`/`INSERT`/`UPDATE` em tabelas específicas, via role.
 3. Usuário de relatório com `READ` nas tabelas ou views necessárias.
 4. Nenhum `ANY`, nenhum `DBA`, nenhum grant para PUBLIC em objeto de aplicação.

@@ -33,7 +33,7 @@ SELECT c.id_cliente, c.nome, u.id_pedido, u.data_pedido, u.status
 | `CROSS APPLY` / `LATERAL` `[12c+]` com `FETCH FIRST 1 ROW` | Poucos grupos e índice em `(grupo, data)`: busca um registro por grupo pelo índice |
 | `MAX(data)` + JOIN de volta | Evitar: devolve duplicados em empate e lê a tabela duas vezes |
 
-A seção 05 (tópico 07) trata da técnica em detalhe, incluindo top-N por grupo.
+A [seção 05 (tópico 07)](../05-consultas/07-ultimo-e-top-n-por-grupo.md) trata da técnica em detalhe, incluindo top-N por grupo.
 
 ## Desempenho
 

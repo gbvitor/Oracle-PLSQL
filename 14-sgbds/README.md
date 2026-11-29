@@ -2,7 +2,7 @@
 
 Conceitos de banco de dados que valem para qualquer SGBD e a tradução da sintaxe Oracle para PostgreSQL, SQL Server e MySQL.
 
-Os tópicos são explicações com exemplos em blocos de código para cada banco; rodar os exemplos exige o banco correspondente. O tópico 08 tem um script com o lado Oracle das diferenças, para comparar. Versões de referência: Oracle 19c (com as novidades do 23ai marcadas), PostgreSQL 13 em diante, SQL Server 2017 em diante (recursos do 2022 e do 2025 indicados), MySQL 8.0/8.4.
+Os tópicos são explicações com exemplos em blocos de código para cada banco; rodar os exemplos exige o banco correspondente. O [tópico 08](08-dual-concatenacao-string-vazia.md) tem um script com o lado Oracle das diferenças, para comparar. Versões de referência: Oracle 19c (com as novidades do 23ai marcadas), PostgreSQL 13 em diante, SQL Server 2017 em diante (recursos do 2022 e do 2025 indicados), MySQL 8.0/8.4.
 
 ## Conceitos
 

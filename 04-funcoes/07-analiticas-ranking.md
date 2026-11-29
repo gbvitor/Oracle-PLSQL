@@ -12,7 +12,7 @@ funcao() OVER (
 )
 ```
 
-Sem `PARTITION BY`, o resultado inteiro é um grupo só. As funções analíticas são calculadas depois do `WHERE`, `GROUP BY` e `HAVING`, e por isso não podem ser usadas nessas cláusulas (seção 01, tópico 09).
+Sem `PARTITION BY`, o resultado inteiro é um grupo só. As funções analíticas são calculadas depois do `WHERE`, `GROUP BY` e `HAVING`, e por isso não podem ser usadas nessas cláusulas ([seção 01, tópico 09](../01-fundamentos/09-ordem-logica-do-select.md)).
 
 ## Funções de posição
 

@@ -6,7 +6,7 @@
 |---|---|
 | `-- texto` | Do `--` até o fim da linha |
 | `/* texto */` | Bloco, pode ocupar várias linhas; não pode ser aninhado |
-| `/*+ hint */` | Não é comentário: é uma instrução para o otimizador (seção 11) |
+| `/*+ hint */` | Não é comentário: é uma instrução para o otimizador ([seção 11](../11-performance/README.md)) |
 | `REM texto` | Só no SQL*Plus/SQLcl, fora de comandos SQL; linha inteira |
 
 ```sql

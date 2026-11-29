@@ -50,7 +50,7 @@ SUM(CASE WHEN status = LAG(status) OVER (ORDER BY data) THEN 0 ELSE 1 END)
     OVER (ORDER BY data ROWS UNBOUNDED PRECEDING) AS trecho
 ```
 
-`MATCH_RECOGNIZE` (seção 02, tópico 14) resolve todos esses casos com outra sintaxe.
+`MATCH_RECOGNIZE` ([seção 02, tópico 14](../02-clausulas/14-match-recognize.md)) resolve todos esses casos com outra sintaxe.
 
 ## Documentação oficial
 

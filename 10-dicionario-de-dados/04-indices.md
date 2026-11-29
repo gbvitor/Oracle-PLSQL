@@ -20,15 +20,15 @@ Em índice baseado em função, `USER_IND_COLUMNS.COLUMN_NAME` traz um nome gera
 | `DISTINCT_KEYS` | Valores distintos: perto de `NUM_ROWS` = seletivo; muito menor = muitas repetições |
 | `CLUSTERING_FACTOR` | Perto do número de blocos da tabela = dados ordenados como o índice (bom para varredura por faixa); perto do número de linhas = espalhados |
 
-Detalhes de quando o otimizador usa ou ignora um índice: seção 11, tópico 06.
+Detalhes de quando o otimizador usa ou ignora um índice: [seção 11, tópico 06](../11-performance/06-quando-o-indice-e-usado.md).
 
 ## Auditorias comuns
 
-- **FK sem índice**: tópico 03.
+- **FK sem índice**: [tópico 03](03-constraints-e-chaves.md).
 - **Índice redundante**: um índice em `(a)` é coberto por outro em `(a, b)`, que serve para as mesmas buscas por `a`. O redundante só custa (espaço, DML mais lento). Exceção: quando o `(a)` é único e sustenta uma constraint.
 - **Índice inválido**: `STATUS = 'UNUSABLE'` depois de `ALTER TABLE ... MOVE` ou operação de partição; consultas que dependem dele passam a falhar ou a ignorá-lo, e o DML pode dar ORA-01502.
 - **Índice nunca usado**: `DBA_INDEX_USAGE` `[12.2+]` registra uso automaticamente; em versões antigas, `ALTER INDEX ... MONITORING USAGE` e `V$OBJECT_USAGE`. Antes de excluir, lembre que um índice pode ser usado só no fechamento do mês.
-- **Índice invisível**: `VISIBILITY = 'INVISIBLE'`, mantido pelo DML mas ignorado pelo otimizador (seção 07, tópico 04).
+- **Índice invisível**: `VISIBILITY = 'INVISIBLE'`, mantido pelo DML mas ignorado pelo otimizador ([seção 07, tópico 04](../07-ddl-e-objetos/04-indices.md)).
 
 ## Documentação oficial
 

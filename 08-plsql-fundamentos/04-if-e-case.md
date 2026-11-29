@@ -30,7 +30,7 @@ CASE
 END CASE;
 ```
 
-Diferença importante em relação ao `CASE` **expressão** (seção 03, tópico 02): o comando `CASE` sem `ELSE`, quando nenhum `WHEN` é verdadeiro, **levanta `CASE_NOT_FOUND`** (ORA-06592). A expressão `CASE` sem `ELSE` devolve NULL.
+Diferença importante em relação ao `CASE` **expressão** ([seção 03, tópico 02](../03-expressoes-e-condicoes/02-case.md)): o comando `CASE` sem `ELSE`, quando nenhum `WHEN` é verdadeiro, **levanta `CASE_NOT_FOUND`** (ORA-06592). A expressão `CASE` sem `ELSE` devolve NULL.
 
 O erro é proposital: força o programador a considerar todos os casos. Se não fazer nada é aceitável, escreva `ELSE NULL;`.
 
@@ -46,7 +46,7 @@ v_faixa := CASE WHEN v_valor > 10000 THEN 'grande'
 
 ## Curto-circuito
 
-PL/SQL avalia `AND` e `OR` da esquerda para a direita e **para** assim que o resultado está definido. Diferente do `WHERE` em SQL, em que a ordem não é garantida (seção 02, tópico 03). Assim é seguro escrever:
+PL/SQL avalia `AND` e `OR` da esquerda para a direita e **para** assim que o resultado está definido. Diferente do `WHERE` em SQL, em que a ordem não é garantida ([seção 02, tópico 03](../02-clausulas/03-where.md)). Assim é seguro escrever:
 
 ```sql
 IF v_divisor <> 0 AND v_total / v_divisor > 10 THEN ...

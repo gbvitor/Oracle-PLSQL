@@ -44,11 +44,11 @@ O `CHECK` funciona ao contrário: rejeita só FALSE. Uma linha com UNKNOWN passa
 
 - `UNIQUE` aceita vários NULLs na mesma coluna, porque NULL não é igual a NULL.
 - Em `UNIQUE` composta, linhas com **todas** as colunas nulas são aceitas repetidas; linhas com parte nula e o resto igual violam a constraint.
-- Índice B-tree **não guarda** linhas em que todas as colunas indexadas são nulas. Por isso `WHERE coluna IS NULL` não usa um índice de coluna única. Solução comum: índice composto com uma constante, `(coluna, 0)`. Mais sobre isso na seção 11.
+- Índice B-tree **não guarda** linhas em que todas as colunas indexadas são nulas. Por isso `WHERE coluna IS NULL` não usa um índice de coluna única. Solução comum: índice composto com uma constante, `(coluna, 0)`. Mais sobre isso na [seção 11](../11-performance/README.md).
 
 ## CASE versus DECODE
 
-`CASE x WHEN NULL THEN ...` nunca entra no ramo, porque compara `x = NULL`. `DECODE(x, NULL, ...)` entra, porque o `DECODE` trata dois NULLs como iguais. É uma das poucas diferenças reais entre os dois (seção 03).
+`CASE x WHEN NULL THEN ...` nunca entra no ramo, porque compara `x = NULL`. `DECODE(x, NULL, ...)` entra, porque o `DECODE` trata dois NULLs como iguais. É uma das poucas diferenças reais entre os dois ([seção 03](../03-expressoes-e-condicoes/README.md)).
 
 ## Armadilhas
 

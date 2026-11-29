@@ -1,0 +1,96 @@
+# Verificações pré-release. Não executa os exemplos nem usa segredos do projeto.
+name: Auditoria de segurança
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  segredos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GITLEAKS_IMAGE: ghcr.io/gitleaks/gitleaks:v8.30.1@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Inspecionar histórico e árvore atual sem expor achados
+        shell: bash
+        run: |
+          set -euo pipefail
+          saida=$(mktemp -d)
+          trap 'rm -rf "$saida"' EXIT
+          mkdir "$saida/tree" "$saida/reports"
+          git archive HEAD | tar -xf - -C "$saida/tree"
+          docker pull "$GITLEAKS_IMAGE"
+
+          verificar() {
+            local escopo="$1" origem="$2" modo="$3"
+            shift 3
+            local rc=0
+            docker run --rm --network none \
+              --user "$(id -u):$(id -g)" -e HOME=/tmp \
+              -e GIT_CONFIG_COUNT=1 -e GIT_CONFIG_KEY_0=safe.directory -e GIT_CONFIG_VALUE_0=/src \
+              -v "$origem:/src:ro" -v "$saida/reports:/result" \
+              "$GITLEAKS_IMAGE" "$modo" /src "$@" \
+              --redact=100 --report-format=json \
+              --report-path="/result/$escopo.json" > "$saida/$escopo.log" 2>&1 || rc=$?
+            echo "Escopo: $escopo; retorno: $rc"
+            if [ -s "$saida/reports/$escopo.json" ]; then
+              python3 -c 'import json,sys,collections; d=json.load(open(sys.argv[1])); print("Achados por regra:", dict(collections.Counter(x["RuleID"] for x in (d or []))))' "$saida/reports/$escopo.json" || return 2
+            elif [ "$rc" -ne 0 ]; then
+              echo "Scanner não concluiu com relatório; investigar localmente."
+            else
+              echo "Scanner retornou sucesso sem relatório não vazio."
+            fi
+            return "$rc"
+          }
+
+          historico=0
+          atual=0
+          verificar historico "$GITHUB_WORKSPACE" git --log-opts="--all" --gitleaks-ignore-path=/src/.gitleaksignore || historico=$?
+          verificar atual "$saida/tree" dir || atual=$?
+          if [ "$historico" -ne 0 ] || [ "$atual" -ne 0 ]; then
+            exit 1
+          fi
+
+  dependencias:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      OSV_IMAGE: ghcr.io/google/osv-scanner:v2.7.1@sha256:a70ffffc2bfd33482953e5d6b64c6fcdb30239717a07b0f0d3ab2859ce3e4cde
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verificar ausência de binários e arquivos compactados versionados
+        run: |
+          python3 - <<'PY'
+          import re, subprocess
+          arquivos = subprocess.check_output(["git", "ls-files", "-z"]).decode().split("\0")
+          extensao = re.compile(r"\.(jar|war|ear|dll|nupkg|snupkg|exe|so(?:\.\d+)*|dylib|class|zip|tar|gz|tgz|7z|rar|whl|deb|rpm)$", re.I)
+          suspeitos = [p for p in arquivos if extensao.search(p)]
+          print("Arquivos versionados com extensões de binário/pacote:", len(suspeitos))
+          if suspeitos:
+              raise SystemExit("A distribuição é de fontes e manifestos; revisar arquivos candidatos antes de publicar.")
+          PY
+      - name: Vulnerabilidades e inventário de licenças
+        run: |
+          docker pull "$OSV_IMAGE"
+          docker run --rm -v "$GITHUB_WORKSPACE:/src:ro" \
+            "$OSV_IMAGE" scan source --recursive --licenses /src
+      - name: Verificar licenças no escopo de distribuição aprovado
+        # Somente três exceções de licença por pacote, versão e ecossistema.
+        # Vulnerabilidades continuam verificadas; o inventário sem exceções acima permanece visível.
+        if: success()
+        run: |
+          set -euo pipefail
+          docker run --rm -v "$GITHUB_WORKSPACE:/src:ro" \
+            "$OSV_IMAGE" scan source --recursive --config=/src/.github/osv-licencas.toml \
+            --licenses="MIT,BSD-3-Clause,Apache-2.0,UPL-1.0,MIT-0,PSF-2.0,BSD-2-Clause,0BSD,CC0-1.0,Zlib" /src

@@ -20,11 +20,11 @@
 | `VARCHAR2`, `CHAR` | `CHAR_LENGTH` e `CHAR_USED` (`B` = bytes, `C` = caracteres). `DATA_LENGTH` é sempre em bytes |
 | `DATE`, `TIMESTAMP(n)` | O próprio `DATA_TYPE` já traz a precisão do TIMESTAMP |
 
-`DATA_DEFAULT` é `LONG`: aparece na consulta, mas não pode ser filtrado (tópico 01).
+`DATA_DEFAULT` é `LONG`: aparece na consulta, mas não pode ser filtrado ([tópico 01](01-prefixos-e-dictionary.md)).
 
 ## Estatísticas: NUM_ROWS
 
-`NUM_ROWS`, `BLOCKS`, `AVG_ROW_LEN` e `LAST_ANALYZED` vêm da **última coleta de estatísticas** (`DBMS_STATS`, seção 11). O job automático do Oracle coleta numa janela noturna; tabela recém-criada e carregada pode estar com NULL. Para saber quantas linhas há **agora**, só `COUNT(*)`.
+`NUM_ROWS`, `BLOCKS`, `AVG_ROW_LEN` e `LAST_ANALYZED` vêm da **última coleta de estatísticas** (`DBMS_STATS`, [seção 11](../11-performance/README.md)). O job automático do Oracle coleta numa janela noturna; tabela recém-criada e carregada pode estar com NULL. Para saber quantas linhas há **agora**, só `COUNT(*)`.
 
 ## Consultas que resolvem o dia a dia
 

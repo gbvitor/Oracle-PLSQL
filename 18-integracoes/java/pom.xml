@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Integração Java × Oracle com JDBC (driver thin ojdbc11).
+  Uso:
+      export ORA_USER=estudo ORA_PASSWORD='...' ORA_DSN=localhost:1521/FREEPDB1
+      mvn -q compile exec:java
+  Requer o schema de exemplo e 18-integracoes/00-preparar.sql no usuário.
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>lab.oracle</groupId>
+    <artifactId>integracao-jdbc</artifactId>
+    <version>1.0.0</version>
+
+    <properties>
+        <maven.compiler.release>17</maven.compiler.release>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    </properties>
+
+    <dependencies>
+        <!-- Driver JDBC thin para Java 11+. O driver 23.x conecta também em banco 19c. -->
+        <dependency>
+            <groupId>com.oracle.database.jdbc</groupId>
+            <artifactId>ojdbc11</artifactId>
+            <version>23.26.4.0.0</version>
+        </dependency>
+        <!-- Universal Connection Pool: pool de conexões da Oracle (opcional; HikariCP é a alternativa comum). -->
+        <dependency>
+            <groupId>com.oracle.database.jdbc</groupId>
+            <artifactId>ucp11</artifactId>
+            <version>23.26.4.0.0</version>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.16.0</version>
+            </plugin>
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>exec-maven-plugin</artifactId>
+                <version>3.7.0</version>
+                <configuration>
+                    <mainClass>lab.Exemplos</mainClass>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>

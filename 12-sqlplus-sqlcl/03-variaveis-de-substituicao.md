@@ -35,7 +35,7 @@ O mesmo acontece em **comentários** de scripts: `--` com `&` dentro também é 
 
 ## Substituição ou bind?
 
-| | Substituição (`&x`) | Bind (`:x`, tópico 04) |
+| | Substituição (`&x`) | Bind (`:x`, [tópico 04](04-bind-variables.md)) |
 |---|---|---|
 | Onde age | No cliente, antes de enviar | No banco, na execução |
 | O banco vê | O valor no texto | O placeholder e o valor separados |

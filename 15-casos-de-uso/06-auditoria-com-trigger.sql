@@ -42,8 +42,11 @@ DECLARE
 
     PROCEDURE registrar (p_coluna VARCHAR2, p_antigo VARCHAR2, p_novo VARCHAR2) IS
     BEGIN
-        -- DECODE trata NULL = NULL: registra também a troca de NULL por valor e vice-versa.
-        IF DECODE(p_antigo, p_novo, 0, 1) = 1 THEN
+        -- Comparação que trata NULL: registra também a troca de NULL por valor e
+        -- vice-versa. DECODE faria isso, mas só existe dentro de SQL (em PL/SQL: PLS-00204).
+        IF p_antigo <> p_novo
+           OR (p_antigo IS NULL AND p_novo IS NOT NULL)
+           OR (p_antigo IS NOT NULL AND p_novo IS NULL) THEN
             INSERT INTO tmp_hist_alteracoes (tabela, chave, operacao, coluna, valor_antigo, valor_novo)
             VALUES ('CLIENTES', v_chave, 'U', p_coluna, p_antigo, p_novo);
         END IF;

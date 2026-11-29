@@ -1,0 +1,20 @@
+{
+  "name": "lab-integracao-node",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Integração Node.js/TypeScript × Oracle com node-oracledb (modo thin)",
+  "type": "module",
+  "scripts": {
+    "exemplos": "tsx src/exemplos.ts",
+    "verificar-tipos": "tsc --noEmit"
+  },
+  "dependencies": {
+    "oracledb": "26.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.7",
+    "@types/oracledb": "26.0.1",
+    "tsx": "4.23.15",
+    "typescript": "5.9.3"
+  }
+}

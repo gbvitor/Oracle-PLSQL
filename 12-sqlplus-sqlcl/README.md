@@ -2,7 +2,7 @@
 
 Os clientes de linha de comando do Oracle: execução de scripts, formatação de saída e recursos próprios do SQLcl.
 
-Os scripts desta seção são para rodar no SQL*Plus (ou no SQLcl, que aceita os mesmos comandos), de preferência como script (`@arquivo`): alguns comandos, como `SET TERMOUT OFF`, só funcionam assim. O tópico 10 usa comandos que só existem no SQLcl. Ao contrário do resto do repositório, aqui o caractere de substituição aparece no código de propósito (tópicos 02 a 06); continua fora dos comentários.
+Os scripts desta seção são para rodar no SQL*Plus (ou no SQLcl, que aceita os mesmos comandos), de preferência como script (`@arquivo`): alguns comandos, como `SET TERMOUT OFF`, só funcionam assim. O [tópico 10](10-sqlcl.md) usa comandos que só existem no SQLcl. Ao contrário do resto do repositório, aqui o caractere de substituição aparece no código de propósito ([tópicos 02 a 06](02-executar-scripts.md)); continua fora dos comentários.
 
 | # | Tópico | Explicação | Script |
 |---|---|---|---|

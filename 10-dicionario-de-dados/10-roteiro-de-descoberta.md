@@ -9,7 +9,7 @@ Situação: você recebeu acesso a um banco que não conhece (um sistema legado,
 | 1 | O que existe, e quanto? | `ALL_OBJECTS` por tipo |
 | 2 | Quais são as tabelas grandes? | `ALL_TABLES.NUM_ROWS` (estatística) e `DBA_SEGMENTS` (espaço) |
 | 3 | Toda tabela tem chave primária? | `ALL_CONSTRAINTS` tipo `P` |
-| 4 | Como as tabelas se ligam? | Mapa de FKs (tópico 03) |
+| 4 | Como as tabelas se ligam? | Mapa de FKs ([tópico 03](03-constraints-e-chaves.md)) |
 | 5 | Em que ordem carregar ou excluir? | Níveis do grafo de FKs (WITH recursivo) |
 | 6 | Há ligações não declaradas? | Colunas `ID_%`/`CD_%`/`COD_%` fora de PK e FK |
 | 7 | As FKs têm índice? | Tópico 03 |
@@ -29,3 +29,8 @@ Tratar o resultado do roteiro como **hipótese** sobre o sistema, a confirmar co
 
 - [Database Reference — Static Data Dictionary Views](https://docs.oracle.com/en/database/oracle/oracle-database/19/refrn/about-static-data-dictionary-views.html)
 - [SQL Language Reference — Recursive Subquery Factoring](https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/SELECT.html)
+
+## Veja também
+
+- Versão pronta para o trabalho: [kit de diagnóstico](../kit/README.md) e a documentação gerada pelo [oradiag](../kit/oradiag/README.md) (`oradiag doc`).
+- Achar a tabela por um valor visto na tela, as colunas por nome ou comentário e o código que grava: [playbook 01](../playbooks/01-estrutura-desconhecida.md).

@@ -49,10 +49,15 @@ Erro de compilação de PL/SQL (`CREATE PROCEDURE` com erro) **não é** erro pa
 SET ERRORLOGGING ON
 ```
 
-Grava cada erro do script numa tabela (`SPERRORLOG` no schema atual, criada na primeira vez), com o comando que falhou, a mensagem, o script e a linha. Útil para scripts que devem continuar apesar de erros e precisam de um relatório no fim. `SET ERRORLOGGING ON IDENTIFIER 'deploy-v2'` marca as linhas de uma execução.
+Grava cada erro do script numa tabela (`SPERRORLOG` no schema atual, criada na primeira vez — **testado** no SQL*Plus 21.0: só pelo `SET ERRORLOGGING ON` simples; a forma `ON IDENTIFIER '...'` com a tabela ainda inexistente dá SP2-1518), com o comando que falhou, a mensagem, o script e a linha. Útil para scripts que devem continuar apesar de erros e precisam de um relatório no fim. `SET ERRORLOGGING ON IDENTIFIER 'deploy-v2'` marca as linhas de uma execução.
 
 ## Documentação oficial
 
 - [SQL*Plus User's Guide — WHENEVER SQLERROR](https://docs.oracle.com/en/database/oracle/oracle-database/19/sqpug/WHENEVER-SQLERROR.html)
 - [SQL*Plus User's Guide — WHENEVER OSERROR](https://docs.oracle.com/en/database/oracle/oracle-database/19/sqpug/WHENEVER-OSERROR.html)
 - [SQL*Plus User's Guide — SET ERRORLOGGING](https://docs.oracle.com/en/database/oracle/oracle-database/19/sqpug/SET-system-variable-summary.html)
+
+## Veja também
+
+- Script de implantação com parada no primeiro erro, foto antes e verificação depois: [playbook 12](../playbooks/12-teste-producao-implantacao.md).
+- `WHENEVER SQLERROR EXIT SQL.SQLCODE` no Unix: o código de saída é truncado em 8 bits (**testado**: ORA-01017 sai como 249, ORA-00942 como 174) — ver [Shell](../18-integracoes/05-csharp-powershell-shell.md).

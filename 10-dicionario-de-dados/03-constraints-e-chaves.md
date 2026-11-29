@@ -17,7 +17,7 @@
 | `C` | CHECK, **incluindo `NOT NULL`** |
 | `V`, `O` | WITH CHECK OPTION e WITH READ ONLY de view |
 
-Cada `NOT NULL` vira uma constraint `C` com nome gerado (`SYS_C0012345`, `GENERATED = 'GENERATED NAME'`). No schema de exemplo, são 28 das 37 constraints `C`. Para listar só as regras de negócio, filtre `GENERATED = 'USER NAME'`, ou dê nome a toda constraint (seção 07, tópico 02).
+Cada `NOT NULL` vira uma constraint `C` com nome gerado (`SYS_C0012345`, `GENERATED = 'GENERATED NAME'`). No schema de exemplo, são 28 das 37 constraints `C`. Para listar só as regras de negócio, filtre `GENERATED = 'USER NAME'`, ou dê nome a toda constraint ([seção 07, tópico 02](../07-ddl-e-objetos/02-constraints.md)).
 
 ## Como a FK aponta para o pai
 
@@ -41,7 +41,7 @@ e, para as colunas, `USER_CONS_COLUMNS` dos dois lados ligado por `POSITION`: a 
 
 ## FK sem índice
 
-O Oracle cria índice automaticamente para PK e UK, **não para FK**. FK sem índice na coluna filha causa lock da tabela filha inteira em `DELETE` ou `UPDATE` da chave do pai, e joins mais caros (seção 06, tópico 08). A consulta do script lista as FKs cujas colunas não aparecem nas mesmas posições iniciais de algum índice; é uma aproximação suficiente para uma auditoria.
+O Oracle cria índice automaticamente para PK e UK, **não para FK**. FK sem índice na coluna filha causa lock da tabela filha inteira em `DELETE` ou `UPDATE` da chave do pai, e joins mais caros ([seção 06, tópico 08](../06-dml-e-transacoes/08-locks.md)). A consulta do script lista as FKs cujas colunas não aparecem nas mesmas posições iniciais de algum índice; é uma aproximação suficiente para uma auditoria.
 
 ## Documentação oficial
 

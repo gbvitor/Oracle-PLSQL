@@ -11,7 +11,7 @@
 | Package | Cada rotina pública com seus parâmetros |
 | Tipo de objeto | Atributos e métodos |
 
-`DESC dono.objeto` para outro schema; `DESC objeto@dblink` para um banco remoto. Para filtrar, ordenar ou juntar com outra informação, a consulta ao dicionário da seção 10 (tópico 02, passo 3) faz o mesmo em forma de tabela.
+`DESC dono.objeto` para outro schema; `DESC objeto@dblink` para um banco remoto. Para filtrar, ordenar ou juntar com outra informação, a consulta ao dicionário da [seção 10](../10-dicionario-de-dados/README.md) ([tópico 02](02-executar-scripts.md), passo 3) faz o mesmo em forma de tabela.
 
 ## SHOW
 

@@ -1,0 +1,100 @@
+# Validação contínua do repositório.
+#  - documentos: links internos, referências textuais, glossário gerado, testes do oradiag;
+#  - sql: matriz de Oracle 21c XE e 26ai Free efêmeros; não certifica 19c.
+# A senha abaixo é de um container descartável, criado e destruído em cada execução.
+name: Validação
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Cancela execuções superadas na mesma referência, sem cancelar outras branches.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  documentos:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Links internos e âncoras
+        run: python3 manutencao/verificar_links.py
+      - name: Referências textuais sem link
+        run: python3 manutencao/converter_referencias.py
+      - name: Glossário gerado está atualizado
+        run: python3 manutencao/gerar_glossario.py --verificar
+      - name: Catálogo gerado está atualizado
+        run: python3 manutencao/gerar_catalogo.py --verificar
+      - name: Validar configuração segura do laboratório Compose
+        run: |
+          set -o pipefail
+          env -u ORACLE_PASSWORD docker compose --env-file /dev/null -f 00-ambiente/compose/compose.yaml config -q && exit 1
+          # Valor efêmero usado somente para validar a configuração; nenhum banco é iniciado.
+          export ORACLE_PASSWORD="$(python3 -c 'import secrets; print(secrets.token_hex(12))')"
+          docker compose --env-file /dev/null -f 00-ambiente/compose/compose.yaml config --format json | python3 -c 'import json,os,sys; s=json.load(sys.stdin)["services"]["oracle"]; assert s["ports"][0]["host_ip"] == "127.0.0.1"; assert s["environment"]["ORACLE_PASSWORD"] == os.environ["ORACLE_PASSWORD"]'
+          unset ORACLE_PASSWORD
+      - name: Testes unitários do executor SQL
+        run: python3 -m unittest discover -s testes -p 'test_*.py' -v
+      - name: Testes unitários do oradiag
+        run: |
+          pip install -r kit/oradiag/requirements-dev.txt
+          cd kit/oradiag && python -m pytest -q
+
+  sql:
+    name: SQL e integração (${{ matrix.banco }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - banco: 21c-xe
+            imagem: gvenzl/oracle-xe:21.3.0-slim
+            pdb: XEPDB1
+          - banco: 26ai-free
+            imagem: gvenzl/oracle-free:23.26.4-slim
+            pdb: FREEPDB1
+    services:
+      oracle:
+        image: ${{ matrix.imagem }}
+        env:
+          ORACLE_PASSWORD: CiLab#2026
+        ports:
+          - 1521:1521
+        options: >-
+          --health-cmd healthcheck.sh
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Executar todos os scripts no Oracle da matriz
+        run: |
+          python3 testes/executar_sql.py \
+            --container "${{ job.services.oracle.id }}" \
+            --pdb "${{ matrix.pdb }}" --senha-sys 'CiLab#2026' \
+            --laboratorio-descartavel --saida resultados-ci
+      - name: Integração do oradiag no Oracle da matriz
+        env:
+          ORA_USER: estudo
+          ORA_PASSWORD: Estudo#2026
+          ORA_DSN: localhost:1521/${{ matrix.pdb }}
+          ORA_TESTE_DDL: '1' # somente container descartável do CI
+          ORA_SYS_PASSWORD: CiLab#2026 # credencial descartável do serviço CI
+        run: |
+          pip install -r kit/oradiag/requirements-dev.txt
+          cd kit/oradiag && python -m pytest -q -m integracao
+      - name: Publicar relatório
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: resultado-sql-${{ matrix.banco }}
+          path: resultados-ci/

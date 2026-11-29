@@ -2,7 +2,7 @@
 
 ## O que faz
 
-Filtra as linhas vindas do `FROM`: só passam as linhas em que a condição é **verdadeira**. Linhas em que ela é falsa ou desconhecida (NULL) ficam de fora. Os operadores e condições disponíveis estão na seção 03; aqui o foco é como montar o filtro.
+Filtra as linhas vindas do `FROM`: só passam as linhas em que a condição é **verdadeira**. Linhas em que ela é falsa ou desconhecida (NULL) ficam de fora. Os operadores e condições disponíveis estão na [seção 03](../03-expressoes-e-condicoes/README.md); aqui o foco é como montar o filtro.
 
 ```sql
 SELECT id_pedido, data_pedido, status
@@ -47,7 +47,7 @@ O Oracle só usa um índice comum sobre a coluna se o filtro comparar **a coluna
 | Impede o índice | Alternativa que preserva |
 |---|---|
 | `WHERE TRUNC(data_pedido) = DATE '2026-10-14'` | `WHERE data_pedido >= DATE '2026-10-14' AND data_pedido < DATE '2026-10-15'` |
-| `WHERE UPPER(nome) = 'ANA RIBEIRO'` | Índice baseado em função `UPPER(nome)` (seção 07) |
+| `WHERE UPPER(nome) = 'ANA RIBEIRO'` | Índice baseado em função `UPPER(nome)` ([seção 07](../07-ddl-e-objetos/README.md)) |
 | `WHERE salario * 12 > 100000` | `WHERE salario > 100000 / 12` |
 | `WHERE documento = 10000000000101` (número contra texto) | `WHERE documento = '10000000000101'` |
 | `WHERE NVL(id_vendedor, 0) = 0` | `WHERE id_vendedor IS NULL` |

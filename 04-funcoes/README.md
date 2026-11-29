@@ -33,5 +33,5 @@ Funções nativas do Oracle agrupadas por finalidade, com os formatos e parâmet
 
 ## Observações
 
-- Os tópicos 03 e 04 alteram parâmetros NLS da sessão para que os resultados esperados valham em qualquer ferramenta; o fim de cada script volta a um padrão conhecido.
+- Os [tópicos 03 e 04](03-data-e-hora.md) alteram parâmetros NLS da sessão para que os resultados esperados valham em qualquer ferramenta; o fim de cada script volta a um padrão conhecido.
 - Valores monetários usam o valor líquido do item, arredondado a 2 casas, sem pedidos cancelados.

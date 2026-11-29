@@ -1,6 +1,6 @@
 # SPOOL e geração de arquivos (CSV, relatório texto)
 
-`SPOOL arquivo` copia para um arquivo tudo o que o SQL*Plus exibe, até `SPOOL OFF`. O arquivo é gravado **na máquina onde o SQL*Plus está rodando**, não no servidor do banco (para gravar no servidor, `UTL_FILE`, seção 09, tópico 16).
+`SPOOL arquivo` copia para um arquivo tudo o que o SQL*Plus exibe, até `SPOOL OFF`. O arquivo é gravado **na máquina onde o SQL*Plus está rodando**, não no servidor do banco (para gravar no servidor, `UTL_FILE`, [seção 09, tópico 16](../09-plsql-avancado/16-pacotes-nativos.md)).
 
 ```sql
 SPOOL pedidos.csv
@@ -27,7 +27,7 @@ SPOOL OFF
 SET MARKUP CSV OFF
 ```
 
-Cabeçalho com os nomes das colunas, textos entre aspas, números sem formatação, sem espaços de alinhamento. O SQLcl tem o equivalente com `SET SQLFORMAT csv` (tópico 10).
+Cabeçalho com os nomes das colunas, textos entre aspas, números sem formatação, sem espaços de alinhamento. O SQLcl tem o equivalente com `SET SQLFORMAT csv` ([tópico 10](10-sqlcl.md)).
 
 ## CSV: o jeito clássico (qualquer versão)
 
@@ -65,7 +65,7 @@ SELECT TO_CHAR(SYSDATE, 'YYYYMMDD') AS hoje FROM dual;
 SPOOL pedidos_&v_hoje..csv
 ```
 
-O primeiro ponto encerra o nome da variável; o segundo fica no nome do arquivo (tópico 03).
+O primeiro ponto encerra o nome da variável; o segundo fica no nome do arquivo ([tópico 03](03-variaveis-de-substituicao.md)).
 
 ## Acentos no arquivo
 

@@ -1,6 +1,6 @@
 # Último registro e top-N por grupo
 
-"O último pedido de cada cliente", "os dois maiores pedidos de cada vendedor", "o preço vigente de cada produto": é uma das perguntas mais frequentes em SQL, e há várias formas de responder. A sintaxe de cada recurso está nas seções 02 e 04; aqui está a comparação.
+"O último pedido de cada cliente", "os dois maiores pedidos de cada vendedor", "o preço vigente de cada produto": é uma das perguntas mais frequentes em SQL, e há várias formas de responder. A sintaxe de cada recurso está nas [seções 02](../02-clausulas/README.md) e [04](../04-funcoes/README.md); aqui está a comparação.
 
 ## As formas
 

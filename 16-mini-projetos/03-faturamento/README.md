@@ -123,4 +123,4 @@ Com uma sequence, B teria recebido 5 e o 4 ficaria perdido.
 - Estorno de baixa, que permitiria cancelar nota paga.
 - Impostos por item (alíquota por produto e por estado de destino), com o total da nota passando a incluir o imposto.
 - Juros compostos ou por taxa mensal pro rata, com a taxa numa tabela de parâmetros por vigência.
-- Conciliação: arquivo de retorno do banco carregado com o caso 07 da seção 15 e baixado em lote com o caso 11.
+- Conciliação: arquivo de retorno do banco carregado com o caso 07 da [seção 15](../../15-casos-de-uso/README.md) e baixado em lote com o caso 11.

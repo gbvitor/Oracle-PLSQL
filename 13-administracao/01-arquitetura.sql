@@ -1,6 +1,7 @@
 -- =============================================================================
 -- Tópico : Arquitetura — memória, processos e arquivos vistos pelas V$ e DBA_
 -- Seção  : 13-administracao
+-- Teste  : automatico — saída lista erros como dado
 -- Versão : 19c
 -- Requer : SELECT_CATALOG_ROLE ou SELECT ANY DICTIONARY (00-ambiente).
 --          Só consultas: nada é alterado.
@@ -75,6 +76,8 @@ COLUMN value FORMAT A80
 SELECT name, value FROM v$diag_info WHERE name IN ('Diag Trace', 'Diag Alert', 'Default Trace File');
 
 -- Últimas mensagens do alert log, sem acessar o servidor (exige leitura de V$DIAG_ALERT_EXT).
+-- As mensagens podem conter códigos de erro de outras sessões (ex.: ORA-00060 de deadlock):
+-- são conteúdo do log, não erro deste script.
 COLUMN message_text FORMAT A100 TRUNCATED
 SELECT originating_timestamp, message_text
   FROM v$diag_alert_ext

@@ -13,7 +13,7 @@ Toda instrução SQL executada diretamente no corpo do PL/SQL (`SELECT INTO`, `I
 
 Enquanto nenhuma instrução SQL tiver sido executada, os três primeiros valem NULL.
 
-Atributos extras para `FORALL` (`SQL%BULK_ROWCOUNT`, `SQL%BULK_EXCEPTIONS`) ficam na seção 09, tópico 08.
+Atributos extras para `FORALL` (`SQL%BULK_ROWCOUNT`, `SQL%BULK_EXCEPTIONS`) ficam na [seção 09, tópico 08](../09-plsql-avancado/08-bulk-collect-forall.md).
 
 ## Pontos que confundem
 
@@ -42,7 +42,7 @@ IF SQL%ROWCOUNT = 0 THEN
 END IF;
 ```
 
-Funciona, mas tem corrida entre sessões: duas sessões podem não achar a linha ao mesmo tempo e as duas tentarem o INSERT (uma recebe ORA-00001 se houver chave). `MERGE` faz o mesmo em uma instrução (seção 06, tópico 05), mas também não elimina a corrida; a chave primária é o que garante que não haverá duplicata.
+Funciona, mas tem corrida entre sessões: duas sessões podem não achar a linha ao mesmo tempo e as duas tentarem o INSERT (uma recebe ORA-00001 se houver chave). `MERGE` faz o mesmo em uma instrução ([seção 06, tópico 05](../06-dml-e-transacoes/05-merge.md)), mas também não elimina a corrida; a chave primária é o que garante que não haverá duplicata.
 
 ## Documentação oficial
 

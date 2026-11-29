@@ -12,7 +12,7 @@ A solução é ter um calendário (gerado na hora ou numa tabela) e partir dele 
 |---|---|
 | `SELECT DATE '2026-10-01' + LEVEL - 1 FROM dual CONNECT BY LEVEL <= 31` | A mais usada. Sempre sobre `DUAL` (uma linha): sobre uma tabela de N linhas, `CONNECT BY LEVEL` sem `PRIOR` multiplica as linhas |
 | CTE recursiva `[11gR2+]` | Padrão SQL, a mesma escrita do PostgreSQL e do SQL Server |
-| Tabela de calendário | Gerada uma vez, com colunas prontas (ano, mês, dia da semana, útil, feriado). É a dimensão de tempo do data warehouse (seção 14, tópico 04) |
+| Tabela de calendário | Gerada uma vez, com colunas prontas (ano, mês, dia da semana, útil, feriado). É a dimensão de tempo do data warehouse ([seção 14, tópico 04](../14-sgbds/04-oltp-olap-e-data-warehouse.md)) |
 
 Para o mês inteiro sem contar dias: `CONNECT BY LEVEL <= LAST_DAY(:inicio) - :inicio + 1`.
 

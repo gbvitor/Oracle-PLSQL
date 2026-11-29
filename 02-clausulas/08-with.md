@@ -34,7 +34,7 @@ O otimizador decide, para cada bloco, se o **incorpora** à consulta principal (
 
 ## WITH recursivo `[11gR2+]`
 
-Um bloco que referencia a si mesmo percorre hierarquias e gera séries. É a forma do padrão SQL, alternativa ao `CONNECT BY` (tópico 09).
+Um bloco que referencia a si mesmo percorre hierarquias e gera séries. É a forma do padrão SQL, alternativa ao `CONNECT BY` ([tópico 09](09-connect-by.md)).
 
 ```sql
 WITH org (id_funcionario, nome, nivel) AS (

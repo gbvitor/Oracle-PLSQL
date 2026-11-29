@@ -32,12 +32,12 @@ Consequências para o banco:
 
 | Lugar | Observação |
 |---|---|
-| Na aplicação ou no pacote de API (seção 16) | Mensagem amigável antes de chegar ao banco |
+| Na aplicação ou no pacote de API ([seção 16](../16-mini-projetos/README.md)) | Mensagem amigável antes de chegar ao banco |
 | Trigger `BEFORE INSERT OR UPDATE` | Garante a regra para qualquer origem da gravação; aproveita para gravar sem máscara |
 | Coluna virtual com a function | Precisa de function `DETERMINISTIC`; permite indexar e filtrar os inválidos |
 | Constraint `CHECK` | **Não aceita** chamada a function do usuário; a regra do módulo 11 em SQL puro dentro do CHECK é possível, mas ilegível |
 
-A function é usada em SQL com `DETERMINISTIC` e, em consultas grandes, `PRAGMA UDF` `[12c+]` (seção 09, tópico 02) para reduzir o custo da troca de contexto.
+A function é usada em SQL com `DETERMINISTIC` e, em consultas grandes, `PRAGMA UDF` `[12c+]` ([seção 09, tópico 02](../09-plsql-avancado/02-functions.md)) para reduzir o custo da troca de contexto.
 
 ## Os documentos do schema de exemplo
 

@@ -42,6 +42,9 @@ SELECT COUNT(*) FROM tmp_fb_clientes;
 --   Op (vazio) | start vazio | 50000   (a versão original, já existente antes do intervalo)
 --   U          | scn do 1o UPDATE | 55000
 --   U          | scn do 3o UPDATE | 60000 | end vazio (é a atual)
+-- Testado (21c e 26ai): numa tabela criada segundos antes, como esta, a consulta
+-- pode falhar com ORA-01466 (a definição da tabela é mais nova que o mapeamento
+-- SCN-tempo). Numa tabela antiga, funciona; repita depois de alguns minutos.
 SELECT versions_startscn, versions_endscn, versions_operation, versions_xid, limite_credito
   FROM tmp_fb_clientes VERSIONS BETWEEN SCN :scn_antes AND MAXVALUE
  WHERE id_cliente = 1

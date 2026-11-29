@@ -14,7 +14,7 @@
 | Subquery correlacionada | `FROM clientes c, LATERAL (SELECT ... WHERE x = c.id) v` `[12c+]` |
 | Partição específica | `FROM pedidos PARTITION (p_2026)` |
 | Outro banco | `FROM clientes@link_filial` |
-| Amostra / passado | `FROM pedidos SAMPLE (10)`, `FROM pedidos AS OF TIMESTAMP ...` (tópico 13) |
+| Amostra / passado | `FROM pedidos SAMPLE (10)`, `FROM pedidos AS OF TIMESTAMP ...` ([tópico 13](13-sample-e-flashback-query.md)) |
 
 ## Alias de tabela
 
@@ -24,7 +24,7 @@ SELECT c.nome, p.id_pedido
   JOIN pedidos  p ON p.id_cliente = c.id_cliente;
 ```
 
-**No Oracle, alias de tabela não aceita `AS`.** `FROM clientes AS c` dá ORA-00933. `AS` só vale para alias de coluna. É uma das diferenças mais comuns ao trazer SQL de PostgreSQL, SQL Server ou MySQL.
+**No Oracle, alias de tabela não aceita `AS`.** `FROM clientes AS c` dá ORA-00933 (no 23ai, ORA-03048 — mensagem nova e mais explícita; **testado** no 26ai Free). `AS` só vale para alias de coluna. É uma das diferenças mais comuns ao trazer SQL de PostgreSQL, SQL Server ou MySQL.
 
 Depois de definido o alias, a tabela só pode ser referida por ele: `clientes.nome` deixa de funcionar na mesma consulta.
 
@@ -52,18 +52,18 @@ SELECT c.nome, p.id_pedido FROM clientes c, pedidos p WHERE p.id_cliente = c.id_
 SELECT c.nome, p.id_pedido FROM clientes c JOIN pedidos p ON p.id_cliente = c.id_cliente;
 ```
 
-As duas dão o mesmo resultado e o mesmo plano. A ANSI separa a regra de ligação (`ON`) do filtro (`WHERE`), e esquecer a condição de ligação vira erro de sintaxe em vez de produto cartesiano silencioso. Use ANSI em código novo; joins em detalhe na seção 05.
+As duas dão o mesmo resultado e o mesmo plano. A ANSI separa a regra de ligação (`ON`) do filtro (`WHERE`), e esquecer a condição de ligação vira erro de sintaxe em vez de produto cartesiano silencioso. Use ANSI em código novo; joins em detalhe na [seção 05](../05-consultas/README.md).
 
 ## LATERAL `[12c+]`
 
-Uma inline view comum não enxerga as outras tabelas do mesmo `FROM`. Com `LATERAL` (ou `CROSS APPLY` / `OUTER APPLY`), ela pode referenciar colunas das tabelas que vêm antes, e é executada para cada linha delas. Exemplo típico: "o último pedido de cada cliente". Seção 05, tópico 14.
+Uma inline view comum não enxerga as outras tabelas do mesmo `FROM`. Com `LATERAL` (ou `CROSS APPLY` / `OUTER APPLY`), ela pode referenciar colunas das tabelas que vêm antes, e é executada para cada linha delas. Exemplo típico: "o último pedido de cada cliente". [Seção 05, tópico 10](../05-consultas/10-lateral-apply.md).
 
 ## Armadilhas
 
 - **`AS` no alias de tabela** (ORA-00933).
 - **Esquecer a condição de join** na sintaxe com vírgula: 12 clientes × 24 pedidos = 288 linhas, sem erro.
 - **Coluna ambígua** (ORA-00918) quando duas tabelas têm a coluna e ela não foi qualificada.
-- **Inline view com `ORDER BY`** não garante a ordem do resultado final, exceto no padrão com `ROWNUM` (tópico 07). Ordene na consulta de fora.
+- **Inline view com `ORDER BY`** não garante a ordem do resultado final, exceto no padrão com `ROWNUM` ([tópico 07](07-fetch-offset.md)). Ordene na consulta de fora.
 
 ## Documentação oficial
 

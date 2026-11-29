@@ -11,7 +11,7 @@ O Oracle traz centenas de packages prontas (`DBMS_*`, `UTL_*`). Estas são as qu
 | `ENABLE(tamanho)` / `DISABLE` | Liga e desliga o buffer (`SET SERVEROUTPUT ON` chama o ENABLE) |
 | `GET_LINE`, `GET_LINES` | Lê o buffer: é o que o SQL*Plus faz depois de cada chamada |
 
-Lembretes (seção 08, tópico 01): a saída só aparece no fim da chamada, só para a sessão que executou, e não serve como log. Linha com mais de 32767 bytes dá erro.
+Lembretes ([seção 08, tópico 01](../08-plsql-fundamentos/01-bloco-anonimo.md)): a saída só aparece no fim da chamada, só para a sessão que executou, e não serve como log. Linha com mais de 32767 bytes dá erro.
 
 ## Pausa: DBMS_SESSION.SLEEP
 
@@ -61,11 +61,11 @@ UTL_FILE.FCLOSE(v_arq);
 | Package | Para |
 |---|---|
 | `DBMS_RANDOM` | Valores e textos aleatórios (`VALUE`, `STRING`), com `SEED` para repetir a sequência. Não é criptográfico |
-| `DBMS_UTILITY` | `GET_TIME` (centésimos de segundo, para medir trechos), `FORMAT_ERROR_BACKTRACE` (tópico 13), `COMPILE_SCHEMA` (tópico 15) |
-| `DBMS_METADATA` | DDL de qualquer objeto (`GET_DDL`), seção 07 |
-| `DBMS_SCHEDULER` | Jobs agendados, seção 13 |
-| `DBMS_STATS` | Estatísticas do otimizador, seção 11 |
-| `DBMS_XPLAN` | Plano de execução, seção 11 |
+| `DBMS_UTILITY` | `GET_TIME` (centésimos de segundo, para medir trechos), `FORMAT_ERROR_BACKTRACE` ([tópico 13](13-rastreamento-de-erro.md)), `COMPILE_SCHEMA` ([tópico 15](15-dependencias.md)) |
+| `DBMS_METADATA` | DDL de qualquer objeto (`GET_DDL`), [seção 07](../07-ddl-e-objetos/README.md) |
+| `DBMS_SCHEDULER` | Jobs agendados, [seção 13](../13-administracao/README.md) |
+| `DBMS_STATS` | Estatísticas do otimizador, [seção 11](../11-performance/README.md) |
+| `DBMS_XPLAN` | Plano de execução, [seção 11](../11-performance/README.md) |
 | `UTL_MATCH` | Similaridade de texto (Levenshtein, Jaro-Winkler) |
 | `DBMS_CRYPTO` | Hash e criptografia (exige grant do DBA) |
 | `UTL_HTTP`, `APEX_WEB_SERVICE` | Chamadas HTTP (exigem ACL de rede configurada pelo DBA) |
@@ -77,3 +77,7 @@ UTL_FILE.FCLOSE(v_arq);
 - [DBMS_APPLICATION_INFO](https://docs.oracle.com/en/database/oracle/oracle-database/19/arpls/DBMS_APPLICATION_INFO.html)
 - [DBMS_LOB](https://docs.oracle.com/en/database/oracle/oracle-database/19/arpls/DBMS_LOB.html)
 - [UTL_FILE](https://docs.oracle.com/en/database/oracle/oracle-database/19/arpls/UTL_FILE.html)
+
+## Veja também
+
+- `DBMS_APPLICATION_INFO` e log com correlação usados como instrumentação: [instrumentação](../20-engenharia-de-software/03-instrumentacao.md).

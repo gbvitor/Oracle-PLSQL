@@ -22,7 +22,7 @@ r t_resumo_cliente;
 
 - Campos são acessados com ponto: `r.nome`.
 - Campo `NOT NULL` precisa de valor inicial.
-- Um campo pode ser outro record (record aninhado: `r.endereco.cidade`) ou uma coleção (seção 09, tópico 07).
+- Um campo pode ser outro record (record aninhado: `r.endereco.cidade`) ou uma coleção ([seção 09, tópico 07](../09-plsql-avancado/07-colecoes.md)).
 - `%ROWTYPE` acompanha a tabela: coluna nova aparece no record na próxima compilação. Em contrapartida, `SELECT * INTO r_cliente` quebra se o record e a consulta não tiverem as mesmas colunas, na mesma ordem.
 
 ## Atribuição
@@ -62,7 +62,7 @@ RETURNING id_cliente, nome, limite_credito INTO r_retorno;
 
 - `%ROWTYPE` e `cursor%ROWTYPE`: para carregar uma linha e passar adiante.
 - `RECORD` próprio: para resultado montado (resumo, parâmetro com vários campos, retorno de função com mais de um valor).
-- Record é a base das coleções de records (`TABLE OF t_resumo_cliente`) usadas com `BULK COLLECT` (seção 09).
+- Record é a base das coleções de records (`TABLE OF t_resumo_cliente`) usadas com `BULK COLLECT` ([seção 09](../09-plsql-avancado/README.md)).
 
 ## Documentação oficial
 

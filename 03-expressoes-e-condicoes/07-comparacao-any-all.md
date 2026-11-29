@@ -8,7 +8,7 @@
 | `<>`, `!=`, `^=` | Diferente (os três são equivalentes; `<>` é o padrão SQL) |
 | `<`, `>`, `<=`, `>=` | Menor, maior, menor ou igual, maior ou igual |
 
-Valem para número, texto e data. Texto é comparado pelo valor binário dos caracteres (ou pela regra linguística, se `NLS_COMP = LINGUISTIC`), então `'a' > 'Z'` é verdadeiro. Qualquer comparação com NULL é desconhecida (seção 01, tópico 04).
+Valem para número, texto e data. Texto é comparado pelo valor binário dos caracteres (ou pela regra linguística, se `NLS_COMP = LINGUISTIC`), então `'a' > 'Z'` é verdadeiro. Qualquer comparação com NULL é desconhecida ([seção 01, tópico 04](../01-fundamentos/04-null.md)).
 
 ## ANY / SOME e ALL
 
@@ -38,7 +38,7 @@ A diferença em relação a `x > (SELECT MAX(...))` é exatamente essa: `MAX` de
 ## NULL na lista
 
 - `x > ALL (lista com NULL)`: nunca verdadeiro, porque a comparação com o NULL é desconhecida.
-- `x <> ALL (lista com NULL)`: o mesmo problema do `NOT IN` (tópico 09).
+- `x <> ALL (lista com NULL)`: o mesmo problema do `NOT IN` ([tópico 09](09-in-not-in.md)).
 - `x > ANY (lista com NULL)`: funciona se houver algum valor não nulo que satisfaça.
 
 ## Quando usar

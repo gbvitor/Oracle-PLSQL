@@ -20,11 +20,11 @@ Hint é uma instrução ao otimizador, escrita num comentário especial logo dep
 | `FIRST_ROWS(n)` | Otimizar para devolver as primeiras `n` linhas rápido (telas paginadas) |
 | `ALL_ROWS` | Otimizar para o tempo total (padrão) |
 | `PARALLEL(t n)` | Execução paralela; opção da **Enterprise Edition** |
-| `APPEND` | Carga direta em `INSERT ... SELECT` (seção 06, tópico 01) |
+| `APPEND` | Carga direta em `INSERT ... SELECT` ([seção 06, tópico 01](../06-dml-e-transacoes/01-insert.md)) |
 | `MATERIALIZE`, `INLINE` | Forçar ou evitar que um `WITH` vire tabela temporária |
 | `NO_MERGE(v)`, `NO_UNNEST` | Manter view ou subconsulta como bloco separado |
 | `CARDINALITY(t n)` | Informar o número de linhas (não documentado oficialmente, mas muito usado em table functions) |
-| `GATHER_PLAN_STATISTICS` | Estatísticas de execução para `DISPLAY_CURSOR` (tópico 03) |
+| `GATHER_PLAN_STATISTICS` | Estatísticas de execução para `DISPLAY_CURSOR` ([tópico 03](03-display-cursor.md)) |
 | `OPT_PARAM('parâmetro' valor)` | Mudar um parâmetro do otimizador só nesta instrução |
 
 ## Quando usar
@@ -44,7 +44,7 @@ Hint é uma instrução ao otimizador, escrita num comentário especial logo dep
 
 | Recurso | Para |
 |---|---|
-| Corrigir estatísticas, histograma, column group (tópico 05) | A causa, em vez do sintoma |
+| Corrigir estatísticas, histograma, column group ([tópico 05](05-estatisticas.md)) | A causa, em vez do sintoma |
 | **SQL Plan Baseline** (`DBMS_SPM`) | Fixar um plano aceito para uma instrução, sem alterar o texto. Incluído na Enterprise Edition |
 | **SQL Patch** (`DBMS_SQLDIAG.CREATE_SQL_PATCH`) | Injetar um hint numa instrução de aplicação que você não pode alterar |
 | SQL Profile (`DBMS_SQLTUNE`) | Correções de estimativa sugeridas pelo SQL Tuning Advisor; exige **Tuning Pack** |

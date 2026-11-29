@@ -17,7 +17,7 @@ sqlplus / as sysdba                                autenticação do sistema ope
 | **Alias TNS** | Arquivo `tnsnames.ora` na pasta indicada por `TNS_ADMIN` (ou `$ORACLE_HOME/network/admin`) | Ambientes de empresa com vários bancos, failover, RAC |
 | **Wallet** | Carteira com as credenciais (`mkstore`, ou a baixada do Autonomous Database) | Conectar sem senha no script; obrigatório no Autonomous |
 
-No container do Oracle Free usado na seção 00:
+No container do Oracle Free usado na [seção 00](../00-ambiente/README.md):
 
 ```text
 sqlplus estudo@//localhost:1521/FREEPDB1
@@ -63,3 +63,7 @@ O COMMIT implícito no `CONNECT`, no `DISCONNECT` e no `EXIT` surpreende: um UPD
 
 - [SQL*Plus User's Guide — Connecting to a Database](https://docs.oracle.com/en/database/oracle/oracle-database/19/sqpug/connecting-to-database.html)
 - [Net Services Administrator's Guide — Easy Connect Naming](https://docs.oracle.com/en/database/oracle/oracle-database/19/netag/configuring-naming-methods.html)
+
+## Veja também
+
+- Como o cliente acha o banco (Easy Connect Plus, tnsnames, serviço × SID) e o diagnóstico de cada erro de conexão: [métodos de nomeação](../17-conectividade/02-metodos-de-nomeacao.md) e [diagnóstico de conexão](../17-conectividade/09-diagnostico-de-conexao.md). **Testado:** host que não resolve dá ORA-12154 no cliente 21c e ORA-12262 no 26ai.

@@ -22,7 +22,10 @@ SELECT dummy FROM tmp_syn_dual;
 --    SYS.USER$ é uma tabela interna sem grant para usuários comuns.
 CREATE SYNONYM tmp_syn_sem_grant FOR sys.user$;
 
--- Esperado: ORA-00942 (tabela ou view não existe)
+-- Esperado: ORA-01031 no 21c; ORA-41900 no 23ai (falta READ em SYS.USER$).
+-- O usuário de estudo tem SELECT ANY DICTIONARY, que libera o dicionário mas
+-- exclui tabelas sensíveis como USER$. Sem esse privilégio, seria ORA-00942.
+-- Em qualquer caso, o sinônimo existe e não concede acesso nenhum.
 SELECT COUNT(*) FROM tmp_syn_sem_grant;
 
 -- 4. Synonym órfão: o destino foi apagado.

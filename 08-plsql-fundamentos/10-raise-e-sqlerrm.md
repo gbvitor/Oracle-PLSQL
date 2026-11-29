@@ -40,7 +40,7 @@ Os textos das mensagens Oracle seguem o idioma da sessão (`NLS_LANGUAGE`); os c
 - `SQLERRM(codigo)` devolve a mensagem de qualquer código, sem precisar do erro: `SQLERRM(-1422)`.
 - **Não podem ser usadas direto numa instrução SQL**. Copie para variáveis antes do `INSERT` no log.
 - `SQLERRM` corta em 512 bytes. Para a pilha completa, `DBMS_UTILITY.FORMAT_ERROR_STACK`.
-- Nenhuma das duas informa **a linha** onde o erro aconteceu. Isso é `DBMS_UTILITY.FORMAT_ERROR_BACKTRACE` `[10g+]`, ou `UTL_CALL_STACK` `[12c+]` (seção 09, tópico 13).
+- Nenhuma das duas informa **a linha** onde o erro aconteceu. Isso é `DBMS_UTILITY.FORMAT_ERROR_BACKTRACE` `[10g+]`, ou `UTL_CALL_STACK` `[12c+]` ([seção 09, tópico 13](../09-plsql-avancado/13-rastreamento-de-erro.md)).
 
 ## Registrar e relançar
 
@@ -56,7 +56,7 @@ EXCEPTION
 END;
 ```
 
-Atenção: se `registrar_erro` fizer um `INSERT` comum, ele é desfeito junto com o resto quando o erro sobe sem tratamento até o cliente (atomicidade da chamada, tópico 11). O log só sobrevive se `registrar_erro` usar `PRAGMA AUTONOMOUS_TRANSACTION` (seção 09, tópico 12). O script demonstra o log sumindo.
+Atenção: se `registrar_erro` fizer um `INSERT` comum, ele é desfeito junto com o resto quando o erro sobe sem tratamento até o cliente (atomicidade da chamada, [tópico 11](11-escopo-e-propagacao.md)). O log só sobrevive se `registrar_erro` usar `PRAGMA AUTONOMOUS_TRANSACTION` ([seção 09, tópico 12](../09-plsql-avancado/12-transacao-autonoma.md)). O script demonstra o log sumindo.
 
 ## Documentação oficial
 

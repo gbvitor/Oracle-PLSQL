@@ -62,7 +62,7 @@ Com `SAVE EXCEPTIONS`, o FORALL executa todas, guarda os erros e, no fim, levant
 | `SQL%BULK_EXCEPTIONS(j).ERROR_INDEX` | Índice `i` da execução que falhou |
 | `SQL%BULK_EXCEPTIONS(j).ERROR_CODE` | Código do erro **positivo** (1 para ORA-00001); mensagem com `SQLERRM(-codigo)` |
 
-Alternativa sem PL/SQL: `INSERT ... SELECT ... LOG ERRORS` (seção 06, tópico 10).
+Alternativa sem PL/SQL: `INSERT ... SELECT ... LOG ERRORS` ([seção 06, tópico 10](../06-dml-e-transacoes/10-dml-error-logging.md)).
 
 ## Documentação oficial
 

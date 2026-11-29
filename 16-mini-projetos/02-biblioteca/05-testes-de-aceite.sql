@@ -115,7 +115,7 @@ BEGIN
     EXCEPTION WHEN OTHERS THEN conferir_erro('T08 leitor inativo recusado', -20201, SQLCODE, SQLERRM);
     END;
 
-    -- T09: o índice único barra um segundo empréstimo aberto do mesmo exemplar,
+    -- T09 (esperado ORA-00001): o índice único barra um segundo empréstimo aberto do mesmo exemplar,
     --      mesmo gravando direto na tabela, sem a package.
     BEGIN
         INSERT INTO bib_emprestimos (id_exemplar, id_leitor, data_emprestimo, data_prevista)

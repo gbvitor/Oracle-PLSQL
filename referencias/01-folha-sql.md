@@ -16,7 +16,7 @@ HAVING condição sobre grupos               -- 4
 OFFSET n ROWS FETCH NEXT m ROWS ONLY;      -- 7  [12c+]
 ```
 
-O `WHERE` não enxerga alias do `SELECT`; o `ORDER BY` enxerga. Função analítica é calculada depois do `HAVING` e antes do `ORDER BY` (seção 01, tópico 09).
+O `WHERE` não enxerga alias do `SELECT`; o `ORDER BY` enxerga. Função analítica é calculada depois do `HAVING` e antes do `ORDER BY` ([seção 01, tópico 09](../01-fundamentos/09-ordem-logica-do-select.md)).
 
 ## Joins (seção 05)
 

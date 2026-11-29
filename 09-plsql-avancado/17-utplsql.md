@@ -86,3 +86,7 @@ Testes unitários pagam mais em regra de negócio com casos de borda: cálculo d
 - [utPLSQL — documentação](https://www.utplsql.org/utPLSQL/latest/)
 - [utPLSQL — anotações](https://www.utplsql.org/utPLSQL/latest/userguide/annotations.html)
 - [utPLSQL — expectativas](https://www.utplsql.org/utPLSQL/latest/userguide/expectations.html)
+
+## Veja também
+
+- Estratégia de testes para banco (o que testar, dados determinísticos, isolamento): [testes](../20-engenharia-de-software/05-testes.md).

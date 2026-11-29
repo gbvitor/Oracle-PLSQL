@@ -25,7 +25,7 @@ Com `LATERAL`, `CROSS APPLY` ou `OUTER APPLY`, a subquery do `FROM` passa a pode
 ## Usos
 
 - **Top-N por linha**: os 2 últimos pedidos de cada cliente, os 3 produtos mais vendidos de cada categoria.
-- **Expandir uma linha em várias**: quebrar uma lista delimitada da própria linha (seção 04, tópico 10), gerar N parcelas a partir da quantidade de parcelas do registro.
+- **Expandir uma linha em várias**: quebrar uma lista delimitada da própria linha ([seção 04, tópico 10](../04-funcoes/10-expressoes-regulares.md)), gerar N parcelas a partir da quantidade de parcelas do registro.
 - **Calcular uma vez e reutilizar**: uma expressão longa calculada no `APPLY` e referenciada por nome em várias colunas, em vez de repetida.
 - **Chamar função de tabela** passando colunas da linha: `CROSS APPLY TABLE(minha_funcao(t.id))`.
 

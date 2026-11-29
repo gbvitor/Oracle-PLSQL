@@ -26,11 +26,11 @@ SELECT p.id_pedido, c.nome
 - Linhas da tabela A **sem par** em B.
 - Linhas com **FK nula**: `pedidos.id_vendedor` é nulo para vendas pelo site, e `NULL = qualquer coisa` nunca é verdadeiro. Um join de pedidos com funcionários perde esses pedidos sem aviso.
 
-Quando a pergunta é "todos os pedidos, com o vendedor se houver", o join é externo (tópico 02).
+Quando a pergunta é "todos os pedidos, com o vendedor se houver", o join é externo ([tópico 02](02-outer-join.md)).
 
 ## Granularidade
 
-O resultado tem uma linha **por combinação** que satisfaz a condição. Juntar pedidos com itens dá uma linha por item; somar uma coluna do pedido depois disso soma o mesmo valor várias vezes. Antes de juntar, pergunte: "cada linha do resultado representa o quê?". Se a resposta for diferente do que a consulta precisa, agregue antes, numa inline view (seção 02, tópico 02).
+O resultado tem uma linha **por combinação** que satisfaz a condição. Juntar pedidos com itens dá uma linha por item; somar uma coluna do pedido depois disso soma o mesmo valor várias vezes. Antes de juntar, pergunte: "cada linha do resultado representa o quê?". Se a resposta for diferente do que a consulta precisa, agregue antes, numa inline view ([seção 02, tópico 02](../02-clausulas/02-from.md)).
 
 ## Ordem das tabelas
 

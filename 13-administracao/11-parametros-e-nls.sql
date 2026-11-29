@@ -63,7 +63,8 @@ SELECT TO_CHAR(DATE '2026-11-27', 'fmDay', 'NLS_DATE_LANGUAGE = AMERICAN') AS di
   FROM dual;
 
 -- Código que depende do NLS da sessão quebra quando o cliente muda.
--- Esperado: funciona só se o NLS_DATE_FORMAT da sessão for DD/MM/YYYY; senão, ORA-01843 ou ORA-01861
+-- Esperado: funciona só se o NLS_DATE_FORMAT da sessão for DD/MM/YYYY; senão, erro
+-- (com 'YYYY-MM-DD', testado: ORA-01830; outros formatos dão ORA-01843 ou ORA-01861)
 ALTER SESSION SET NLS_DATE_FORMAT = 'YYYY-MM-DD';
 SELECT TO_DATE('27/11/2026') FROM dual;
 

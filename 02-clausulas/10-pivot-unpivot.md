@@ -24,7 +24,7 @@ Toda coluna da origem que não aparece na agregação nem no `FOR` vira **coluna
 Os valores do `IN` precisam ser escritos na consulta. Não existe `IN (SELECT ...)` no PIVOT comum: o número de colunas de uma consulta precisa ser conhecido antes da execução. Alternativas para colunas dinâmicas:
 
 - `PIVOT XML` com `IN (ANY)` ou subquery, que devolve um XML em vez de colunas;
-- montar o SQL dinamicamente em PL/SQL (seção 09).
+- montar o SQL dinamicamente em PL/SQL ([seção 09](../09-plsql-avancado/README.md)).
 
 ## Alternativa: agregação condicional
 

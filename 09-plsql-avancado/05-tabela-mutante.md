@@ -66,7 +66,7 @@ Antes do 11g, a mesma solução exigia três triggers e uma package para guardar
 Guardar o total no pedido é **desnormalização**: o mesmo dado em dois lugares, mantido por código. Alternativas a considerar:
 
 - Calcular na hora, numa view ou numa consulta (com índice em `itens_pedido(id_pedido)`, é barato).
-- Materialized view com refresh (seção 07).
+- Materialized view com refresh ([seção 07](../07-ddl-e-objetos/README.md)).
 - Atualizar o total na mesma procedure que grava os itens, em vez de trigger.
 
 O trigger se justifica quando muitos caminhos diferentes gravam itens e não há como garantir que todos chamem a mesma procedure.

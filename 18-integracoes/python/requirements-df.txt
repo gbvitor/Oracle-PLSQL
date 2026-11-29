@@ -1,0 +1,4 @@
+# Opcional: só para o exemplo de DataFrame (fetch_df_all)
+-r requirements.txt
+pyarrow==26.0.1
+pandas==3.1.1

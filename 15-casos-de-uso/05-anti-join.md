@@ -17,7 +17,7 @@ A equipe comercial quer a lista de clientes que **não compraram** em 2026, para
 
 ## A armadilha do NOT IN
 
-`x NOT IN (1, 2, NULL)` equivale a `x <> 1 AND x <> 2 AND x <> NULL`. A última comparação é desconhecida (lógica de três valores, seção 03, tópico 05), então a condição nunca é verdadeira: **nenhuma linha volta**. Sem erro, sem aviso.
+`x NOT IN (1, 2, NULL)` equivale a `x <> 1 AND x <> 2 AND x <> NULL`. A última comparação é desconhecida (lógica de três valores, [seção 03, tópico 05](../03-expressoes-e-condicoes/05-subquery-escalar.md)), então a condição nunca é verdadeira: **nenhuma linha volta**. Sem erro, sem aviso.
 
 No schema de exemplo: "funcionários que nunca venderam" com `NOT IN (SELECT id_vendedor FROM pedidos)` devolve zero linhas, porque os pedidos do site têm `id_vendedor` NULL. Com `NOT EXISTS`, devolve os nove funcionários que não são vendedores.
 

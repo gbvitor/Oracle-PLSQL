@@ -10,7 +10,7 @@ As diferenças deste tópico não geram erro: a consulta roda nos quatro bancos 
 | `INSERT` de `''` em coluna `NOT NULL` | ORA-01400 | Aceito | Aceito | Aceito |
 | `LENGTH('')` | NULL | 0 | `LEN('')` = 0 | 0 |
 
-No Oracle, `''` **é** NULL (seção 01, tópico 04). Código que distingue "não informado" (NULL) de "informado vazio" (`''`) não funciona no Oracle; e dados vindos de outro banco com `''` viram NULL na carga.
+No Oracle, `''` **é** NULL ([seção 01, tópico 04](../01-fundamentos/04-null.md)). Código que distingue "não informado" (NULL) de "informado vazio" (`''`) não funciona no Oracle; e dados vindos de outro banco com `''` viram NULL na carga.
 
 ## Concatenação com NULL
 

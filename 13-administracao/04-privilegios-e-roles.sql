@@ -2,6 +2,7 @@
 -- Tópico : Privilégios e roles — grant de objeto, role, READ contra SELECT,
 --          revogação em cascata (GRANT OPTION) e sem cascata (ADMIN OPTION)
 -- Seção  : 13-administracao
+-- Teste  : manual — partes como DBA e como segundo usuário
 -- Versão : 19c
 -- Requer : Parte 1 [DBA] no PDB; Partes 2 e 3 em sessões dos usuários indicados.
 --          Os usuários de teste são criados e removidos pelo próprio script.

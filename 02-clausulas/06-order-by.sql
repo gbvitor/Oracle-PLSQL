@@ -56,7 +56,8 @@ SELECT id_pedido, status, data_pedido
 --    Lista montada com UNISTR para não depender da codificação do cliente:
 --    'Ágata' (com acento), 'banana' (minúscula), 'Abacate', 'Zebra'.
 WITH palavras AS (
-    SELECT UNISTR('\00C1gata') AS palavra FROM dual UNION ALL
+    -- UNISTR devolve NVARCHAR2; sem TO_CHAR, o UNION ALL com VARCHAR2 dá ORA-12704.
+    SELECT TO_CHAR(UNISTR('\00C1gata')) AS palavra FROM dual UNION ALL
     SELECT 'banana'  FROM dual UNION ALL
     SELECT 'Abacate' FROM dual UNION ALL
     SELECT 'Zebra'   FROM dual

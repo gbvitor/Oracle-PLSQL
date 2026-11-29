@@ -1,6 +1,6 @@
 # Dependências: quem usa esta tabela?
 
-Este tópico é a parte de **consulta** do assunto. Como a dependência é registrada, o que invalida o quê e como recompilar está na seção 09, tópico 15.
+Este tópico é a parte de **consulta** do assunto. Como a dependência é registrada, o que invalida o quê e como recompilar está na [seção 09, tópico 15](../09-plsql-avancado/15-dependencias.md).
 
 ## As visões
 
@@ -23,7 +23,7 @@ Dependência indireta (a procedure usa uma view que usa a tabela) exige percorre
 
 | Situação | Onde procurar |
 |---|---|
-| SQL dinâmico (`EXECUTE IMMEDIATE`, `DBMS_SQL`) | Texto em `USER_SOURCE` (tópico 05) |
+| SQL dinâmico (`EXECUTE IMMEDIATE`, `DBMS_SQL`) | Texto em `USER_SOURCE` ([tópico 05](05-objetos-e-codigo.md)) |
 | Código de outros schemas | `ALL_DEPENDENCIES` / `DBA_DEPENDENCIES` |
 | Jobs (`DBMS_SCHEDULER`) com bloco PL/SQL | `USER_SCHEDULER_JOBS.JOB_ACTION` |
 | Aplicação, relatórios, ETL, planilhas | Fora do banco: repositório de código, ferramentas de BI |

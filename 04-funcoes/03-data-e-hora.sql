@@ -60,11 +60,11 @@ ALTER SESSION SET NLS_DATE_LANGUAGE = 'AMERICAN';
 --    TRUNC(d) - TRUNC(d, 'IW') + 1 dá 1 = segunda ... 7 = domingo.
 -- Esperado: seg 2 | ter 9 | qua 6 | qui 3 | sex 4
 SELECT TRUNC(data_pedido) - TRUNC(data_pedido, 'IW') + 1                    AS dia_semana,
-       TO_CHAR(data_pedido, 'DY', 'NLS_DATE_LANGUAGE = BRAZILIAN PORTUGUESE') AS nome,
+       TO_CHAR(data_pedido, 'DY', 'NLS_DATE_LANGUAGE = ''BRAZILIAN PORTUGUESE''') AS nome,
        COUNT(*)                                                              AS pedidos
   FROM pedidos
  GROUP BY TRUNC(data_pedido) - TRUNC(data_pedido, 'IW') + 1,
-          TO_CHAR(data_pedido, 'DY', 'NLS_DATE_LANGUAGE = BRAZILIAN PORTUGUESE')
+          TO_CHAR(data_pedido, 'DY', 'NLS_DATE_LANGUAGE = ''BRAZILIAN PORTUGUESE''')
  ORDER BY dia_semana;
 
 -- 6. Pedidos por período do dia.

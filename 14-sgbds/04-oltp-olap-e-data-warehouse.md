@@ -7,11 +7,11 @@
 | Para | Operar o negócio: vender, faturar, baixar estoque | Analisar o negócio: vendas por região no ano, margem por produto |
 | Consultas | Muitas, curtas, poucas linhas, por chave | Poucas, longas, milhões de linhas, agregações |
 | Escrita | Constante, linha a linha | Em cargas periódicas (noturna, de hora em hora) |
-| Modelo | Normalizado (tópico 03) | Dimensional, desnormalizado |
+| Modelo | Normalizado ([tópico 03](03-normalizacao.md)) | Dimensional, desnormalizado |
 | Histórico | O estado atual | Anos de história, inclusive de como as coisas eram |
 | Exemplo | O ERP | O data warehouse e os painéis de BI |
 
-Rodar relatório pesado direto no banco transacional disputa CPU, memória e disco com a operação, e (no SQL Server sem snapshot, tópico 02) ainda trava linhas. A separação mais simples é uma réplica de leitura para relatórios; a completa, um data warehouse.
+Rodar relatório pesado direto no banco transacional disputa CPU, memória e disco com a operação, e (no SQL Server sem snapshot, [tópico 02](02-acid-e-concorrencia.md)) ainda trava linhas. A separação mais simples é uma réplica de leitura para relatórios; a completa, um data warehouse.
 
 ## Data warehouse e modelo dimensional
 
@@ -39,7 +39,7 @@ SCD 2 é o padrão quando a pergunta "como era na época" importa (região do ve
 - **ETL**: extrair da origem, transformar numa ferramenta à parte, carregar pronto.
 - **ELT**: extrair e carregar bruto no destino, transformar lá com SQL. Comum com bancos analíticos e nuvem.
 
-Em Oracle, o ELT feito com `INSERT /*+ APPEND */ ... SELECT`, `MERGE`, particionamento por data (troca de partição para carga), materialized views e PL/SQL em lote (seção 09, tópico 08) cobre data warehouses grandes.
+Em Oracle, o ELT feito com `INSERT /*+ APPEND */ ... SELECT`, `MERGE`, particionamento por data (troca de partição para carga), materialized views e PL/SQL em lote ([seção 09, tópico 08](../09-plsql-avancado/08-bulk-collect-forall.md)) cobre data warehouses grandes.
 
 ## Armazenamento analítico
 

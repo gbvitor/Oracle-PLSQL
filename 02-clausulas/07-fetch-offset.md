@@ -35,7 +35,7 @@ OFFSET (p - 1) * t ROWS FETCH NEXT t ROWS ONLY
 
 Dois cuidados:
 
-1. **Ordem determinística.** O `ORDER BY` precisa terminar numa coluna única, senão a mesma linha pode aparecer em duas páginas (tópico 06).
+1. **Ordem determinística.** O `ORDER BY` precisa terminar numa coluna única, senão a mesma linha pode aparecer em duas páginas ([tópico 06](06-order-by.md)).
 2. **Custo do OFFSET.** Para entregar a página 1000, o banco lê e descarta as 999 anteriores. Em listas grandes, a **paginação por chave** (keyset) é muito mais barata: em vez de "pular N", filtra a partir do último valor visto.
 
 ```sql
@@ -66,7 +66,7 @@ O Oracle reescreve internamente o `FETCH FIRST` com `ROW_NUMBER()`; o desempenho
 ## Armadilhas
 
 - **`FETCH FIRST` sem `ORDER BY`.** Válido, e devolve linhas arbitrárias.
-- **Top-N por grupo** ("os 2 maiores pedidos de cada cliente") não se resolve com `FETCH FIRST`, que corta o resultado inteiro. Use `ROW_NUMBER()` particionado (seção 05) ou `LATERAL` (tópico 02).
+- **Top-N por grupo** ("os 2 maiores pedidos de cada cliente") não se resolve com `FETCH FIRST`, que corta o resultado inteiro. Use `ROW_NUMBER()` particionado ([seção 05](../05-consultas/README.md)) ou `LATERAL` ([tópico 02](02-from.md)).
 - **`FETCH` dentro de subquery no `WHERE`** é permitido, mas se a subquery for correlacionada o custo se repete por linha.
 
 ## Documentação oficial

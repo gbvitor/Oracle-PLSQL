@@ -28,7 +28,7 @@ SUM(valor) OVER (
 | `OVER (PARTITION BY x)` | A partição inteira |
 | `OVER (ORDER BY y)` | **`RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW`**: acumulado |
 
-Acrescentar `ORDER BY` muda o resultado de "total da partição" para "acumulado até a linha". É o mesmo motivo da armadilha do `LAST_VALUE` (tópico 08).
+Acrescentar `ORDER BY` muda o resultado de "total da partição" para "acumulado até a linha". É o mesmo motivo da armadilha do `LAST_VALUE` ([tópico 08](08-analiticas-lag-lead.md)).
 
 ## ROWS ou RANGE
 
@@ -56,9 +56,13 @@ Com `RANGE` numérico sobre `DATE`, a unidade é dia (`90 PRECEDING` = 90 dias).
 ## Armadilhas
 
 - **Média móvel nas primeiras linhas** usa menos períodos (a primeira linha é a média de um valor só). Se isso distorce, descarte as primeiras linhas ou use `COUNT(*) OVER (mesma janela)` para saber quantos valores entraram.
-- **Média móvel com meses faltando**: `ROWS 2 PRECEDING` pega as duas linhas anteriores, que podem não ser os dois meses anteriores. Complete o calendário antes (tópico 08).
+- **Média móvel com meses faltando**: `ROWS 2 PRECEDING` pega as duas linhas anteriores, que podem não ser os dois meses anteriores. Complete o calendário antes ([tópico 08](08-analiticas-lag-lead.md)).
 - **`RANGE` com várias colunas no `ORDER BY`** só aceita `UNBOUNDED` e `CURRENT ROW` como limites.
 
 ## Documentação oficial
 
 - [SQL Language Reference — Analytic Functions (windowing_clause)](https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/Analytic-Functions.html)
+
+## Veja também
+
+- `RANGE` padrão × `ROWS` num acumulado com empate, numa investigação real: [playbook 11](../playbooks/11-calculo-divergente.md).

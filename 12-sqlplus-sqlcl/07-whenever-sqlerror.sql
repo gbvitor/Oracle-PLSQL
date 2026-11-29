@@ -67,6 +67,10 @@ DROP PROCEDURE tmp_proc_com_erro;
 WHENEVER SQLERROR CONTINUE NONE
 
 -- 5. SET ERRORLOGGING: registro dos erros numa tabela.
+--    Testado (SQL*Plus 21.0): só o ON simples cria a SPERRORLOG quando ela não
+--    existe; ON IDENTIFIER '...' na primeira vez dá SP2-1518. Por isso o ON/OFF antes.
+SET ERRORLOGGING ON
+SET ERRORLOGGING OFF
 SET ERRORLOGGING ON IDENTIFIER 'tmp_estudo_07'
 
 INSERT INTO tmp_whenever VALUES (50);
@@ -89,7 +93,7 @@ ROLLBACK;
 -- Limpeza: a tabela SPERRORLOG foi criada pelo SQL*Plus no seu schema.
 DELETE FROM sperrorlog WHERE identifier = 'tmp_estudo_07';
 COMMIT;
--- Se não houver outras linhas e você não for usar de novo:
---   DROP TABLE sperrorlog PURGE;
+-- A tabela foi criada pelo próprio script (SET ERRORLOGGING ON): remover.
+DROP TABLE sperrorlog PURGE;
 
 DROP TABLE tmp_whenever PURGE;

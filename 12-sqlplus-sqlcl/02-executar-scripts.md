@@ -18,7 +18,7 @@
 @relatorio-cliente.sql 3 'Belo Horizonte'
 ```
 
-Dentro do script, os valores chegam como `&1`, `&2`, ... (variáveis de substituição, tópico 03):
+Dentro do script, os valores chegam como `&1`, `&2`, ... (variáveis de substituição, [tópico 03](03-variaveis-de-substituicao.md)):
 
 ```sql
 SELECT nome FROM clientes WHERE id_cliente = &1;
@@ -35,7 +35,7 @@ SELECT nome FROM clientes WHERE cidade = '&2';
 1. Copiar cada parâmetro para um nome legível logo no início: `DEFINE p_id_cliente = &1`.
 2. `SET VERIFY OFF` para não poluir a saída com as linhas `old`/`new` da substituição.
 3. Documentar no cabeçalho os parâmetros esperados e um exemplo de chamada.
-4. Em automação, `WHENEVER SQLERROR EXIT FAILURE` (tópico 07) e `EXIT` no fim.
+4. Em automação, `WHENEVER SQLERROR EXIT FAILURE` ([tópico 07](07-whenever-sqlerror.md)) e `EXIT` no fim.
 
 ## Documentação oficial
 

@@ -14,14 +14,14 @@ FOR r IN c_clientes LOOP
 END LOOP;
 ```
 
-O laço faz sozinho o que o tópico 07 faz à mão:
+O laço faz sozinho o que o [tópico 07](07-cursores-explicitos.md) faz à mão:
 
 - declara o record `r` com a estrutura da consulta (existe só dentro do laço);
 - abre o cursor, busca cada linha e fecha no fim;
 - **fecha também se sair por `EXIT`, `RETURN` ou exceção**;
 - a partir do 10g, com `PLSQL_OPTIMIZE_LEVEL` 2 (o padrão) ou maior, busca as linhas **de 100 em 100** por baixo, como um `BULK COLLECT LIMIT 100` implícito.
 
-Por isso é a forma padrão de percorrer uma consulta em PL/SQL. A busca em lote ajuda na leitura, mas não no DML feito dentro do laço: um `UPDATE` por volta continua sendo uma troca de contexto por linha (para isso, `FORALL`, seção 09).
+Por isso é a forma padrão de percorrer uma consulta em PL/SQL. A busca em lote ajuda na leitura, mas não no DML feito dentro do laço: um `UPDATE` por volta continua sendo uma troca de contexto por linha (para isso, `FORALL`, [seção 09](../09-plsql-avancado/README.md)).
 
 Colunas calculadas precisam de alias para virarem campo do record: `SELECT SUM(x) AS total ...` e depois `r.total`.
 
@@ -62,7 +62,7 @@ UPDATE produtos SET preco_unitario = ... WHERE CURRENT OF c;
 
 **COMMIT dentro do laço de um cursor FOR UPDATE** libera as travas e invalida o cursor: a busca seguinte dá ORA-01002 (busca fora de sequência). Grave no fim, ou não use FOR UPDATE se for gravar em partes.
 
-Locks e espera entre sessões: seção 06, tópico 08.
+Locks e espera entre sessões: [seção 06, tópico 08](../06-dml-e-transacoes/08-locks.md).
 
 ## Documentação oficial
 

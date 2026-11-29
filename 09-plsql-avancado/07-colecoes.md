@@ -1,6 +1,6 @@
 # Coleções: associative array, nested table e VARRAY
 
-Coleção é uma variável com vários elementos do mesmo tipo, acessados por índice: `v_lista(3)`. É a base do processamento em lote (tópico 08) e de passar listas entre PL/SQL e SQL.
+Coleção é uma variável com vários elementos do mesmo tipo, acessados por índice: `v_lista(3)`. É a base do processamento em lote ([tópico 08](08-bulk-collect-forall.md)) e de passar listas entre PL/SQL e SQL.
 
 ## Os três tipos
 

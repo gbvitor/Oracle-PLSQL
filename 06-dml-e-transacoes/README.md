@@ -28,5 +28,5 @@ Alteração de dados e controle de transação: o que fica visível para quem, q
 
 - O commit implícito do DDL está na [seção 01, tópico 10](../01-fundamentos/10-categorias-de-comando.md).
 - `FOR UPDATE`, `NOWAIT` e `SKIP LOCKED` estão na [seção 02, tópico 11](../02-clausulas/11-for-update.md).
-- Os tópicos 07, 08 e 09 precisam de duas sessões abertas ao mesmo tempo; os blocos indicam em qual sessão rodar cada comando.
-- O tópico 04 usa `COLUMN ... NEW_VALUE` do SQL*Plus/SQLcl no último exemplo.
+- Os [tópicos 07](07-consistencia-de-leitura.md), 08 e 09 precisam de duas sessões abertas ao mesmo tempo; os blocos indicam em qual sessão rodar cada comando.
+- O [tópico 04](04-delete-truncate.md) usa `COLUMN ... NEW_VALUE` do SQL*Plus/SQLcl no último exemplo.

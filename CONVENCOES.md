@@ -36,27 +36,56 @@ Nem todo tópico precisa de todas as partes; seções vazias são omitidas.
 - Palavras-chave em maiúsculas, nomes de objetos em minúsculas.
 - Comentário antes de cada consulta dizendo o que ela demonstra e, quando útil, o resultado esperado (`-- Esperado: ...`). Nunca comentário depois do `;` na mesma linha, nem `&` dentro de comentário (ver `01-fundamentos/08-comentarios.md`).
 
+- **`ROLLBACK` antes de qualquer DDL que venha depois de DML.** DDL faz commit implícito: se um `UPDATE` que "deveria falhar" passar, o `DROP` seguinte o confirma e contamina o schema de exemplo. O executor de testes detecta isso (impressão digital dos dados antes e depois).
+- Erro intencional com código citado antes do comando e contrato explícito no cabeçalho (`-- Erros esperados: ORA-01403`); sem erro, `-- Erros esperados: nenhum`. O contrato exige os códigos declarados. Quando o erro varia por versão, não declare ambos como obrigatórios se apenas um ocorre; registre a diferença e use teste específico, sem flexibilizar globalmente o avaliador.
+
 Cabeçalho padrão:
 
 ```sql
 -- =============================================================================
 -- Tópico : WHERE — filtros básicos
 -- Seção  : 02-clausulas
+-- Teste  : automatico
+-- Erros esperados: nenhum
 -- Versão : 19c
 -- Requer : schema de exemplo (00-ambiente)
+-- Validado: 21c XE 21.3 e 26ai Free 23.26.4 (2026-11-28)
 -- =============================================================================
 ```
+
+`Teste` diz ao [executor](testes/README.md) como rodar o script: `automatico` (padrão; sozinho, como o usuário de estudo), `dba — motivo` (como SYSTEM) ou `manual — motivo` (várias sessões, partes como DBA, SQLcl, arquivo no servidor). `Validado` registra onde o script foi executado, ou `não executado — motivo`.
+
+## Evidência
+
+Quando uma afirmação não é trivial, o texto diz de onde ela vem:
+
+| Rótulo | Significa |
+|---|---|
+| **Documentado** | Está na documentação oficial (com link) |
+| **Testado** | Foi executado e observado, com versão e data |
+| **Recomendação** | Opinião técnica, com o motivo |
+| **Depende do contexto** | A resposta muda conforme algo que o texto nomeia |
+
+Nada de função, parâmetro, view ou resultado inventado: o que não foi confirmado é omitido ou dito como não verificado.
+
+## Ligações entre tópicos
+
+- Links internos sempre relativos e em Markdown; nunca referências textuais sem link (por exemplo, `seção 09, tópico 13`) (`manutencao/converter_referencias.py` converte e acusa).
+- Todo tópico novo termina com `## Veja também`, com 3 a 8 links para tópicos, playbooks, kit ou referências relacionados.
+- Regenere o catálogo com `python3 manutencao/gerar_catalogo.py` após editar documentação; o CI executa `--verificar`.
+- Ao criar um tópico, inclua-o no README da seção e, se couber, em [indices/trilhas.md](indices/trilhas.md) e [indices/por-problema.md](indices/por-problema.md); termo novo vai em `referencias/glossario/*.toml`.
 
 ## Marcação de versão
 
 | Marca | Significado |
 |---|---|
-| (nenhuma) | Funciona no 19c |
+| (nenhuma) | Alvo documental 19c; execução não comprovada sem evidência |
+| `[19.7+]`, `[19.28+]` | RU mínima na linha 19c; disponibilidade nas demais linhas deve ser verificada separadamente |
 | `[21c+]` | Exige 21c ou superior |
 | `[23ai+]` | Exige 23ai ou superior (inclui 26ai) |
 | `[legado]` | Sintaxe antiga, mantida para leitura de código existente; não usar em código novo |
 
-Marcas como `[11g+]`, `[12c+]` e `[18c+]` aparecem quando vale saber em que versão o recurso surgiu (para ler código antigo ou trabalhar em banco antigo); todas funcionam no 19c.
+Marcas como `[11g+]`, `[12c+]` e `[18c+]` indicam a origem do recurso, não garantem disponibilidade em toda edição, RU ou configuração. Registre a release completa, edição, limitações e, quando necessário, COMPATIBLE. Não marque como Testado uma inferência documental. Veja [compatibilidade Oracle](referencias/06-compatibilidade-oracle.md).
 
 ## Nomenclatura
 

@@ -30,12 +30,12 @@ Guardar dado derivado ou repetido de propósito, por desempenho ou simplicidade 
 
 | Forma | Exemplo | Quem mantém |
 |---|---|---|
-| Total guardado | `pedidos.valor_total` | Trigger (seção 09, tópico 05) ou a rotina que grava os itens |
-| Tabela de resumo | Vendas por mês e cliente | Materialized view (seção 07, tópico 06), job noturno |
+| Total guardado | `pedidos.valor_total` | Trigger ([seção 09, tópico 05](../09-plsql-avancado/05-tabela-mutante.md)) ou a rotina que grava os itens |
+| Tabela de resumo | Vendas por mês e cliente | Materialized view ([seção 07, tópico 06](../07-ddl-e-objetos/06-materialized-views.md)), job noturno |
 | Coluna repetida para filtro | `uf` do cliente copiada no pedido | Rotina de gravação |
-| Modelo dimensional | Data warehouse (tópico 04) | Processo de carga (ETL) |
+| Modelo dimensional | Data warehouse ([tópico 04](04-oltp-olap-e-data-warehouse.md)) | Processo de carga (ETL) |
 
-Toda desnormalização cria uma obrigação: **manter a cópia em dia** e ter uma conferência que detecte divergência (seção 09, tópico 05, passo 3). Desnormalize quando houver um problema medido de desempenho, não por antecipação.
+Toda desnormalização cria uma obrigação: **manter a cópia em dia** e ter uma conferência que detecte divergência ([seção 09, tópico 05](../09-plsql-avancado/05-tabela-mutante.md), passo 3). Desnormalize quando houver um problema medido de desempenho, não por antecipação.
 
 ## Sinais de modelo mal normalizado
 

@@ -1,0 +1,13 @@
+# Trecho para o .gitattributes de um repositório de objetos de banco.
+# Faz o "git diff" mostrar no cabeçalho de cada bloco (@@ ... @@) a procedure ou function
+# em que a mudança está, e habilita "git log -L :nome_da_rotina:arquivo".
+# Também exige, uma vez por máquina (ou no .git/config do repositório):
+#   git config diff.plsql.xfuncname '^[ \t]*((CREATE( OR REPLACE)?( EDITIONABLE| NONEDITIONABLE)? )?(PACKAGE( BODY)?|PROCEDURE|FUNCTION|TRIGGER|TYPE( BODY)?|VIEW)[ \t]+.*)$'
+*.sql  diff=plsql
+*.pks  diff=plsql
+*.pkb  diff=plsql
+*.prc  diff=plsql
+*.fnc  diff=plsql
+*.trg  diff=plsql
+# Final de linha fixo: evita diff inteiro por CRLF x LF entre Windows e Linux.
+*.sql  text eol=lf

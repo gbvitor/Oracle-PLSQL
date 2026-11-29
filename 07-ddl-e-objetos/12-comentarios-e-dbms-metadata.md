@@ -83,9 +83,13 @@ SET PAGESIZE 0
 SET LINESIZE 32767
 ```
 
-No SQLcl, o comando `DDL nome_objeto` faz o mesmo de forma direta (seção 12).
+No SQLcl, o comando `DDL nome_objeto` faz o mesmo de forma direta ([seção 12](../12-sqlplus-sqlcl/README.md)).
 
 ## Documentação oficial
 
 - [SQL Language Reference — COMMENT](https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/COMMENT.html)
 - [PL/SQL Packages and Types Reference — DBMS_METADATA](https://docs.oracle.com/en/database/oracle/oracle-database/19/arpls/DBMS_METADATA.html)
+
+## Veja também
+
+- DDL extraído com `DBMS_METADATA` para versionar no Git, um arquivo por objeto: [versionamento](../20-engenharia-de-software/07-versionamento.md).

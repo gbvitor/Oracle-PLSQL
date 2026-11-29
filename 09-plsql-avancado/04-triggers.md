@@ -1,6 +1,6 @@
 # Triggers DML: linha e instrução, BEFORE e AFTER, :NEW e :OLD
 
-Trigger é um bloco PL/SQL que o Oracle executa sozinho quando acontece um evento numa tabela (ou view, ou no banco). Este tópico trata dos triggers de DML; os de view e de sistema estão no tópico 06.
+Trigger é um bloco PL/SQL que o Oracle executa sozinho quando acontece um evento numa tabela (ou view, ou no banco). Este tópico trata dos triggers de DML; os de view e de sistema estão no [tópico 06](06-triggers-instead-of-e-sistema.md).
 
 ```sql
 CREATE OR REPLACE TRIGGER trg_produtos_hist_preco
@@ -62,7 +62,7 @@ END IF;
 
 - **Sem COMMIT ou ROLLBACK** no trigger (ORA-04092). O trigger faz parte da transação de quem disparou; se o trigger falhar, a instrução inteira é desfeita.
 - Erro levantado no trigger (`RAISE_APPLICATION_ERROR`) cancela a instrução: é a forma de implementar regra que constraint não expressa.
-- Trigger de linha que consulta a própria tabela dá **tabela mutante** (ORA-04091, tópico 05).
+- Trigger de linha que consulta a própria tabela dá **tabela mutante** (ORA-04091, [tópico 05](05-tabela-mutante.md)).
 - Lógica escondida: quem lê o `INSERT` não vê o que o trigger faz. Prefira constraint (`CHECK`, `NOT NULL`, `DEFAULT`, FK) e coluna `IDENTITY` quando resolvem; trigger para o resto.
 - Custo: trigger de linha numa carga de milhões de linhas executa milhões de vezes. Carga direta (`INSERT /*+ APPEND */`) é convertida em convencional quando a tabela tem trigger.
 - Trigger **desabilitado** não dispara: `ALTER TRIGGER nome DISABLE`, `ALTER TABLE t DISABLE ALL TRIGGERS`. Útil em carga de massa controlada; perigoso se esquecido.

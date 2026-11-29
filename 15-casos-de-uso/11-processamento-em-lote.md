@@ -15,7 +15,7 @@ Milhares de linhas de uma tabela de entrada precisam ser processadas e gravadas 
 | Estratégia | Vantagem | Problema |
 |---|---|---|
 | Um `COMMIT` no fim | Tudo ou nada; simples | Undo e locks crescem com o volume; uma falha no fim desfaz horas de trabalho |
-| `COMMIT` por linha | Nada se perde | Lento: cada commit espera a gravação do redo (seção 11, tópico 09) |
+| `COMMIT` por linha | Nada se perde | Lento: cada commit espera a gravação do redo ([seção 11, tópico 09](../11-performance/09-sql-lento-em-plsql.md)) |
 | **`COMMIT` por bloco** (ex.: 1000 linhas) | Volume de undo limitado, desempenho próximo do único commit | Exige marcar o que já foi feito, senão a nova execução repete o que já entrou |
 
 Com commit por bloco, o processo deixa de ser atômico: depois de uma queda, parte está gravada. Por isso a tabela de entrada tem uma **situação** por linha (`N` pendente, `S` processada, `E` erro), atualizada na mesma transação da gravação no destino. A retomada é só rodar de novo: o que já está `S` ou `E` não é lido.
@@ -23,7 +23,7 @@ Com commit por bloco, o processo deixa de ser atômico: depois de uma queda, par
 ## O desenho
 
 1. Ler o próximo bloco de pendentes: `WHERE situacao = 'N' ORDER BY id FETCH FIRST :limite ROWS ONLY` `[12c+]`, com `BULK COLLECT`.
-2. Gravar no destino com `FORALL ... SAVE EXCEPTIONS`: as linhas boas entram e os erros ficam em `SQL%BULK_EXCEPTIONS` (seção 09, tópico 08).
+2. Gravar no destino com `FORALL ... SAVE EXCEPTIONS`: as linhas boas entram e os erros ficam em `SQL%BULK_EXCEPTIONS` ([seção 09, tópico 08](../09-plsql-avancado/08-bulk-collect-forall.md)).
 3. Marcar cada linha do bloco como `S` ou `E` (com a mensagem), também com `FORALL`.
 4. `COMMIT` e registrar o bloco no log.
 5. Repetir até não haver pendente.
@@ -32,7 +32,7 @@ Reabrir a consulta a cada bloco, em vez de um cursor aberto atravessando os comm
 
 ## O log
 
-O log é gravado por uma procedure com `PRAGMA AUTONOMOUS_TRANSACTION` (seção 09, tópico 12): se o processo falhar e fizer `ROLLBACK`, a linha de log explicando a falha continua lá.
+O log é gravado por uma procedure com `PRAGMA AUTONOMOUS_TRANSACTION` ([seção 09, tópico 12](../09-plsql-avancado/12-transacao-autonoma.md)): se o processo falhar e fizer `ROLLBACK`, a linha de log explicando a falha continua lá.
 
 ## O que este exemplo não cobre
 
@@ -43,3 +43,7 @@ O log é gravado por uma procedure com `PRAGMA AUTONOMOUS_TRANSACTION` (seção 
 
 - [PL/SQL Language Reference — FORALL Statement](https://docs.oracle.com/en/database/oracle/oracle-database/19/lnpls/FORALL-statement.html)
 - [Database PL/SQL Packages and Types Reference — DBMS_PARALLEL_EXECUTE](https://docs.oracle.com/en/database/oracle/oracle-database/19/arpls/DBMS_PARALLEL_EXECUTE.html)
+
+## Veja também
+
+- Dividir o trabalho em blocos paralelos com retomada (`DBMS_PARALLEL_EXECUTE`): [processamento paralelo](../19-automacao-e-dados/05-processamento-paralelo.md).

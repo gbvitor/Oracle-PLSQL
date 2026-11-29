@@ -1,6 +1,6 @@
 # Funções de expressão regular
 
-A sintaxe dos padrões e a condição `REGEXP_LIKE` estão na seção 03, tópico 13.
+A sintaxe dos padrões e a condição `REGEXP_LIKE` estão na [seção 03, tópico 13](../03-expressoes-e-condicoes/13-regexp-like.md).
 
 ## Referência
 

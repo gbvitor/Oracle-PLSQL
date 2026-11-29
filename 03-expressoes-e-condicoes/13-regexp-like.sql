@@ -60,10 +60,31 @@ SELECT id_cliente, email
    AND NOT REGEXP_LIKE(email, '^[^@[:space:]]+@[^@[:space:]]+\.[^@[:space:]]+$');
 
 -- 8. REGEXP_LIKE em CHECK: a regra passa a ser garantida pelo banco.
-ALTER TABLE clientes ADD CONSTRAINT tmp_ck_clientes_uf
-    CHECK (REGEXP_LIKE(uf, '^[A-Z]{2}$'));
+--    Armadilha: a FAIXA [A-Z] segue o NLS_SORT da sessão. Com ordenação
+--    linguística (WEST_EUROPEAN é o padrão quando o NLS_LANG do cliente é
+--    BRAZILIAN PORTUGUESE), a faixa inclui minúsculas e letras acentuadas,
+--    mesmo com o parâmetro 'c'. Testado no 21c XE e no 26ai Free.
+ALTER SESSION SET NLS_SORT = WEST_EUROPEAN;
 
--- Esperado: ORA-02290 (restrição de verificação violada)
+-- Esperado: aceita | aceita
+SELECT CASE WHEN REGEXP_LIKE('sp', '^[A-Z]{2}$')      THEN 'aceita' ELSE 'recusa' END AS faixa,
+       CASE WHEN REGEXP_LIKE('sp', '^[A-Z]{2}$', 'c') THEN 'aceita' ELSE 'recusa' END AS faixa_com_c
+  FROM dual;
+
+-- Lista explícita de caracteres não depende da ordenação.
+-- Esperado: recusa | aceita
+SELECT CASE WHEN REGEXP_LIKE('sp', '^[ABCDEFGHIJKLMNOPQRSTUVWXYZ]{2}$') THEN 'aceita' ELSE 'recusa' END AS minuscula,
+       CASE WHEN REGEXP_LIKE('SP', '^[ABCDEFGHIJKLMNOPQRSTUVWXYZ]{2}$') THEN 'aceita' ELSE 'recusa' END AS maiuscula
+  FROM dual;
+
+ALTER TABLE clientes ADD CONSTRAINT tmp_ck_clientes_uf
+    CHECK (REGEXP_LIKE(uf, '^[ABCDEFGHIJKLMNOPQRSTUVWXYZ]{2}$'));
+
+-- Esperado: ORA-02290 (restrição de verificação violada), mesmo com NLS_SORT linguístico
 UPDATE clientes SET uf = 'sp' WHERE id_cliente = 1;
 
+-- ROLLBACK antes da DDL: se o UPDATE acima não tivesse falhado, o DROP abaixo
+-- (DDL, commit implícito) confirmaria a alteração no schema de exemplo.
+ROLLBACK;
 ALTER TABLE clientes DROP CONSTRAINT tmp_ck_clientes_uf;
+ALTER SESSION SET NLS_SORT = BINARY;

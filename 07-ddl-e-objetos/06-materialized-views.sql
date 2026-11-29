@@ -79,15 +79,23 @@ COMMIT;
 -- Esperado: 1001 -> 4 itens, 40 unidades
 SELECT * FROM tmp_mv_qtd_pedido WHERE id_pedido = 1001;
 
--- 5. MV com SUM sem o COUNT correspondente não aceita FAST.
--- Esperado: erro de criação por falta de requisito do refresh rápido
--- (normalmente ORA-12054; DBMS_MVIEW.EXPLAIN_MVIEW mostra o motivo exato)
+-- 5. MV com SUM sem o COUNT correspondente: a criação é aceita, mas o refresh
+--    rápido fica limitado. Testado no 21c XE e no 26ai Free.
 CREATE MATERIALIZED VIEW tmp_mv_sem_count
   REFRESH FAST ON COMMIT
 AS
 SELECT id_pedido, SUM(quantidade) AS qtd_total
   FROM tmp_itens
  GROUP BY id_pedido;
+
+-- Esperado: TMP_MV_QTD_PEDIDO -> DML | TMP_MV_SEM_COUNT -> DIRLOAD_LIMITEDDML
+-- (refresh rápido só após carga direta e inserções; DELETE/UPDATE não)
+SELECT mview_name, fast_refreshable
+  FROM user_mviews
+ WHERE mview_name IN ('TMP_MV_QTD_PEDIDO', 'TMP_MV_SEM_COUNT')
+ ORDER BY mview_name;
+
+DROP MATERIALIZED VIEW tmp_mv_sem_count;
 
 -- 6. A MV é um objeto com segmento próprio (uma tabela por trás).
 SELECT object_name, object_type

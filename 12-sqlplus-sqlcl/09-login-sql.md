@@ -41,7 +41,7 @@ Variáveis predefinidas que o prompt aceita: `_USER`, `_CONNECT_IDENTIFIER`, `_D
 
 ## No SQLcl
 
-O SQLcl também lê `login.sql` (pelas mesmas variáveis e pela pasta do usuário) e aceita os mesmos comandos, além dos próprios, como `SET SQLFORMAT ansiconsole` e `SET STATUSBAR ON` (tópico 10).
+O SQLcl também lê `login.sql` (pelas mesmas variáveis e pela pasta do usuário) e aceita os mesmos comandos, além dos próprios, como `SET SQLFORMAT ansiconsole` e `SET STATUSBAR ON` ([tópico 10](10-sqlcl.md)).
 
 ## Documentação oficial
 

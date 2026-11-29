@@ -118,7 +118,8 @@ BEGIN
 END tmp_fn_com_out;
 /
 
--- Esperado: ORA-06572 (a função TMP_FN_COM_OUT tem argumentos de saída)
+-- Esperado: ORA-06553 com PLS-306 (testado no 21c e no 26ai; não há como passar
+-- variável de saída numa chamada SQL). Algumas versões e textos citam ORA-06572.
 SELECT tmp_fn_com_out(1, NULL) FROM dual;
 
 -- 5. Quantas vezes a function é chamada: uma por linha.

@@ -48,7 +48,7 @@ ou `ALTER SESSION SET NLS_SORT = BINARY_CI` (ignora maiúsculas) / `BINARY_AI` (
 
 ## ORDER SIBLINGS BY
 
-Em consulta hierárquica com `CONNECT BY`, um `ORDER BY` comum desmonta a árvore. `ORDER SIBLINGS BY` ordena só os irmãos dentro de cada nível, preservando a hierarquia (tópico 09).
+Em consulta hierárquica com `CONNECT BY`, um `ORDER BY` comum desmonta a árvore. `ORDER SIBLINGS BY` ordena só os irmãos dentro de cada nível, preservando a hierarquia ([tópico 09](09-connect-by.md)).
 
 ## Armadilhas
 

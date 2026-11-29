@@ -35,7 +35,7 @@ Numa transação serializável, se a sessão tenta alterar uma linha que **outra
 
 ## READ ONLY
 
-Não permite DML (ORA-01456). Todas as consultas veem os dados como estavam no início, sem custo de bloqueio. Termina com `COMMIT` ou `ROLLBACK`. Consultas muito longas em `READ ONLY` estão sujeitas ao ORA-01555 como qualquer outra (tópico 07).
+Não permite DML (ORA-01456). Todas as consultas veem os dados como estavam no início, sem custo de bloqueio. Termina com `COMMIT` ou `ROLLBACK`. Consultas muito longas em `READ ONLY` estão sujeitas ao ORA-01555 como qualquer outra ([tópico 07](07-consistencia-de-leitura.md)).
 
 ## Documentação oficial
 

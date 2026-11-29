@@ -1,0 +1,69 @@
+# =============================================================================
+# Modelo de tnsnames.ora — valores FICTÍCIOS (hosts .example, serviços inventados)
+# Local: pasta indicada por TNS_ADMIN, ou $ORACLE_HOME/network/admin
+# Explicação: ../02-metodos-de-nomeacao.md
+# =============================================================================
+
+# 1. O mínimo: um host, um serviço.
+VENDAS_DEV =
+  (DESCRIPTION =
+    (ADDRESS = (PROTOCOL = TCP)(HOST = db-dev.example.com)(PORT = 1521))
+    (CONNECT_DATA =
+      (SERVER = DEDICATED)
+      (SERVICE_NAME = vendas_dev.example.com)
+    )
+  )
+
+# 2. Dois endereços com failover (tenta o segundo se o primeiro não responde)
+#    e limites de tempo para não pendurar a aplicação.
+#    Testado no laboratório com o primeiro host inexistente: conectou pelo segundo.
+VENDAS_PRD =
+  (DESCRIPTION =
+    (CONNECT_TIMEOUT = 10)(TRANSPORT_CONNECT_TIMEOUT = 3)
+    (RETRY_COUNT = 3)(RETRY_DELAY = 2)
+    (ADDRESS_LIST =
+      (LOAD_BALANCE = OFF)(FAILOVER = ON)
+      (ADDRESS = (PROTOCOL = TCP)(HOST = db-prd-a.example.com)(PORT = 1521))
+      (ADDRESS = (PROTOCOL = TCP)(HOST = db-prd-b.example.com)(PORT = 1521))
+    )
+    (CONNECT_DATA =
+      (SERVER = DEDICATED)
+      (SERVICE_NAME = vendas_oltp.example.com)
+    )
+  )
+
+# 3. Mesmo banco, serviço próprio para relatórios (outra carga, outro nome
+#    em V$SESSION.SERVICE_NAME e no AWR). Ver 03-listener-e-servicos.md.
+VENDAS_RELATORIOS =
+  (DESCRIPTION =
+    (ADDRESS = (PROTOCOL = TCP)(HOST = db-prd-a.example.com)(PORT = 1521))
+    (CONNECT_DATA = (SERVICE_NAME = vendas_relatorios.example.com))
+  )
+
+# 4. Conexão via DRCP (pool de processos no servidor). Exige o pool iniciado
+#    no banco (DBMS_CONNECTION_POOL.START_POOL). Ver 06-connection-pools.md.
+VENDAS_DRCP =
+  (DESCRIPTION =
+    (ADDRESS = (PROTOCOL = TCP)(HOST = db-prd-a.example.com)(PORT = 1521))
+    (CONNECT_DATA = (SERVER = POOLED)(SERVICE_NAME = vendas_oltp.example.com))
+  )
+
+# 5. TLS (TCPS). A porta 2484 é convenção, não regra. O wallet do cliente
+#    guarda o certificado da CA que assinou o certificado do servidor.
+VENDAS_TLS =
+  (DESCRIPTION =
+    (ADDRESS = (PROTOCOL = TCPS)(HOST = db-prd-a.example.com)(PORT = 2484))
+    (SECURITY =
+      (SSL_SERVER_DN_MATCH = YES)
+      (MY_WALLET_DIRECTORY = /caminho/para/wallet)
+    )
+    (CONNECT_DATA = (SERVICE_NAME = vendas_oltp.example.com))
+  )
+
+# 6. [legado] Por SID: aponta para a INSTÂNCIA, não para um serviço.
+#    Em multitenant leva ao CDB$ROOT, não ao PDB. Não usar em configuração nova.
+# VENDAS_SID =
+#   (DESCRIPTION =
+#     (ADDRESS = (PROTOCOL = TCP)(HOST = db-prd-a.example.com)(PORT = 1521))
+#     (CONNECT_DATA = (SID = VENDAS))
+#   )

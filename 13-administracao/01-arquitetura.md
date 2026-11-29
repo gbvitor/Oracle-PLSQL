@@ -20,7 +20,7 @@ Em RAC, várias instâncias, em servidores diferentes, abrem o mesmo banco.
 
 Parâmetros que dimensionam: `SGA_TARGET`, `PGA_AGGREGATE_TARGET` e `PGA_AGGREGATE_LIMIT`, ou `MEMORY_TARGET` (gerência automática das duas, comum em bancos pequenos).
 
-Relação com o desenvolvimento: coleção PL/SQL enorme (`BULK COLLECT` sem `LIMIT`) cresce na PGA da sessão; SQL sem bind enche o shared pool (seção 11, tópico 01); consulta que ordena muito sem memória suficiente grava em disco temporário (`TEMP`).
+Relação com o desenvolvimento: coleção PL/SQL enorme (`BULK COLLECT` sem `LIMIT`) cresce na PGA da sessão; SQL sem bind enche o shared pool ([seção 11, tópico 01](../11-performance/01-como-o-oracle-executa.md)); consulta que ordena muito sem memória suficiente grava em disco temporário (`TEMP`).
 
 ## Processos
 
@@ -33,7 +33,7 @@ Relação com o desenvolvimento: coleção PL/SQL enorme (`BULK COLLECT` sem `LI
 | `SMON` | Recuperação ao abrir a instância, limpeza de segmentos temporários |
 | `PMON` | Limpa sessões que morreram: desfaz a transação e libera os locks |
 | `ARCn` | Copia redo logs cheios para os archived logs (em modo `ARCHIVELOG`) |
-| `MMON`, `MMNL` | Coletam as estatísticas do AWR (seção 11, tópico 10) |
+| `MMON`, `MMNL` | Coletam as estatísticas do AWR ([seção 11, tópico 10](../11-performance/10-ferramentas.md)) |
 
 Por que o COMMIT é rápido mesmo com muitos dados alterados: ele só espera o LGWR gravar o **redo** (pequeno, sequencial); os blocos de dados vão para o disco depois, pelo DBWn. Se a instância cair, o redo permite refazer o que estava confirmado.
 
@@ -41,12 +41,12 @@ Por que o COMMIT é rápido mesmo com muitos dados alterados: ele só espera o L
 
 | Arquivo | Conteúdo | Visão |
 |---|---|---|
-| Arquivos de dados (datafiles) | Tabelas, índices, undo; agrupados em tablespaces (tópico 05) | `DBA_DATA_FILES`, `V$DATAFILE` |
+| Arquivos de dados (datafiles) | Tabelas, índices, undo; agrupados em tablespaces ([tópico 05](05-tablespaces-e-cotas.md)) | `DBA_DATA_FILES`, `V$DATAFILE` |
 | Arquivos temporários (tempfiles) | Ordenações e hash que não cabem na PGA, tabelas temporárias | `DBA_TEMP_FILES` |
 | Control files | Estrutura do banco: nomes dos arquivos, SCN atual, histórico de backups. Sempre multiplexados | `V$CONTROLFILE` |
 | Redo logs online | Registro de todas as alterações, em grupos usados em ciclo | `V$LOG`, `V$LOGFILE` |
 | Archived logs | Cópias dos redo logs cheios; permitem recuperar até um ponto no tempo | `V$ARCHIVED_LOG` |
-| spfile / pfile | Parâmetros de inicialização (tópico 11) | `V$SPPARAMETER` |
+| spfile / pfile | Parâmetros de inicialização ([tópico 11](11-parametros-e-nls.md)) | `V$SPPARAMETER` |
 | Password file | Senhas de quem conecta `AS SYSDBA` remotamente | `V$PWFILE_USERS` |
 | Alert log e traces | Diário da instância (inicializações, erros ORA-00600, deadlocks, mudanças de estrutura) e traces de sessões | `V$DIAG_INFO`, `V$DIAG_ALERT_EXT` |
 
@@ -57,7 +57,7 @@ Por que o COMMIT é rápido mesmo com muitos dados alterados: ele só espera o L
 | Guarda | Os valores **antigos** | As **mudanças** (para refazer) |
 | Serve para | ROLLBACK, consistência de leitura, flashback query | Recuperar a instância e o banco depois de falha |
 | Onde | Tablespace de undo | Redo logs e archived logs |
-| Erro típico | ORA-01555 (*snapshot too old*): o undo necessário para uma leitura longa já foi reaproveitado | `log file sync` alto: COMMIT demais (seção 11, tópico 09) |
+| Erro típico | ORA-01555 (*snapshot too old*): o undo necessário para uma leitura longa já foi reaproveitado | `log file sync` alto: COMMIT demais ([seção 11, tópico 09](../11-performance/09-sql-lento-em-plsql.md)) |
 
 ## Documentação oficial
 

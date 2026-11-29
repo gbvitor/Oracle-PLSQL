@@ -1,0 +1,98 @@
+# Armadilhas de tradução: termos da documentação e das mensagens que enganam.
+# Gerado em referencias/05-glossario.md por manutencao/gerar_glossario.py.
+
+[[armadilha]]
+en = "actual (A-Rows, actual rows)"
+errado = "atual"
+certo = "real, efetivo"
+explicacao = "No DBMS_XPLAN, A-Rows são as linhas que a operação REALMENTE devolveu; E-Rows, as estimadas. 'Actual' nunca é 'atual' (current)."
+
+[[armadilha]]
+en = "eventually"
+errado = "eventualmente"
+certo = "por fim, mais cedo ou mais tarde"
+explicacao = "'The session eventually times out' = a sessão acaba expirando, não 'talvez expire'."
+
+[[armadilha]]
+en = "deprecated × desupported"
+errado = "tratar como sinônimos"
+certo = "descontinuado (ainda funciona) × sem suporte (pode ter sido removido)"
+explicacao = "Deprecated: ainda funciona, mas não deve ser usado em código novo. Desupported: a Oracle não corrige mais e pode remover — caso de non-CDB após o 19c e de DBMS_JOB como mecanismo principal."
+
+[[armadilha]]
+en = "statement"
+errado = "declaração"
+certo = "instrução, comando"
+explicacao = "'SQL statement' é uma instrução SQL. 'Declaration' é que é declaração (de variável, na seção DECLARE)."
+
+[[armadilha]]
+en = "schema"
+errado = "esquema (desenho do banco)"
+certo = "conjunto de objetos de um usuário"
+explicacao = "No Oracle, schema é praticamente o usuário dono dos objetos; o 'desenho' do banco é o 'data model'."
+
+[[armadilha]]
+en = "instance"
+errado = "instância = banco"
+certo = "processos e memória que abrem o banco"
+explicacao = "'Database' são os arquivos; 'instance' é o que roda. Em RAC, várias instâncias abrem um banco."
+
+[[armadilha]]
+en = "session × connection"
+errado = "sinônimos"
+certo = "estado do usuário × canal físico"
+explicacao = "Com pool, uma conexão física atende muitas requisições; a sessão no banco carrega estado (transação, variáveis de package, NLS) que pode vazar entre usos."
+
+[[armadilha]]
+en = "commit"
+errado = "comprometer"
+certo = "confirmar (a transação)"
+explicacao = "Usa-se o próprio termo: 'fazer commit', 'commitar'."
+
+[[armadilha]]
+en = "rollback × roll forward"
+errado = "ambos 'desfazer'"
+certo = "desfazer (undo) × reaplicar (redo, na recuperação)"
+explicacao = "Na recuperação de instância, o Oracle primeiro reaplica o redo (roll forward) e depois desfaz o não confirmado (rollback)."
+
+[[armadilha]]
+en = "bind"
+errado = "ligar, amarrar (sem sentido técnico)"
+certo = "vincular um valor a um marcador do SQL"
+explicacao = "'Bind variable' = variável de ligação; 'bind peeking' = o otimizador espiar o valor vinculado."
+
+[[armadilha]]
+en = "parse"
+errado = "analisar (genérico)"
+certo = "compilar o SQL (validar e gerar plano)"
+explicacao = "Hard parse é a compilação completa com geração de plano; soft parse reaproveita o cursor existente."
+
+[[armadilha]]
+en = "invalid (objeto)"
+errado = "objeto com defeito"
+certo = "precisa ser recompilado"
+explicacao = "INVALID pode ser só consequência de mudança em dependência; recompila sozinho no próximo uso se o código estiver correto."
+
+[[armadilha]]
+en = "release × version"
+errado = "sinônimos"
+certo = "release (19c) × Release Update aplicado (19.24)"
+explicacao = "Dois bancos 19c podem se comportar diferente por estarem em RUs diferentes."
+
+[[armadilha]]
+en = "grant"
+errado = "garantir"
+certo = "conceder (privilégio)"
+explicacao = "GRANT concede, REVOKE revoga."
+
+[[armadilha]]
+en = "trigger (mensagens em português)"
+errado = "procurar 'trigger' na mensagem traduzida"
+certo = "a mensagem em português usa 'gatilho'"
+explicacao = "ORA-04091 em português: 'a tabela X é mutante; talvez o gatilho/função não possa localizá-la'. Busque pelo número do erro, não pelo texto."
+
+[[armadilha]]
+en = "constraint"
+errado = "constrangimento, obrigação"
+certo = "restrição (de integridade)"
+explicacao = "Mensagem: 'restrição exclusiva (X) violada' = unique constraint violated."

@@ -67,3 +67,7 @@ Scripts escritos para SQL*Plus rodam no SQLcl quase sempre sem mudança. O inver
 
 - [Oracle SQLcl — página do produto e download](https://www.oracle.com/database/sqldeveloper/technologies/sqlcl/)
 - [Oracle SQLcl User's Guide](https://docs.oracle.com/en/database/oracle/sql-developer-command-line/)
+
+## Veja também
+
+- Recursos avançados do SQLcl (conexões nomeadas, FORMAT, DDL, Liquibase, Projects, servidor MCP): [SQLcl avançado](../21-ferramentas/03-sqlcl-avancado.md).

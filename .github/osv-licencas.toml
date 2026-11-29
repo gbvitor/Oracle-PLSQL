@@ -1,0 +1,24 @@
+# Escopo aprovado pelo mantenedor em 2026-11-29: somente fontes próprias e manifestos.
+# Não reclassifica a licença Oracle como SPDX; não autoriza redistribuição de binários.
+# Exceções exclusivamente da verificação de licença, sem ignorar vulnerabilidades.
+
+[[PackageOverrides]]
+name = "com.oracle.database.jdbc:ojdbc11"
+version = "23.26.4.0.0"
+ecosystem = "Maven"
+license.ignore = true
+reason = "Dependência externa Oracle FUTC; somente manifesto distribuído. Revisar antes de incorporar binário ou mudar versão."
+
+[[PackageOverrides]]
+name = "com.oracle.database.jdbc:ucp11"
+version = "23.26.4.0.0"
+ecosystem = "Maven"
+license.ignore = true
+reason = "Dependência externa; POM FUTC e título divergente no JAR. Somente manifesto distribuído; nenhuma aprovação de redistribuição."
+
+[[PackageOverrides]]
+name = "Oracle.ManagedDataAccess.Core"
+version = "23.26.401"
+ecosystem = "NuGet"
+license.ignore = true
+reason = "Dependência externa sob termos Oracle; somente manifesto distribuído. Revisar antes de incorporar binário ou mudar versão."

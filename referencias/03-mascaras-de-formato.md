@@ -1,6 +1,6 @@
 # Máscaras de formato: TO_CHAR, TO_DATE, TO_NUMBER
 
-Explicação e armadilhas em detalhe: seção 04, tópicos 03 (data) e 04 (conversão), e seção 03, tópico 06 (conversão implícita).
+Explicação e armadilhas em detalhe: [seção 04, tópicos 03](../04-funcoes/03-data-e-hora.md) (data) e 04 (conversão), e [seção 03, tópico 06](../03-expressoes-e-condicoes/06-conversao-implicita.md) (conversão implícita).
 
 ## Regra de ouro
 

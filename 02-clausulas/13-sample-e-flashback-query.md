@@ -43,7 +43,7 @@ Usos:
 - **Precisão do TIMESTAMP.** O mapeamento entre horário e SCN tem resolução de alguns segundos. Para precisão, use SCN.
 - **Privilégio.** Na própria tabela não precisa de nada; em tabela de outro schema, `FLASHBACK` no objeto ou `FLASHBACK ANY TABLE`.
 
-Para ver **todas as versões** de uma linha num intervalo (`VERSIONS BETWEEN`) e para restaurar tabelas inteiras (`FLASHBACK TABLE`), ver a seção 13.
+Para ver **todas as versões** de uma linha num intervalo (`VERSIONS BETWEEN`) e para restaurar tabelas inteiras (`FLASHBACK TABLE`), ver a [seção 13](../13-administracao/README.md).
 
 ## Documentação oficial
 

@@ -25,7 +25,7 @@ USING (SELECT id_produto, preco FROM tabela_precos_nova) o
 | `[DELETE WHERE ...]` | Depois do `UPDATE`, apaga as linhas atualizadas que atendem a condição |
 | `WHEN NOT MATCHED THEN INSERT ... [WHERE ...]` | O que fazer quando não existe |
 
-As duas cláusulas `WHEN` são opcionais desde o 10g: um `MERGE` só com `WHEN MATCHED` é uma forma eficiente de "UPDATE a partir de outra tabela" (tópico 03).
+As duas cláusulas `WHEN` são opcionais desde o 10g: um `MERGE` só com `WHEN MATCHED` é uma forma eficiente de "UPDATE a partir de outra tabela" ([tópico 03](03-update.md)).
 
 ## Regras
 

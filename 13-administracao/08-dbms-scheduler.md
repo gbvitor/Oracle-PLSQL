@@ -60,9 +60,9 @@ END;
 ## Boas práticas
 
 - O código do job vai numa **procedure** (ou package), não num bloco grande no `job_action`: versionável, testável, compilado.
-- A procedure registra início, fim e erro numa tabela de log com transação autônoma (seção 09, tópico 12), além do registro do agendador.
+- A procedure registra início, fim e erro numa tabela de log com transação autônoma ([seção 09, tópico 12](../09-plsql-avancado/12-transacao-autonoma.md)), além do registro do agendador.
 - Erro não tratado marca a execução como `FAILED`, e o job continua agendado. Depois de `max_failures` falhas seguidas, fica `BROKEN`. Monitore `FAILURE_COUNT`.
-- O job roda com os privilégios do dono, **sem roles**, como uma procedure DEFINER (seção 09, tópico 14).
+- O job roda com os privilégios do dono, **sem roles**, como uma procedure DEFINER ([seção 09, tópico 14](../09-plsql-avancado/14-authid.md)).
 - Jobs param quando o parâmetro `JOB_QUEUE_PROCESSES` é 0 (comum em bancos restaurados para teste, de propósito).
 
 ## DBMS_JOB `[legado]`
@@ -73,3 +73,9 @@ A API antiga (`DBMS_JOB.SUBMIT`, intervalo como expressão de data: `'SYSDATE + 
 
 - [Database Administrator's Guide — Scheduling Jobs with Oracle Scheduler](https://docs.oracle.com/en/database/oracle/oracle-database/19/admin/scheduling-jobs-with-oracle-scheduler.html)
 - [PL/SQL Packages and Types Reference — DBMS_SCHEDULER](https://docs.oracle.com/en/database/oracle/oracle-database/19/arpls/DBMS_SCHEDULER.html)
+
+## Veja também
+
+- Script pronto para achar jobs com falha: [kit/sql/10-jobs-e-falhas.sql](../kit/sql/10-jobs-e-falhas.sql). **Testado** (21c XE): o histórico em `*_SCHEDULER_JOB_RUN_DETAILS` sobrevive ao `DROP USER` do dono do job.
+- Job com erro: [playbook 07](../playbooks/07-erro-procedure-trigger-job.md).
+- Jobs de produção: idempotência, falha silenciosa (**testado**: `WHEN OTHERS THEN NULL` deixa o job SUCCEEDED), limites, cadeias e painel: [scheduler em produção](../19-automacao-e-dados/01-scheduler-em-producao.md), [cadeias](../19-automacao-e-dados/02-cadeias-e-dependencias.md).

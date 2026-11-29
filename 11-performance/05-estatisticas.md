@@ -38,7 +38,7 @@ Histograma descreve a distribuição. Tipos `[12c+]`:
 
 Com `SIZE AUTO`, o Oracle cria histograma só em colunas que têm distribuição torta **e já foram usadas em filtros** (registro de uso de coluna). Por isso uma coluna nova pode ficar sem histograma até a segunda coleta depois de começar a aparecer em `WHERE`. Para forçar: `method_opt => 'FOR COLUMNS status SIZE 254'`.
 
-Histograma e bind variable se influenciam: o tópico 07 trata disso.
+Histograma e bind variable se influenciam: o [tópico 07](07-bind-variables.md) trata disso.
 
 ## Estatísticas desatualizadas
 

@@ -1,0 +1,167 @@
+# Glossário bilíngue — parte 3: termos das seções 18, kit e playbooks.
+# Campos descritos em termos-1.toml.
+
+[[termo]]
+en = "N+1"
+pt = "problema N+1"
+cat = "integracao"
+def = "Uma consulta para obter N linhas seguida de uma consulta por linha."
+contexto = "Comum em ORMs e scripts de ERP disparados por item; resolve-se com join ou leitura em lote."
+rel = ["Round-trip"]
+onde = ["18-integracoes/01-principios.md"]
+
+[[termo]]
+en = "Bind by name / by position"
+pt = "bind por nome / por posição"
+cat = "integracao"
+def = "Associação dos valores aos marcadores do SQL pelo nome ou pela ordem."
+contexto = "ODP.NET usa posição por padrão (BindByName = false): ordem errada troca valores sem erro."
+rel = ["Bind variable"]
+onde = ["18-integracoes/05-csharp-powershell-shell.md"]
+
+[[termo]]
+en = "Access Control List (network ACL)"
+pt = "lista de controle de acesso de rede"
+sigla = "ACL"
+cat = "seguranca"
+def = "Permissão por host, porta e usuário para PL/SQL abrir conexões de rede (UTL_HTTP, UTL_TCP, UTL_SMTP)."
+contexto = "Sem ela: ORA-24247. Concedida com DBMS_NETWORK_ACL_ADMIN.APPEND_HOST_ACE."
+rel = ["Wallet"]
+onde = ["18-integracoes/07-http-de-dentro-do-banco.md"]
+
+[[termo]]
+en = "AutoREST"
+pt = "AutoREST"
+cat = "integracao"
+def = "Recurso do ORDS que gera endpoints CRUD para uma tabela ou view habilitada."
+contexto = "Bom para protótipo; acopla o contrato ao desenho físico."
+rel = ["ORDS"]
+onde = ["18-integracoes/08-ords.md"]
+
+[[termo]]
+en = "Inbox"
+pt = "tabela de entrada"
+cat = "integracao"
+def = "Tabela onde mensagens recebidas são gravadas brutas, com a chave da mensagem única, antes do processamento."
+contexto = "Torna o consumidor idempotente e permite reprocessar."
+rel = ["Outbox pattern", "Webhook"]
+onde = ["18-integracoes/09-padroes-de-integracao.md"]
+
+[[termo]]
+en = "At-least-once delivery"
+pt = "entrega pelo menos uma vez"
+cat = "integracao"
+def = "Garantia de que a mensagem chega, possivelmente repetida; a não duplicação depende da idempotência do destino."
+contexto = "O normal sem transação distribuída."
+rel = ["Outbox pattern"]
+onde = ["18-integracoes/09-padroes-de-integracao.md"]
+
+[[termo]]
+en = "Thick database / SmartDB"
+pt = "banco \"grosso\""
+cat = "engenharia"
+def = "Abordagem em que as regras de negócio ficam no banco, expostas por uma API em PL/SQL, e a aplicação não acessa tabelas diretamente."
+contexto = "Contraposta ao banco 'fino' com lógica na aplicação."
+rel = ["Package"]
+onde = ["18-integracoes/10-quando-nao-usar-plsql.md"]
+
+[[termo]]
+en = "Snapshot (of a schema)"
+pt = "retrato do schema"
+cat = "ferramentas"
+def = "Captura em arquivo (JSON) da estrutura de um schema num momento: tabelas, colunas, constraints, índices, código, grants e status, lida do dicionário de dados."
+contexto = "Comparar teste e produção, auditar implantação, versionar o schema no Git."
+rel = ["Schema diff"]
+onde = ["kit/oradiag/README.md"]
+
+[[termo]]
+en = "Schema diff"
+pt = "comparação de schemas"
+cat = "ferramentas"
+def = "Relatório das diferenças de estrutura entre dois schemas (ou dois momentos do mesmo schema): o que só existe em um, o que existe nos dois com definição diferente."
+contexto = "Antes de implantar (o que o pacote precisa levar) e depois (o que mudou de fato)."
+onde = ["kit/oradiag/README.md"]
+
+[[termo]]
+en = "System-generated name"
+pt = "nome gerado pelo sistema"
+cat = "ferramentas"
+def = "Nome que o Oracle atribui a constraint, índice ou segmento LOB criado sem nome explícito (SYS_C0012345, SYS_LOB...). Muda de um ambiente para outro."
+contexto = "Falso positivo em comparação de schemas; por isso o oradiag identifica esses objetos pela assinatura (tipo + colunas)."
+rel = ["Constraint", "Schema diff"]
+onde = ["kit/oradiag/README.md"]
+
+[[termo]]
+en = "Unusable index"
+pt = "índice inutilizável"
+cat = "performance"
+def = "Índice com STATUS = UNUSABLE: o otimizador deixa de usá-lo e DML pode falhar (ORA-01502) até um REBUILD."
+contexto = "Depois de ALTER TABLE ... MOVE sem UPDATE INDEXES, carga direta ou manutenção de partição."
+onde = ["kit/sql/02-objetos-invalidos.sql"]
+
+[[termo]]
+en = "Force matching signature"
+pt = "assinatura com literais normalizados"
+cat = "performance"
+def = "Coluna de V$SQL/V$SQLAREA que identifica SQLs iguais a menos dos literais; muitos cursores com a mesma assinatura indicam falta de bind variable."
+contexto = "Diagnóstico de excesso de hard parse."
+rel = ["Bind variable"]
+onde = ["kit/sql/13-sql-mais-caros.sql"]
+
+[[termo]]
+en = "Final blocking session"
+pt = "sessão bloqueadora final (topo da cadeia)"
+cat = "transacao"
+def = "Coluna FINAL_BLOCKING_SESSION de V$SESSION: a sessão no topo de uma cadeia de espera, a que não espera ninguém e segura o recurso."
+contexto = "Diagnóstico de bloqueio em cadeia; é ela que precisa de COMMIT/ROLLBACK ou ser encerrada."
+rel = ["Lock", "Blocking session"]
+onde = ["kit/sql/11-sessoes-e-bloqueios.sql"]
+
+[[termo]]
+en = "Read-only diagnostic user"
+pt = "usuário de leitura para diagnóstico"
+cat = "seguranca"
+def = "Usuário sem objetos próprios, com CREATE SESSION e SELECT ANY DICTIONARY (ou SELECT_CATALOG_ROLE), usado para investigar sem risco de alterar dados."
+contexto = "Diagnóstico em produção no lugar do dono da aplicação."
+onde = ["kit/README.md"]
+
+[[termo]]
+en = "Residual"
+pt = "resíduo"
+cat = "dados"
+def = "Parte da diferença entre dois totais que nenhuma causa encontrada explica; investigação só termina com resíduo zero."
+contexto = "Reconciliação de valores."
+rel = ["Reconciliation"]
+onde = ["playbooks/03-divergencia-de-dados.md"]
+
+[[termo]]
+en = "Business key"
+pt = "chave de negócio"
+cat = "dados"
+def = "Atributo(s) que identificam o registro para o negócio (CNPJ, número + série), em oposição à chave técnica gerada por sequence."
+contexto = "Detecção de duplicidade; deve ter constraint única sobre o valor normalizado."
+onde = ["playbooks/06-duplicidades-e-orfaos.md"]
+
+[[termo]]
+en = "Flashback Version Query"
+pt = "consulta de versões (flashback)"
+cat = "admin"
+def = "SELECT ... VERSIONS BETWEEN que devolve as versões de uma linha ainda presentes no undo, com operação, instante e XID."
+contexto = "Descobrir o que e quando mudou sem auditoria ligada; não informa o usuário."
+onde = ["playbooks/10-usuarios-e-permissoes.md"]
+
+[[termo]]
+en = "Source fingerprint"
+pt = "impressão digital do fonte"
+cat = "engenharia"
+def = "Número calculado sobre o texto do código (no repositório: soma de ORA_HASH por linha de USER_SOURCE) que identifica a versão implantada."
+contexto = "Comparar código entre ambientes e com o repositório."
+onde = ["playbooks/02-objeto-dependencias-versao.md"]
+
+[[termo]]
+en = "Precondition check"
+pt = "verificação de pré-condição"
+cat = "engenharia"
+def = "Teste no início de um script de implantação que confirma o estado esperado do ambiente e aborta antes de alterar algo."
+contexto = "Implantação controlada com WHENEVER SQLERROR EXIT."
+onde = ["playbooks/12-teste-producao-implantacao.md"]

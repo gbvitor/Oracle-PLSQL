@@ -11,7 +11,7 @@ Funciona assim: ao alterar um bloco, o Oracle guarda a versão anterior dos dado
 | Nível | Momento da fotografia |
 |---|---|
 | Comando (padrão, `READ COMMITTED`) | O início de **cada comando**. Dois `SELECT` seguidos podem ver dados diferentes se outra sessão confirmou algo entre eles |
-| Transação (`SERIALIZABLE` ou `READ ONLY`) | O início da **transação**. Todos os comandos veem a mesma fotografia (tópico 09) |
+| Transação (`SERIALIZABLE` ou `READ ONLY`) | O início da **transação**. Todos os comandos veem a mesma fotografia ([tópico 09](09-isolamento.md)) |
 
 Dentro de um único comando, mesmo que ele leve uma hora, todas as linhas são lidas como estavam no início: uma soma de saldos não mistura valores de antes e de depois de uma transferência feita no meio da leitura.
 
@@ -31,7 +31,7 @@ Soluções: tornar a consulta mais rápida, tirar o commit de dentro do laço, a
 
 ## Relação com Flashback Query
 
-O `AS OF TIMESTAMP` / `AS OF SCN` (seção 02, tópico 13) usa o mesmo mecanismo: pede ao Oracle a fotografia de um momento anterior, montada a partir do undo.
+O `AS OF TIMESTAMP` / `AS OF SCN` ([seção 02, tópico 13](../02-clausulas/13-sample-e-flashback-query.md)) usa o mesmo mecanismo: pede ao Oracle a fotografia de um momento anterior, montada a partir do undo.
 
 ## Documentação oficial
 

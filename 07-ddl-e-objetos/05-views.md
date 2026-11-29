@@ -27,11 +27,11 @@ SELECT p.id_pedido, p.data_pedido, c.nome AS cliente, ...
 
 ## DML através de view
 
-Uma view pode receber `INSERT`, `UPDATE` e `DELETE` se cada linha dela corresponder a uma linha identificável de uma tabela. **Não** é atualizável se tiver `DISTINCT`, `GROUP BY`, agregação, funções analíticas, `UNION`, `CONNECT BY` ou colunas calculadas (estas últimas só não podem ser alteradas). Em view com join, só a tabela *key-preserved* pode ser alterada (seção 06, tópico 03).
+Uma view pode receber `INSERT`, `UPDATE` e `DELETE` se cada linha dela corresponder a uma linha identificável de uma tabela. **Não** é atualizável se tiver `DISTINCT`, `GROUP BY`, agregação, funções analíticas, `UNION`, `CONNECT BY` ou colunas calculadas (estas últimas só não podem ser alteradas). Em view com join, só a tabela *key-preserved* pode ser alterada ([seção 06, tópico 03](../06-dml-e-transacoes/03-update.md)).
 
 `WITH CHECK OPTION` evita a "linha que some": numa view de clientes de SP, um `UPDATE ... SET uf = 'MG'` faria a linha desaparecer da própria view. Com a opção, o comando é recusado (ORA-01402).
 
-Para views que não são atualizáveis, triggers `INSTEAD OF` definem o que fazer em cada DML (seção 09).
+Para views que não são atualizáveis, triggers `INSTEAD OF` definem o que fazer em cada DML ([seção 09](../09-plsql-avancado/README.md)).
 
 ## Dependências e invalidação
 

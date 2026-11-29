@@ -10,7 +10,16 @@ spool/
 
 # Credenciais e configuração local
 .env
+.env.*
 *.wallet
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.sso
+ewallet.*
+cwallet.*
 wallet/
 tnsnames.ora
 sqlnet.ora
@@ -22,3 +31,19 @@ login.sql
 *.swp
 .DS_Store
 Thumbs.db
+
+# Python, Node, Java
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+node_modules/
+target/
+
+# Site gerado
+site/
+
+# Resultados locais de auditoria (não versionar)
+resultados-ci/
+resultados-locais/
