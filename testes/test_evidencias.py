@@ -1,6 +1,7 @@
 import unittest
 
-from evidencias import FIM, TABELAS, InventarioInvalido, inventario, ultima_etapa, saida_timeout
+from evidencias import (FIM, TABELAS, InventarioInvalido, inventario, ultima_etapa,
+                        saida_timeout, diferencas_objetos)
 
 
 class TestEvidencias(unittest.TestCase):
@@ -46,3 +47,24 @@ class TestEvidencias(unittest.TestCase):
     def test_ultima_etapa(self):
         self.assertEqual(ultima_etapa('PB10_ETAPA: 1\nPB10_ETAPA: 2\n'), '2')
         self.assertEqual(ultima_etapa('sem marcadores'), 'não identificada')
+
+
+    def test_invalido_registrado(self):
+        a = inventario(0, self.ok)
+        b = inventario(0, self.ok.replace(FIM, 'INVALID TABLE CLIENTES\n' + FIM))
+        self.assertEqual(diferencas_objetos(a, b), ([], [], ['TABLE CLIENTES']))
+
+    def test_status_sem_objeto(self):
+        with self.assertRaises(InventarioInvalido):
+            inventario(0, self.ok.replace(FIM, 'INVALID PROCEDURE AUSENTE\n' + FIM))
+
+    def test_remocao(self):
+        self.assertEqual(diferencas_objetos({'TABLE T'}, set()), ([], ['TABLE T'], []))
+
+    def test_limpeza_protege_base(self):
+        self.assertEqual(diferencas_objetos({'TABLE T', 'TABLE TMP'}, set(),
+                                           {'TABLE T'}, limpeza=True), ([], ['TABLE T'], []))
+
+    def test_criacao_e_invalido_novo(self):
+        self.assertEqual(diferencas_objetos(set(), {'PROCEDURE P', 'INVALID PROCEDURE P'}),
+                         (['PROCEDURE P'], [], ['PROCEDURE P']))

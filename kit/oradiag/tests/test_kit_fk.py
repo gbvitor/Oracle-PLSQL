@@ -15,7 +15,8 @@ def consultar(con, alertas="N"):
     with con.cursor() as cur:
         cur.execute(consulta, dono=con.username.upper(), somente_alertas=alertas)
         nomes = [d[0].lower() for d in cur.description]
-        return {r[1]: dict(zip(nomes, r)) for r in cur}
+        linhas = [dict(zip(nomes, r)) for r in cur]
+        return {r["fk"]: r for r in linhas}
 
 
 @pytest.fixture

@@ -16,7 +16,7 @@ Classificação do script pelo cabeçalho (linha "-- Teste  : ..."):
 
 Uso:
   python3 testes/executar_sql.py --container ora21 --pdb XEPDB1 \
-      --senha-sys 'senha' [--filtro 09-] [--saida testes/resultados]
+      --senha-sys 'senha' --laboratorio-descartavel [--filtro 09-] [--saida testes/resultados]
 
 Só biblioteca padrão; precisa do docker no PATH.
 """
@@ -32,7 +32,8 @@ from dataclasses import dataclass, field, asdict
 from pathlib import Path
 
 from avaliacao import avaliar, RE_ERRO
-from evidencias import InventarioInvalido, inventario, ultima_etapa, saida_timeout
+from evidencias import (InventarioInvalido, inventario, ultima_etapa, saida_timeout,
+                        separar_itens, diferencas_objetos)
 
 RAIZ = Path(__file__).resolve().parent.parent
 DESTINO = "/tmp/repo"
@@ -58,7 +59,11 @@ WHENEVER OSERROR EXIT FAILURE ROLLBACK
 SET HEADING OFF FEEDBACK OFF PAGESIZE 0 LINESIZE 300 TRIMSPOOL ON
 SELECT 'OBJ ' || object_type || ' ' || object_name FROM user_objects
  WHERE object_name NOT LIKE 'BIN$%' AND object_name NOT LIKE 'SYS_%'
-   AND object_name NOT LIKE 'ISEQ$$%'
+   AND object_name NOT LIKE 'ISEQ$%'
+ ORDER BY 1;
+SELECT 'INVALID ' || object_type || ' ' || object_name FROM user_objects
+ WHERE status = 'INVALID' AND object_name NOT LIKE 'BIN$%' AND object_name NOT LIKE 'SYS_%'
+   AND object_name NOT LIKE 'ISEQ$%'
  ORDER BY 1;
 -- Impressão digital dos dados do schema de exemplo: detecta script que confirma
 -- alteração sem desfazer (contaminando os scripts seguintes).
@@ -143,7 +148,7 @@ def modo_do_script(texto: str) -> tuple[str, str]:
 
 
 def executar_script(db: Banco, rel: str, modo: str, cwd: str, timeout: int,
-                    chamada: str | None = None) -> Resultado:
+                    chamada: str | None = None, protegidos=()) -> Resultado:
     res = Resultado(script=rel, modo=modo)
     texto = (RAIZ / rel).read_text(encoding="utf-8")
     if Path(rel).name == "instalar.sql":
@@ -181,12 +186,19 @@ def executar_script(db: Banco, rel: str, modo: str, cwd: str, timeout: int,
     alteradas = sorted({x.split()[1] for x in dados_depois ^ dados_antes})
     if alteradas:
         res.observacoes.append("dados de exemplo alterados: " + ", ".join(alteradas))
-    antes, depois = antes - dados_antes, depois - dados_depois
-    # Instaladores e preparações deixam objetos de propósito; o par 99-* remove.
-    if not (Path(rel).name == "instalar.sql" or Path(rel).name.startswith("00-")):
-        res.objetos_restantes = sorted(depois - antes)
+    nome_script = Path(rel).name
+    novos, removidos, invalidos = diferencas_objetos(
+        antes, depois, protegidos, limpeza=nome_script.startswith("99-"))
+    # Instaladores/preparações podem criar objetos; não podem apagar os protegidos
+    # nem introduzir objetos inválidos. 99-* pode remover só objetos não protegidos.
+    if not (nome_script == "instalar.sql" or nome_script.startswith("00-")):
+        res.objetos_restantes = novos
+    if removidos:
+        res.observacoes.append("objetos removidos: " + ", ".join(removidos))
+    if invalidos:
+        res.observacoes.append("novos objetos inválidos: " + ", ".join(invalidos))
     avaliar(res, texto, saida, rc)
-    if rc != 0 or res.objetos_restantes or alteradas:
+    if rc != 0 or res.objetos_restantes or alteradas or removidos or invalidos:
         res.interromper = True
     return res
 
@@ -194,25 +206,24 @@ def executar_script(db: Banco, rel: str, modo: str, cwd: str, timeout: int,
 def preparar_usuario(db: Banco) -> None:
     criar = (RAIZ / "00-ambiente" / "01-criar-usuario.sql").read_text(encoding="utf-8")
     criar = re.sub(r"\bestudo\b", db.usuario, criar)
-    roteiro = PREAMBULO + f"""
-BEGIN
-  FOR s IN (SELECT sid, serial# FROM v$session WHERE username = UPPER('{db.usuario}')) LOOP
-    EXECUTE IMMEDIATE 'ALTER SYSTEM KILL SESSION ''' || s.sid || ',' || s.serial# || ''' IMMEDIATE';
-  END LOOP;
-END;
-/
-BEGIN EXECUTE IMMEDIATE 'DROP USER {db.usuario} CASCADE'; EXCEPTION WHEN OTHERS THEN NULL; END;
-/
-{criar}
-EXIT
+    # Não matar sessões nem apagar conta preexistente. Um laboratório novo
+    # precisa ter o usuário ausente; --sem-preparo usa um schema já instalado.
+    roteiro = f"""WHENEVER SQLERROR EXIT FAILURE ROLLBACK
+WHENEVER OSERROR EXIT FAILURE ROLLBACK
+SET HEADING OFF FEEDBACK OFF PAGESIZE 0
+SELECT 'USUARIO_EXISTE ' || COUNT(*) FROM dba_users WHERE username = UPPER('{db.usuario}');
+EXIT SUCCESS ROLLBACK
 """
     rc, out = db.como_dba(roteiro)
-    if "ORA-" in out:
-        print(out)
+    if rc != 0 or RE_ERRO.search(out) or out.strip() != "USUARIO_EXISTE 0":
+        sys.exit("usuário existente ou descoberta inconclusiva; use container novo ou --sem-preparo em laboratório autorizado")
+    rc, out = db.como_dba(PREAMBULO + "WHENEVER SQLERROR EXIT FAILURE ROLLBACK\n"
+                         "WHENEVER OSERROR EXIT FAILURE ROLLBACK\n" + criar + "\nEXIT SUCCESS ROLLBACK\n")
+    if rc != 0 or RE_ERRO.search(out):
+        sys.exit("criação do usuário falhou; descarte o laboratório ou investigue")
     rc, out = db.como_estudo(PREAMBULO + "@instalar.sql\nEXIT\n", cwd=f"{db.destino}/00-ambiente")
-    if "FALHA" in out or "ORA-" in out:
-        print(out)
-        sys.exit("instalação do schema de exemplo falhou")
+    if rc != 0 or "FALHA" in out or RE_ERRO.search(out):
+        sys.exit("instalação do schema de exemplo falhou; descarte o laboratório ou investigue")
 
 
 def listar_unidades(filtro: str | None) -> list[tuple[str, str]]:
@@ -267,8 +278,16 @@ def main() -> int:
     ap.add_argument("--timeout", type=int, default=180)
     ap.add_argument("--usuario", default=USUARIO,
                     help="usuário de estudo (padrão estudo); use outro para rodar em paralelo")
-    ap.add_argument("--sem-preparo", action="store_true", help="não recria o usuário de estudo")
+    ap.add_argument("--sem-preparo", action="store_true", help="usa schema didático já instalado")
+    ap.add_argument("--laboratorio-descartavel", action="store_true", required=True,
+                    help="confirma autorização: scripts executam DDL/DML em laboratório descartável")
     args = ap.parse_args()
+    if not re.fullmatch(r"estudo(?:_[a-z0-9_]{1,20})?", args.usuario):
+        ap.error("usuário deve ser estudo ou estudo_<sufixo> (minúsculas)")
+    if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]*", args.container):
+        ap.error("nome/id de container inválido")
+    if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]*", args.pdb):
+        ap.error("serviço de PDB inválido")
 
     db = Banco(args.container, args.pdb, args.senha_sys, args.usuario)
     db.copiar_repositorio()
@@ -278,6 +297,12 @@ def main() -> int:
     if not args.sem_preparo:
         preparar_usuario(db)
         print("Usuário de estudo e schema de exemplo instalados.")
+    try:
+        protegidos, invalidos_iniciais, _ = separar_itens(db.objetos())
+    except InventarioInvalido as exc:
+        sys.exit(f"inventário inicial inválido: {exc}")
+    if invalidos_iniciais:
+        sys.exit("objetos inválidos no inventário inicial; não executar a suíte")
 
     resultados: list[Resultado] = []
     interrompido = False
@@ -289,7 +314,7 @@ def main() -> int:
         elif modo == "manual":
             r = Resultado(script=rel, modo=modo, situacao="ignorado", observacoes=[motivo or "manual"])
         else:
-            r = executar_script(db, rel, modo, f"{db.destino}/{cwd}", args.timeout)
+            r = executar_script(db, rel, modo, f"{db.destino}/{cwd}", args.timeout, protegidos=protegidos)
         resultados.append(r)
         interrompido = interrompido or r.interromper
         marca = {"ok": "✔", "aviso": "~", "falha": "✘", "ignorado": "·", "bloqueado": "·"}[r.situacao]

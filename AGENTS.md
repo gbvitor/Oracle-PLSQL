@@ -60,7 +60,7 @@ Cada assunto precisa ter relação clara com o ecossistema Oracle.
 python3 manutencao/verificar_links.py          # 0 links quebrados
 python3 manutencao/converter_referencias.py    # 0 referências textuais pendentes
 python3 manutencao/gerar_glossario.py          # depois de editar referencias/glossario/*.toml
-python3 testes/executar_sql.py --container <c> --pdb <pdb> --senha-sys '<senha>' --filtro <pasta>/
+python3 testes/executar_sql.py --container <c> --pdb <pdb> --senha-sys '<senha>' --laboratorio-descartavel --filtro <pasta>/
 ```
 
 O executor exige um Oracle em container (ver [testes/README.md](testes/README.md)). Se não for

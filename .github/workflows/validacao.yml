@@ -76,7 +76,7 @@ jobs:
           python3 testes/executar_sql.py \
             --container "${{ job.services.oracle.id }}" \
             --pdb "${{ matrix.pdb }}" --senha-sys 'CiLab#2026' \
-            --saida resultados-ci
+            --laboratorio-descartavel --saida resultados-ci
       - name: Integração do oradiag no Oracle da matriz
         env:
           ORA_USER: estudo

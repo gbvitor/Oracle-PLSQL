@@ -162,6 +162,8 @@ independente feita (14 arquivos, nenhum erro grave, 13 ajustes aplicados).
 
 **Estabilização, etapa 13 (AUD-014):** CI #30 (d5764a8) aprovado nos dois bancos: 245 unidades por banco, 0 falhas; 21 testes do executor, 58 unitários e 13 integrações por banco, incluindo os sete testes do kit 15. Kit 05 revisado para classificar candidatos visíveis, manter FK com pai invisível, distinguir índices particionados/invisíveis/inutilizáveis, não gerar DDL e explicitar escopo ALL_. Três testes integrados adicionados; reexecução pendente. Não comprova locks, planos nem cobertura administrativa. Próximo: isolamento do executor e catálogo. 19c pendente.
 
+**Estabilização, etapa 14 (AUD-001/004/014):** CI #31: SQL aprovado nos dois bancos, 14/16 integrações em cada; dois testes de FK falharam por usar coluna TABELA como chave em vez de FK. Corrigido acesso pelo nome. Executor registra INVALID, compara removidos, protege inventário inicial em limpeza 99-* e interrompe em regressão de isolamento. Preparação não mata sessões nem apaga usuário preexistente; exige laboratório descartável explícito e valida nomes de usuário/container/PDB. Nove testes unitários adicionais; nova matriz pendente. Não garante igualdade de DDL, não homologa 19c. Regeneração de catálogo ainda pendente.
+
 **Pendências de código e conteúdo** (ver também a seção 6):
 - `kit/` ainda lê visões `ALL_` em vários scripts; o `oradiag` agora seleciona DBA/ALL, aguardando validação integrada. Ampliar a fidelidade dos metadados e testar outro schema com usuário de diagnóstico.
 - `oradiag checar` primeira versão implementada; validar matriz, revisar cobertura e ampliar regras apenas com evidência.
@@ -173,7 +175,7 @@ independente feita (14 arquivos, nenhum erro grave, 13 ajustes aplicados).
 ## 6. Próximos passos (ordem recomendada)
 
 1. Corrigir as falhas da seção 5 em lotes (por seção), reexecutando só o lote:
-   `python3 testes/executar_sql.py --container ora21 --pdb XEPDB1 --senha-sys '<senha>' --filtro 04-funcoes/`
+   `python3 testes/executar_sql.py --container ora21 --pdb XEPDB1 --senha-sys '<senha>' --laboratorio-descartavel --filtro 04-funcoes/`
 2. `manutencao/gerar_glossario.py`: TOML → `referencias/05-glossario.md` (índice por letra e por
    categoria, siglas, falsos cognatos, links validados); incorporar termos dos `glossario-*.yml` dos fluxos.
 3. Terminar seções 17–20 (escrever os .md sobre o código já validado), depois 21 e 22.
@@ -193,8 +195,8 @@ dockerd &                      # se o daemon não estiver rodando (ambiente de n
 docker run -d --name ora21 -p 127.0.0.1:1521:1521 -e ORACLE_PASSWORD='<senha>' gvenzl/oracle-xe:21-slim
 docker run -d --name ora23 -p 127.0.0.1:1522:1521 -e ORACLE_PASSWORD='<senha>' gvenzl/oracle-free:slim
 docker logs -f ora21           # esperar DATABASE IS READY TO USE!
-python3 testes/executar_sql.py --container ora21 --pdb XEPDB1   --senha-sys '<senha>'
-python3 testes/executar_sql.py --container ora23 --pdb FREEPDB1 --senha-sys '<senha>'
+python3 testes/executar_sql.py --container ora21 --pdb XEPDB1   --senha-sys '<senha>' --laboratorio-descartavel
+python3 testes/executar_sql.py --container ora23 --pdb FREEPDB1 --senha-sys '<senha>' --laboratorio-descartavel
 python3 manutencao/verificar_links.py
 python3 manutencao/converter_referencias.py   # 0 linhas a converter, 0 quebradas
 ```

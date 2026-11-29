@@ -46,7 +46,7 @@ Se uma visão não estiver acessível, registre a falta de evidência; não subs
 ## Homologação real em 19c (pendente)
 
 - O Oracle Container Registry oferece imagens Enterprise Edition 19c; acesso, download, uso e redistribuição estão sujeitos aos termos aplicáveis. Não é uma edição gratuita XE/Free.
-- Use somente uma instância descartável e autorizada, PDB próprio, sem dados empresariais. Não execute o executor em bancos reais: ele pode matar sessões e recriar o usuário de estudo com DROP USER CASCADE.
+- Use somente uma instância descartável e autorizada, PDB próprio, sem dados empresariais. Não execute o executor em bancos reais: os exemplos executam DDL/DML e alguns usam privilégios administrativos. A preparação agora recusa usuário existente; a flag --laboratorio-descartavel é obrigatória.
 - Registre versão completa, edição, COMPATIBLE, patches, imagem/digest e SHA do repositório.
 - Execute a suíte SQL, diferencie guardas de versão e testes manuais e execute a integração do oradiag. Registre falhas e recursos não aplicáveis, sem classificá-los como aprovados.
 - Não use um CI verde em 21c/26ai como substituto de evidência 19c.
