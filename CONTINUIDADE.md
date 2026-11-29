@@ -136,16 +136,7 @@ independente feita (14 arquivos, nenhum erro grave, 13 ajustes aplicados).
 **Execução completa final** (relatórios em `testes/resultados/`): 245 scripts em cada banco —
 21c XE 21.3: 229 ok, 15 manuais, 1 falha · 26ai Free 23.26.4: 229 ok, 15 manuais, 1 falha.
 
-**Única falha, pendente (não é erro de conteúdo):** `playbooks/10-usuarios-e-permissoes.sql` dá timeout
-só quando roda depois de `17-conectividade/` no mesmo executor. Evidências já coletadas — não repetir:
-- passa sozinho e na sequência dos 12 playbooks;
-- reproduz com: executor `--filtro 17-conectividade/` seguido de `--filtro playbooks/10 --sem-preparo`;
-- os UPDATEs do passo 5 são gravados (aparecem no Flashback Version Query); a parada é depois deles
-  (o `DROP TABLE tmp_pb10_tabela` final não roda);
-- durante a parada não há sessão ESTUDO ativa nem transação em `DBA_2PC_PENDING`;
-- o script rodado direto no SQL*Plus com `< /dev/null` termina normalmente.
-Próximo passo: rodar cada script da 17 isolado antes do playbook 10 para achar o responsável (suspeitos:
-08-database-links, que faz UPDATE remoto em clientes id 1, e 09-diagnostico-de-conexao).
+**Falha histórica do playbook 10 (AUD-003):** diagnóstico revisado em 2026-11-29. O CI #20 confirmou timeout na etapa 5b. O Claude reproduziu o problema em Oracle 21c XE e 26ai Free: após COMMIT, espera de 60 s e ADD/DROP CHECK, a consulta Flashback Version Query com SCN MINVALUE não concluiu. A sessão estava ACTIVE, sem bloqueador, em direct path write temp; TEMP chegou a cerca de 2,2 GB em 180 s. Em 21c foram relatados 463 milhões de buffer gets em 222 s. A hipótese de espera por entrada e a interferência necessária da seção de conectividade foram descartadas nos experimentos. A hipótese de expiração do undo não foi validada. Capturar CURRENT_SCN após as DDLs e antes dos UPDATEs do passo 5 resolveu a reprodução nos dois bancos; no 21c, o playbook passou em 0,6 s no estado-gatilho, preservando as duas versões U. Mecanismo interno e ocorrência em 19c não comprovados. Correção incorporada nesta branch; execução integrada após o patch pendente.
 
 **Estabilização independente (branch review/oracle-plsql-stabilization):** primeira revisão do avaliador, com 11 testes unitários locais. A execução Oracle integral, migração dos contratos legados, validação do snapshot do executor e causa raiz do playbook 10 continuam pendentes. Não considerar os relatórios anteriores como nova validação.
 
@@ -157,7 +148,8 @@ Próximo passo: rodar cada script da 17 isolado antes do playbook 10 para achar 
 - `oradiag checar` (regras de qualidade para CI) não foi feito.
 - Não executados por falta de infraestrutura: 19c, C#/PowerShell, ORDS, AQ, TLS, LDAP, RAC, JasperReports,
   e-mail, DataGrip/SQL Developer (descritos e marcados no texto).
-- CI no GitHub Actions criado mas ainda não visto rodando no GitHub (primeiro push dispara).
+- CI #20 (commit e8bffe9): documentos aprovados, 20 testes unitários do executor aprovados, oradiag 13 aprovados e 1 ignorado. SQL: duas falhas (playbook 02, compilação intencional sem declaração reconhecida; playbook 10, timeout). Playbook 02 agora declara a advertência esperada e verifica a validade anterior e o ORA-00904 em USER_ERRORS; as novas asserções ainda não foram executadas. Nova execução integrada pendente.
+- Fontes oficiais: [Flashback 19c](https://docs.oracle.com/en/database/oracle/oracle-database/19/adfns/flashback.html), [SELECT 19c](https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/SELECT.html), [USER_ERRORS 19c](https://docs.oracle.com/en/database/oracle/oracle-database/19/refrn/USER_ERRORS.html).
 
 ## 6. Próximos passos (ordem recomendada)
 

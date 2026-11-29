@@ -5,7 +5,8 @@
 -- Versão  : 19c (FOLLOWS exige 11g+)
 -- Requer  : schema de exemplo (00-ambiente)
 -- Teste   : automatico
--- Validado: 21c XE 21.3 e 26ai Free 23.26.4 (2026-11-28)
+-- Validado: exemplo original em 21c XE e 26ai Free (2026-11-28);
+--           novas asserções de compilação ainda não executadas
 --
 -- Simula um pequeno sistema (tabela, view, procedure e três triggers), aplica
 -- um "ajuste direto em produção" e mostra como o dicionário denuncia cada passo.
@@ -201,8 +202,32 @@ SELECT object_name, object_type, status
 -- 6. Quando a recompilação falha: USER_ERRORS diz linha e motivo.
 --    Remover a coluna usada quebra a view e a procedure de vez (erro de compilação).
 -- -----------------------------------------------------------------------------
+-- Antes da falha intencional, verificar que todos os objetos do cenário estão válidos.
+DECLARE
+    v_invalidos NUMBER;
+BEGIN
+    SELECT COUNT(*) INTO v_invalidos FROM user_objects
+     WHERE object_name LIKE 'TMP_PB02%' AND status <> 'VALID';
+    IF v_invalidos <> 0 THEN
+        DBMS_OUTPUT.PUT_LINE('FALHOU: objeto inválido antes da falha intencional');
+    END IF;
+END;
+/
 ALTER TABLE tmp_pb02_precos DROP COLUMN preco_unitario;
+-- Esperado: advertência de erros de compilação na procedure, demonstrada em USER_ERRORS.
 ALTER PROCEDURE tmp_pb02_reajustar COMPILE;
+
+DECLARE
+    v_erros NUMBER;
+BEGIN
+    SELECT COUNT(*) INTO v_erros FROM user_errors
+     WHERE name = 'TMP_PB02_REAJUSTAR' AND type = 'PROCEDURE'
+       AND attribute = 'ERROR' AND text LIKE '%ORA-00904%';
+    IF v_erros = 0 THEN
+        DBMS_OUTPUT.PUT_LINE('FALHOU: erro de compilação esperado não encontrado');
+    END IF;
+END;
+/
 
 -- Esperado: linhas de erro da procedure (ORA-00904 identificador inválido)
 SELECT name, type, line, position, text

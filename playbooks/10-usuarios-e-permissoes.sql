@@ -6,7 +6,8 @@
 -- Versão  : 19c (DBA_USERS.LAST_LOGIN exige 12c+)
 -- Requer  : usuário de estudo com SELECT ANY DICTIONARY (00-ambiente)
 -- Teste   : automatico
--- Validado: 21c XE 21.3 e 26ai Free 23.26.4 (2026-11-28)
+-- Validado: 21c XE 21.3 e 26ai Free 23.26.4 (2026-11-29, teste isolado
+--           da correção do SCN pelo Claude; execução integral pendente)
 -- =============================================================================
 
 SET LINESIZE 200
@@ -99,6 +100,10 @@ PROMPT PB10_ETAPA: 5 preparar valor original
 VARIABLE original NUMBER
 EXEC SELECT limite_credito INTO :original FROM clientes WHERE id_cliente = 1
 
+-- Delimitar o histórico ao experimento, depois das DDLs anteriores.
+VARIABLE scn_inicio NUMBER
+EXEC SELECT current_scn INTO :scn_inicio FROM v$database
+
 PROMPT PB10_ETAPA: 5 alterar valor
 UPDATE clientes SET limite_credito = 99999 WHERE id_cliente = 1;
 COMMIT;
@@ -119,12 +124,14 @@ SELECT id_cliente, limite_credito, ORA_ROWSCN AS scn,
 --     com operação, instante e id da transação (XID). Sem o usuário: para isso
 --     é FLASHBACK_TRANSACTION_QUERY (SELECT ANY TRANSACTION + supplemental
 --     logging) ou LogMiner. Depois da retenção do undo, não há mais nada.
--- Esperado: a versão da carga (sem operação, 50000), U 99999 e U 50000
+-- Esperado: as duas versões U produzidas pelos UPDATEs do passo 5.
+-- Testado: MINVALUE pode causar consumo excessivo de TEMP após ADD/DROP CHECK
+-- em 21c/26ai; o limite posterior à DDL resolveu o caso reproduzido.
 PROMPT PB10_ETAPA: 5b Flashback Version Query
 SELECT versions_operation AS operacao,
        TO_CHAR(versions_starttime, 'DD/MM/YY HH24:MI:SS') AS inicio,
        versions_xid, limite_credito
-  FROM clientes VERSIONS BETWEEN SCN MINVALUE AND MAXVALUE
+  FROM clientes VERSIONS BETWEEN SCN :scn_inicio AND MAXVALUE
  WHERE id_cliente = 1
  ORDER BY versions_startscn NULLS FIRST;
 

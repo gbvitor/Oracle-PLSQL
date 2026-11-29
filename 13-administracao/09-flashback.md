@@ -29,7 +29,13 @@ SELECT versions_startscn, versions_endscn, versions_operation, versions_xid, id_
 | `VERSIONS_ENDSCN` / `_ENDTIME` | Quando deixou de valer (NULL = é a versão atual) |
 | `VERSIONS_XID` | A transação que criou a versão |
 
-Responde "quem mudou este valor e quando?" sem trigger de auditoria, dentro do alcance do undo.
+Mostra versões, momento e identificador da transação, dentro do alcance do undo. A identificação do usuário exige outra fonte, como `FLASHBACK_TRANSACTION_QUERY` (com privilégios e supplemental logging adequados); a consulta de versões sozinha não identifica quem alterou a linha.
+
+**Documentado (19c):** `MINVALUE` e `MAXVALUE` representam os limites do histórico disponível. DDL que altera a estrutura (inclusive adicionar uma constraint) pode invalidar o undo anterior; a Oracle documenta ORA-01466 para a tentativa de recuperar dados anteriores a essas DDLs.
+
+**Testado (21c XE 21.3 e 26ai Free 23.26.4, 2026-11-29, laboratório Claude):** após um COMMIT, espera de 60 s e ADD/DROP CHECK, a consulta com `SCN MINVALUE` não terminou no limite de teste. Na execução integrada, foram registrados aproximadamente 2,2 GB de TEMP em 180 s e espera `direct path write temp`, sem bloqueador identificado. O caso deixou de ocorrer ao delimitar a consulta por um SCN capturado após a DDL e antes dos UPDATEs demonstrados. Não se comprovou o mecanismo interno nem a ocorrência em 19c. Veja [playbook 10](../playbooks/10-usuarios-e-permissoes.sql) e [continuidade](../CONTINUIDADE.md).
+
+**Recomendação:** delimite a janela histórica ao objetivo da investigação, preferencialmente com SCNs conhecidos. Não use o histórico inteiro por conveniência em produção.
 
 ## Voltar a tabela
 
