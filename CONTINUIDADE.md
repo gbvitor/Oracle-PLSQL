@@ -4,7 +4,7 @@ Registro vivo para retomar a evolução do repositório (por pessoa ou agente de
 repetir investigação. Atualizar a cada etapa concluída. Branch de trabalho:
 `claude/oracle-plsql-repo-architecture-gbb3yv` — **não fazer merge na `main` sem revisão humana**.
 
-Última atualização: 2026-11-28.
+Última atualização: 2026-11-29.
 
 ## 1. Diagnóstico da base original (concluído — não refazer)
 
@@ -127,6 +127,33 @@ Diferenças de versão observadas no 26ai (documentar no conteúdo, não são bu
 - **MkDocs: adiado por decisão.** O GitHub já navega o Markdown; o catálogo cobre a busca rápida. Se quiser
   site com busca: Zensical (sucessor do MkDocs Material, que está em manutenção) lendo um `mkdocs.yml`
   com `docs_dir` numa cópia gerada do repositório.
+
+## 5c. Estado em 2026-11-29 (fim da sessão de evolução)
+
+Todas as seções 00–22, `playbooks/` e `kit/` estão escritas, validadas e commitadas. Revisão técnica
+independente feita (14 arquivos, nenhum erro grave, 13 ajustes aplicados).
+
+**Execução completa final** (relatórios em `testes/resultados/`): 245 scripts em cada banco —
+21c XE 21.3: 229 ok, 15 manuais, 1 falha · 26ai Free 23.26.4: 229 ok, 15 manuais, 1 falha.
+
+**Única falha, pendente (não é erro de conteúdo):** `playbooks/10-usuarios-e-permissoes.sql` dá timeout
+só quando roda depois de `17-conectividade/` no mesmo executor. Evidências já coletadas — não repetir:
+- passa sozinho e na sequência dos 12 playbooks;
+- reproduz com: executor `--filtro 17-conectividade/` seguido de `--filtro playbooks/10 --sem-preparo`;
+- os UPDATEs do passo 5 são gravados (aparecem no Flashback Version Query); a parada é depois deles
+  (o `DROP TABLE tmp_pb10_tabela` final não roda);
+- durante a parada não há sessão ESTUDO ativa nem transação em `DBA_2PC_PENDING`;
+- o script rodado direto no SQL*Plus com `< /dev/null` termina normalmente.
+Próximo passo: rodar cada script da 17 isolado antes do playbook 10 para achar o responsável (suspeitos:
+08-database-links, que faz UPDATE remoto em clientes id 1, e 09-diagnostico-de-conexao).
+
+**Pendências de código e conteúdo** (ver também a seção 6):
+- `kit/` e `oradiag` leem visões `ALL_`: para outro schema, só enxergam com grant nos objetos ou privilégios
+  `ANY` de objeto (testado: `SELECT ANY DICTIONARY` não basta). Melhoria: ler `DBA_` quando houver acesso.
+- `oradiag checar` (regras de qualidade para CI) não foi feito.
+- Não executados por falta de infraestrutura: 19c, C#/PowerShell, ORDS, AQ, TLS, LDAP, RAC, JasperReports,
+  e-mail, DataGrip/SQL Developer (descritos e marcados no texto).
+- CI no GitHub Actions criado mas ainda não visto rodando no GitHub (primeiro push dispara).
 
 ## 6. Próximos passos (ordem recomendada)
 
