@@ -7895,6 +7895,7 @@
     "4. Rascunhos parciais (escritos por fluxos paralelos interrompidos pelo limite de uso)",
     "5. Falhas reais na base existente (lista do 21c)",
     "5b. Concluído na sessão de 2026-11-28 (continuação)",
+    "5c. Estado em 2026-11-29 (fim da sessão de evolução)",
     "6. Próximos passos (ordem recomendada)",
     "7. Como reproduzir o laboratório de validação"
    ],
@@ -9316,10 +9317,20 @@
    ]
   },
   {
-   "caminho": "testes/resultados/21c-xe-2026-11-28.md",
+   "caminho": "testes/resultados/21c-xe-21.3.md",
    "area": "testes",
    "titulo": "Resultado da execução — Oracle Database 21c Express Edition Release 21.0.0.0.0 - Production Version 21.3.0.0.0",
-   "resumo": "Scripts: 184 · ok 147 · aviso 3 · falha 34 · não executados 0",
+   "resumo": "Scripts: 245 · ok 229 · aviso 0 · falha 1 · não executados 15",
+   "secoes": [],
+   "links": [],
+   "sql": [],
+   "citado_por": []
+  },
+  {
+   "caminho": "testes/resultados/26ai-free-23.26.4.md",
+   "area": "testes",
+   "titulo": "Resultado da execução — Oracle AI Database 26ai Free Release 23.26.4.0.0 - Develop, Learn, and Run for F ree Version 23.26.4.0.0",
+   "resumo": "Scripts: 245 · ok 229 · aviso 0 · falha 1 · não executados 15",
    "secoes": [],
    "links": [],
    "sql": [],

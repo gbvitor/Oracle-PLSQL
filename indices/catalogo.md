@@ -2,7 +2,7 @@
 
 # Catálogo de todos os documentos
 
-296 documentos em ordem alfabética, com o resumo de cada um. Use a busca do navegador (Ctrl+F) para achar um assunto. Versão estruturada, com links de entrada e saída de cada documento: [catalogo.json](catalogo.json).
+297 documentos em ordem alfabética, com o resumo de cada um. Use a busca do navegador (Ctrl+F) para achar um assunto. Versão estruturada, com links de entrada e saída de cada documento: [catalogo.json](catalogo.json).
 
 ## Mais citados
 
@@ -273,7 +273,8 @@ Os documentos para onde mais caminhos levam — bons pontos de partida e de revi
 - **[Referências (índice de `referencias`)](../referencias/README.md)** — Material de consulta rápida: a forma dos comandos, as máscaras de formato, os erros mais comuns e os termos. A explicação de cada item está na seção indicada.
 - **[REGEXP_LIKE](../03-expressoes-e-condicoes/13-regexp-like.md)** — Verdadeiro se o texto contém uma ocorrência da expressão regular. É uma **condição** (vai no `WHERE`, `CASE`, `CHECK`), não uma função que devolve valor. As funções `REGEXP_SUBSTR`, `REGEXP_INSTR`, `REGEXP_REPLACE` e `REGEXP_COUNT` estão na seção 04.
 - **[Relatórios: JasperReports e afins](../19-automacao-e-dados/07-relatorios.md)** — Num relatório — JasperReports, Oracle Reports/BI Publisher, Crystal, um relatório de ERP — o **SQL é o contrato**: ele decide quais linhas entram, como os valores são calculados e quanto o banco trabalha. O layout só apresenta. Por isso o SQL do relatório merece o mesmo cuidado de qualquer…
-- **[Resultado da execução — Oracle Database 21c Express Edition Release 21.0.0.0.0 - Production Version 21.3.0.0.0](../testes/resultados/21c-xe-2026-11-28.md)** — Scripts: 184 · ok 147 · aviso 3 · falha 34 · não executados 0
+- **[Resultado da execução — Oracle AI Database 26ai Free Release 23.26.4.0.0 - Develop, Learn, and Run for F ree Version 23.26.4.0.0](../testes/resultados/26ai-free-23.26.4.md)** — Scripts: 245 · ok 229 · aviso 0 · falha 1 · não executados 15
+- **[Resultado da execução — Oracle Database 21c Express Edition Release 21.0.0.0.0 - Production Version 21.3.0.0.0](../testes/resultados/21c-xe-21.3.md)** — Scripts: 245 · ok 229 · aviso 0 · falha 1 · não executados 15
 - **[RETURNING INTO](../02-clausulas/12-returning-into.md)** — Devolve valores das linhas afetadas por um `INSERT`, `UPDATE` ou `DELETE`, no mesmo comando, sem precisar de um `SELECT` depois.
 - **[Roteiro de descoberta de um schema desconhecido](../10-dicionario-de-dados/10-roteiro-de-descoberta.md)** — Situação: você recebeu acesso a um banco que não conhece (um sistema legado, um ERP, a base de um fornecedor) e precisa entender o que há ali antes de escrever a primeira consulta. O dicionário responde quase tudo sem abrir nenhum documento. O script deste tópico roda o roteiro inteiro sobre um…
 - **[SAMPLE e Flashback Query](../02-clausulas/13-sample-e-flashback-query.md)** — Duas extensões do `FROM`: uma lê só uma parte da tabela, a outra lê a tabela como ela estava no passado.
