@@ -172,6 +172,8 @@ independente feita (14 arquivos, nenhum erro grave, 13 ajustes aplicados).
 
 **Estabilização, etapa 16:** CI #33 aprovou catálogo (300 documentos), documentação, unitários e 21c. No 26ai, playbook 09 deixou o job TMP_PB09_ESPERA e o executor bloqueou os seguintes. O código anterior dependia de auto_drop e ausência em running_jobs, insuficiente como prova de conclusão. Revisão: auto_drop FALSE, observar lock e espera, exigir recusa de WAIT, comprovar SUCCEEDED dos dois jobs e ausência de execução, remover explicitamente sem força. A causa interna não foi medida; reexecução pendente. Auditoria final de dependências e confidencialidade ainda não encerrada.
 
+**Estabilização, etapa 17:** CI #34: catálogo, documentação, unitários e 21c aprovados; playbook 09 falhou em 26ai com retorno 1 e FALHOU após 21,2 s. A causa interna não foi comprovada. A demonstração Scheduler passa a manual; o teste automatizado substituto usa três conexões, quatro consultas do próprio playbook, bloqueio TX real, WAIT 2, cadeia, objeto, linha e rollback. Sem alteração do avaliador. Novo teste aguarda CI; 245 unidades SQL (229 automáticas, 16 manuais), 17 integrações previstas por banco. Auditoria de dependências/confidencialidade ainda pendente.
+
 ## 6. Próximos passos vigentes
 
 1. Confirmar CI do catálogo e documentação consolidada; corrigir divergências sem ignorar verificações.

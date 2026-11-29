@@ -4,9 +4,11 @@
 -- Seção   : playbooks
 -- Versão  : 19c (DBMS_SESSION.SLEEP exige 18c+)
 -- Requer  : usuário de estudo com SELECT ANY DICTIONARY (00-ambiente); CREATE JOB
--- Teste   : automatico
--- Validado: revisão da sincronização pendente de CI.
+-- Teste   : manual — demonstração dependente do Scheduler; o CI usa três conexões Oracle controladas (test_pb09.py)
+-- Validado: CI #34 passou em 21c, falhou em 26ai; demonstração manual não homologada integralmente.
 --
+-- Execute apenas em laboratório descartável. Se uma verificação falhar, não
+-- reutilize o schema sem investigar os objetos e jobs temporários remanescentes.
 -- Para rodar sozinho, sem abrir outras sessões, a cadeia de bloqueio é montada
 -- por dois jobs do scheduler:
 --   TMP_PB09_SEGURA : atualiza o cliente 1, NÃO faz commit e dorme 45 s
@@ -113,6 +115,7 @@ END;
 -- Esperado: a sessão do FATURAMENTO, evento enq: TX - row lock contention,
 --           blocking_session = SID da FERRAMENTA_GUI
 -- -----------------------------------------------------------------------------
+-- PB09_QUERY_ESPERA
 SELECT s.sid, s.module, s.action, s.event, s.blocking_session, s.seconds_in_wait
   FROM v$session s
  WHERE s.blocking_session IS NOT NULL
@@ -127,6 +130,7 @@ SELECT s.sid, s.module, s.action, s.event, s.blocking_session, s.seconds_in_wait
 --   FERRAMENTA_GUI  (topo)
 --     FATURAMENTO   enq: TX - row lock contention
 -- -----------------------------------------------------------------------------
+-- PB09_QUERY_ARVORE
 WITH s AS (SELECT sid, serial#, status, module, event, blocking_session, last_call_et
              FROM v$session WHERE username = USER)
 SELECT LPAD(' ', 2 * (LEVEL - 1)) || module AS arvore, sid, status, event, last_call_et
@@ -140,6 +144,7 @@ CONNECT BY PRIOR sid = blocking_session;
 -- Esperado: TMP_PB09_CLIENTES travada (modo 3, row-X) pelas duas sessões;
 --           ROW_WAIT_OBJ# do waiter aponta a tabela e o ROWID dá o cliente 1
 -- -----------------------------------------------------------------------------
+-- PB09_QUERY_OBJETO
 SELECT lo.session_id AS sid, s.module, o.object_name,
        DECODE(lo.locked_mode, 2, 'row-S (SS)', 3, 'row-X (SX)', 4, 'share', 5, 'S/Row-X', 6, 'exclusive',
               TO_CHAR(lo.locked_mode)) AS locked_mode
@@ -148,6 +153,7 @@ SELECT lo.session_id AS sid, s.module, o.object_name,
   JOIN v$session s ON s.sid = lo.session_id
  ORDER BY lo.session_id;
 
+-- PB09_QUERY_LINHA
 SELECT s.module, o.object_name, c.id_cliente, c.nome
   FROM v$session s
   JOIN user_objects o ON o.object_id = s.row_wait_obj#

@@ -2,7 +2,7 @@
 
 "O sistema travou" muitas vezes não é lentidão: é uma sessão **esperando** outra liberar uma linha. O Oracle não trava leitura (consistência de leitura), mas duas gravações na mesma linha esperam uma pela outra até `COMMIT` ou `ROLLBACK`. Este playbook acha o topo da cadeia, o objeto e a linha, e organiza a decisão de encerrar uma sessão — que é uma decisão de negócio, não só técnica.
 
-Script: [09-sessoes-e-bloqueios.sql](09-sessoes-e-bloqueios.sql) — monta a cadeia com dois jobs do scheduler, para rodar sem abrir outras sessões. Passo a passo com sessões manuais: [locks e bloqueios](../13-administracao/07-locks-e-bloqueios.md).
+Script: [09-sessoes-e-bloqueios.sql](09-sessoes-e-bloqueios.sql) — demonstração manual em laboratório descartável com dois jobs do Scheduler; sua execução depende do agendamento simultâneo. Passo a passo com sessões manuais: [locks e bloqueios](../13-administracao/07-locks-e-bloqueios.md).
 
 ## Sintoma típico
 
@@ -79,7 +79,7 @@ Prefira `ALTER SYSTEM CANCEL SQL` `[18c+]` quando o problema é um comando em ex
 
 ## Validação
 
-No laboratório automatizado, a revisão exige observar a trava do primeiro job, a espera do segundo e a conclusão registrada de ambos antes de remover os jobs explicitamente, sem auto_drop e sem força. Ausência de linhas em USER_SCHEDULER_RUNNING_JOBS isoladamente não prova conclusão. O CI #33 observou o resíduo TMP_PB09_ESPERA em 26ai; a janela de sincronização é uma hipótese baseada no código, não uma causa interna comprovada. Nova execução pendente.
+A demonstração com Scheduler exige observar o lock e a espera e confirmar SUCCEEDED dos dois jobs antes da remoção explícita. O CI #33 observou resíduo de job no 26ai; no #34, uma asserção falhou nessa versão, mas o 21c passou. A causa interna não foi comprovada. A demonstração passa a ser manual; não está integralmente homologada no 26ai. A validação automatizada é substituída por test_pb09.py, que mantém o bloqueador aberto até a observação do waiter, usa as quatro consultas deste script, exige recusa de FOR UPDATE WAIT 2, confirma objeto, cadeia, linha e rollback e usa três conexões reais. Não testa o agendamento simultâneo de jobs. Novo teste ainda aguarda CI. A contagem do executor passa a 229 unidades automáticas e 16 manuais.
 
 - `V$SESSION` sem waiters em `enq: TX` para o objeto.
 - O processo que esperava terminou (ou foi reexecutado) com sucesso.

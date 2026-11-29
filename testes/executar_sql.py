@@ -320,6 +320,8 @@ def main() -> int:
         marca = {"ok": "✔", "aviso": "~", "falha": "✘", "ignorado": "·", "bloqueado": "·"}[r.situacao]
         extra = " ".join(r.erros_inesperados + r.observacoes + r.objetos_restantes[:3])
         print(f"{marca} {rel} ({r.segundos}s) {extra}", flush=True)
+        if r.situacao == "falha" and r.trecho:
+            print("Trecho da saída (laboratório fictício):\n" + r.trecho, flush=True)
 
     saida = Path(args.saida)
     saida.mkdir(parents=True, exist_ok=True)

@@ -16,6 +16,7 @@ Base de expansão: branch original do Claude. Estabilização independente: bran
 ### Corrigido e reforçado
 
 - Executor: classificação de erros, evidência de timeout, inventário obrigatório, detecção de resíduos, dados alterados, remoções e novos objetos inválidos.
+- Playbook 09: demonstração Scheduler classificada como manual após falhas intermitentes no 26ai; validação automatizada substituída por teste de três conexões reais com as consultas do próprio playbook. Nova integração pendente; não comprova agendamento simultâneo.
 - Flashback: delimitação do SCN no playbook 10 após reprodução experimental de consumo excessivo de TEMP; não se comprovou o mecanismo interno nem a ocorrência em 19c.
 - Laboratório: porta Compose restrita ao localhost, senha administrativa obrigatória, preparação recusa usuário existente e exige autorização de laboratório descartável.
 - Perfis opcionais separados de desenvolvimento, integração, diagnóstico e agente; testes positivos e negativos nos dois bancos.
