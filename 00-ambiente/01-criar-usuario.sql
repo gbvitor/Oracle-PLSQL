@@ -23,8 +23,12 @@ GRANT CREATE SESSION,
       CREATE PROCEDURE,
       CREATE TRIGGER,
       CREATE TYPE,
-      CREATE JOB
+      CREATE JOB,
+      CREATE DATABASE LINK
    TO estudo;
+
+-- CREATE DATABASE LINK: link privado de loopback usado em 17-conectividade/08.
+-- Em produção, link de banco é decisão de segurança (guarda credencial do remoto).
 
 -- Leitura do dicionário de dados e das visões V$ (seções 10, 11 e 13).
 GRANT SELECT_CATALOG_ROLE TO estudo;

@@ -41,3 +41,7 @@ Encerrar a sessão do sistema operacional (`kill -9` no processo) é último rec
 - [Database Administrator's Guide — Terminating Sessions](https://docs.oracle.com/en/database/oracle/oracle-database/19/admin/managing-processes.html)
 - [SQL Language Reference — ALTER SYSTEM (KILL SESSION, CANCEL SQL)](https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/ALTER-SYSTEM.html)
 - [Database Reference — V$SESSION](https://docs.oracle.com/en/database/oracle/oracle-database/19/refrn/V-SESSION.html)
+
+## Veja também
+
+- Como a aplicação se identifica na sessão (`CLIENT_IDENTIFIER`, module, action) e o estado que sobrevive no pool: [identidade e instrumentação](../17-conectividade/07-identidade-e-instrumentacao.md), [connection pools](../17-conectividade/06-connection-pools.md).

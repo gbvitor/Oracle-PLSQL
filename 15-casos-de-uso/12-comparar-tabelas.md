@@ -50,3 +50,4 @@ Mudanças aplicadas na cópia B: cliente 1 com limite 55.000; cliente 3 ganhou e
 ## Veja também
 
 - Para comparar **estrutura** (objetos, colunas, código) entre schemas ou ambientes, e não dados: [oradiag diff](../kit/oradiag/README.md).
+- Comparar via database link entre homologação e produção: riscos de segurança e de transação distribuída em [database links](../17-conectividade/08-database-links.md).
