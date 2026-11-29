@@ -5,11 +5,11 @@
 -- Versão  : 19c (DBMS_SESSION.SLEEP exige 18c+)
 -- Requer  : usuário de estudo com SELECT ANY DICTIONARY (00-ambiente); CREATE JOB
 -- Teste   : automatico
--- Validado: 21c XE 21.3 e 26ai Free 23.26.4 (2026-11-28)
+-- Validado: revisão da sincronização pendente de CI.
 --
 -- Para rodar sozinho, sem abrir outras sessões, a cadeia de bloqueio é montada
 -- por dois jobs do scheduler:
---   TMP_PB09_SEGURA : atualiza o cliente 1, NÃO faz commit e dorme 30 s
+--   TMP_PB09_SEGURA : atualiza o cliente 1, NÃO faz commit e dorme 45 s
 --                     (a "transação esquecida aberta numa ferramenta gráfica");
 --   TMP_PB09_ESPERA : tenta atualizar o mesmo cliente e fica esperando.
 -- Esta sessão diagnostica. A parte 4 provoca ORA-30006 (21c) ou ORA-00054 +
@@ -17,6 +17,7 @@
 -- O passo a passo com sessões manuais está em 13-administracao/07-locks-e-bloqueios.sql.
 -- =============================================================================
 
+SET SERVEROUTPUT ON SIZE UNLIMITED
 SET LINESIZE 220
 COLUMN arvore        FORMAT A34
 COLUMN event         FORMAT A30 TRUNCATED
@@ -42,15 +43,37 @@ BEGIN
                             DBMS_APPLICATION_INFO.SET_MODULE('FERRAMENTA_GUI', 'edicao manual');
                             UPDATE tmp_pb09_clientes SET limite_credito = limite_credito + 1
                              WHERE id_cliente = 1;
-                            DBMS_SESSION.SLEEP(30);
+                            DBMS_SESSION.SLEEP(45);
                             ROLLBACK;
                          END;]',
+        auto_drop  => FALSE,
         enabled    => TRUE);
 END;
 /
 
--- Dá tempo de o primeiro job pegar a trava antes do segundo começar.
-EXEC DBMS_SESSION.SLEEP(4)
+-- Confirma que o primeiro job adquiriu uma trava na tabela didática.
+-- Uma sessão iniciada não é, por si só, evidência de lock.
+WHENEVER SQLERROR EXIT FAILURE ROLLBACK
+DECLARE
+    v_n PLS_INTEGER := 0;
+BEGIN
+    FOR i IN 1 .. 30 LOOP
+        SELECT COUNT(*) INTO v_n
+          FROM v$locked_object lo
+          JOIN user_objects o ON o.object_id = lo.object_id
+          JOIN v$session s ON s.sid = lo.session_id
+         WHERE o.object_name = 'TMP_PB09_CLIENTES'
+           AND s.username = USER
+           AND s.module = 'FERRAMENTA_GUI'
+           AND lo.locked_mode = 3;
+        EXIT WHEN v_n > 0;
+        DBMS_SESSION.SLEEP(1);
+    END LOOP;
+    IF v_n = 0 THEN
+        RAISE_APPLICATION_ERROR(-20931, 'FALHOU: lock do primeiro job nao observado');
+    END IF;
+END;
+/
 
 BEGIN
     DBMS_SCHEDULER.CREATE_JOB(
@@ -62,6 +85,7 @@ BEGIN
                              WHERE id_cliente = 1;
                             ROLLBACK;
                          END;]',
+        auto_drop  => FALSE,
         enabled    => TRUE);
 END;
 /
@@ -73,10 +97,14 @@ DECLARE
 BEGIN
     FOR i IN 1 .. 20 LOOP
         SELECT COUNT(*) INTO v_n FROM v$session
-         WHERE module = 'FATURAMENTO' AND blocking_session IS NOT NULL;
+         WHERE username = USER AND module = 'FATURAMENTO'
+           AND blocking_session_status = 'VALID' AND blocking_session IS NOT NULL;
         EXIT WHEN v_n > 0;
         DBMS_SESSION.SLEEP(1);
     END LOOP;
+    IF v_n = 0 THEN
+        RAISE_APPLICATION_ERROR(-20932, 'FALHOU: espera do segundo job nao observada');
+    END IF;
 END;
 /
 
@@ -136,22 +164,51 @@ SELECT s.module, o.object_name, c.id_cliente, c.nome
 --           ORA-40097 e o id da transação que segura a linha (Testado: a
 --           mensagem mudou entre versões; trate os dois códigos no código)
 -- -----------------------------------------------------------------------------
-SELECT id_cliente FROM tmp_pb09_clientes WHERE id_cliente = 1 FOR UPDATE WAIT 2;
+-- O erro de espera é intencional; os demais erros não são aceitos.
+-- O bloco exige que a tentativa seja recusada e não retém eventual lock.
+DECLARE
+    v_id NUMBER;
+BEGIN
+    BEGIN
+        SELECT id_cliente INTO v_id FROM tmp_pb09_clientes
+         WHERE id_cliente = 1 FOR UPDATE WAIT 2;
+        ROLLBACK;
+        RAISE_APPLICATION_ERROR(-20933, 'FALHOU: lock esperado nao impediu SELECT FOR UPDATE');
+    EXCEPTION
+        WHEN OTHERS THEN
+            IF SQLCODE NOT IN (-30006, -54) THEN
+                RAISE;
+            END IF;
+            DBMS_OUTPUT.PUT_LINE('Espera limitada confirmada: ' || SQLERRM);
+            ROLLBACK;
+    END;
+END;
+/
 
 -- -----------------------------------------------------------------------------
--- 5. Espera os jobs terminarem (o primeiro faz ROLLBACK aos 30 s e libera o
---    segundo). Num caso real, este é o momento da decisão: esperar, pedir ao
---    dono da sessão para concluir, ou encerrar a sessão (ALTER SYSTEM KILL
---    SESSION, exige privilégio de DBA e desfaz a transação inteira dela).
+-- 5. Exige conclusão registrada dos dois jobs e ausência de execução ativa.
+-- RUNNING_JOBS vazio isoladamente não prova que um job terminou.
+-- Sem auto_drop: os objetos persistem até a remoção explícita.
 -- -----------------------------------------------------------------------------
 DECLARE
-    v_n PLS_INTEGER;
+    v_n PLS_INTEGER := 0;
+    v_running PLS_INTEGER := 0;
 BEGIN
-    FOR i IN 1 .. 60 LOOP
-        SELECT COUNT(*) INTO v_n FROM user_scheduler_running_jobs WHERE job_name LIKE 'TMP_PB09%';
-        EXIT WHEN v_n = 0;
+    FOR i IN 1 .. 75 LOOP
+        SELECT COUNT(DISTINCT job_name) INTO v_n
+          FROM user_scheduler_job_run_details
+         WHERE job_name IN ('TMP_PB09_SEGURA', 'TMP_PB09_ESPERA')
+           AND status = 'SUCCEEDED'
+           AND log_date >= TO_TIMESTAMP_TZ(:t_inicio, 'YYYY-MM-DD HH24:MI:SS.FF TZH:TZM');
+        SELECT COUNT(*) INTO v_running
+          FROM user_scheduler_running_jobs
+         WHERE job_name IN ('TMP_PB09_SEGURA', 'TMP_PB09_ESPERA');
+        EXIT WHEN v_n = 2 AND v_running = 0;
         DBMS_SESSION.SLEEP(1);
     END LOOP;
+    IF v_n <> 2 OR v_running <> 0 THEN
+        RAISE_APPLICATION_ERROR(-20934, 'FALHOU: conclusao dos dois jobs nao comprovada');
+    END IF;
 END;
 /
 
@@ -164,6 +221,12 @@ SELECT c.limite_credito - o.limite_credito AS diferenca
  WHERE c.id_cliente = 1;
 
 -- -----------------------------------------------------------------------------
--- Limpeza (os jobs têm auto_drop: somem sozinhos ao terminar)
+-- Limpeza explícita, sem forçar parada de job em execução.
 -- -----------------------------------------------------------------------------
+BEGIN
+    DBMS_SCHEDULER.DROP_JOB('TMP_PB09_ESPERA', force => FALSE);
+    DBMS_SCHEDULER.DROP_JOB('TMP_PB09_SEGURA', force => FALSE);
+END;
+/
 DROP TABLE tmp_pb09_clientes PURGE;
+WHENEVER SQLERROR CONTINUE

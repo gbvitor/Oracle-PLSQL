@@ -170,6 +170,8 @@ independente feita (14 arquivos, nenhum erro grave, 13 ajustes aplicados).
 
 **Estabilização, etapa 15 (AUD-015/016):** CI #32 (c532242) aprovado integralmente, incluindo os três testes do kit 05 e as nove novas verificações do executor. Catálogo atualizado a partir das entradas existentes e documentos alterados; backlinks recalculados e verificação oficial do gerador incluída no CI. Changelog e estado vigente consolidados. Verificação após o commit pendente; nenhuma tag, release ou merge. Licenças existentes preservadas.
 
+**Estabilização, etapa 16:** CI #33 aprovou catálogo (300 documentos), documentação, unitários e 21c. No 26ai, playbook 09 deixou o job TMP_PB09_ESPERA e o executor bloqueou os seguintes. O código anterior dependia de auto_drop e ausência em running_jobs, insuficiente como prova de conclusão. Revisão: auto_drop FALSE, observar lock e espera, exigir recusa de WAIT, comprovar SUCCEEDED dos dois jobs e ausência de execução, remover explicitamente sem força. A causa interna não foi medida; reexecução pendente. Auditoria final de dependências e confidencialidade ainda não encerrada.
+
 ## 6. Próximos passos vigentes
 
 1. Confirmar CI do catálogo e documentação consolidada; corrigir divergências sem ignorar verificações.

@@ -79,6 +79,8 @@ Prefira `ALTER SYSTEM CANCEL SQL` `[18c+]` quando o problema é um comando em ex
 
 ## Validação
 
+No laboratório automatizado, a revisão exige observar a trava do primeiro job, a espera do segundo e a conclusão registrada de ambos antes de remover os jobs explicitamente, sem auto_drop e sem força. Ausência de linhas em USER_SCHEDULER_RUNNING_JOBS isoladamente não prova conclusão. O CI #33 observou o resíduo TMP_PB09_ESPERA em 26ai; a janela de sincronização é uma hipótese baseada no código, não uma causa interna comprovada. Nova execução pendente.
+
 - `V$SESSION` sem waiters em `enq: TX` para o objeto.
 - O processo que esperava terminou (ou foi reexecutado) com sucesso.
 - Os dados da transação encerrada conferidos: o que precisa ser refeito?
