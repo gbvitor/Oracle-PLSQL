@@ -73,7 +73,7 @@ O laboratório automatizado utiliza Oracle XE 21c e Oracle AI Database Free 26ai
 
 ## Estado da validação
 
-Última referência de CI integral aprovada: [execução #32](https://github.com/gbvitor/Oracle-PLSQL/actions/runs/46287985728), commit `c532242`, Oracle 21c XE e 26ai Free. Cada banco avaliou 245 unidades SQL (230 executadas e 15 manuais), sem falhas; 30 testes unitários do executor, 58 unitários do oradiag e 16 integrações em cada banco. A contagem não significa execução de toda funcionalidade (há guardas de versão). A evolução e os limites estão no [changelog](CHANGELOG.md). O 19c permanece alvo documental.
+Referência de CI funcional com contagens verificadas: [execução #35](https://github.com/gbvitor/Oracle-PLSQL/actions/runs/46294364636), commit `8bb1eed`, Oracle 21c XE e 26ai Free. Cada banco avaliou 245 unidades SQL (229 automáticas e 16 manuais), sem falhas; 30 testes unitários do executor, 58 unitários do oradiag e 17 integrações em cada banco. Validações funcionais #36–38 também aprovadas. A contagem não significa execução de toda funcionalidade (há guardas de versão). A evolução e os limites estão no [changelog](CHANGELOG.md). O 19c permanece alvo documental.
 
 ## Contribuir e manter
 
@@ -85,5 +85,7 @@ O laboratório automatizado utiliza Oracle XE 21c e Oracle AI Database Free 26ai
 ## Licença
 
 Os scripts e o código estão sob a licença [MIT](LICENSE). Os textos (`.md`) estão sob a [Creative Commons Atribuição 4.0 Internacional (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/deed.pt-br): podem ser copiados e adaptados, inclusive para uso comercial, desde que o autor seja citado.
+
+A distribuição contém fontes próprias e manifestos; não incorpora binários Oracle. Obtenha os drivers pelos canais oficiais e observe seus termos de licença, independentes das licenças deste projeto. Consulte a [política de segurança](.github/SECURITY.md). Oracle 19c permanece alvo documental até homologação efetiva.
 
 Repositório público: todos os dados são fictícios; nenhum exemplo usa estrutura, nome de tabela ou dado de sistema real de empresa.

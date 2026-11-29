@@ -54,7 +54,7 @@ jobs:
 
           historico=0
           atual=0
-          verificar historico "$GITHUB_WORKSPACE" git --log-opts="--all" || historico=$?
+          verificar historico "$GITHUB_WORKSPACE" git --log-opts="--all" --gitleaks-ignore-path=/src/.gitleaksignore || historico=$?
           verificar atual "$saida/tree" dir || atual=$?
           if [ "$historico" -ne 0 ] || [ "$atual" -ne 0 ]; then
             exit 1
@@ -69,18 +69,28 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - name: Verificar ausência de binários e arquivos compactados versionados
+        run: |
+          python3 - <<'PY'
+          import re, subprocess
+          arquivos = subprocess.check_output(["git", "ls-files", "-z"]).decode().split("\0")
+          extensao = re.compile(r"\.(jar|war|ear|dll|nupkg|snupkg|exe|so(?:\.\d+)*|dylib|class|zip|tar|gz|tgz|7z|rar|whl|deb|rpm)$", re.I)
+          suspeitos = [p for p in arquivos if extensao.search(p)]
+          print("Arquivos versionados com extensões de binário/pacote:", len(suspeitos))
+          if suspeitos:
+              raise SystemExit("A distribuição é de fontes e manifestos; revisar arquivos candidatos antes de publicar.")
+          PY
       - name: Vulnerabilidades e inventário de licenças
         run: |
           docker pull "$OSV_IMAGE"
           docker run --rm -v "$GITHUB_WORKSPACE:/src:ro" \
             "$OSV_IMAGE" scan source --recursive --licenses /src
-      - name: Identificar licenças ainda não classificadas
-        # Filtro diagnóstico, não política de licenciamento aprovada.
-        # Lista somente identificadores SPDX observados no primeiro inventário.
-        # Qualquer divergência permanece bloqueante até revisão humana.
-        if: always()
+      - name: Verificar licenças no escopo de distribuição aprovado
+        # Somente três exceções de licença por pacote, versão e ecossistema.
+        # Vulnerabilidades continuam verificadas; o inventário sem exceções acima permanece visível.
+        if: success()
         run: |
           set -euo pipefail
           docker run --rm -v "$GITHUB_WORKSPACE:/src:ro" \
-            "$OSV_IMAGE" scan source --recursive \
+            "$OSV_IMAGE" scan source --recursive --config=/src/.github/osv-licencas.toml \
             --licenses="MIT,BSD-3-Clause,Apache-2.0,UPL-1.0,MIT-0,PSF-2.0,BSD-2-Clause,0BSD,CC0-1.0,Zlib" /src

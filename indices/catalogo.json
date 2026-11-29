@@ -8011,6 +8011,7 @@
     "Licença"
    ],
    "links": [
+    ".github/SECURITY.md",
     "00-ambiente/README.md",
     "01-fundamentos/README.md",
     "02-clausulas/README.md",

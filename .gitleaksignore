@@ -1,0 +1,3 @@
+# Aprovado pelo mantenedor em 2026-11-29: literal fictício do teste Compose, removido em 87cfb83.
+# Exceção restrita ao commit, arquivo, regra e linha; não abrange a árvore atual.
+b6aad424e8247310f7f015a0fc7758f81cc53211:.github/workflows/validacao.yml:generic-api-key:39

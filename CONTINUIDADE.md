@@ -182,6 +182,8 @@ independente feita (14 arquivos, nenhum erro grave, 13 ajustes aplicados).
 
 **Estabilização, etapa 21:** CI funcional #38 (a4e4b1e) aprovado. Relatório local do Claude reproduziu o alerta de Gitleaks e classificou o literal do teste de configuração Compose como fictício; leitura do workflow confirma uso somente em config. Substituído por valor efêmero, sem alterar histórico ou ignorar alertas. UCP na versão exata: POM FUTC e texto distinto embutido no JAR, conforme relatório externo; SHA-1 conferidos pelo auditor, valores não fornecidos. Licenças Oracle ainda exigem aprovação de escopo. Próximo CI deve verificar a árvore atual; histórico e licenças permanecem bloqueantes até decisão do mantenedor. Nenhuma exceção, tag, release ou merge.
 
+**Estabilização, etapa 22 (decisões aprovadas em 29/11/2026):** auditoria #4 confirmou zero achados na árvore atual e um no histórico. Mantenedor aprovou exceção histórica individual Gitleaks, distribuição somente de fontes próprias e manifestos sem binários Oracle, e 19c como alvo documental até homologação. Fingerprint reconstruído a partir dos metadados verificados e do código oficial v8.30.1, correspondência ainda depende do CI. Gate de licenças com exceções exclusivamente para os três pacotes Oracle nas versões identificadas, sem ignorar vulnerabilidades; inventário sem exceções mantido, controle por extensão de binários/compactados versionados. Não há aprovação jurídica de redistribuição de drivers. Merge, tag e publicação continuam não autorizados. Validação funcional #39 ainda em execução na consulta; novo CI pendente.
+
 ## 6. Próximos passos vigentes
 
 1. Confirmar CI do catálogo e documentação consolidada; corrigir divergências sem ignorar verificações.
