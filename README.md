@@ -56,7 +56,7 @@ Base de estudo, consulta e resolução de problemas sobre Oracle Database: SQL, 
 | Pasta | Conteúdo |
 |---|---|
 | [Playbooks](playbooks/README.md) | Investigação por sintoma: estrutura desconhecida, dependências e versão, divergência de dados, estoque, operações entre empresas, duplicidades, erros, lentidão, bloqueios, permissões, cálculos, implantação |
-| [Kit](kit/README.md) | Scripts de diagnóstico somente leitura e o `oradiag` (snapshot, diff e documentação de schema) |
+| [Kit](kit/README.md) | Scripts de diagnóstico somente leitura e o `oradiag` (snapshot, diff, documentação de schema, DDL e checagem estrutural) |
 | [Referências](referencias/README.md) | Folhas de consulta, máscaras de formato, erros ORA-, glossário bilíngue |
 | [Índices](indices/README.md) | Trilhas, índice por problema, catálogo A–Z e `catalogo.json` |
 
@@ -70,6 +70,10 @@ Base de estudo, consulta e resolução de problemas sobre Oracle Database: SQL, 
 | `[legado]` | Sintaxe antiga, para ler código existente |
 
 O laboratório automatizado utiliza Oracle XE 21c e Oracle AI Database Free 26ai (release 23.26). Há imagens oficiais Oracle Database 19c Enterprise Edition no Oracle Container Registry, sujeitas aos termos aplicáveis; não são uma edição Free/XE equivalente ao laboratório atual. Não há execução comprovada em 19c. O CI em versões posteriores não certifica compatibilidade retroativa.
+
+## Estado da validação
+
+Última referência de CI integral aprovada: [execução #32](https://github.com/gbvitor/Oracle-PLSQL/actions/runs/46287985728), commit `c532242`, Oracle 21c XE e 26ai Free. Cada banco avaliou 245 unidades SQL (230 executadas e 15 manuais), sem falhas; 30 testes unitários do executor, 58 unitários do oradiag e 16 integrações em cada banco. A contagem não significa execução de toda funcionalidade (há guardas de versão). A evolução e os limites estão no [changelog](CHANGELOG.md). O 19c permanece alvo documental.
 
 ## Contribuir e manter
 

@@ -2,7 +2,7 @@
 
 # Catálogo de todos os documentos
 
-297 documentos em ordem alfabética, com o resumo de cada um. Use a busca do navegador (Ctrl+F) para achar um assunto. Versão estruturada, com links de entrada e saída de cada documento: [catalogo.json](catalogo.json).
+300 documentos em ordem alfabética, com o resumo de cada um. Use a busca do navegador (Ctrl+F) para achar um assunto. Versão estruturada, com links de entrada e saída de cada documento: [catalogo.json](catalogo.json).
 
 ## Mais citados
 
@@ -13,16 +13,16 @@ Os documentos para onde mais caminhos levam — bons pontos de partida e de revi
 - [Plano real: DBMS_XPLAN.DISPLAY_CURSOR e GATHER_PLAN_STATISTICS](../11-performance/03-display-cursor.md) — citado por 17
 - [Sessões: identificar, monitorar e encerrar](../13-administracao/06-sessoes.md) — citado por 17
 - [17 — Conectividade e sessões](../17-conectividade/README.md) — citado por 17
+- [oradiag — snapshot, comparação e documentação de schemas](../kit/oradiag/README.md) — citado por 17
 - [SQL dinâmico: EXECUTE IMMEDIATE, bind variables, DBMS_ASSERT e DBMS_SQL](../09-plsql-avancado/09-sql-dinamico.md) — citado por 16
 - [Direitos de execução: AUTHID DEFINER e CURRENT_USER](../09-plsql-avancado/14-authid.md) — citado por 16
 - [Playbooks de investigação](../playbooks/README.md) — citado por 16
+- [00 — Ambiente](../00-ambiente/README.md) — citado por 15
 - [Conversão implícita de tipos](../03-expressoes-e-condicoes/06-conversao-implicita.md) — citado por 15
-- [Rastreamento de erro: FORMAT_ERROR_BACKTRACE, FORMAT_CALL_STACK e UTL_CALL_STACK](../09-plsql-avancado/13-rastreamento-de-erro.md) — citado por 15
 - [09 — PL/SQL: avançado](../09-plsql-avancado/README.md) — citado por 15
 - [Privilégios de sistema e de objeto, roles, GRANT e REVOKE](../13-administracao/04-privilegios-e-roles.md) — citado por 15
 - [Princípios de integração com o Oracle (valem para qualquer linguagem)](../18-integracoes/01-principios.md) — citado por 15
 - [20 — Engenharia de software com banco de dados](../20-engenharia-de-software/README.md) — citado por 15
-- [00 — Ambiente](../00-ambiente/README.md) — citado por 14
 
 ## De A a Z
 
@@ -80,6 +80,7 @@ Os documentos para onde mais caminhos levam — bons pontos de partida e de revi
 - **[Catálogo de antipadrões em SQL e PL/SQL](../20-engenharia-de-software/06-antipadroes.md)** — Um antipadrão é uma solução que parece razoável, funciona no teste e cobra o preço depois: em produção, com volume, com concorrência, ou no dia da manutenção. Cada item abaixo traz o **sintoma** que leva a ele no código existente, **por que** é ruim, a **alternativa**, e a **exceção** em que ele…
 - **[Categorias de comando](../01-fundamentos/10-categorias-de-comando.md)** — A documentação da Oracle não usa DQL nem DCL. Ela divide os comandos em seis grupos:
 - **[Chamar serviços HTTP de dentro do banco](../18-integracoes/07-http-de-dentro-do-banco.md)** — O banco pode ser **cliente** HTTP: `UTL_HTTP` (nativo), `HTTPURITYPE` (leitura simples) e `APEX_WEB_SERVICE` (se o APEX estiver instalado). Útil para consultar um serviço de CEP, avisar um sistema, buscar cotação. Também é uma das decisões que mais causam incidente — leia a seção "Antes de usar"…
+- **[Changelog](../CHANGELOG.md)** — Mudanças relevantes do repositório e do oradiag. Os identificadores de versão do oradiag são independentes de tags/releases do repositório.
 - **[CI/CD para banco de dados](../20-engenharia-de-software/08-ci-cd.md)** — Integração contínua para banco significa: a cada mudança no repositório, **um banco descartável** recebe o código, compila, roda os testes e diz "aprovado" ou "reprovado" antes de alguém revisar. Entrega contínua é levar o mesmo pacote, já validado, pelos ambientes até produção, com o mínimo de…
 - **[CLAUDE](../CLAUDE.md)** — @AGENTS.md
 - **[Clientes sem compra no período (anti-join)](../15-casos-de-uso/05-anti-join.md)** — A equipe comercial quer a lista de clientes que **não compraram** em 2026, para uma ação de reativação, e a lista de quem comprou em 2025 mas não em 2026 (perdidos). Variações: produtos sem venda no mês, funcionários sem lançamento de ponto, notas sem título financeiro.
@@ -90,6 +91,7 @@ Os documentos para onde mais caminhos levam — bons pontos de partida e de revi
 - **[Como o Oracle executa uma consulta: parse, otimização, execução](../11-performance/01-como-o-oracle-executa.md)** — O que decide se o texto "já foi visto" é o **texto exato**: espaços, maiúsculas e comentários contam. `WHERE id = 1` e `WHERE id = 2` são duas instruções diferentes; `WHERE id = :id` é uma só, executada com valores diferentes. Por isso bind variable (tópico 07) é a principal regra de desempenho…
 - **[Comparação entre ambientes e checklist de revisão](../20-engenharia-de-software/10-comparacao-de-ambientes-e-checklist.md)** — "Em teste funciona, em produção não" quase sempre tem uma diferença concreta por trás: uma versão de objeto, um índice, um grant, um parâmetro NLS, um dado de configuração. Este tópico mostra **o que comparar** e **como comparar sem ferramenta paga**; termina com o checklist de revisão de…
 - **[Comparar duas tabelas e listar as diferenças](../15-casos-de-uso/12-comparar-tabelas.md)** — Duas versões da mesma tabela precisam ser comparadas: produção e homologação, antes e depois de uma carga, a tabela e o backup de ontem, o banco local e o remoto (por database link). A pergunta é sempre a mesma: **o que só existe de um lado, o que só existe do outro e o que mudou**.
+- **[Compatibilidade Oracle: versão, RU, edição e evidência](../referencias/06-compatibilidade-oracle.md)** — Oracle 19c é a referência documental do projeto. A versão principal não basta para afirmar compatibilidade: Release Update (RU), edição, COMPATIBLE, privilégios e licenciamento podem influenciar a disponibilidade de um recurso. Não confunda documentação com teste real.
 - **[Condições de comparação: =, <>, ANY, SOME, ALL](../03-expressoes-e-condicoes/07-comparacao-any-all.md)** — Valem para número, texto e data. Texto é comparado pelo valor binário dos caracteres (ou pela regra linguística, se `NLS_COMP = LINGUISTIC`), então `'a' > 'Z'` é verdadeiro. Qualquer comparação com NULL é desconhecida (seção 01, tópico 04).
 - **[Conexão: string de conexão, EZCONNECT, TNS, CONNECT e DISCONNECT](../12-sqlplus-sqlcl/01-conexao.md)** — No container do Oracle Free usado na seção 00:
 - **[CONNECT BY (consultas hierárquicas)](../02-clausulas/09-connect-by.md)** — Percorre dados em árvore guardados com auto-relacionamento (cada linha aponta para a "mãe"): organograma, árvore de categorias, estrutura de produto, plano de contas. É sintaxe própria do Oracle, existente muito antes do `WITH` recursivo, e ainda a mais usada em código Oracle.
@@ -97,7 +99,7 @@ Os documentos para onde mais caminhos levam — bons pontos de partida e de revi
 - **[Consistência de leitura e UNDO](../06-dml-e-transacoes/07-consistencia-de-leitura.md)** — No Oracle, uma consulta **nunca espera** por uma alteração em andamento e **nunca vê** dados não confirmados de outra sessão. Isso vale sem configuração e sem hint: é o comportamento padrão.
 - **[Constraints](../07-ddl-e-objetos/02-constraints.md)** — **Sempre dê nome.** Sem nome, o Oracle gera `SYS_C0012345`, que muda de ambiente para ambiente e não diz nada na mensagem de erro.
 - **[Constraints e chaves: USER_CONSTRAINTS, USER_CONS_COLUMNS e o mapa de FKs](../10-dicionario-de-dados/03-constraints-e-chaves.md)** — Cada `NOT NULL` vira uma constraint `C` com nome gerado (`SYS_C0012345`, `GENERATED = 'GENERATED NAME'`). No schema de exemplo, são 28 das 37 constraints `C`. Para listar só as regras de negócio, filtre `GENERATED = 'USER NAME'`, ou dê nome a toda constraint (seção 07, tópico 02).
-- **[Continuidade do trabalho de evolução do repositório](../CONTINUIDADE.md)** — Registro vivo para retomar a evolução do repositório (por pessoa ou agente de IA) sem repetir investigação. Atualizar a cada etapa concluída. Branch de trabalho: `claude/oracle-plsql-repo-architecture-gbb3yv` — **não fazer merge na `main` sem revisão humana**.
+- **[Continuidade do trabalho de evolução do repositório](../CONTINUIDADE.md)** — Registro vivo para retomar a evolução do repositório (por pessoa ou agente de IA) sem repetir investigação. Atualizar a cada etapa concluída. Branch original de expansão: `claude/oracle-plsql-repo-architecture-gbb3yv`. Branch de estabilização vigente: `review/oracle-plsql-stabilization` — **não…
 - **[Controle de erro em script: WHENEVER SQLERROR, WHENEVER OSERROR, ERRORLOGGING](../12-sqlplus-sqlcl/07-whenever-sqlerror.md)** — Por padrão, o SQL*Plus mostra o erro e **segue para o próximo comando**. Num script de deploy, isso significa que a tabela não foi criada, mas os 40 comandos seguintes rodam assim mesmo, falhando ou, pior, funcionando pela metade.
 - **[Convenções](../CONVENCOES.md)** — Cada seção é uma pasta numerada com um `README.md` que funciona como índice da seção. Cada tópico dentro dela tem um arquivo `.md` com a explicação e um ou mais scripts `.sql` com o mesmo prefixo numérico:
 - **[Conversão implícita de tipos](../03-expressoes-e-condicoes/06-conversao-implicita.md)** — Quando uma expressão mistura tipos (texto com número, texto com data), o Oracle converte um deles **automaticamente**. Funciona na maior parte das vezes, e por isso passa despercebido até dar errado.
@@ -222,7 +224,7 @@ Os documentos para onde mais caminhos levam — bons pontos de partida e de revi
 - **[Operadores aritméticos, concatenação e precedência](../03-expressoes-e-condicoes/01-operadores-e-precedencia.md)** — Para o resto e a parte inteira da divisão, há funções: `MOD(7, 2)` = 1, `TRUNC(7 / 2)` = 3. Divisão por zero dá ORA-01476.
 - **[Operadores de conjunto: UNION, UNION ALL, INTERSECT, MINUS](../05-consultas/06-operadores-de-conjunto.md)** — `UNION` precisa ordenar ou agrupar para eliminar repetidos: custa mais e pode esconder linhas que deveriam aparecer duas vezes. Use `UNION ALL` sempre que:
 - **[Oracle SQL e PL/SQL — central de referência](../README.md)** — Base de estudo, consulta e resolução de problemas sobre Oracle Database: SQL, PL/SQL, dicionário de dados, performance, administração, conectividade, integrações com outras linguagens, automação, engenharia de software de banco, ferramentas e IA aplicada. Em português do Brasil, com os termos…
-- **[oradiag — snapshot, comparação e documentação de schemas (índice de `kit`)](../kit/oradiag/README.md)** — Ferramenta de linha de comando em Python que lê o **dicionário de dados** de um schema Oracle e responde três perguntas do dia a dia:
+- **[oradiag — snapshot, comparação e documentação de schemas (índice de `kit`)](../kit/oradiag/README.md)** — Ferramenta de linha de comando em Python que lê o **dicionário de dados** de um schema Oracle e responde perguntas do dia a dia:
 - **[Ordem lógica de execução do SELECT](../01-fundamentos/09-ordem-logica-do-select.md)** — Um `SELECT` é escrito numa ordem e avaliado em outra. A ordem lógica, que define o que cada cláusula pode enxergar, é:
 - **[ORDER BY](../02-clausulas/06-order-by.md)** — Uma consulta sem `ORDER BY` devolve as linhas **em qualquer ordem**. Hoje pode sair na ordem de inserção, amanhã, depois de um índice novo, de uma estatística atualizada ou de execução paralela, não. `GROUP BY` e `DISTINCT` também não garantem ordem desde o 10g. Se a ordem importa, ela precisa…
 - **[ORDS — Oracle REST Data Services](../18-integracoes/08-ords.md)** — ORDS é a aplicação Java da Oracle que fica **entre o cliente HTTP e o banco**: recebe a requisição REST, executa SQL ou PL/SQL num pool de conexões e devolve JSON. É o caminho para expor tabelas, consultas e packages como API sem escrever um servidor em Node, Python ou Java. Gratuito (incluído…
@@ -234,6 +236,7 @@ Os documentos para onde mais caminhos levam — bons pontos de partida e de revi
 - **[Panorama honesto: onde a IA ajuda e onde falha em SQL e PL/SQL](../22-ia-aplicada/01-panorama.md)** — Modelos de linguagem (LLMs) escrevem SQL plausível muito rápido. **Plausível** é a palavra: o texto tem a forma certa, mas o modelo não conhece o seu banco, os seus dados nem as regras do seu negócio, a não ser pelo que você contar. Este tópico separa as tarefas em que a IA economiza tempo de…
 - **[Parâmetros de inicialização e NLS](../13-administracao/11-parametros-e-nls.md)** — O comportamento da instância é controlado por centenas de parâmetros (`SGA_TARGET`, `PROCESSES`, `OPEN_CURSORS`, `UNDO_RETENTION`, `OPTIMIZER_MODE`...), guardados no **spfile** e lidos na inicialização.
 - **[Particionamento (visão geral)](../07-ddl-e-objetos/11-particionamento.md)** — Uma tabela particionada é uma tabela lógica dividida em **partições** físicas, cada uma com parte das linhas, definida por uma **chave de particionamento**. Para quem consulta, continua sendo uma tabela só; por baixo, o Oracle pode ler só as partições necessárias e administrar cada uma…
+- **[Perfis de acesso — laboratório Oracle](../00-ambiente/perfis-de-acesso.md)** — O laboratório completo usa a conta ESTUDO, proprietária dos objetos, com privilégios amplos necessários para executar todos os exemplos. Essa conta **não é um perfil recomendado para produção, integração ou IA**. Os perfis opcionais abaixo não modificam a conta ESTUDO.
 - **[Pipelined table functions](../09-plsql-avancado/11-pipelined.md)** — Uma **table function** devolve uma coleção que o SQL consulta como se fosse tabela:
 - **[PIVOT e UNPIVOT `[11g+]`](../02-clausulas/10-pivot-unpivot.md)** — Partes:
 - **[Plano real: DBMS_XPLAN.DISPLAY_CURSOR e GATHER_PLAN_STATISTICS](../11-performance/03-display-cursor.md)** — `DISPLAY_CURSOR` mostra o plano de um cursor que **já executou** e está no shared pool: é o plano que a execução realmente usou. Com as estatísticas de execução ligadas, mostra também quantas linhas **de fato** passaram por cada etapa.

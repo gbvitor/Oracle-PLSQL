@@ -1,10 +1,14 @@
 # Continuidade do trabalho de evolução do repositório
 
 Registro vivo para retomar a evolução do repositório (por pessoa ou agente de IA) sem
-repetir investigação. Atualizar a cada etapa concluída. Branch de trabalho:
-`claude/oracle-plsql-repo-architecture-gbb3yv` — **não fazer merge na `main` sem revisão humana**.
+repetir investigação. Atualizar a cada etapa concluída. Branch original de expansão: `claude/oracle-plsql-repo-architecture-gbb3yv`.
+Branch de estabilização vigente: `review/oracle-plsql-stabilization` — **não fazer merge na `main` sem revisão humana**.
 
 Última atualização: 2026-11-29.
+
+## Estado vigente — leia primeiro
+
+A expansão 00–22, o glossário, os índices, os playbooks e o kit estão implementados. Último CI integral aprovado: [#32](https://github.com/gbvitor/Oracle-PLSQL/actions/runs/46287985728), commit `c532242`: Oracle 21c XE e 26ai Free, 245 unidades por banco (230 executadas e 15 manuais), zero falhas, 30 testes do executor, 58 unitários do oradiag e 16 integrações por banco. Oradiag 0.7.0, snapshot formato 4. O CI não certifica integridade total nem compatibilidade em 19c. Os registros antigos abaixo são histórico, não tarefas atuais. A release ainda não foi publicada; consulte [changelog](CHANGELOG.md).
 
 ## 1. Diagnóstico da base original (concluído — não refazer)
 
@@ -28,14 +32,14 @@ repetir investigação. Atualizar a cada etapa concluída. Branch de trabalho:
 | Manter 00–16; acrescentar 17–22 como novas seções numeradas | Continuidade da trilha; novas áreas seguem a mesma convenção |
 | 17 conectividade · 18 integrações · 19 automação e dados · 20 engenharia de software · 21 ferramentas · 22 IA aplicada | Áreas ausentes, cada uma ligada ao ecossistema Oracle (não enciclopédia genérica) |
 | `playbooks/` (investigação por sintoma) e `kit/` (scripts e ferramenta prontos para uso) fora da numeração | São para consulta durante o trabalho, não para estudo sequencial |
-| Validação por execução real em container (21c XE e 26ai Free) com `testes/executar_sql.py` | Não existe imagem pública de 19c; 21c é a mais próxima; 26ai revela diferenças de versão |
+| Validação por execução real em container (21c XE e 26ai Free) com `testes/executar_sql.py` | 21c/26ai são os laboratórios gratuitos; 19c Enterprise tem imagens oficiais sujeitas a termos e não foi homologado |
 | Cabeçalho dos scripts ganha `-- Teste  :` (automatico/dba/manual) e `-- Validado:` | Classificação para o executor e evidência explícita de execução |
 | Glossário com **fonte única em TOML** (`referencias/glossario/*.toml`), Markdown gerado | `tomllib` é biblioteca padrão; mesmo dado serve a leitura humana, busca e agentes |
 | Ferramentas de manutenção em `manutencao/` sem dependências externas | Rodam em qualquer máquina e em CI |
 | Níveis de evidência no texto: **Documentado**, **Testado**, **Recomendação**, **Depende do contexto** | Separar fato documentado, comportamento testado e opinião |
 | Instruções para agentes em `AGENTS.md` (CLAUDE.md só importa) | Evitar duplicar instruções por ferramenta de IA |
 
-## 3. Etapas concluídas
+## 3. Etapas históricas iniciais
 
 - [x] Executor de testes `testes/executar_sql.py` (copia o repositório para o container, cria o usuário,
       instala o schema, roda cada script, compara códigos de erro esperados × obtidos, detecta erro de
@@ -49,9 +53,9 @@ repetir investigação. Atualizar a cada etapa concluída. Branch de trabalho:
 - [x] Glossário bilíngue: fonte TOML com ~200 termos (`referencias/glossario/termos-1.toml`, `termos-2.toml`).
       **Falta o gerador** (ver pendências).
 
-## 4. Rascunhos parciais (escritos por fluxos paralelos interrompidos pelo limite de uso)
+## 4. Rascunhos parciais históricos (estado superado pela expansão)
 
-Estado em 2026-11-28. **Não revisados** — revisar antes de considerar concluídos.
+Registro histórico de 2026-11-28, anterior à conclusão da expansão. Não é a lista de tarefas vigente.
 
 | Pasta | Estado |
 |---|---|
@@ -164,29 +168,17 @@ independente feita (14 arquivos, nenhum erro grave, 13 ajustes aplicados).
 
 **Estabilização, etapa 14 (AUD-001/004/014):** CI #31: SQL aprovado nos dois bancos, 14/16 integrações em cada; dois testes de FK falharam por usar coluna TABELA como chave em vez de FK. Corrigido acesso pelo nome. Executor registra INVALID, compara removidos, protege inventário inicial em limpeza 99-* e interrompe em regressão de isolamento. Preparação não mata sessões nem apaga usuário preexistente; exige laboratório descartável explícito e valida nomes de usuário/container/PDB. Nove testes unitários adicionais; nova matriz pendente. Não garante igualdade de DDL, não homologa 19c. Regeneração de catálogo ainda pendente.
 
-**Pendências de código e conteúdo** (ver também a seção 6):
-- `kit/` ainda lê visões `ALL_` em vários scripts; o `oradiag` agora seleciona DBA/ALL, aguardando validação integrada. Ampliar a fidelidade dos metadados e testar outro schema com usuário de diagnóstico.
-- `oradiag checar` primeira versão implementada; validar matriz, revisar cobertura e ampliar regras apenas com evidência.
-- Não executados por falta de infraestrutura: 19c, C#/PowerShell, ORDS, AQ, TLS, LDAP, RAC, JasperReports,
-  e-mail, DataGrip/SQL Developer (descritos e marcados no texto).
-- CI #20 (commit e8bffe9): documentos aprovados, 20 testes unitários do executor aprovados, oradiag 13 aprovados e 1 ignorado. SQL: duas falhas (playbook 02, compilação intencional sem declaração reconhecida; playbook 10, timeout). Playbook 02 agora declara a advertência esperada e verifica a validade anterior e o ORA-00904 em USER_ERRORS; as novas asserções ainda não foram executadas. Nova execução integrada pendente.
-- Fontes oficiais: [Flashback 19c](https://docs.oracle.com/en/database/oracle/oracle-database/19/adfns/flashback.html), [SELECT 19c](https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/SELECT.html), [USER_ERRORS 19c](https://docs.oracle.com/en/database/oracle/oracle-database/19/refrn/USER_ERRORS.html).
+**Estabilização, etapa 15 (AUD-015/016):** CI #32 (c532242) aprovado integralmente, incluindo os três testes do kit 05 e as nove novas verificações do executor. Catálogo atualizado a partir das entradas existentes e documentos alterados; backlinks recalculados e verificação oficial do gerador incluída no CI. Changelog e estado vigente consolidados. Verificação após o commit pendente; nenhuma tag, release ou merge. Licenças existentes preservadas.
 
-## 6. Próximos passos (ordem recomendada)
+## 6. Próximos passos vigentes
 
-1. Corrigir as falhas da seção 5 em lotes (por seção), reexecutando só o lote:
-   `python3 testes/executar_sql.py --container ora21 --pdb XEPDB1 --senha-sys '<senha>' --laboratorio-descartavel --filtro 04-funcoes/`
-2. `manutencao/gerar_glossario.py`: TOML → `referencias/05-glossario.md` (índice por letra e por
-   categoria, siglas, falsos cognatos, links validados); incorporar termos dos `glossario-*.yml` dos fluxos.
-3. Terminar seções 17–20 (escrever os .md sobre o código já validado), depois 21 e 22.
-4. `indices/`: trilhas de aprendizado, índice por problema, por tecnologia/ferramenta, mapa Mermaid;
-   `manutencao/gerar_catalogo.py` → `indices/catalogo.json` (título, seção, resumo, links, para busca/IA).
-5. README principal novo (entradas por objetivo: estudar × resolver problema × consultar).
-6. `AGENTS.md` + `CLAUDE.md` (import), atualização de `CONVENCOES.md` (cabeçalho Teste/Validado, níveis de evidência, "Veja também").
-7. CI no GitHub Actions: links + referências + executor SQL em `gvenzl/oracle-xe:21-slim` (service container).
-8. `00-ambiente`: opção `docker compose` com imagem gvenzl (cria usuário e schema sozinho).
-9. Site MkDocs (opcional; o repositório deve continuar navegável no GitHub sem ele).
-10. Revisão técnica independente do conteúdo novo e relatório final de avaliação.
+1. Confirmar CI do catálogo e documentação consolidada; corrigir divergências sem ignorar verificações.
+2. Revisar a candidata à release: confidencialidade, dependências, licenças, alterações em relação à main e limitações do executor. O README declara MIT para código e CC BY 4.0 para textos; não alterar escopo de licença sem decisão do mantenedor.
+3. Homologação 19c (AUD-012) depende de instância descartável autorizada. Não utilizar TESTE/PRODUÇÃO empresariais. Não promover compatibilidade documental a teste real. Classificação das guardas de versão, cenários de isolamento específicos, inicialização integral do Compose e auditoria de cobertura além das categorias implementadas permanecem pendentes.
+4. Submeter candidata e backlog residual à revisão humana. Somente após autorização do mantenedor: abrir/integrar PR conforme decisão, criar tag e publicar release com evidências e limitações.
+5. Novas funcionalidades, portal e distribuição PyPI ficam para ciclos posteriores; não são requisitos automaticamente adotados.
+
+Não executados por falta de infraestrutura: 19c, C#/PowerShell, ORDS, AQ, TLS, LDAP, RAC, JasperReports, e-mail e testes de interface DataGrip/SQL Developer. O kit SQL baseado em ALL_ continua sujeito a visibilidade parcial. O oradiag não garante atomicidade, equivalência integral de DDL ou saúde do banco. O executor conserva reconhecimento legado de alguns códigos de erro, não certifica isolamento integral e é exclusivo de laboratório.
 
 ## 7. Como reproduzir o laboratório de validação
 

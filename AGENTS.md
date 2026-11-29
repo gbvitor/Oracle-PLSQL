@@ -7,7 +7,7 @@ para qualquer contribuição, humana ou assistida por IA. Convenções de format
 
 ## Antes de mudar qualquer coisa
 
-1. Leia `CONTINUIDADE.md` (o que já foi feito e decidido — não refaça investigação).
+1. Leia o estado vigente em [CONTINUIDADE.md](CONTINUIDADE.md) e o [changelog](CHANGELOG.md); não trate registros históricos como tarefas atuais. Propostas não são decisões sem aprovação do mantenedor.
 2. Procure o assunto no repositório (`grep -ri`) e em `referencias/05-glossario.md`: o tópico
    pode já existir. **Aprofunde e linke; não duplique.**
 3. Leia um tópico vizinho como referência de estilo.
@@ -42,7 +42,7 @@ Cada assunto precisa ter relação clara com o ecossistema Oracle.
   `## Veja também`.
 - **Confidencialidade:** repositório público. Nada de nomes de clientes, tabelas proprietárias de
   ERPs, endereços internos, credenciais, dados pessoais. Exemplos fictícios sobre o schema de exemplo.
-  A única senha permitida é a do laboratório (`Estudo#2026`).
+  Somente credenciais fictícias explicitamente destinadas a laboratórios descartáveis podem aparecer nos exemplos e no CI; nunca reutilize credenciais reais. Snapshots, DDL e logs empresariais também são potencialmente confidenciais.
 
 ## Regras de scripts `.sql`
 
@@ -51,8 +51,7 @@ Cada assunto precisa ter relação clara com o ecossistema Oracle.
 - O script deve deixar o schema **exatamente** como estava: objetos `tmp_` removidos e dados do
   schema de exemplo intactos (`ROLLBACK` — e **`ROLLBACK` antes de qualquer DDL** que venha depois
   de DML, porque DDL faz commit implícito).
-- Erro intencional: cite o código antes do comando (`-- Esperado: ORA-01403`). O executor
-  considera inesperado todo código não citado no próprio script.
+- Erro intencional: declare `-- Erros esperados: ORA-01403` no cabeçalho e explique antes do comando. Para script sem erro esperado, declare `-- Erros esperados: nenhum`. O reconhecimento legado de códigos citados no corpo não é evidência suficiente; não o use em scripts novos.
 
 ## Validação obrigatória antes de concluir
 
@@ -60,6 +59,8 @@ Cada assunto precisa ter relação clara com o ecossistema Oracle.
 python3 manutencao/verificar_links.py          # 0 links quebrados
 python3 manutencao/converter_referencias.py    # 0 referências textuais pendentes
 python3 manutencao/gerar_glossario.py          # depois de editar referencias/glossario/*.toml
+python3 manutencao/gerar_catalogo.py           # depois de editar documentação
+python3 manutencao/gerar_catalogo.py --verificar
 python3 testes/executar_sql.py --container <c> --pdb <pdb> --senha-sys '<senha>' --laboratorio-descartavel --filtro <pasta>/
 ```
 

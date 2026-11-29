@@ -37,7 +37,7 @@ Nem todo tópico precisa de todas as partes; seções vazias são omitidas.
 - Comentário antes de cada consulta dizendo o que ela demonstra e, quando útil, o resultado esperado (`-- Esperado: ...`). Nunca comentário depois do `;` na mesma linha, nem `&` dentro de comentário (ver `01-fundamentos/08-comentarios.md`).
 
 - **`ROLLBACK` antes de qualquer DDL que venha depois de DML.** DDL faz commit implícito: se um `UPDATE` que "deveria falhar" passar, o `DROP` seguinte o confirma e contamina o schema de exemplo. O executor de testes detecta isso (impressão digital dos dados antes e depois).
-- Erro intencional sempre com o código citado antes do comando (`-- Esperado: ORA-01403`). Quando versões diferem, cite as duas (`ORA-00933; no 23ai, ORA-03048`).
+- Erro intencional com código citado antes do comando e contrato explícito no cabeçalho (`-- Erros esperados: ORA-01403`); sem erro, `-- Erros esperados: nenhum`. O contrato exige os códigos declarados. Quando o erro varia por versão, não declare ambos como obrigatórios se apenas um ocorre; registre a diferença e use teste específico, sem flexibilizar globalmente o avaliador.
 
 Cabeçalho padrão:
 
@@ -46,6 +46,7 @@ Cabeçalho padrão:
 -- Tópico : WHERE — filtros básicos
 -- Seção  : 02-clausulas
 -- Teste  : automatico
+-- Erros esperados: nenhum
 -- Versão : 19c
 -- Requer : schema de exemplo (00-ambiente)
 -- Validado: 21c XE 21.3 e 26ai Free 23.26.4 (2026-11-28)
@@ -71,6 +72,7 @@ Nada de função, parâmetro, view ou resultado inventado: o que não foi confir
 
 - Links internos sempre relativos e em Markdown; nunca referências textuais sem link (por exemplo, `seção 09, tópico 13`) (`manutencao/converter_referencias.py` converte e acusa).
 - Todo tópico novo termina com `## Veja também`, com 3 a 8 links para tópicos, playbooks, kit ou referências relacionados.
+- Regenere o catálogo com `python3 manutencao/gerar_catalogo.py` após editar documentação; o CI executa `--verificar`.
 - Ao criar um tópico, inclua-o no README da seção e, se couber, em [indices/trilhas.md](indices/trilhas.md) e [indices/por-problema.md](indices/por-problema.md); termo novo vai em `referencias/glossario/*.toml`.
 
 ## Marcação de versão

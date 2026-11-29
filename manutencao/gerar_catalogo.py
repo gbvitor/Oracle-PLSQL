@@ -23,7 +23,7 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
 DESTINO = RAIZ / "indices"
-IGNORAR = {".git", "node_modules", "site", ".venv", "venv", "exemplos", ".github"}
+IGNORAR = {".git", "node_modules", "site", ".venv", "venv", "exemplos", ".github", "resultados-ci", ".pytest_cache"}
 RE_LINK = re.compile(r"(?<!!)\[[^\]]*\]\(([^)\s#]+)(?:#[^)\s]*)?\)")
 
 

@@ -10,6 +10,7 @@
     "Opção 1 — FreeSQL (navegador, sem instalar nada)",
     "Opção 2 — Oracle AI Database Free em container (recomendado)",
     "Opção 2b — Um comando com `docker compose`",
+    "Perfis opcionais de acesso",
     "Opção 3 — Instalação local",
     "Clientes",
     "Acentuação",
@@ -17,8 +18,10 @@
    ],
    "links": [
     "00-ambiente/modelo-de-dados.md",
+    "00-ambiente/perfis-de-acesso.md",
     "12-sqlplus-sqlcl/README.md",
     "14-sgbds/README.md",
+    "referencias/06-compatibilidade-oracle.md",
     "testes/README.md"
    ],
    "sql": [],
@@ -36,7 +39,8 @@
     "indices/trilhas.md",
     "kit/oradiag/README.md",
     "playbooks/README.md",
-    "referencias/05-glossario.md"
+    "referencias/05-glossario.md",
+    "referencias/06-compatibilidade-oracle.md"
    ]
   },
   {
@@ -55,6 +59,30 @@
    "citado_por": [
     "00-ambiente/README.md",
     "18-integracoes/01-principios.md"
+   ]
+  },
+  {
+   "caminho": "00-ambiente/perfis-de-acesso.md",
+   "area": "00-ambiente",
+   "titulo": "Perfis de acesso — laboratório Oracle",
+   "resumo": "O laboratório completo usa a conta ESTUDO, proprietária dos objetos, com privilégios amplos necessários para executar todos os exemplos. Essa conta **não é um perfil recomendado para produção, integração ou IA**. Os perfis opcionais abaixo não modificam a conta ESTUDO.",
+   "secoes": [
+    "Instalação opcional e controlada",
+    "Diagnóstico e extração de DDL são acessos diferentes",
+    "Segurança do agente",
+    "Remoção",
+    "Fontes oficiais"
+   ],
+   "links": [
+    "22-ia-aplicada/04-agentes-e-mcp.md",
+    "kit/oradiag/README.md"
+   ],
+   "sql": [],
+   "citado_por": [
+    "00-ambiente/README.md",
+    "22-ia-aplicada/04-agentes-e-mcp.md",
+    "kit/README.md",
+    "kit/oradiag/README.md"
    ]
   },
   {
@@ -2085,12 +2113,13 @@
     "CREATE TABLE",
     "ALTER TABLE",
     "DROP TABLE e a lixeira",
-    "IF EXISTS / IF NOT EXISTS `[23ai+]`",
+    "IF EXISTS / IF NOT EXISTS — 19.28 e 23ai",
     "Armadilhas",
     "Documentação oficial"
    ],
    "links": [
-    "01-fundamentos/10-categorias-de-comando.md"
+    "01-fundamentos/10-categorias-de-comando.md",
+    "referencias/06-compatibilidade-oracle.md"
    ],
    "sql": [
     "01-tabelas.sql"
@@ -3172,9 +3201,7 @@
     "19-automacao-e-dados/01-scheduler-em-producao.md",
     "20-engenharia-de-software/02-tratamento-de-erros.md",
     "20-engenharia-de-software/04-debugging.md",
-    "AGENTS.md",
     "CONTINUIDADE.md",
-    "CONVENCOES.md",
     "indices/por-problema.md",
     "indices/trilhas.md",
     "playbooks/07-erro-procedure-trigger-job.md",
@@ -4620,7 +4647,8 @@
     "Documentação oficial"
    ],
    "links": [
-    "02-clausulas/13-sample-e-flashback-query.md"
+    "02-clausulas/13-sample-e-flashback-query.md",
+    "CONTINUIDADE.md"
    ],
    "sql": [
     "09-flashback.sql"
@@ -7707,6 +7735,7 @@
     "Veja também"
    ],
    "links": [
+    "00-ambiente/perfis-de-acesso.md",
     "13-administracao/03-usuarios-e-perfis.md",
     "13-administracao/04-privilegios-e-roles.md",
     "13-administracao/06-sessoes.md",
@@ -7720,6 +7749,7 @@
    ],
    "sql": [],
    "citado_por": [
+    "00-ambiente/perfis-de-acesso.md",
     "21-ferramentas/01-escolha-de-ferramenta.md",
     "21-ferramentas/03-sqlcl-avancado.md",
     "22-ia-aplicada/01-panorama.md",
@@ -7859,15 +7889,38 @@
     "Git"
    ],
    "links": [
-    "09-plsql-avancado/13-rastreamento-de-erro.md",
+    "CHANGELOG.md",
     "CONTINUIDADE.md",
     "CONVENCOES.md",
+    "referencias/06-compatibilidade-oracle.md",
     "testes/README.md"
    ],
    "sql": [],
    "citado_por": [
     "22-ia-aplicada/04-agentes-e-mcp.md",
     "22-ia-aplicada/06-repositorio-como-base-de-conhecimento.md",
+    "README.md"
+   ]
+  },
+  {
+   "caminho": "CHANGELOG.md",
+   "area": "raiz",
+   "titulo": "Changelog",
+   "resumo": "Mudanças relevantes do repositório e do oradiag. Os identificadores de versão do oradiag são independentes de tags/releases do repositório.",
+   "secoes": [
+    "Não publicado — candidata à primeira release consolidada"
+   ],
+   "links": [
+    "CONTINUIDADE.md",
+    "README.md",
+    "kit/oradiag/README.md",
+    "referencias/06-compatibilidade-oracle.md",
+    "testes/README.md"
+   ],
+   "sql": [],
+   "citado_por": [
+    "AGENTS.md",
+    "CONTINUIDADE.md",
     "README.md"
    ]
   },
@@ -7887,25 +7940,29 @@
    "caminho": "CONTINUIDADE.md",
    "area": "raiz",
    "titulo": "Continuidade do trabalho de evolução do repositório",
-   "resumo": "Registro vivo para retomar a evolução do repositório (por pessoa ou agente de IA) sem repetir investigação. Atualizar a cada etapa concluída. Branch de trabalho: `claude/oracle-plsql-repo-architecture-gbb3yv` — **não fazer merge na `main` sem revisão humana**.",
+   "resumo": "Registro vivo para retomar a evolução do repositório (por pessoa ou agente de IA) sem repetir investigação. Atualizar a cada etapa concluída. Branch original de expansão: `claude/oracle-plsql-repo-architecture-gbb3yv`. Branch de estabilização vigente: `review/oracle-plsql-stabilization` — **não…",
    "secoes": [
+    "Estado vigente — leia primeiro",
     "1. Diagnóstico da base original (concluído — não refazer)",
     "2. Decisões arquiteturais",
-    "3. Etapas concluídas",
-    "4. Rascunhos parciais (escritos por fluxos paralelos interrompidos pelo limite de uso)",
+    "3. Etapas históricas iniciais",
+    "4. Rascunhos parciais históricos (estado superado pela expansão)",
     "5. Falhas reais na base existente (lista do 21c)",
     "5b. Concluído na sessão de 2026-11-28 (continuação)",
     "5c. Estado em 2026-11-29 (fim da sessão de evolução)",
-    "6. Próximos passos (ordem recomendada)",
+    "6. Próximos passos vigentes",
     "7. Como reproduzir o laboratório de validação"
    ],
    "links": [
     "05-consultas/README.md",
-    "09-plsql-avancado/13-rastreamento-de-erro.md"
+    "09-plsql-avancado/13-rastreamento-de-erro.md",
+    "CHANGELOG.md"
    ],
    "sql": [],
    "citado_por": [
+    "13-administracao/09-flashback.md",
     "AGENTS.md",
+    "CHANGELOG.md",
     "README.md"
    ]
   },
@@ -7925,9 +7982,9 @@
     "Conteúdo"
    ],
    "links": [
-    "09-plsql-avancado/13-rastreamento-de-erro.md",
     "indices/por-problema.md",
     "indices/trilhas.md",
+    "referencias/06-compatibilidade-oracle.md",
     "testes/README.md"
    ],
    "sql": [],
@@ -7936,7 +7993,8 @@
     "20-engenharia-de-software/01-arquitetura-de-codigo.md",
     "22-ia-aplicada/06-repositorio-como-base-de-conhecimento.md",
     "AGENTS.md",
-    "README.md"
+    "README.md",
+    "referencias/06-compatibilidade-oracle.md"
    ]
   },
   {
@@ -7948,6 +8006,7 @@
     "Por onde entrar",
     "Mapa do conteúdo",
     "Versões",
+    "Estado da validação",
     "Contribuir e manter",
     "Licença"
    ],
@@ -7976,6 +8035,7 @@
     "21-ferramentas/README.md",
     "22-ia-aplicada/README.md",
     "AGENTS.md",
+    "CHANGELOG.md",
     "CONTINUIDADE.md",
     "CONVENCOES.md",
     "indices/README.md",
@@ -7988,11 +8048,13 @@
     "referencias/02-folha-plsql.md",
     "referencias/04-erros-ora.md",
     "referencias/05-glossario.md",
+    "referencias/06-compatibilidade-oracle.md",
     "referencias/README.md",
     "testes/README.md"
    ],
    "sql": [],
    "citado_por": [
+    "CHANGELOG.md",
     "referencias/05-glossario.md"
    ]
   },
@@ -8239,10 +8301,13 @@
     "Como usar",
     "Privilégios",
     "Cuidados",
+    "Índices de apoio a FKs",
+    "Busca de valor: limites e interpretação",
     "Validação",
     "Veja também"
    ],
    "links": [
+    "00-ambiente/perfis-de-acesso.md",
     "05-consultas/08-duplicidades.md",
     "10-dicionario-de-dados/10-roteiro-de-descoberta.md",
     "10-dicionario-de-dados/README.md",
@@ -8275,10 +8340,15 @@
    "caminho": "kit/oradiag/README.md",
    "area": "kit",
    "titulo": "oradiag — snapshot, comparação e documentação de schemas",
-   "resumo": "Ferramenta de linha de comando em Python que lê o **dicionário de dados** de um schema Oracle e responde três perguntas do dia a dia:",
+   "resumo": "Ferramenta de linha de comando em Python que lê o **dicionário de dados** de um schema Oracle e responde perguntas do dia a dia:",
    "secoes": [
     "Instalação",
     "Uso",
+    "Checagem local (0.7.0)",
+    "Formato do snapshot e normalização",
+    "Fidelidade estrutural (formato 3)",
+    "Dependências, ordenação e DDL (formato 4)",
+    "Estabilidade temporal (0.6.0)",
     "Exemplo real",
     "O que o snapshot lê",
     "Limitações (o que não é comparado)",
@@ -8289,6 +8359,7 @@
    ],
    "links": [
     "00-ambiente/README.md",
+    "00-ambiente/perfis-de-acesso.md",
     "07-ddl-e-objetos/12-comentarios-e-dbms-metadata.md",
     "10-dicionario-de-dados/06-dependencias.md",
     "10-dicionario-de-dados/10-roteiro-de-descoberta.md",
@@ -8298,10 +8369,12 @@
     "kit/README.md",
     "kit/oradiag/exemplos/diff-lab_kit-x-lab_kit2.md",
     "kit/oradiag/exemplos/doc-schema-exemplo/README.md",
-    "playbooks/README.md"
+    "playbooks/README.md",
+    "referencias/06-compatibilidade-oracle.md"
    ],
    "sql": [],
    "citado_por": [
+    "00-ambiente/perfis-de-acesso.md",
     "10-dicionario-de-dados/10-roteiro-de-descoberta.md",
     "15-casos-de-uso/12-comparar-tabelas.md",
     "20-engenharia-de-software/07-versionamento.md",
@@ -8312,10 +8385,12 @@
     "21-ferramentas/04-sql-developer-e-vscode.md",
     "21-ferramentas/05-git-no-dia-a-dia.md",
     "22-ia-aplicada/02-contexto-de-schema.md",
+    "CHANGELOG.md",
     "indices/por-problema.md",
     "indices/trilhas.md",
     "kit/README.md",
-    "referencias/05-glossario.md"
+    "referencias/05-glossario.md",
+    "referencias/06-compatibilidade-oracle.md"
    ]
   },
   {
@@ -9277,6 +9352,38 @@
    ]
   },
   {
+   "caminho": "referencias/06-compatibilidade-oracle.md",
+   "area": "referencias",
+   "titulo": "Compatibilidade Oracle: versão, RU, edição e evidência",
+   "resumo": "Oracle 19c é a referência documental do projeto. A versão principal não basta para afirmar compatibilidade: Release Update (RU), edição, COMPATIBLE, privilégios e licenciamento podem influenciar a disponibilidade de um recurso. Não confunda documentação com teste real.",
+   "secoes": [
+    "Estado da validação em 2026-11-29",
+    "Recursos que merecem atenção",
+    "Descoberta somente leitura no ambiente alvo",
+    "Homologação real em 19c (pendente)",
+    "Fontes oficiais",
+    "Veja também"
+   ],
+   "links": [
+    "00-ambiente/README.md",
+    "CONVENCOES.md",
+    "kit/oradiag/README.md",
+    "testes/README.md"
+   ],
+   "sql": [],
+   "citado_por": [
+    "00-ambiente/README.md",
+    "07-ddl-e-objetos/01-tabelas.md",
+    "AGENTS.md",
+    "CHANGELOG.md",
+    "CONVENCOES.md",
+    "README.md",
+    "kit/oradiag/README.md",
+    "referencias/README.md",
+    "testes/README.md"
+   ]
+  },
+  {
    "caminho": "referencias/README.md",
    "area": "referencias",
    "titulo": "Referências",
@@ -9289,7 +9396,8 @@
     "referencias/02-folha-plsql.md",
     "referencias/03-mascaras-de-formato.md",
     "referencias/04-erros-ora.md",
-    "referencias/05-glossario.md"
+    "referencias/05-glossario.md",
+    "referencias/06-compatibilidade-oracle.md"
    ],
    "sql": [],
    "citado_por": [
@@ -9306,14 +9414,18 @@
     "Como rodar",
     "Resultados registrados"
    ],
-   "links": [],
+   "links": [
+    "referencias/06-compatibilidade-oracle.md"
+   ],
    "sql": [],
    "citado_por": [
     "00-ambiente/README.md",
     "AGENTS.md",
+    "CHANGELOG.md",
     "CONVENCOES.md",
     "README.md",
-    "referencias/05-glossario.md"
+    "referencias/05-glossario.md",
+    "referencias/06-compatibilidade-oracle.md"
    ]
   },
   {

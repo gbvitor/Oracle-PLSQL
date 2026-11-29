@@ -10,7 +10,7 @@ Formas de chegar ao conteúdo sem saber onde ele está.
 | [catalogo.json](catalogo.json) | O mesmo catálogo estruturado (título, resumo, seções, links de entrada e saída, scripts) para busca, RAG e agentes |
 | [Glossário bilíngue](../referencias/05-glossario.md) | Termos em inglês e português, por letra, por categoria, siglas e armadilhas de tradução |
 
-O catálogo e o glossário são **gerados**: `python3 manutencao/gerar_catalogo.py` e `python3 manutencao/gerar_glossario.py`. As trilhas e o índice por problema são escritos à mão — ao criar um tópico, acrescente-o onde couber.
+O catálogo e o glossário são **gerados**: `python3 manutencao/gerar_catalogo.py` e `python3 manutencao/gerar_glossario.py`. O CI verifica o catálogo e o glossário com `--verificar`; regenere ambos conforme necessário antes do commit. As trilhas e o índice por problema são escritos à mão — ao criar um tópico, acrescente-o onde couber.
 
 ## Veja também
 

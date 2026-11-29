@@ -31,6 +31,8 @@ jobs:
         run: python3 manutencao/converter_referencias.py
       - name: Glossário gerado está atualizado
         run: python3 manutencao/gerar_glossario.py --verificar
+      - name: Catálogo gerado está atualizado
+        run: python3 manutencao/gerar_catalogo.py --verificar
       - name: Validar configuração segura do laboratório Compose
         run: |
           set -o pipefail
