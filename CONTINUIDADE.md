@@ -174,6 +174,8 @@ independente feita (14 arquivos, nenhum erro grave, 13 ajustes aplicados).
 
 **Estabilização, etapa 17:** CI #34: catálogo, documentação, unitários e 21c aprovados; playbook 09 falhou em 26ai com retorno 1 e FALHOU após 21,2 s. A causa interna não foi comprovada. A demonstração Scheduler passa a manual; o teste automatizado substituto usa três conexões, quatro consultas do próprio playbook, bloqueio TX real, WAIT 2, cadeia, objeto, linha e rollback. Sem alteração do avaliador. Novo teste aguarda CI; 245 unidades SQL (229 automáticas, 16 manuais), 17 integrações previstas por banco. Auditoria de dependências/confidencialidade ainda pendente.
 
+**Estabilização, etapa 18:** CI #35 (8bb1eed) integralmente aprovado nos dois bancos: 245 unidades (229 automáticas e 16 manuais), 30 testes do executor, 58 unitários e 17 integrações em cada banco. PB09 validado com três conexões, Scheduler manual. Revisão preliminar dos manifestos e caminhos; nova workflow de segurança com Gitleaks no histórico acessível (sem publicação de valores) e OSV-Scanner nos manifestos, inventário de licenças e política em .github/SECURITY.md. Verificações ainda não executadas; não foi concluída auditoria de confidencialidade, vulnerabilidades ou licenças. 19c, aprovação e release continuam pendentes.
+
 ## 6. Próximos passos vigentes
 
 1. Confirmar CI do catálogo e documentação consolidada; corrigir divergências sem ignorar verificações.

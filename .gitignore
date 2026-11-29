@@ -10,7 +10,16 @@ spool/
 
 # Credenciais e configuração local
 .env
+.env.*
 *.wallet
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.sso
+ewallet.*
+cwallet.*
 wallet/
 tnsnames.ora
 sqlnet.ora
@@ -34,3 +43,7 @@ target/
 
 # Site gerado
 site/
+
+# Resultados locais de auditoria (não versionar)
+resultados-ci/
+resultados-locais/

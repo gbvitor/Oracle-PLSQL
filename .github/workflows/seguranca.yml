@@ -1,0 +1,55 @@
+# Verificações pré-release. Não executa os exemplos nem usa segredos do projeto.
+name: Auditoria de segurança
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  segredos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Inspecionar histórico Git sem publicar conteúdo sensível
+        shell: bash
+        run: |
+          set -euo pipefail
+          saida=$(mktemp -d)
+          trap 'rm -rf "$saida"' EXIT
+          docker pull ghcr.io/gitleaks/gitleaks:v8.30.1
+          rc=0
+          docker run --rm --network none \
+            --user "$(id -u):$(id -g)" -e HOME=/tmp \
+            -e GIT_CONFIG_COUNT=1 -e GIT_CONFIG_KEY_0=safe.directory -e GIT_CONFIG_VALUE_0=/src \
+            -v "$GITHUB_WORKSPACE:/src:ro" -v "$saida:/result" \
+            ghcr.io/gitleaks/gitleaks:v8.30.1 git /src \
+            --log-opts="--all" --redact=100 --report-format=json \
+            --report-path=/result/relatorio.json > "$saida/log" 2>&1 || rc=$?
+          # Nunca publicar relatório bruto, trechos de código ou valores.
+          if [ -s "$saida/relatorio.json" ]; then
+            python3 -c 'import json,sys,collections; d=json.load(open(sys.argv[1])); print("Achados por regra:", dict(collections.Counter(x["RuleID"] for x in (d or []))))' "$saida/relatorio.json"
+          elif [ "$rc" -ne 0 ]; then
+            echo "Scanner não concluiu com relatório; investigar em ambiente autorizado."
+          fi
+          exit "$rc"
+
+  dependencias:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Vulnerabilidades e inventário de licenças dos manifestos
+        run: |
+          docker pull ghcr.io/google/osv-scanner:v2.7.1
+          docker run --rm -v "$GITHUB_WORKSPACE:/src:ro" \
+            ghcr.io/google/osv-scanner:v2.7.1 scan source --recursive --licenses /src
