@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+# Hook de pré-commit para repositórios de scripts de banco.
+# Instalação (na raiz do repositório): cp 21-ferramentas/modelos/pre-commit .git/hooks/ && chmod +x .git/hooks/pre-commit
+# Bloqueia o commit quando os arquivos adicionados trazem:
+#   - senha em string de conexão (usuario/senha@banco) ou IDENTIFIED BY com senha fora da lista permitida
+#   - endereço IPv4 (endereço interno não vai para repositório)
+#   - arquivos que nunca deveriam ser versionados (wallet, tnsnames.ora, .env, dump)
+# É uma rede de proteção simples, não um scanner de segredos completo.
+# Para pular conscientemente: git commit --no-verify
+
+PERMITIDAS='Estudo#2026'          # senhas de laboratório aceitas (separadas por |)
+falhou=0
+
+arquivos=$(git diff --cached --name-only --diff-filter=ACM)
+[ -z "$arquivos" ] && exit 0
+
+for f in $arquivos; do
+    case "$f" in
+        *.dmp|*.wallet|*/wallet/*|*tnsnames.ora|*sqlnet.ora|.env|*/.env|*cwallet.sso|*ewallet.p12)
+            echo "pre-commit: arquivo que não deve ser versionado: $f"; falhou=1; continue ;;
+    esac
+    # Só as linhas adicionadas neste commit.
+    novas=$(git diff --cached -U0 -- "$f" | grep -E '^\+[^+]' || true)
+    [ -z "$novas" ] && continue
+
+    if echo "$novas" | grep -nE '[A-Za-z0-9_]+/[^ @/"]+@[A-Za-z0-9_./:-]+' | grep -vE "($PERMITIDAS)|https?://|/\"?<|/\\*" >/dev/null; then
+        echo "pre-commit: possível senha em string de conexão em $f:"
+        echo "$novas" | grep -nE '[A-Za-z0-9_]+/[^ @/"]+@' | grep -vE "($PERMITIDAS)|https?://" | head -3
+        falhou=1
+    fi
+    if echo "$novas" | grep -iE 'IDENTIFIED[[:space:]]+BY[[:space:]]+"?[^";[:space:]]+' | grep -vE "$PERMITIDAS|<senha>|VALUES" >/dev/null; then
+        echo "pre-commit: IDENTIFIED BY com senha em $f"; falhou=1
+    fi
+    if echo "$novas" | grep -E '\b([0-9]{1,3}\.){3}[0-9]{1,3}\b' | grep -vE '127\.0\.0\.1|0\.0\.0\.0' >/dev/null; then
+        echo "pre-commit: endereço IP em $f (use nome genérico como db-hml.exemplo)"; falhou=1
+    fi
+done
+
+[ $falhou -ne 0 ] && echo "Commit bloqueado. Corrija ou use --no-verify se tiver certeza." && exit 1
+exit 0
