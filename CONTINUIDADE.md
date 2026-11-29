@@ -178,6 +178,8 @@ independente feita (14 arquivos, nenhum erro grave, 13 ajustes aplicados).
 
 **Estabilização, etapa 19:** CI funcional #36 aprovado (981f1e9). Auditoria #1: Gitleaks apontou um generic-api-key no histórico; classificação pendente, sem exceções. OSV examinou oito manifestos/lockfiles, zero vulnerabilidades conhecidas reportadas e três registros non-standard de licença, ainda sem identificação individual. Revisão adiciona separação histórico/HEAD, filtro diagnóstico SPDX (não política adotada), imagens fixadas pelos digests observados e instruções privadas para triagem. Não publica coordenadas de segredos em logs. Release bloqueada até tratamento e validação; 19c continua pendente.
 
+**Estabilização, etapa 20:** CI #37 (8b65e44) aprovado. Auditoria #2: Gitleaks generic-api-key no histórico e na árvore atual (um por escopo, sem prova de identidade); localização privada pendente. OSV sem vulnerabilidades conhecidas reportadas, três pacotes non-standard identificados: ojdbc11, ucp11 e Oracle.ManagedDataAccess.Core. Evidências oficiais e ressalva da versão exata UCP registradas em .github/SECURITY.md. Recomendação de distribuição somente de fontes e manifestos, sem binários Oracle; não adotada como decisão jurídica. Não suprimir alertas nem reescrever histórico sem triagem e aprovação. Release bloqueada. 19c permanece não homologado.
+
 ## 6. Próximos passos vigentes
 
 1. Confirmar CI do catálogo e documentação consolidada; corrigir divergências sem ignorar verificações.
