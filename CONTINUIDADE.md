@@ -176,6 +176,8 @@ independente feita (14 arquivos, nenhum erro grave, 13 ajustes aplicados).
 
 **Estabilização, etapa 18:** CI #35 (8bb1eed) integralmente aprovado nos dois bancos: 245 unidades (229 automáticas e 16 manuais), 30 testes do executor, 58 unitários e 17 integrações em cada banco. PB09 validado com três conexões, Scheduler manual. Revisão preliminar dos manifestos e caminhos; nova workflow de segurança com Gitleaks no histórico acessível (sem publicação de valores) e OSV-Scanner nos manifestos, inventário de licenças e política em .github/SECURITY.md. Verificações ainda não executadas; não foi concluída auditoria de confidencialidade, vulnerabilidades ou licenças. 19c, aprovação e release continuam pendentes.
 
+**Estabilização, etapa 19:** CI funcional #36 aprovado (981f1e9). Auditoria #1: Gitleaks apontou um generic-api-key no histórico; classificação pendente, sem exceções. OSV examinou oito manifestos/lockfiles, zero vulnerabilidades conhecidas reportadas e três registros non-standard de licença, ainda sem identificação individual. Revisão adiciona separação histórico/HEAD, filtro diagnóstico SPDX (não política adotada), imagens fixadas pelos digests observados e instruções privadas para triagem. Não publica coordenadas de segredos em logs. Release bloqueada até tratamento e validação; 19c continua pendente.
+
 ## 6. Próximos passos vigentes
 
 1. Confirmar CI do catálogo e documentação consolidada; corrigir divergências sem ignorar verificações.
